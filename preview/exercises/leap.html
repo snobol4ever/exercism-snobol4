@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leap · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Leap</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">L</span><h1>Leap</h1>
+<span class="muted">practice exercise · <span class="diff easy">easy</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">leap.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span> RESULT = 0
+<span class="ln">2</span>* INTEGER data from INPUT.YEAR
+<span class="ln">3</span>* Output to RESULT as INTEGER
+<span class="ln">4</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./leap.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./leap.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. year not divisible by 4 in common year
+<span class="ln">33</span> description = &#x27;year not divisible by 4 in common year&#x27;
+<span class="ln">34</span> expected = 0
+<span class="ln">35</span> property = &#x27;leapYear&#x27;
+<span class="ln">36</span> input.year = 2015
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. year divisible by 2, not divisible by 4 in common year
+<span class="ln">42</span> description = &#x27;year divisible by 2, not divisible by 4 in common year&#x27;
+<span class="ln">43</span> expected = 0
+<span class="ln">44</span> property = &#x27;leapYear&#x27;
+<span class="ln">45</span> input.year = 1970
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. year divisible by 4, not divisible by 100 in leap year
+<span class="ln">51</span> description = &#x27;year divisible by 4, not divisible by 100 in leap year&#x27;
+<span class="ln">52</span> expected = 1
+<span class="ln">53</span> property = &#x27;leapYear&#x27;
+<span class="ln">54</span> input.year = 1996
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. year divisible by 4 and 5 is still a leap year
+<span class="ln">60</span> description = &#x27;year divisible by 4 and 5 is still a leap year&#x27;
+<span class="ln">61</span> expected = 1
+<span class="ln">62</span> property = &#x27;leapYear&#x27;
+<span class="ln">63</span> input.year = 1960
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. year divisible by 100, not divisible by 400 in common year
+<span class="ln">69</span> description = &#x27;year divisible by 100, not divisible by 400 in common year&#x27;
+<span class="ln">70</span> expected = 0
+<span class="ln">71</span> property = &#x27;leapYear&#x27;
+<span class="ln">72</span> input.year = 2100
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. year divisible by 100 but not by 3 is still not a leap year
+<span class="ln">78</span> description = &#x27;year divisible by 100 but not by 3 is still not a leap year&#x27;
+<span class="ln">79</span> expected = 0
+<span class="ln">80</span> property = &#x27;leapYear&#x27;
+<span class="ln">81</span> input.year = 1900
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. year divisible by 400 is leap year
+<span class="ln">87</span> description = &#x27;year divisible by 400 is leap year&#x27;
+<span class="ln">88</span> expected = 1
+<span class="ln">89</span> property = &#x27;leapYear&#x27;
+<span class="ln">90</span> input.year = 2000
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. year divisible by 400 but not by 125 is still a leap year
+<span class="ln">96</span> description = &#x27;year divisible by 400 but not by 125 is still a leap year&#x27;
+<span class="ln">97</span> expected = 1
+<span class="ln">98</span> property = &#x27;leapYear&#x27;
+<span class="ln">99</span> input.year = 2400
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. year divisible by 200, not divisible by 400 in common year
+<span class="ln">105</span> description = &#x27;year divisible by 200, not divisible by 400 in common year&#x27;
+<span class="ln">106</span> expected = 0
+<span class="ln">107</span> property = &#x27;leapYear&#x27;
+<span class="ln">108</span> input.year = 1800
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>tests.done
+<span class="ln">113</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">114</span> &amp;CODE = fail.count
+<span class="ln">115</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span> RESULT = 0
+<span class="ln">2</span> RESULT = EQ(REMDR(INPUT.YEAR, 4), 0) 1
+<span class="ln">3</span> RESULT = EQ(REMDR(INPUT.YEAR, 100), 0) 0
+<span class="ln">4</span> RESULT = EQ(REMDR(INPUT.YEAR, 400), 0) 1
+<span class="ln">5</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<p>A leap year (in the Gregorian calendar) occurs:</p>
+<ul>
+<li>In every year that is evenly divisible by 4.</li>
+<li>Unless the year is evenly divisible by 100, in which case it's only a leap year if the year is also evenly divisible by 400.</li>
+</ul>
+<p>Some examples:</p>
+<ul>
+<li>1997 was not a leap year as it's not divisible by 4.</li>
+<li>1900 was not a leap year as it's not divisible by 400.</li>
+<li>2000 was a leap year!</li>
+</ul>
+<div class="admonition note"><div class="admonition-title">Note</div><p>For a delightful, four-minute explanation of the whole phenomenon of leap years, check out <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=xX96xng7sAE">this YouTube video</a>.</p>
+</div>
+</article>
+    
+    <article class="content"><h1>Instructions</h1><p>Your task is to determine whether a given year is a leap year.</p>
+</article>
+    
+    <article class="content"><h2>Source</h2><p>CodeRanch Cattle Drive, Assignment 3 (<a target="_blank" rel="noopener" href="https://web.archive.org/web/20240907033714/https://coderanch.com/t/718816/Leap">source</a>)</p></article>
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

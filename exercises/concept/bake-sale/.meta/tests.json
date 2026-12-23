@@ -1,0 +1,198 @@
+{
+  "exercise": "bake-sale",
+  "cases": [
+    {
+      "description": "the buns of a day with three kinds",
+      "task": 1,
+      "property": "sold",
+      "input": {
+        "sales": "bun;scone;bun;pie;bun;scone",
+        "cake": "bun"
+      },
+      "expected": "bun: 3"
+    },
+    {
+      "description": "the pies of a day with three kinds",
+      "task": 1,
+      "property": "sold",
+      "input": {
+        "sales": "bun;scone;bun;pie;bun;scone",
+        "cake": "pie"
+      },
+      "expected": "pie: 1"
+    },
+    {
+      "description": "the only sale of a quiet day",
+      "task": 1,
+      "property": "sold",
+      "input": {
+        "sales": "tart",
+        "cake": "tart"
+      },
+      "expected": "tart: 1"
+    },
+    {
+      "description": "the pies of a busy day",
+      "task": 1,
+      "property": "sold",
+      "input": {
+        "sales": "pie;bun;pie;flan;pie;bun;tart;flan;pie",
+        "cake": "pie"
+      },
+      "expected": "pie: 4"
+    },
+    {
+      "description": "a kind that was not sold",
+      "task": 1,
+      "property": "sold",
+      "input": {
+        "sales": "bun;scone;bun;pie;bun;scone",
+        "cake": "tart"
+      },
+      "expected": "tart: 0"
+    },
+    {
+      "description": "the best and the worst of a day with three kinds",
+      "task": 2,
+      "property": "best_and_worst",
+      "input": {
+        "sales": "bun;scone;bun;pie;bun;scone"
+      },
+      "expected": "bun 3;pie 1"
+    },
+    {
+      "description": "the best and the worst of a busy day",
+      "task": 2,
+      "property": "best_and_worst",
+      "input": {
+        "sales": "pie;bun;pie;flan;pie;bun;tart;flan;pie"
+      },
+      "expected": "pie 4;tart 1"
+    },
+    {
+      "description": "the best and the worst of a day of scones",
+      "task": 2,
+      "property": "best_and_worst",
+      "input": {
+        "sales": "scone;scone;bun"
+      },
+      "expected": "scone 2;bun 1"
+    },
+    {
+      "description": "the best and the worst of a day with one kind",
+      "task": 2,
+      "property": "best_and_worst",
+      "input": {
+        "sales": "tart"
+      },
+      "expected": "tart 1;tart 1"
+    },
+    {
+      "description": "the summary of a day with three kinds",
+      "task": 3,
+      "property": "summary",
+      "input": {
+        "sales": "bun;scone;bun;pie;bun;scone"
+      },
+      "expected": "bun 3;pie 1;scone 2"
+    },
+    {
+      "description": "the summary of a quiet day",
+      "task": 3,
+      "property": "summary",
+      "input": {
+        "sales": "tart"
+      },
+      "expected": "tart 1"
+    },
+    {
+      "description": "the summary of a busy day",
+      "task": 3,
+      "property": "summary",
+      "input": {
+        "sales": "pie;bun;pie;flan;pie;bun;tart;flan;pie"
+      },
+      "expected": "bun 2;flan 2;pie 4;tart 1"
+    },
+    {
+      "description": "the takings of a day with three kinds",
+      "task": 4,
+      "property": "takings",
+      "input": {
+        "sales": "bun;scone;bun;pie;bun;scone",
+        "prices": "bun 2;scone 3;pie 5;tart 4;flan 6"
+      },
+      "expected": 17
+    },
+    {
+      "description": "the takings of a quiet day",
+      "task": 4,
+      "property": "takings",
+      "input": {
+        "sales": "tart",
+        "prices": "bun 2;scone 3;pie 5;tart 4;flan 6"
+      },
+      "expected": 4
+    },
+    {
+      "description": "the takings of a busy day",
+      "task": 4,
+      "property": "takings",
+      "input": {
+        "sales": "pie;bun;pie;flan;pie;bun;tart;flan;pie",
+        "prices": "bun 2;scone 3;pie 5;tart 4;flan 6"
+      },
+      "expected": 40
+    },
+    {
+      "description": "the takings of a day of scones at other prices",
+      "task": 4,
+      "property": "takings",
+      "input": {
+        "sales": "scone;scone;bun",
+        "prices": "scone 3;bun 3"
+      },
+      "expected": 9
+    },
+    {
+      "description": "what nobody bought on a day with three kinds",
+      "task": 5,
+      "property": "unsold",
+      "input": {
+        "sales": "bun;scone;bun;pie;bun;scone",
+        "prices": "bun 2;scone 3;pie 5;tart 4;flan 6"
+      },
+      "expected": "flan;tart"
+    },
+    {
+      "description": "what nobody bought on a quiet day",
+      "task": 5,
+      "property": "unsold",
+      "input": {
+        "sales": "tart",
+        "prices": "bun 2;scone 3;pie 5;tart 4;flan 6"
+      },
+      "expected": "bun;flan;pie;scone"
+    },
+    {
+      "description": "what nobody bought on a busy day",
+      "task": 5,
+      "property": "unsold",
+      "input": {
+        "sales": "pie;bun;pie;flan;pie;bun;tart;flan;pie",
+        "prices": "bun 2;scone 3;pie 5;tart 4;flan 6"
+      },
+      "expected": "scone"
+    },
+    {
+      "description": "a day on which every kind was bought",
+      "task": 5,
+      "property": "unsold",
+      "input": {
+        "sales": "scone;scone;bun",
+        "prices": "scone 3;bun 3"
+      },
+      "expected": "none"
+    }
+  ]
+}

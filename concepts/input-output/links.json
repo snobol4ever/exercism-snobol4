@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4io.1.html",
+    "description": "CSNOBOL4's page on input and output: units, file names, and options"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html",
+    "description": "CSNOBOL4's built-in functions (see INPUT, OUTPUT, ENDFILE, REWIND, and DETACH)"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch3.htm#3.1",
+    "description": "A SNOBOL4 Tutorial: Input/Output (written for Vanilla SNOBOL4, where the third argument is a line length)"
+  }
+]

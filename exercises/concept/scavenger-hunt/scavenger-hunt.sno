@@ -1,0 +1,53 @@
+*  Scavenger Hunt
+*
+*  Define the data type and the four functions here, in the upper part of
+*  the file.  The first function is laid out for you: complete its body,
+*  and write the other three in the same way.
+
+*  1. The data type clue, with the fields place, hint and next.
+
+*  2. describe(card)
+  DEFINE('describe(card)')  :(describe_end)
+describe
+  describe =  :(RETURN)
+describe_end
+
+*  3. move(card,spot)
+
+*  4. lay_trail(places)
+
+*  5. trail(card)
+
+*-----------------------------------------------------------------------
+*  The tests call your functions from here.  Leave these lines as they are.
+*  The first two go to the section of the test when the type clue exists,
+*  and print a line when it does not.
+
+  FUNCTION('clue')  :S($('call_' property))
+  OUTPUT = 'The data type clue is not defined yet.'  :(done)
+
+call_fields
+  card = clue(input.place, input.hint)
+  result = place(card) ' / ' hint(card)  :(done)
+
+call_describe
+  result = describe(clue(input.place, input.hint))  :(done)
+
+call_move
+  card = clue(input.place, input.hint)
+  move(card, input.spot)
+  result = describe(card)  :(done)
+
+call_lay_trail
+  result = describe(lay_trail(input.places))  :(done)
+
+call_second
+  card = next(lay_trail(input.places))
+  result = 'The first card leads nowhere.'
+  result = DIFFER(card) describe(card)  :(done)
+
+call_trail
+  result = trail(lay_trail(input.places))  :(done)
+
+done
+END

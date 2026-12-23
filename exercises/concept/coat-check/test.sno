@@ -1,0 +1,285 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./coat-check.sno') :s(file.exists)
+ output = 'file ./coat-check.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. the scarf is claimed
+ description = 'the scarf is claimed'
+ expected = 'scarf'
+ property = 'claim'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.ticket = 5
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. the top hat is claimed
+ description = 'the top hat is claimed'
+ expected = 'top hat'
+ property = 'claim'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.ticket = 6
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. a ticket for an empty hook
+ description = 'a ticket for an empty hook'
+ expected = 'nothing on that hook'
+ property = 'claim'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.ticket = 4
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. a ticket with a number that is too high
+ description = 'a ticket with a number that is too high'
+ expected = 'no such hook'
+ property = 'claim'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.ticket = 9
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. a ticket with the number 0
+ description = 'a ticket with the number 0'
+ expected = 'no such hook'
+ property = 'claim'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.ticket = 0
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. the fur coat is claimed from a crowded rack
+ description = 'the fur coat is claimed from a crowded rack'
+ expected = 'fur coat'
+ property = 'claim'
+ input.rack = 'shawl 3;cape 1;raincoat 2;fur coat 4'
+ input.ticket = 4
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. the cane is claimed from the last hook
+ description = 'the cane is claimed from the last hook'
+ expected = 'cane'
+ property = 'claim'
+ input.rack = 'cane 8;gloves 7;top hat 6;scarf 5;fur coat 4;shawl 3;raincoat 2;cape 1'
+ input.ticket = 8
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. a parasol that was handed in for a hook that is not there
+ description = 'a parasol that was handed in for a hook that is not there'
+ expected = 'no such hook'
+ property = 'claim'
+ input.rack = 'raincoat 2;parasol 9;scarf 5'
+ input.ticket = 9
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. the scarf beside a parasol that found no hook
+ description = 'the scarf beside a parasol that found no hook'
+ expected = 'scarf'
+ property = 'claim'
+ input.rack = 'raincoat 2;parasol 9;scarf 5'
+ input.ticket = 5
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. the list of the evening
+ description = 'the list of the evening'
+ expected = 'raincoat 2;scarf 5;top hat 6'
+ property = 'tickets'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. the list of a crowded rack
+ description = 'the list of a crowded rack'
+ expected = 'cape 1;raincoat 2;shawl 3;fur coat 4'
+ property = 'tickets'
+ input.rack = 'shawl 3;cape 1;raincoat 2;fur coat 4'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. the list of a full rack
+ description = 'the list of a full rack'
+ expected = 'cape 1;raincoat 2;shawl 3;fur coat 4;scarf 5;top hat 6;gloves 7;cane 8'
+ property = 'tickets'
+ input.rack = 'cane 8;gloves 7;top hat 6;scarf 5;fur coat 4;shawl 3;raincoat 2;cape 1'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. the list of a rack with one thing
+ description = 'the list of a rack with one thing'
+ expected = 'gloves 7'
+ property = 'tickets'
+ input.rack = 'gloves 7'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. the list when a parasol found no hook
+ description = 'the list when a parasol found no hook'
+ expected = 'raincoat 2;scarf 5'
+ property = 'tickets'
+ input.rack = 'raincoat 2;parasol 9;scarf 5'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. the scarf and the raincoat change places
+ description = 'the scarf and the raincoat change places'
+ expected = 'scarf 2;raincoat 5;top hat 6'
+ property = 'trade'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.first = 5
+ input.second = 2
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. the top hat moves to an empty hook
+ description = 'the top hat moves to an empty hook'
+ expected = 'top hat 1;raincoat 2;scarf 5'
+ property = 'trade'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.first = 6
+ input.second = 1
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. an empty hook trades with the raincoat
+ description = 'an empty hook trades with the raincoat'
+ expected = 'scarf 5;top hat 6;raincoat 8'
+ property = 'trade'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.first = 8
+ input.second = 2
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. a trade with a hook that is not there changes nothing
+ description = 'a trade with a hook that is not there changes nothing'
+ expected = 'raincoat 2;scarf 5;top hat 6'
+ property = 'trade'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.first = 5
+ input.second = 9
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. a trade that starts at a hook that is not there changes nothing
+ description = 'a trade that starts at a hook that is not there changes nothing'
+ expected = 'raincoat 2;scarf 5;top hat 6'
+ property = 'trade'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.first = 0
+ input.second = 6
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. the first and the last hook of a full rack trade
+ description = 'the first and the last hook of a full rack trade'
+ expected = 'cane 1;raincoat 2;shawl 3;fur coat 4;scarf 5;top hat 6;gloves 7;cape 8'
+ property = 'trade'
+ input.rack = 'cane 8;gloves 7;top hat 6;scarf 5;fur coat 4;shawl 3;raincoat 2;cape 1'
+ input.first = 1
+ input.second = 8
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. an umbrella is taken in
+ description = 'an umbrella is taken in'
+ expected = '1: umbrella 1;raincoat 2;scarf 5;top hat 6'
+ property = 'take_in'
+ input.rack = 'scarf 5;raincoat 2;top hat 6'
+ input.thing = 'umbrella'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. a bowler hat is taken in on a crowded evening
+ description = 'a bowler hat is taken in on a crowded evening'
+ expected = '5: cape 1;raincoat 2;shawl 3;fur coat 4;bowler hat 5'
+ property = 'take_in'
+ input.rack = 'shawl 3;cape 1;raincoat 2;fur coat 4'
+ input.thing = 'bowler hat'
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. a full rack takes nothing in
+ description = 'a full rack takes nothing in'
+ expected = 'full'
+ property = 'take_in'
+ input.rack = 'cane 8;gloves 7;top hat 6;scarf 5;fur coat 4;shawl 3;raincoat 2;cape 1'
+ input.thing = 'umbrella'
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. a cane takes the last hook
+ description = 'a cane takes the last hook'
+ expected = '8: cape 1;raincoat 2;shawl 3;fur coat 4;scarf 5;top hat 6;gloves 7;cane 8'
+ property = 'take_in'
+ input.rack = 'cape 1;raincoat 2;shawl 3;fur coat 4;scarf 5;top hat 6;gloves 7'
+ input.thing = 'cane'
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. a parasol goes between two things
+ description = 'a parasol goes between two things'
+ expected = '2: cape 1;parasol 2;shawl 3'
+ property = 'take_in'
+ input.rack = 'cape 1;shawl 3'
+ input.thing = 'parasol'
+ :<compiled>
+ :(test.after)
+test.25.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

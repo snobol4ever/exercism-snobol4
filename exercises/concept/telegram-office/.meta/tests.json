@@ -1,0 +1,365 @@
+{
+  "exercise": "telegram-office",
+  "cases": [
+    {
+      "description": "a birthday",
+      "task": 1,
+      "property": "is_celebration",
+      "input": {
+        "telegram": "HAPPY BIRTHDAY GRANDMA STOP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "no celebration",
+      "task": 1,
+      "property": "is_celebration",
+      "input": {
+        "telegram": "CONGRATULATIONS ON THE NEW JOB STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "a wedding",
+      "task": 1,
+      "property": "is_celebration",
+      "input": {
+        "telegram": "WEDDING ON JUNE FIRST STOP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "a birthday in small letters does not count",
+      "task": 1,
+      "property": "is_celebration",
+      "input": {
+        "telegram": "happy birthday grandma stop"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "an anniversary",
+      "task": 1,
+      "property": "is_celebration",
+      "input": {
+        "telegram": "BEST WISHES ON YOUR ANNIVERSARY STOP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "arriving on Saturday",
+      "task": 2,
+      "property": "is_weekend_visit",
+      "input": {
+        "telegram": "ARRIVING SATURDAY STOP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "arriving on Monday",
+      "task": 2,
+      "property": "is_weekend_visit",
+      "input": {
+        "telegram": "ARRIVING MONDAY STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "arriving on Sunday",
+      "task": 2,
+      "property": "is_weekend_visit",
+      "input": {
+        "telegram": "GRANDPA ARRIVING SUNDAY NOON STOP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "leaving on Saturday and arriving on Monday",
+      "task": 2,
+      "property": "is_weekend_visit",
+      "input": {
+        "telegram": "LEAVING SATURDAY ARRIVING MONDAY STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "Sunday in front of ARRIVING",
+      "task": 2,
+      "property": "is_weekend_visit",
+      "input": {
+        "telegram": "SUNDAY ARRIVING STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "Tuesday to Friday",
+      "task": 3,
+      "property": "books_a_stay",
+      "input": {
+        "telegram": "ROOM WANTED TUESDAY TO FRIDAY STOP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "one day only",
+      "task": 3,
+      "property": "books_a_stay",
+      "input": {
+        "telegram": "COMING TO TOWN FRIDAY STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "a booking and nothing else",
+      "task": 3,
+      "property": "books_a_stay",
+      "input": {
+        "telegram": "MONDAY TO WEDNESDAY"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "a holiday is not a day of the week",
+      "task": 3,
+      "property": "books_a_stay",
+      "input": {
+        "telegram": "HOLIDAY TO SUNDAY STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "over the weekend",
+      "task": 3,
+      "property": "books_a_stay",
+      "input": {
+        "telegram": "STAYING SATURDAY TO THURSDAY STOP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "a birthday is not a day of the week",
+      "task": 3,
+      "property": "books_a_stay",
+      "input": {
+        "telegram": "TUESDAY TO BIRTHDAY STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "TOO is not TO",
+      "task": 3,
+      "property": "books_a_stay",
+      "input": {
+        "telegram": "SUNDAY TOO LATE FOR MONDAY STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "urgent and complete",
+      "task": 4,
+      "property": "tray",
+      "input": {
+        "telegram": "URGENT CALL HOME STOP"
+      },
+      "expected": "rush"
+    },
+    {
+      "description": "complete",
+      "task": 4,
+      "property": "tray",
+      "input": {
+        "telegram": "ALL IS WELL STOP"
+      },
+      "expected": "post"
+    },
+    {
+      "description": "cut off",
+      "task": 4,
+      "property": "tray",
+      "input": {
+        "telegram": "ALL IS WELL STOP MORE FOLLOWS"
+      },
+      "expected": "back"
+    },
+    {
+      "description": "urgent and cut off",
+      "task": 4,
+      "property": "tray",
+      "input": {
+        "telegram": "URGENT SEND DOC"
+      },
+      "expected": "rush"
+    },
+    {
+      "description": "URGENT as the second word",
+      "task": 4,
+      "property": "tray",
+      "input": {
+        "telegram": "NOT URGENT STOP"
+      },
+      "expected": "post"
+    },
+    {
+      "description": "URGENT at the end",
+      "task": 4,
+      "property": "tray",
+      "input": {
+        "telegram": "CALL HOME URGENT"
+      },
+      "expected": "back"
+    },
+    {
+      "description": "a telegram of one word, STOP",
+      "task": 4,
+      "property": "tray",
+      "input": {
+        "telegram": "STOP"
+      },
+      "expected": "post"
+    },
+    {
+      "description": "STOP at the start only",
+      "task": 4,
+      "property": "tray",
+      "input": {
+        "telegram": "STOP PRESS"
+      },
+      "expected": "back"
+    },
+    {
+      "description": "SOS alone",
+      "task": 5,
+      "property": "is_distress_call",
+      "input": {
+        "telegram": "SOS"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "SOS with a STOP",
+      "task": 5,
+      "property": "is_distress_call",
+      "input": {
+        "telegram": "SOS STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "MAYDAY alone",
+      "task": 5,
+      "property": "is_distress_call",
+      "input": {
+        "telegram": "MAYDAY"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "MAYDAY twice",
+      "task": 5,
+      "property": "is_distress_call",
+      "input": {
+        "telegram": "MAYDAY MAYDAY"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "HELP alone",
+      "task": 5,
+      "property": "is_distress_call",
+      "input": {
+        "telegram": "HELP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "HELP at the end",
+      "task": 5,
+      "property": "is_distress_call",
+      "input": {
+        "telegram": "SEND HELP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "HELP at the start",
+      "task": 5,
+      "property": "is_distress_call",
+      "input": {
+        "telegram": "HELP ME"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "ILL in the middle",
+      "task": 6,
+      "property": "is_sick_call",
+      "input": {
+        "telegram": "MOTHER ILL COME HOME STOP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "WILL is not ILL",
+      "task": 6,
+      "property": "is_sick_call",
+      "input": {
+        "telegram": "WILL ARRIVE TUESDAY STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "ILL at the start",
+      "task": 6,
+      "property": "is_sick_call",
+      "input": {
+        "telegram": "ILL IN BED STOP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "STILL and VILLAGE are not ILL",
+      "task": 6,
+      "property": "is_sick_call",
+      "input": {
+        "telegram": "STILL IN THE VILLAGE STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "ILL at the end",
+      "task": 6,
+      "property": "is_sick_call",
+      "input": {
+        "telegram": "FATHER VERY ILL"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "ILLNESS is not ILL",
+      "task": 6,
+      "property": "is_sick_call",
+      "input": {
+        "telegram": "ILLNESS OVER STOP"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "ILL after a word that holds the letters",
+      "task": 6,
+      "property": "is_sick_call",
+      "input": {
+        "telegram": "BILL ILL STOP"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "a telegram of one word, ILL",
+      "task": 6,
+      "property": "is_sick_call",
+      "input": {
+        "telegram": "ILL"
+      },
+      "expected": "yes"
+    }
+  ]
+}

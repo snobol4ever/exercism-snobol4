@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strings · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Strings</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">St</span>
+<div><h1>Strings</h1><p class="lead">Strings are what SNOBOL4 was built for. Learn the functions that measure a string, take a part of it, repeat it, trim it, and swap its characters, and how to compare two strings.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>A string is a sequence of characters, of any length.
+SNOBOL4 was built around strings: it joins them with a blank, takes them apart with patterns, and has functions for the things you do with them most often.</p>
+<p>A string is a value, like a number.
+No function changes the string it is given: it returns a new one.</p>
+<h2>Writing a string</h2>
+<p>A string is written between single quotes or between double quotes.
+There are no escape sequences, so use the other kind of quote to put a quote inside a string, and the function <code>CHAR</code> for a character that you cannot type.
+<code>CHAR(10)</code> is the newline, and <code>CHAR(9)</code> is the tab.</p>
+<pre><code class="language-snobol4">  OUTPUT = &quot;It is Ada's turn.&quot;
+  OUTPUT = 'hop' CHAR(10) 'skip' CHAR(10) 'jump'
+</code></pre>
+<pre><code class="language-text">It is Ada's turn.
+hop
+skip
+jump
+</code></pre>
+<h2>Length</h2>
+<p><code>SIZE</code> gives the length of a string.
+Given a number, it turns the number into a string first.</p>
+<pre><code class="language-snobol4">  game = 'HOPSCOTCH'
+  OUTPUT = SIZE(game)
+  OUTPUT = SIZE('')
+  OUTPUT = SIZE(1234)
+  OUTPUT = SIZE ('HOPSCOTCH')
+</code></pre>
+<pre><code class="language-text">9
+0
+4
+HOPSCOTCH
+</code></pre>
+<p>The last answer is a mistake that gives no error.
+With a blank behind it, <code>SIZE</code> is a variable that holds the null string, and the string in parentheses is joined to it.
+Write the name of a function directly against its <code>(</code>.</p>
+<h2>Parts of a string</h2>
+<p><code>SUBSTR(string, position, length)</code> gives a part of a string.
+The first character is at position 1.
+Without a length, the part runs to the end of the string.</p>
+<pre><code class="language-snobol4">  game = 'HOPSCOTCH'
+  OUTPUT = SUBSTR(game, 1, 3)
+  OUTPUT = SUBSTR(game, 5, 3)
+  OUTPUT = SUBSTR(game, 4)
+</code></pre>
+<pre><code class="language-text">HOP
+COT
+SCOTCH
+</code></pre>
+<p><code>SUBSTR</code> fails when the part does not lie inside the string.
+Two edges are worth knowing.
+A length of 0 counts as no length at all, so it gives the rest of the string and not the null string.
+And the position directly behind the last character is still inside: from there, the part is the null string.</p>
+<pre><code class="language-snobol4">  game = 'HOPSCOTCH'
+  OUTPUT = SUBSTR(game, 7, 5)
+  OUTPUT = SUBSTR(game, 4, 0)
+  OUTPUT = '[' SUBSTR(game, 10) ']'
+</code></pre>
+<pre><code class="language-text">SCOTCH
+[]
+</code></pre>
+<p>The first of these three statements failed, and printed nothing.
+On this track that can cost more than a line of output: when the statement that assigns to <code>result</code> fails, <code>result</code> keeps the answer of the test before.</p>
+<p><code>SUBSTR</code> is the tool for a part whose position you know.
+For a part that you have to find, such as the word after a comma, use a pattern: see the <a href="../concepts/pattern-matching.html">Pattern Matching</a> concept.</p>
+<h2>Repeating and reversing</h2>
+<p><code>DUPL(string, count)</code> repeats a string, and <code>REVERSE</code> turns one around.
+A count of 0 gives the null string, and a count below 0 makes <code>DUPL</code> fail.</p>
+<pre><code class="language-snobol4">  OUTPUT = DUPL('hop ', 3) 'and stop'
+  OUTPUT = REVERSE('LOOP')
+</code></pre>
+<pre><code class="language-text">hop hop hop and stop
+POOL
+</code></pre>
+<h2>Trimming and padding</h2>
+<p><code>TRIM</code> removes the blanks and tabs at the end of a string, and only at the end.</p>
+<p><code>LPAD</code> and <code>RPAD</code> make a string longer, up to a given length, by adding blanks on the left or on the right.
+A third argument gives another character to add.
+A string that is already long enough is left alone: it is not cut.</p>
+<pre><code class="language-snobol4">  OUTPUT = '[' TRIM('  hop   ') ']'
+  OUTPUT = '[' LPAD('hop', 6) ']'
+  OUTPUT = '[' RPAD('hop', 6) ']'
+  OUTPUT = LPAD(7, 3, '0')
+  OUTPUT = LPAD('hopscotch', 3)
+</code></pre>
+<pre><code class="language-text">[  hop]
+[   hop]
+[hop   ]
+007
+hopscotch
+</code></pre>
+<h2>Replacing characters</h2>
+<p><code>REPLACE(string, from, to)</code> goes through a string and swaps single characters.
+Each character that occurs in <code>from</code> is replaced by the character at the same place in <code>to</code>.</p>
+<pre><code class="language-snobol4">  OUTPUT = REPLACE('HOOP', 'H', 'L')
+  OUTPUT = REPLACE('LOOP', 'LP', 'PL')
+  OUTPUT = REPLACE('HOP,SKIP;JUMP', ',;', '  ')
+</code></pre>
+<pre><code class="language-text">LOOP
+POOL
+HOP SKIP JUMP
+</code></pre>
+<p>In the second statement both letters change at once: every <code>L</code> becomes a <code>P</code>, and every <code>P</code> an <code>L</code>.
+Two replacements one after the other could not do that.
+In the third, two different characters are both replaced by a blank.</p>
+<p><code>from</code> and <code>to</code> must have the same length, or <code>REPLACE</code> fails.
+So <code>REPLACE</code> cannot remove a character, or put two in the place of one, and it replaces characters, not words.
+All of that takes a pattern, as the <a href="../concepts/replacement.html">Replacement</a> concept shows.</p>
+<h2>Keywords</h2>
+<p>A keyword is a name that starts with <code>&amp;</code>: a value that SNOBOL4 itself keeps.
+<code>&amp;LCASE</code> holds the small letters of the alphabet, <code>&amp;UCASE</code> the capital letters, and <code>&amp;DIGITS</code> the ten digits.
+<code>&amp;ALPHABET</code> holds every character there is, 256 of them.</p>
+<p>With the two alphabets, <code>REPLACE</code> turns small letters into capitals, or capitals into small letters.</p>
+<pre><code class="language-snobol4">  OUTPUT = &amp;LCASE
+  OUTPUT = &amp;DIGITS
+  OUTPUT = REPLACE('Hopscotch', &amp;LCASE, &amp;UCASE)
+  OUTPUT = REPLACE('Hopscotch', &amp;UCASE, &amp;LCASE)
+</code></pre>
+<pre><code class="language-text">abcdefghijklmnopqrstuvwxyz
+0123456789
+HOPSCOTCH
+hopscotch
+</code></pre>
+<h2>Comparing</h2>
+<p><code>IDENT</code> and <code>DIFFER</code> test whether two strings are the same.
+A capital letter and its small letter are different characters.</p>
+<p><code>LGT(a, b)</code> succeeds when <code>a</code> comes after <code>b</code> in the order of the character codes.
+In that order the digits come first, then all the capital letters, then all the small ones.
+CSNOBOL4 has the rest of the family as well: <code>LLT</code>, <code>LLE</code>, <code>LGE</code>, <code>LEQ</code>, and <code>LNE</code>.</p>
+<pre><code class="language-snobol4">  OUTPUT = DIFFER('hop', 'Hop') 'hop and Hop are not the same'
+  OUTPUT = LGT('skip', 'hop') 'skip comes after hop'
+  OUTPUT = LGT('hop', 'Skip') 'and hop comes after Skip'
+  OUTPUT = LGT('hops', 'hop') 'and hops comes after hop'
+</code></pre>
+<pre><code class="language-text">hop and Hop are not the same
+skip comes after hop
+and hop comes after Skip
+and hops comes after hop
+</code></pre>
+<h2>Putting strings together</h2>
+<p>Values written side by side, with a blank between them, are joined.
+The pieces can be the results of functions, and a function can take the result of another function as its argument.
+This statement gives a word its capital letter.</p>
+<pre><code class="language-snobol4">  game = 'hopscotch'
+  OUTPUT = REPLACE(SUBSTR(game, 1, 1), &amp;LCASE, &amp;UCASE) SUBSTR(game, 2)
+</code></pre>
+<pre><code class="language-text">Hopscotch
+</code></pre>
+<p>And here is a whole program that is made of the functions of this lesson: a score board.</p>
+<pre><code class="language-snobol4">  title = 'Hopscotch'
+  OUTPUT = title
+  OUTPUT = DUPL('=', SIZE(title))
+  OUTPUT = RPAD('Ada', 8, '.') LPAD(12, 3)
+  OUTPUT = RPAD('Ben', 8, '.') LPAD(9, 3)
+  OUTPUT = RPAD('Cleo', 8, '.') LPAD(11, 3)
+END
+</code></pre>
+<pre><code class="language-text">Hopscotch
+=========
+Ada..... 12
+Ben.....  9
+Cleo.... 11
+</code></pre>
+<h2>Characters outside ASCII</h2>
+<p>CSNOBOL4 counts bytes.
+A letter with an accent, or any other character outside ASCII, takes two bytes or more in UTF-8, so <code>SIZE('café')</code> is 5.
+<code>SUBSTR</code> and <code>REVERSE</code> can cut such a character in two.
+<code>&amp;LCASE</code> and <code>&amp;UCASE</code> hold the 26 letters of ASCII only, so <code>REPLACE('café', &amp;LCASE, &amp;UCASE)</code> gives <code>CAFé</code>.</p>
+<h2>Other SNOBOL4 systems</h2>
+<p><code>SIZE</code>, <code>DUPL</code>, <code>TRIM</code>, <code>REPLACE</code>, <code>IDENT</code>, <code>DIFFER</code>, and <code>LGT</code> belong to every SNOBOL4.
+<code>SUBSTR</code>, <code>REVERSE</code>, <code>LPAD</code>, <code>RPAD</code>, <code>CHAR</code>, and the relatives of <code>LGT</code> came from SPITBOL, another SNOBOL4 system, and CSNOBOL4 took them over.
+A program for another system may have to do without them.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>A string is a sequence of characters, of any length, written between single quotes or between double quotes.
+SNOBOL4 was built around strings, and it has functions for the things you do with them most often.</p>
+<p>A string function never changes the string it is given: it returns a new one.</p>
+<h2>Length</h2>
+<p><code>SIZE</code> gives the length of a string.</p>
+<pre><code class="language-snobol4">  game = 'HOPSCOTCH'
+  OUTPUT = SIZE(game)
+  OUTPUT = SIZE ('HOPSCOTCH')
+</code></pre>
+<pre><code class="language-text">9
+HOPSCOTCH
+</code></pre>
+<p>The second answer is a mistake that gives no error.
+With a blank behind it, <code>SIZE</code> is a variable that holds the null string, and the string in parentheses is joined to it.
+Write the name of a function directly against its <code>(</code>.</p>
+<h2>Parts of a string</h2>
+<p><code>SUBSTR(string, position, length)</code> gives a part of a string.
+The first character is at position 1.
+Without a length, the part runs to the end of the string.</p>
+<pre><code class="language-snobol4">  game = 'HOPSCOTCH'
+  OUTPUT = SUBSTR(game, 1, 3)
+  OUTPUT = SUBSTR(game, 5, 3)
+  OUTPUT = SUBSTR(game, 4)
+</code></pre>
+<pre><code class="language-text">HOP
+COT
+SCOTCH
+</code></pre>
+<p><code>SUBSTR</code> fails when the part does not lie inside the string.
+A part that starts directly behind the last character is still inside: it is the null string.</p>
+<h2>Repeating</h2>
+<p><code>DUPL(string, count)</code> repeats a string.</p>
+<pre><code class="language-snobol4">  OUTPUT = DUPL('hop ', 3) 'and stop'
+</code></pre>
+<pre><code class="language-text">hop hop hop and stop
+</code></pre>
+<h2>Trimming</h2>
+<p><code>TRIM</code> removes the blanks and tabs at the end of a string.</p>
+<pre><code class="language-snobol4">  OUTPUT = '[' TRIM('hop   ') ']'
+</code></pre>
+<pre><code class="language-text">[hop]
+</code></pre>
+<h2>Replacing characters</h2>
+<p><code>REPLACE(string, from, to)</code> goes through a string and swaps single characters.
+Each character that occurs in <code>from</code> is replaced by the character at the same place in <code>to</code>.</p>
+<pre><code class="language-snobol4">  OUTPUT = REPLACE('HOOP', 'H', 'L')
+  OUTPUT = REPLACE('LOOP', 'LP', 'PL')
+</code></pre>
+<pre><code class="language-text">LOOP
+POOL
+</code></pre>
+<p>In the second statement both letters change at once: every <code>L</code> becomes a <code>P</code>, and every <code>P</code> an <code>L</code>.
+<code>from</code> and <code>to</code> must have the same length, or <code>REPLACE</code> fails.</p>
+<h2>Keywords</h2>
+<p>A keyword is a name that starts with <code>&amp;</code>: a value that SNOBOL4 itself keeps.
+<code>&amp;LCASE</code> holds the small letters of the alphabet, <code>&amp;UCASE</code> the capital letters, and <code>&amp;DIGITS</code> the ten digits.
+With the two alphabets, <code>REPLACE</code> turns small letters into capitals, or capitals into small letters.</p>
+<pre><code class="language-snobol4">  OUTPUT = &amp;LCASE
+  OUTPUT = REPLACE('Hopscotch', &amp;LCASE, &amp;UCASE)
+  OUTPUT = REPLACE('Hopscotch', &amp;UCASE, &amp;LCASE)
+</code></pre>
+<pre><code class="language-text">abcdefghijklmnopqrstuvwxyz
+HOPSCOTCH
+hopscotch
+</code></pre>
+<h2>Putting strings together</h2>
+<p>Values written side by side, with a blank between them, are joined, and the pieces can be the results of functions.
+A function can also take the result of another function as its argument.</p>
+<pre><code class="language-snobol4">  game = 'HOPSCOTCH'
+  OUTPUT = SUBSTR(game, 1, 3) ' and ' SUBSTR(game, 4)
+  title = 'Hopscotch'
+  OUTPUT = title
+  OUTPUT = DUPL('=', SIZE(title))
+</code></pre>
+<pre><code class="language-text">HOP and SCOTCH
+Hopscotch
+=========
+</code></pre>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/poetry-club-door-policy.html">Poetry Club Door Policy</a></p><h3>Needs</h3><ul><li><a href="success-and-failure.html">Success and Failure</a></li></ul><h3>Opens</h3><ul><li><a href="character-sets.html">Character Sets</a></li><li><a href="null-string.html">Null String</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch2.htm#2.3">A SNOBOL4 Tutorial: Built-In Functions (written for Vanilla SNOBOL4, which has no SUBSTR and no REVERSE)</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4&#x27;s built-in functions</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

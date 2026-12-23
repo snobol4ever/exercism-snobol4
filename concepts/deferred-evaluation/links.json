@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.2",
+    "description": "A SNOBOL4 Tutorial: Unevaluated Expressions"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch7.htm#7.2",
+    "description": "A SNOBOL4 Tutorial: Recursive Patterns"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch7.htm#7.3",
+    "description": "A SNOBOL4 Tutorial: Quickscan and Fullscan"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.3",
+    "description": "A SNOBOL4 Tutorial: Immediate Assignment"
+  }
+]

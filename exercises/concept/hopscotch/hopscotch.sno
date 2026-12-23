@@ -1,0 +1,35 @@
+*  Hopscotch
+*
+*  input.round holds one round of the game, such as
+*  'go hop skip hop jump home'.
+*
+*  Complete each section so that it assigns the answer to result.
+
+  :($property)
+
+*  1. 'yes' when input.round is go, then any number of the moves hop,
+*     skip, and jump, and then home, and 'no' when it is not.
+is_round
+  result =  :(done)
+
+*  2. The moves between the go at the front and the home at the back,
+*     or 'none' when there is no move.
+moves
+  result =  :(done)
+
+*  3. The round from its first skip to the first double jump after
+*     that, or 'none' when no double jump comes after a skip.
+skip_to_double
+  result =  :(done)
+
+*  4. The moves in front of the last jump of the round.
+before_last_jump
+  result =  :(done)
+
+*  5. What is inside the parentheses behind the first jump that has a
+*     note, or 'none' when no jump has one.
+jump_note
+  result =  :(done)
+
+done
+END

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raindrops · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Raindrops</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">R</span><h1>Raindrops</h1>
+<span class="muted">practice exercise · <span class="diff easy">easy</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">raindrops.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* INTEGER data from INPUT.NUMBER
+<span class="ln">2</span>* Output to RESULT as STRING
+<span class="ln">3</span> RESULT = INPUT.NUMBER
+<span class="ln">4</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./raindrops.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./raindrops.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. the sound for 1 is 1
+<span class="ln">33</span> description = &#x27;the sound for 1 is 1&#x27;
+<span class="ln">34</span> expected = &#x27;1&#x27;
+<span class="ln">35</span> property = &#x27;convert&#x27;
+<span class="ln">36</span> input.number = 1
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. the sound for 3 is Pling
+<span class="ln">42</span> description = &#x27;the sound for 3 is Pling&#x27;
+<span class="ln">43</span> expected = &#x27;Pling&#x27;
+<span class="ln">44</span> property = &#x27;convert&#x27;
+<span class="ln">45</span> input.number = 3
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. the sound for 5 is Plang
+<span class="ln">51</span> description = &#x27;the sound for 5 is Plang&#x27;
+<span class="ln">52</span> expected = &#x27;Plang&#x27;
+<span class="ln">53</span> property = &#x27;convert&#x27;
+<span class="ln">54</span> input.number = 5
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. the sound for 7 is Plong
+<span class="ln">60</span> description = &#x27;the sound for 7 is Plong&#x27;
+<span class="ln">61</span> expected = &#x27;Plong&#x27;
+<span class="ln">62</span> property = &#x27;convert&#x27;
+<span class="ln">63</span> input.number = 7
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. the sound for 6 is Pling as it has a factor 3
+<span class="ln">69</span> description = &#x27;the sound for 6 is Pling as it has a factor 3&#x27;
+<span class="ln">70</span> expected = &#x27;Pling&#x27;
+<span class="ln">71</span> property = &#x27;convert&#x27;
+<span class="ln">72</span> input.number = 6
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. 2 to the power 3 does not make a raindrop sound as 3 is the exponent not the base
+<span class="ln">78</span> description = &#x27;2 to the power 3 does not make a raindrop sound as 3 is the exponent not the base&#x27;
+<span class="ln">79</span> expected = &#x27;8&#x27;
+<span class="ln">80</span> property = &#x27;convert&#x27;
+<span class="ln">81</span> input.number = 8
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. the sound for 9 is Pling as it has a factor 3
+<span class="ln">87</span> description = &#x27;the sound for 9 is Pling as it has a factor 3&#x27;
+<span class="ln">88</span> expected = &#x27;Pling&#x27;
+<span class="ln">89</span> property = &#x27;convert&#x27;
+<span class="ln">90</span> input.number = 9
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. the sound for 10 is Plang as it has a factor 5
+<span class="ln">96</span> description = &#x27;the sound for 10 is Plang as it has a factor 5&#x27;
+<span class="ln">97</span> expected = &#x27;Plang&#x27;
+<span class="ln">98</span> property = &#x27;convert&#x27;
+<span class="ln">99</span> input.number = 10
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. the sound for 14 is Plong as it has a factor of 7
+<span class="ln">105</span> description = &#x27;the sound for 14 is Plong as it has a factor of 7&#x27;
+<span class="ln">106</span> expected = &#x27;Plong&#x27;
+<span class="ln">107</span> property = &#x27;convert&#x27;
+<span class="ln">108</span> input.number = 14
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. the sound for 15 is PlingPlang as it has factors 3 and 5
+<span class="ln">114</span> description = &#x27;the sound for 15 is PlingPlang as it has factors 3 and 5&#x27;
+<span class="ln">115</span> expected = &#x27;PlingPlang&#x27;
+<span class="ln">116</span> property = &#x27;convert&#x27;
+<span class="ln">117</span> input.number = 15
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. the sound for 21 is PlingPlong as it has factors 3 and 7
+<span class="ln">123</span> description = &#x27;the sound for 21 is PlingPlong as it has factors 3 and 7&#x27;
+<span class="ln">124</span> expected = &#x27;PlingPlong&#x27;
+<span class="ln">125</span> property = &#x27;convert&#x27;
+<span class="ln">126</span> input.number = 21
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. the sound for 25 is Plang as it has a factor 5
+<span class="ln">132</span> description = &#x27;the sound for 25 is Plang as it has a factor 5&#x27;
+<span class="ln">133</span> expected = &#x27;Plang&#x27;
+<span class="ln">134</span> property = &#x27;convert&#x27;
+<span class="ln">135</span> input.number = 25
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. the sound for 27 is Pling as it has a factor 3
+<span class="ln">141</span> description = &#x27;the sound for 27 is Pling as it has a factor 3&#x27;
+<span class="ln">142</span> expected = &#x27;Pling&#x27;
+<span class="ln">143</span> property = &#x27;convert&#x27;
+<span class="ln">144</span> input.number = 27
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. the sound for 35 is PlangPlong as it has factors 5 and 7
+<span class="ln">150</span> description = &#x27;the sound for 35 is PlangPlong as it has factors 5 and 7&#x27;
+<span class="ln">151</span> expected = &#x27;PlangPlong&#x27;
+<span class="ln">152</span> property = &#x27;convert&#x27;
+<span class="ln">153</span> input.number = 35
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. the sound for 49 is Plong as it has a factor 7
+<span class="ln">159</span> description = &#x27;the sound for 49 is Plong as it has a factor 7&#x27;
+<span class="ln">160</span> expected = &#x27;Plong&#x27;
+<span class="ln">161</span> property = &#x27;convert&#x27;
+<span class="ln">162</span> input.number = 49
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. the sound for 52 is 52
+<span class="ln">168</span> description = &#x27;the sound for 52 is 52&#x27;
+<span class="ln">169</span> expected = &#x27;52&#x27;
+<span class="ln">170</span> property = &#x27;convert&#x27;
+<span class="ln">171</span> input.number = 52
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. the sound for 105 is PlingPlangPlong as it has factors 3, 5 and 7
+<span class="ln">177</span> description = &#x27;the sound for 105 is PlingPlangPlong as it has factors 3, 5 and 7&#x27;
+<span class="ln">178</span> expected = &#x27;PlingPlangPlong&#x27;
+<span class="ln">179</span> property = &#x27;convert&#x27;
+<span class="ln">180</span> input.number = 105
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>test.18
+<span class="ln">185</span>*#18. the sound for 3125 is Plang as it has a factor 5
+<span class="ln">186</span> description = &#x27;the sound for 3125 is Plang as it has a factor 5&#x27;
+<span class="ln">187</span> expected = &#x27;Plang&#x27;
+<span class="ln">188</span> property = &#x27;convert&#x27;
+<span class="ln">189</span> input.number = 3125
+<span class="ln">190</span> :&lt;compiled&gt;
+<span class="ln">191</span> :(test.after)
+<span class="ln">192</span>test.18.end
+<span class="ln">193</span>tests.done
+<span class="ln">194</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">195</span> &amp;CODE = fail.count
+<span class="ln">196</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span> RESULT = &#x27;&#x27;
+<span class="ln">2</span>RAINDROPS
+<span class="ln">3</span> RESULT = EQ(REMDR(INPUT.NUMBER,3),0) RESULT &quot;Pling&quot;
+<span class="ln">4</span> RESULT = EQ(REMDR(INPUT.NUMBER,5),0) RESULT &quot;Plang&quot;
+<span class="ln">5</span> RESULT = EQ(REMDR(INPUT.NUMBER,7),0) RESULT &quot;Plong&quot;
+<span class="ln">6</span> RESULT = IDENT(RESULT) INPUT.NUMBER
+<span class="ln">7</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<p>Raindrops is a slightly more complex version of the FizzBuzz challenge, a classic interview question.</p>
+</article>
+    
+    <article class="content"><h1>Instructions</h1><p>Your task is to convert a number into its corresponding raindrop sounds.</p>
+<p>If a given number:</p>
+<ul>
+<li>is divisible by 3, add &quot;Pling&quot; to the result.</li>
+<li>is divisible by 5, add &quot;Plang&quot; to the result.</li>
+<li>is divisible by 7, add &quot;Plong&quot; to the result.</li>
+<li><strong>is not</strong> divisible by 3, 5, or 7, the result should be the number as a string.</li>
+</ul>
+<h2>Examples</h2>
+<ul>
+<li>28 is divisible by 7, but not 3 or 5, so the result would be <code>&quot;Plong&quot;</code>.</li>
+<li>30 is divisible by 3 and 5, but not 7, so the result would be <code>&quot;PlingPlang&quot;</code>.</li>
+<li>34 is not divisible by 3, 5, or 7, so the result would be <code>&quot;34&quot;</code>.</li>
+</ul>
+<div class="admonition note"><div class="admonition-title">Note</div><p>A common way to test if one number is evenly divisible by another is to compare the <a target="_blank" rel="noopener" href="https://exercism.org/docs/programming/operators/remainder">remainder</a> or <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Modulo_operation">modulus</a> to zero.
+Most languages provide operators or functions for one (or both) of these.</p>
+</div>
+</article>
+    
+    <article class="content"><h2>Source</h2><p>A variation on FizzBuzz, a famous technical interview question that is intended to weed out potential candidates. That question is itself derived from Fizz Buzz, a popular children&#x27;s game for teaching division. (<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Fizz_buzz">source</a>)</p></article>
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

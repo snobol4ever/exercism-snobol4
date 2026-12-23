@@ -1,0 +1,6 @@
+{
+  "blurb": "An error stops a program, unlike a failure. Learn to ask before you calculate, how &ERRLIMIT turns an error into a failure, and how &ERRTYPE and &ERRTEXT tell what went wrong.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

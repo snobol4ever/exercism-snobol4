@@ -1,0 +1,20 @@
+*  Calculator Conundrum
+*
+*  input.first and input.second hold two numbers, and input.operation
+*  holds the sign of the operation.
+
+  :($property)
+
+*  Some tests of task 3 come in here.  They do a calculation like the
+*  others, and under the label done the value of &ERRLIMIT is joined to
+*  their answer.  Leave this label, and the line under done, as they are.
+limit_after
+
+*  1 to 4. The calculation as a line of text, such as '16 + 51 = 67', or
+*     the line that says why it was not done.
+calculate
+  result =  :(done)
+
+done
+  result = IDENT(property, 'limit_after') result ' [limit ' &ERRLIMIT ']'
+END

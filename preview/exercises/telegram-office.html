@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram Office · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Telegram Office</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">TO</span><h1>Telegram Office</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/pattern-matching.html">Pattern Matching</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">telegram-office.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Telegram Office
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.telegram holds the text of a telegram.  Every answer is a word, and
+<span class="ln">4</span>*  it goes in result.  The sections are empty: write your statements between
+<span class="ln">5</span>*  the label of a section and its line with the goto.  A question that is
+<span class="ln">6</span>*  answered with yes or no takes three statements, like these:
+<span class="ln">7</span>*
+<span class="ln">8</span>*      result = &#x27;no&#x27;
+<span class="ln">9</span>*      input.telegram ? &#x27;TELEGRAM&#x27;  :F(done)
+<span class="ln">10</span>*      result = &#x27;yes&#x27;
+<span class="ln">11</span>
+<span class="ln">12</span>  :($property)
+<span class="ln">13</span>
+<span class="ln">14</span>*  1. Does the telegram have BIRTHDAY, WEDDING, or ANNIVERSARY in it?
+<span class="ln">15</span>is_celebration
+<span class="ln">16</span>  :(done)
+<span class="ln">17</span>
+<span class="ln">18</span>*  2. Does the telegram have ARRIVING SATURDAY or ARRIVING SUNDAY in it?
+<span class="ln">19</span>is_weekend_visit
+<span class="ln">20</span>  :(done)
+<span class="ln">21</span>
+<span class="ln">22</span>*  3. Does the telegram have a day, TO, and a day in it?
+<span class="ln">23</span>books_a_stay
+<span class="ln">24</span>  :(done)
+<span class="ln">25</span>
+<span class="ln">26</span>*  4. The tray: rush for a telegram that starts with URGENT, post for any
+<span class="ln">27</span>*     other that ends with STOP, and back for the rest.
+<span class="ln">28</span>tray
+<span class="ln">29</span>  :(done)
+<span class="ln">30</span>
+<span class="ln">31</span>*  5. Is the telegram SOS, MAYDAY, or HELP, and nothing else?
+<span class="ln">32</span>is_distress_call
+<span class="ln">33</span>  :(done)
+<span class="ln">34</span>
+<span class="ln">35</span>*  6. Does the telegram have ILL in it as a word of its own?
+<span class="ln">36</span>is_sick_call
+<span class="ln">37</span>  :(done)
+<span class="ln">38</span>
+<span class="ln">39</span>done
+<span class="ln">40</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./telegram-office.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./telegram-office.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. a birthday
+<span class="ln">33</span> description = &#x27;a birthday&#x27;
+<span class="ln">34</span> expected = &#x27;yes&#x27;
+<span class="ln">35</span> property = &#x27;is_celebration&#x27;
+<span class="ln">36</span> input.telegram = &#x27;HAPPY BIRTHDAY GRANDMA STOP&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. no celebration
+<span class="ln">42</span> description = &#x27;no celebration&#x27;
+<span class="ln">43</span> expected = &#x27;no&#x27;
+<span class="ln">44</span> property = &#x27;is_celebration&#x27;
+<span class="ln">45</span> input.telegram = &#x27;CONGRATULATIONS ON THE NEW JOB STOP&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. a wedding
+<span class="ln">51</span> description = &#x27;a wedding&#x27;
+<span class="ln">52</span> expected = &#x27;yes&#x27;
+<span class="ln">53</span> property = &#x27;is_celebration&#x27;
+<span class="ln">54</span> input.telegram = &#x27;WEDDING ON JUNE FIRST STOP&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. a birthday in small letters does not count
+<span class="ln">60</span> description = &#x27;a birthday in small letters does not count&#x27;
+<span class="ln">61</span> expected = &#x27;no&#x27;
+<span class="ln">62</span> property = &#x27;is_celebration&#x27;
+<span class="ln">63</span> input.telegram = &#x27;happy birthday grandma stop&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. an anniversary
+<span class="ln">69</span> description = &#x27;an anniversary&#x27;
+<span class="ln">70</span> expected = &#x27;yes&#x27;
+<span class="ln">71</span> property = &#x27;is_celebration&#x27;
+<span class="ln">72</span> input.telegram = &#x27;BEST WISHES ON YOUR ANNIVERSARY STOP&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. arriving on Saturday
+<span class="ln">78</span> description = &#x27;arriving on Saturday&#x27;
+<span class="ln">79</span> expected = &#x27;yes&#x27;
+<span class="ln">80</span> property = &#x27;is_weekend_visit&#x27;
+<span class="ln">81</span> input.telegram = &#x27;ARRIVING SATURDAY STOP&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. arriving on Monday
+<span class="ln">87</span> description = &#x27;arriving on Monday&#x27;
+<span class="ln">88</span> expected = &#x27;no&#x27;
+<span class="ln">89</span> property = &#x27;is_weekend_visit&#x27;
+<span class="ln">90</span> input.telegram = &#x27;ARRIVING MONDAY STOP&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. arriving on Sunday
+<span class="ln">96</span> description = &#x27;arriving on Sunday&#x27;
+<span class="ln">97</span> expected = &#x27;yes&#x27;
+<span class="ln">98</span> property = &#x27;is_weekend_visit&#x27;
+<span class="ln">99</span> input.telegram = &#x27;GRANDPA ARRIVING SUNDAY NOON STOP&#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. leaving on Saturday and arriving on Monday
+<span class="ln">105</span> description = &#x27;leaving on Saturday and arriving on Monday&#x27;
+<span class="ln">106</span> expected = &#x27;no&#x27;
+<span class="ln">107</span> property = &#x27;is_weekend_visit&#x27;
+<span class="ln">108</span> input.telegram = &#x27;LEAVING SATURDAY ARRIVING MONDAY STOP&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. Sunday in front of ARRIVING
+<span class="ln">114</span> description = &#x27;Sunday in front of ARRIVING&#x27;
+<span class="ln">115</span> expected = &#x27;no&#x27;
+<span class="ln">116</span> property = &#x27;is_weekend_visit&#x27;
+<span class="ln">117</span> input.telegram = &#x27;SUNDAY ARRIVING STOP&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. Tuesday to Friday
+<span class="ln">123</span> description = &#x27;Tuesday to Friday&#x27;
+<span class="ln">124</span> expected = &#x27;yes&#x27;
+<span class="ln">125</span> property = &#x27;books_a_stay&#x27;
+<span class="ln">126</span> input.telegram = &#x27;ROOM WANTED TUESDAY TO FRIDAY STOP&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. one day only
+<span class="ln">132</span> description = &#x27;one day only&#x27;
+<span class="ln">133</span> expected = &#x27;no&#x27;
+<span class="ln">134</span> property = &#x27;books_a_stay&#x27;
+<span class="ln">135</span> input.telegram = &#x27;COMING TO TOWN FRIDAY STOP&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. a booking and nothing else
+<span class="ln">141</span> description = &#x27;a booking and nothing else&#x27;
+<span class="ln">142</span> expected = &#x27;yes&#x27;
+<span class="ln">143</span> property = &#x27;books_a_stay&#x27;
+<span class="ln">144</span> input.telegram = &#x27;MONDAY TO WEDNESDAY&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. a holiday is not a day of the week
+<span class="ln">150</span> description = &#x27;a holiday is not a day of the week&#x27;
+<span class="ln">151</span> expected = &#x27;no&#x27;
+<span class="ln">152</span> property = &#x27;books_a_stay&#x27;
+<span class="ln">153</span> input.telegram = &#x27;HOLIDAY TO SUNDAY STOP&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. over the weekend
+<span class="ln">159</span> description = &#x27;over the weekend&#x27;
+<span class="ln">160</span> expected = &#x27;yes&#x27;
+<span class="ln">161</span> property = &#x27;books_a_stay&#x27;
+<span class="ln">162</span> input.telegram = &#x27;STAYING SATURDAY TO THURSDAY STOP&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. a birthday is not a day of the week
+<span class="ln">168</span> description = &#x27;a birthday is not a day of the week&#x27;
+<span class="ln">169</span> expected = &#x27;no&#x27;
+<span class="ln">170</span> property = &#x27;books_a_stay&#x27;
+<span class="ln">171</span> input.telegram = &#x27;TUESDAY TO BIRTHDAY STOP&#x27;
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. TOO is not TO
+<span class="ln">177</span> description = &#x27;TOO is not TO&#x27;
+<span class="ln">178</span> expected = &#x27;no&#x27;
+<span class="ln">179</span> property = &#x27;books_a_stay&#x27;
+<span class="ln">180</span> input.telegram = &#x27;SUNDAY TOO LATE FOR MONDAY STOP&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>test.18
+<span class="ln">185</span>*#18. urgent and complete
+<span class="ln">186</span> description = &#x27;urgent and complete&#x27;
+<span class="ln">187</span> expected = &#x27;rush&#x27;
+<span class="ln">188</span> property = &#x27;tray&#x27;
+<span class="ln">189</span> input.telegram = &#x27;URGENT CALL HOME STOP&#x27;
+<span class="ln">190</span> :&lt;compiled&gt;
+<span class="ln">191</span> :(test.after)
+<span class="ln">192</span>test.18.end
+<span class="ln">193</span>test.19
+<span class="ln">194</span>*#19. complete
+<span class="ln">195</span> description = &#x27;complete&#x27;
+<span class="ln">196</span> expected = &#x27;post&#x27;
+<span class="ln">197</span> property = &#x27;tray&#x27;
+<span class="ln">198</span> input.telegram = &#x27;ALL IS WELL STOP&#x27;
+<span class="ln">199</span> :&lt;compiled&gt;
+<span class="ln">200</span> :(test.after)
+<span class="ln">201</span>test.19.end
+<span class="ln">202</span>test.20
+<span class="ln">203</span>*#20. cut off
+<span class="ln">204</span> description = &#x27;cut off&#x27;
+<span class="ln">205</span> expected = &#x27;back&#x27;
+<span class="ln">206</span> property = &#x27;tray&#x27;
+<span class="ln">207</span> input.telegram = &#x27;ALL IS WELL STOP MORE FOLLOWS&#x27;
+<span class="ln">208</span> :&lt;compiled&gt;
+<span class="ln">209</span> :(test.after)
+<span class="ln">210</span>test.20.end
+<span class="ln">211</span>test.21
+<span class="ln">212</span>*#21. urgent and cut off
+<span class="ln">213</span> description = &#x27;urgent and cut off&#x27;
+<span class="ln">214</span> expected = &#x27;rush&#x27;
+<span class="ln">215</span> property = &#x27;tray&#x27;
+<span class="ln">216</span> input.telegram = &#x27;URGENT SEND DOC&#x27;
+<span class="ln">217</span> :&lt;compiled&gt;
+<span class="ln">218</span> :(test.after)
+<span class="ln">219</span>test.21.end
+<span class="ln">220</span>test.22
+<span class="ln">221</span>*#22. URGENT as the second word
+<span class="ln">222</span> description = &#x27;URGENT as the second word&#x27;
+<span class="ln">223</span> expected = &#x27;post&#x27;
+<span class="ln">224</span> property = &#x27;tray&#x27;
+<span class="ln">225</span> input.telegram = &#x27;NOT URGENT STOP&#x27;
+<span class="ln">226</span> :&lt;compiled&gt;
+<span class="ln">227</span> :(test.after)
+<span class="ln">228</span>test.22.end
+<span class="ln">229</span>test.23
+<span class="ln">230</span>*#23. URGENT at the end
+<span class="ln">231</span> description = &#x27;URGENT at the end&#x27;
+<span class="ln">232</span> expected = &#x27;back&#x27;
+<span class="ln">233</span> property = &#x27;tray&#x27;
+<span class="ln">234</span> input.telegram = &#x27;CALL HOME URGENT&#x27;
+<span class="ln">235</span> :&lt;compiled&gt;
+<span class="ln">236</span> :(test.after)
+<span class="ln">237</span>test.23.end
+<span class="ln">238</span>test.24
+<span class="ln">239</span>*#24. a telegram of one word, STOP
+<span class="ln">240</span> description = &#x27;a telegram of one word, STOP&#x27;
+<span class="ln">241</span> expected = &#x27;post&#x27;
+<span class="ln">242</span> property = &#x27;tray&#x27;
+<span class="ln">243</span> input.telegram = &#x27;STOP&#x27;
+<span class="ln">244</span> :&lt;compiled&gt;
+<span class="ln">245</span> :(test.after)
+<span class="ln">246</span>test.24.end
+<span class="ln">247</span>test.25
+<span class="ln">248</span>*#25. STOP at the start only
+<span class="ln">249</span> description = &#x27;STOP at the start only&#x27;
+<span class="ln">250</span> expected = &#x27;back&#x27;
+<span class="ln">251</span> property = &#x27;tray&#x27;
+<span class="ln">252</span> input.telegram = &#x27;STOP PRESS&#x27;
+<span class="ln">253</span> :&lt;compiled&gt;
+<span class="ln">254</span> :(test.after)
+<span class="ln">255</span>test.25.end
+<span class="ln">256</span>test.26
+<span class="ln">257</span>*#26. SOS alone
+<span class="ln">258</span> description = &#x27;SOS alone&#x27;
+<span class="ln">259</span> expected = &#x27;yes&#x27;
+<span class="ln">260</span> property = &#x27;is_distress_call&#x27;
+<span class="ln">261</span> input.telegram = &#x27;SOS&#x27;
+<span class="ln">262</span> :&lt;compiled&gt;
+<span class="ln">263</span> :(test.after)
+<span class="ln">264</span>test.26.end
+<span class="ln">265</span>test.27
+<span class="ln">266</span>*#27. SOS with a STOP
+<span class="ln">267</span> description = &#x27;SOS with a STOP&#x27;
+<span class="ln">268</span> expected = &#x27;no&#x27;
+<span class="ln">269</span> property = &#x27;is_distress_call&#x27;
+<span class="ln">270</span> input.telegram = &#x27;SOS STOP&#x27;
+<span class="ln">271</span> :&lt;compiled&gt;
+<span class="ln">272</span> :(test.after)
+<span class="ln">273</span>test.27.end
+<span class="ln">274</span>test.28
+<span class="ln">275</span>*#28. MAYDAY alone
+<span class="ln">276</span> description = &#x27;MAYDAY alone&#x27;
+<span class="ln">277</span> expected = &#x27;yes&#x27;
+<span class="ln">278</span> property = &#x27;is_distress_call&#x27;
+<span class="ln">279</span> input.telegram = &#x27;MAYDAY&#x27;
+<span class="ln">280</span> :&lt;compiled&gt;
+<span class="ln">281</span> :(test.after)
+<span class="ln">282</span>test.28.end
+<span class="ln">283</span>test.29
+<span class="ln">284</span>*#29. MAYDAY twice
+<span class="ln">285</span> description = &#x27;MAYDAY twice&#x27;
+<span class="ln">286</span> expected = &#x27;no&#x27;
+<span class="ln">287</span> property = &#x27;is_distress_call&#x27;
+<span class="ln">288</span> input.telegram = &#x27;MAYDAY MAYDAY&#x27;
+<span class="ln">289</span> :&lt;compiled&gt;
+<span class="ln">290</span> :(test.after)
+<span class="ln">291</span>test.29.end
+<span class="ln">292</span>test.30
+<span class="ln">293</span>*#30. HELP alone
+<span class="ln">294</span> description = &#x27;HELP alone&#x27;
+<span class="ln">295</span> expected = &#x27;yes&#x27;
+<span class="ln">296</span> property = &#x27;is_distress_call&#x27;
+<span class="ln">297</span> input.telegram = &#x27;HELP&#x27;
+<span class="ln">298</span> :&lt;compiled&gt;
+<span class="ln">299</span> :(test.after)
+<span class="ln">300</span>test.30.end
+<span class="ln">301</span>test.31
+<span class="ln">302</span>*#31. HELP at the end
+<span class="ln">303</span> description = &#x27;HELP at the end&#x27;
+<span class="ln">304</span> expected = &#x27;no&#x27;
+<span class="ln">305</span> property = &#x27;is_distress_call&#x27;
+<span class="ln">306</span> input.telegram = &#x27;SEND HELP&#x27;
+<span class="ln">307</span> :&lt;compiled&gt;
+<span class="ln">308</span> :(test.after)
+<span class="ln">309</span>test.31.end
+<span class="ln">310</span>test.32
+<span class="ln">311</span>*#32. HELP at the start
+<span class="ln">312</span> description = &#x27;HELP at the start&#x27;
+<span class="ln">313</span> expected = &#x27;no&#x27;
+<span class="ln">314</span> property = &#x27;is_distress_call&#x27;
+<span class="ln">315</span> input.telegram = &#x27;HELP ME&#x27;
+<span class="ln">316</span> :&lt;compiled&gt;
+<span class="ln">317</span> :(test.after)
+<span class="ln">318</span>test.32.end
+<span class="ln">319</span>test.33
+<span class="ln">320</span>*#33. ILL in the middle
+<span class="ln">321</span> description = &#x27;ILL in the middle&#x27;
+<span class="ln">322</span> expected = &#x27;yes&#x27;
+<span class="ln">323</span> property = &#x27;is_sick_call&#x27;
+<span class="ln">324</span> input.telegram = &#x27;MOTHER ILL COME HOME STOP&#x27;
+<span class="ln">325</span> :&lt;compiled&gt;
+<span class="ln">326</span> :(test.after)
+<span class="ln">327</span>test.33.end
+<span class="ln">328</span>test.34
+<span class="ln">329</span>*#34. WILL is not ILL
+<span class="ln">330</span> description = &#x27;WILL is not ILL&#x27;
+<span class="ln">331</span> expected = &#x27;no&#x27;
+<span class="ln">332</span> property = &#x27;is_sick_call&#x27;
+<span class="ln">333</span> input.telegram = &#x27;WILL ARRIVE TUESDAY STOP&#x27;
+<span class="ln">334</span> :&lt;compiled&gt;
+<span class="ln">335</span> :(test.after)
+<span class="ln">336</span>test.34.end
+<span class="ln">337</span>test.35
+<span class="ln">338</span>*#35. ILL at the start
+<span class="ln">339</span> description = &#x27;ILL at the start&#x27;
+<span class="ln">340</span> expected = &#x27;yes&#x27;
+<span class="ln">341</span> property = &#x27;is_sick_call&#x27;
+<span class="ln">342</span> input.telegram = &#x27;ILL IN BED STOP&#x27;
+<span class="ln">343</span> :&lt;compiled&gt;
+<span class="ln">344</span> :(test.after)
+<span class="ln">345</span>test.35.end
+<span class="ln">346</span>test.36
+<span class="ln">347</span>*#36. STILL and VILLAGE are not ILL
+<span class="ln">348</span> description = &#x27;STILL and VILLAGE are not ILL&#x27;
+<span class="ln">349</span> expected = &#x27;no&#x27;
+<span class="ln">350</span> property = &#x27;is_sick_call&#x27;
+<span class="ln">351</span> input.telegram = &#x27;STILL IN THE VILLAGE STOP&#x27;
+<span class="ln">352</span> :&lt;compiled&gt;
+<span class="ln">353</span> :(test.after)
+<span class="ln">354</span>test.36.end
+<span class="ln">355</span>test.37
+<span class="ln">356</span>*#37. ILL at the end
+<span class="ln">357</span> description = &#x27;ILL at the end&#x27;
+<span class="ln">358</span> expected = &#x27;yes&#x27;
+<span class="ln">359</span> property = &#x27;is_sick_call&#x27;
+<span class="ln">360</span> input.telegram = &#x27;FATHER VERY ILL&#x27;
+<span class="ln">361</span> :&lt;compiled&gt;
+<span class="ln">362</span> :(test.after)
+<span class="ln">363</span>test.37.end
+<span class="ln">364</span>test.38
+<span class="ln">365</span>*#38. ILLNESS is not ILL
+<span class="ln">366</span> description = &#x27;ILLNESS is not ILL&#x27;
+<span class="ln">367</span> expected = &#x27;no&#x27;
+<span class="ln">368</span> property = &#x27;is_sick_call&#x27;
+<span class="ln">369</span> input.telegram = &#x27;ILLNESS OVER STOP&#x27;
+<span class="ln">370</span> :&lt;compiled&gt;
+<span class="ln">371</span> :(test.after)
+<span class="ln">372</span>test.38.end
+<span class="ln">373</span>test.39
+<span class="ln">374</span>*#39. ILL after a word that holds the letters
+<span class="ln">375</span> description = &#x27;ILL after a word that holds the letters&#x27;
+<span class="ln">376</span> expected = &#x27;yes&#x27;
+<span class="ln">377</span> property = &#x27;is_sick_call&#x27;
+<span class="ln">378</span> input.telegram = &#x27;BILL ILL STOP&#x27;
+<span class="ln">379</span> :&lt;compiled&gt;
+<span class="ln">380</span> :(test.after)
+<span class="ln">381</span>test.39.end
+<span class="ln">382</span>test.40
+<span class="ln">383</span>*#40. a telegram of one word, ILL
+<span class="ln">384</span> description = &#x27;a telegram of one word, ILL&#x27;
+<span class="ln">385</span> expected = &#x27;yes&#x27;
+<span class="ln">386</span> property = &#x27;is_sick_call&#x27;
+<span class="ln">387</span> input.telegram = &#x27;ILL&#x27;
+<span class="ln">388</span> :&lt;compiled&gt;
+<span class="ln">389</span> :(test.after)
+<span class="ln">390</span>test.40.end
+<span class="ln">391</span>tests.done
+<span class="ln">392</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">393</span> &amp;CODE = fail.count
+<span class="ln">394</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Telegram Office
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.telegram holds the text of a telegram.  Every answer is a word, and
+<span class="ln">4</span>*  it goes in result.  The sections are empty: write your statements between
+<span class="ln">5</span>*  the label of a section and its line with the goto.  A question that is
+<span class="ln">6</span>*  answered with yes or no takes three statements, like these:
+<span class="ln">7</span>*
+<span class="ln">8</span>*      result = &#x27;no&#x27;
+<span class="ln">9</span>*      input.telegram ? &#x27;TELEGRAM&#x27;  :F(done)
+<span class="ln">10</span>*      result = &#x27;yes&#x27;
+<span class="ln">11</span>
+<span class="ln">12</span>  :($property)
+<span class="ln">13</span>
+<span class="ln">14</span>*  1. Does the telegram have BIRTHDAY, WEDDING, or ANNIVERSARY in it?
+<span class="ln">15</span>is_celebration
+<span class="ln">16</span>  result = &#x27;no&#x27;
+<span class="ln">17</span>  input.telegram ? &#x27;BIRTHDAY&#x27; | &#x27;WEDDING&#x27; | &#x27;ANNIVERSARY&#x27;  :F(done)
+<span class="ln">18</span>  result = &#x27;yes&#x27;
+<span class="ln">19</span>  :(done)
+<span class="ln">20</span>
+<span class="ln">21</span>*  2. Does the telegram have ARRIVING SATURDAY or ARRIVING SUNDAY in it?
+<span class="ln">22</span>is_weekend_visit
+<span class="ln">23</span>  result = &#x27;no&#x27;
+<span class="ln">24</span>  input.telegram ? &#x27;ARRIVING &#x27; (&#x27;SATURDAY&#x27; | &#x27;SUNDAY&#x27;)  :F(done)
+<span class="ln">25</span>  result = &#x27;yes&#x27;
+<span class="ln">26</span>  :(done)
+<span class="ln">27</span>
+<span class="ln">28</span>*  3. Does the telegram have a day, TO, and a day in it?
+<span class="ln">29</span>books_a_stay
+<span class="ln">30</span>  result = &#x27;no&#x27;
+<span class="ln">31</span>  day = (&#x27;MON&#x27; | &#x27;TUES&#x27; | &#x27;WEDNES&#x27; | &#x27;THURS&#x27; | &#x27;FRI&#x27; | &#x27;SATUR&#x27; | &#x27;SUN&#x27;) &#x27;DAY&#x27;
+<span class="ln">32</span>  input.telegram ? day &#x27; TO &#x27; day  :F(done)
+<span class="ln">33</span>  result = &#x27;yes&#x27;
+<span class="ln">34</span>  :(done)
+<span class="ln">35</span>
+<span class="ln">36</span>*  4. The tray: rush for a telegram that starts with URGENT, post for any
+<span class="ln">37</span>*     other that ends with STOP, and back for the rest.
+<span class="ln">38</span>tray
+<span class="ln">39</span>  result = &#x27;rush&#x27;
+<span class="ln">40</span>  input.telegram ? POS(0) &#x27;URGENT&#x27;  :S(done)
+<span class="ln">41</span>  result = &#x27;post&#x27;
+<span class="ln">42</span>  input.telegram ? &#x27;STOP&#x27; RPOS(0)  :S(done)
+<span class="ln">43</span>  result = &#x27;back&#x27;
+<span class="ln">44</span>  :(done)
+<span class="ln">45</span>
+<span class="ln">46</span>*  5. Is the telegram SOS, MAYDAY, or HELP, and nothing else?
+<span class="ln">47</span>is_distress_call
+<span class="ln">48</span>  result = &#x27;no&#x27;
+<span class="ln">49</span>  input.telegram ? POS(0) (&#x27;SOS&#x27; | &#x27;MAYDAY&#x27; | &#x27;HELP&#x27;) RPOS(0)  :F(done)
+<span class="ln">50</span>  result = &#x27;yes&#x27;
+<span class="ln">51</span>  :(done)
+<span class="ln">52</span>
+<span class="ln">53</span>*  6. Does the telegram have ILL in it as a word of its own?
+<span class="ln">54</span>is_sick_call
+<span class="ln">55</span>  result = &#x27;no&#x27;
+<span class="ln">56</span>  input.telegram ? (POS(0) | &#x27; &#x27;) &#x27;ILL&#x27; (&#x27; &#x27; | RPOS(0))  :F(done)
+<span class="ln">57</span>  result = &#x27;yes&#x27;
+<span class="ln">58</span>  :(done)
+<span class="ln">59</span>
+<span class="ln">60</span>done
+<span class="ln">61</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Pattern Matching</h2>
+<p>Pattern matching is what SNOBOL4 was made for.
+A pattern describes a piece of text, and a pattern match looks for that piece in a string.</p>
+<h3>The pattern match statement</h3>
+<p>A pattern match is a statement of its own: the string to look in, which is called the subject, then a <code>?</code> with a blank on each side, then the pattern.
+The statement succeeds when the pattern is found in the subject, and fails when it is not.</p>
+<pre><code class="language-snobol4">  'GRASSHOPPER' ? 'HOP'  :F(none)
+  OUTPUT = 'There is a HOP in GRASSHOPPER.'
+none
+</code></pre>
+<pre><code class="language-text">There is a HOP in GRASSHOPPER.
+</code></pre>
+<p>The simplest pattern is a string, and it matches itself.
+A pattern knows nothing of words.
+It looks at characters, so it finds the <code>HOP</code> that sits in the middle of a longer word.
+Capital and small letters are different characters, so <code>'hop'</code> is not found in <code>'GRASSHOPPER'</code>.</p>
+<p>A match is a test, and a goto acts on it, as in the example.
+It cannot stand in parentheses as a guard in front of a value: there it gives the piece that it matched, so <code>('GRASSHOPPER' ? 'HOP') 'yes'</code> is <code>HOPyes</code>.</p>
+<p>Both blanks around the <code>?</code> are needed.
+With a blank in front of it only, as in <code>'GRASSHOPPER' ?'HOP'</code>, the statement means something else: it succeeds for every subject, without a message.</p>
+<p>Older programs and most books leave the <code>?</code> out and write <code>'GRASSHOPPER' 'HOP'</code>.
+CSNOBOL4 accepts that form, and these lessons always write the <code>?</code>.</p>
+<h3>The subject is one thing</h3>
+<p>The subject is the one thing in front of the <code>?</code>: a string, a variable, a function call, or an expression in parentheses.
+Two strings side by side are not joined there: only the first of them is the subject, and the statement does something that was not meant, without a message.
+So a subject that is made of several pieces stands in parentheses, as in <code>(first ' ' second) ? 'A H'</code>.</p>
+<h3>The scanner</h3>
+<p>The part of SNOBOL4 that does the matching is called the scanner.
+It keeps a cursor, a place between two characters of the subject: cursor 0 is in front of the first character, and in a subject of 10 characters cursor 10 is behind the last.</p>
+<p>The scanner first tries the pattern with the cursor at 0.
+When the pattern does not match there, it starts again one character further on, and so it goes on until the pattern matches or the subject runs out.
+The match it finds is therefore the leftmost one.</p>
+<p>This picture shows the scanner at work on the statement <code>'HULA HOOPS' ? 'HOOP'</code>.</p>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-scan" data-frames="6" data-seconds="10"><img class="bead" src="../img/beads/pattern-matching-scan-light.svg#s0" alt="The scanner tries the pattern 'HOOP' at cursor 0, where only the H fits, then at cursor 1, and so on, until it matches at cursor 5."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-scan-light.svg#f0">open alone</a></figcaption></figure>
+<p>The pictures in these lessons are called bead diagrams, a way of drawing a match that goes back to the designers of SNOBOL4.
+The row of boxes is the subject, with the cursor positions numbered under it, and each part of the pattern is a bead on a thread.
+Every diagram is drawn from a record of what the scanner of CSNOBOL4 did, step by step, with its shortcuts switched off so that every step shows.
+A diagram plays by itself; click it to open it alone, where the two arrows at its top right take you through it one step at a time.</p>
+<h3>Alternatives</h3>
+<p>Two patterns with a <code>|</code> between them make a pattern that matches either one.
+The <code>|</code> needs a blank on each side.
+In a diagram, alternatives are drawn one below the other.</p>
+<pre><code class="language-snobol4">  'LOOP THE HOOP' ? 'HOOP' | 'LOOP'  :F(neither)
+  OUTPUT = 'A HOOP or a LOOP.'
+neither
+</code></pre>
+<pre><code class="language-text">A HOOP or a LOOP.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-alternation" data-frames="4" data-seconds="7.6"><img class="bead" src="../img/beads/pattern-matching-alternation-light.svg#s0" alt="At cursor 0 the scanner tries 'HOOP', which fails, and then 'LOOP', which matches. The match is over, and the HOOP further on is never looked at."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-alternation-light.svg#f0">open alone</a></figcaption></figure>
+<p>At each start the scanner tries the alternatives in the order in which they are written, and only when all of them have failed there does it move one character on.
+Here <code>'HOOP'</code> is written first, and there is a <code>HOOP</code> in the subject, but the scanner never gets to it.
+At cursor 0 <code>'HOOP'</code> fails, <code>'LOOP'</code> matches, and the match is over.
+Where a match starts counts for more than the order of the alternatives.</p>
+<p>There can be more than two alternatives: <code>'HOP' | 'SKIP' | 'JUMP'</code> matches any of the three.</p>
+<h3>One pattern after another</h3>
+<p>Two patterns side by side, with a blank between them, make a pattern that matches the first and then, where the first stopped, the second.
+This is concatenation, as for strings.
+In a diagram, the pattern that follows is drawn to the right.</p>
+<p><code>HOOP</code> and <code>LOOP</code> differ in their first letter only, so the choice can be made there, and the rest written once.</p>
+<pre><code class="language-snobol4">  'LOOP THE HOOP' ? ('H' | 'L') 'OOP'  :F(neither)
+  OUTPUT = 'A HOOP or a LOOP.'
+neither
+</code></pre>
+<pre><code class="language-text">A HOOP or a LOOP.
+</code></pre>
+<p>Concatenation is done before <code>|</code>, so alternatives inside a longer pattern need parentheses.
+Without them, <code>'H' | 'L' 'OOP'</code> would match either a bare <code>H</code> or <code>LOOP</code>.</p>
+<p>Mind the blanks.
+A blank between two patterns joins them, and a blank inside the quotes is a character that has to be in the subject.</p>
+<h3>Eight words from six beads</h3>
+<p>Now give every part of the word a choice.
+A pattern is a value, so it can be assigned to a variable, and the variable can stand wherever a pattern can.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+</code></pre>
+<p>Two choices in each of three places make eight strings, and all eight are English words: <code>HOP</code>, <code>HOPS</code>, <code>HOOP</code>, <code>HOOPS</code>, <code>LOP</code>, <code>LOPS</code>, <code>LOOP</code>, and <code>LOOPS</code>.
+The list has them in the order in which the scanner comes to them.
+This one pattern comes back in every lesson about patterns, because a great deal can be seen in it.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'LOOPS' ? word  :F(none)
+  OUTPUT = 'There is one of the eight words in LOOPS.'
+none
+</code></pre>
+<pre><code class="language-text">There is one of the eight words in LOOPS.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-sequence" data-frames="10" data-seconds="14.8"><img class="bead" src="../img/beads/pattern-matching-sequence-light.svg#s0" alt="In 'LOOPS', the bead 'L' matches and then 'O', but neither 'P' nor 'PS' fits the second O. The scanner goes back, takes 'OO' in place of 'O', and 'P' matches: it has found LOOP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-sequence-light.svg#f0">open alone</a></figcaption></figure>
+<p>Follow the diagram, because it shows how the scanner works.
+A bead that matches moves the cursor on, and the scanner goes to the first bead of the next part.
+A bead that does not match sends the scanner to the alternative below it.
+When no alternative is left, the scanner goes back to the bead that matched last, takes that match back, and tries the alternative below that one.
+When the first bead has no alternative left either, the scanner starts again one character further on.</p>
+<p>So <code>'O'</code> matched, then both <code>'P'</code> and <code>'PS'</code> failed on the second <code>O</code>, and the scanner went back and took <code>'OO'</code> in place of <code>'O'</code>.</p>
+<p>Notice also what was found: <code>LOOP</code>, and not <code>LOOPS</code>, though <code>LOOPS</code> is one of the eight words.
+The scanner stops at the first way through the pattern that works, and <code>'P'</code> is written before <code>'PS'</code>.
+From any one position of the cursor, the pattern behaves like the eight words written out as alternatives in the order of the list above, and <code>LOOP</code> stands in front of <code>LOOPS</code> there.
+The order of the alternatives is yours to choose, and it decides what is found.</p>
+<p>The subject of the first diagram, matched against the whole pattern in <code>'HULA HOOPS' ? word</code>, shows every one of these moves.</p>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-false-starts" data-frames="25" data-seconds="31.7"><img class="bead" src="../img/beads/pattern-matching-false-starts-light.svg#s0" alt="The H of HULA matches, but no O follows it, and the scanner gives it up. The same happens to the L at cursor 2. At cursor 5 the scanner finds HOOP, after one step back from 'O' to 'OO'."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 25</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-false-starts-light.svg#f0">open alone</a></figcaption></figure>
+<p>The <code>H</code> of <code>HULA</code> matches, but no <code>O</code> follows it: a false start, which the scanner has to give up.
+The <code>L</code> at cursor 2 is another.
+Only at cursor 5 does the thread go through all three parts.</p>
+<h3>Patterns are values</h3>
+<p>A variable that holds a pattern can be a part of other patterns, so a large pattern can be built from small ones with names that say what they are.</p>
+<pre><code class="language-snobol4">  first = 'H' | 'L'
+  middle = 'O' | 'OO'
+  last = 'P' | 'PS'
+  word = first middle last
+  'WHOOPS' ? word  :F(none)
+  OUTPUT = 'There is a word inside WHOOPS.'
+none
+</code></pre>
+<pre><code class="language-text">There is a word inside WHOOPS.
+</code></pre>
+<p>The same variable can stand in a pattern more than once: <code>word ' ' word</code> matches two of the eight words with a blank between them.
+A variable that holds a string is a pattern too: after <code>move = 'HOP'</code>, the statement <code>'GRASSHOPPER' ? move</code> looks for <code>HOP</code>.</p>
+<p>Take care with the names.
+A variable that was never assigned holds the null string, and the null string matches at once, wherever the cursor is.
+So a pattern name with a typing mistake in it does not stop the program: <code>'HICCUP' ? wrod</code> succeeds, as it would for any subject.</p>
+<h3>The start and the end of the subject</h3>
+<p>Because the scanner tries every start, a pattern matches wherever it is found: the <code>HOOP</code> in <code>WHOOPS</code>, the <code>LOP</code> in <code>GALLOPS</code>, the <code>HOP</code> in <code>GRASSHOPPER</code>.
+Two patterns pin a match to the ends of the subject.
+Neither of them takes any characters: each is a test of where the cursor is.</p>
+<p><code>POS(0)</code> matches only when the cursor is at 0.
+At the front of a pattern it means &quot;the subject starts with&quot;.</p>
+<pre><code class="language-snobol4">  'WHOOPS' ? POS(0) 'HOOP'  :S(starts)
+  OUTPUT = 'WHOOPS does not start with HOOP.'
+starts
+</code></pre>
+<pre><code class="language-text">WHOOPS does not start with HOOP.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-pos" data-frames="8" data-seconds="12.2"><img class="bead" src="../img/beads/pattern-matching-pos-light.svg#s0" alt="POS(0) holds only at cursor 0, where 'HOOP' does not match, so the whole match fails."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-pos-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>RPOS(0)</code> matches only when the cursor is at the end, with 0 characters to its right.
+At the back of a pattern it means &quot;the subject ends with&quot;.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'LOOPS' ? word RPOS(0)  :F(none)
+  OUTPUT = 'LOOPS ends with one of the eight words.'
+none
+</code></pre>
+<pre><code class="language-text">LOOPS ends with one of the eight words.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-rpos" data-frames="14" data-seconds="19.6"><img class="bead" src="../img/beads/pattern-matching-rpos-light.svg#s0" alt="The scanner finds LOOP as before, but RPOS(0) fails there, because the S is still to come. It goes back once more, takes 'PS' in place of 'P', and now RPOS(0) holds."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 14</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-rpos-light.svg#f0">open alone</a></figcaption></figure>
+<p>This time the scanner could not stop at <code>LOOP</code>: <code>RPOS(0)</code> sent it back, and it found <code>LOOPS</code>.</p>
+<p>With both, the pattern has to match the whole subject: <code>POS(0) word RPOS(0)</code> matches the eight words and nothing else.</p>
+<p>The bead diagram comes from the book in which the designers of SNOBOL4 described their language, <em>The SNOBOL4 Programming Language</em> by Griswold, Poage, and Polonsky.
+The book explains the scanner with a pattern of the same build as the word pattern, and with the word <code>READS</code>.
+With both ends pinned, the scanner has to go back twice before it has the whole word.</p>
+<pre><code class="language-snobol4">  'READS' ? POS(0) ('B' | 'R') ('E' | 'EA') ('D' | 'DS') RPOS(0)  :F(none)
+  OUTPUT = 'READS is one of the eight words of this pattern.'
+none
+</code></pre>
+<pre><code class="language-text">READS is one of the eight words of this pattern.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/slides-reads" data-frames="15" data-seconds="20.9"><img class="bead" src="../img/beads/slides-reads-light.svg#s0" alt="In 'READS' the scanner takes 'R' and 'E', but neither 'D' nor 'DS' fits the A. It goes back, takes 'EA' in place of 'E', and 'D' matches; RPOS(0) fails there, so it goes back once more, takes 'DS', and RPOS(0) holds."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 15</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/slides-reads-light.svg#f0">open alone</a></figcaption></figure>
+<h3>A part that may be missing</h3>
+<p>The null string is a pattern too: it matches without taking a character.
+As the last of a row of alternatives it says &quot;or nothing&quot;, which makes the part in front of it one that may be missing.
+The last part of the word pattern, <code>('P' | 'PS')</code>, can be written as a <code>P</code> and then an <code>S</code> or nothing.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') 'P' ('S' | '')
+  'HOOPS' ? POS(0) word RPOS(0)  :F(next)
+  OUTPUT = 'HOOPS, with the S.'
+next  'HOOP' ? POS(0) word RPOS(0)  :F(none)
+  OUTPUT = 'HOOP, without it.'
+none
+</code></pre>
+<pre><code class="language-text">HOOPS, with the S.
+HOOP, without it.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-optional" data-frames="12" data-seconds="17.6"><img class="bead" src="../img/beads/pattern-matching-optional-light.svg#s0" alt="Behind 'P' the scanner tries 'S', which fails, because HOOP has ended. The null string below it matches without taking a character, and RPOS(0) holds."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 12</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-optional-light.svg#f0">open alone</a></figcaption></figure>
+<p>Write the null alternative last.
+The scanner tries the alternatives in order, and the null string always matches, so an alternative behind it gets its turn only when the scanner has to go back.</p>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>A pattern match is a statement: the subject, a <code>?</code> with a blank on each side, and the pattern.</li>
+<li>For a question, answer <code>no</code> first. Then comes a pattern match that leaves the section with <code>:F(done)</code> when it fails, and after it a statement that changes the answer to <code>yes</code>.</li>
+<li>A match cannot be a guard in front of a value: it needs a statement of its own, and a goto.</li>
+<li>The tutorial has a chapter on <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm">pattern matching</a>. It writes a match without the <code>?</code>, and the <code>?</code> at the start of its example lines is the prompt of the program it uses to try things out.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>The wire has been ticking all morning, and the clerk of the small telegram office is alone at the counter.
+In this exercise you are going to write some code for the clerk.</p>
+<p>A telegram is a short message that is sent by wire and delivered by hand.
+It is written in capital letters, and because every word costs money, people keep it short.
+The word <code>STOP</code> is used in place of a period.</p>
+<p>The clerk sorts the telegrams as they come in, and wants your help in recognizing a few kinds.</p>
+<p>In every section, the variable <code>input.telegram</code> holds the text of a telegram.
+Five of the tasks ask a question about it, and want the string <code>yes</code> or the string <code>no</code> in <code>result</code>.
+Task 4 wants the name of a tray.</p>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Check if a telegram is for a celebration</summary><div class="content"><p>Telegrams for a celebration are delivered on decorated paper.
+In the section <code>is_celebration</code>, answer whether the telegram has <code>BIRTHDAY</code>, <code>WEDDING</code>, or <code>ANNIVERSARY</code> in it.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.telegram</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MANY HAPPY RETURNS ON YOUR BIRTHDAY STOP</code></td>
+<td><code>yes</code></td>
+</tr>
+<tr>
+<td><code>MANY THANKS FOR THE BOOK STOP</code></td>
+<td><code>no</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>A string is a pattern that matches itself, wherever it is in the subject.</li>
+<li>A <code>|</code> between two patterns makes a pattern that matches either one, and there can be more than two alternatives.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Check if a telegram announces a weekend visit</summary><div class="content"><p>The office is closed at the weekend, so a telegram about a visit on those days must go out today.
+In the section <code>is_weekend_visit</code>, answer whether the telegram has <code>ARRIVING</code> followed, after one blank, by <code>SATURDAY</code> or <code>SUNDAY</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.telegram</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AUNT ARRIVING SUNDAY STOP</code></td>
+<td><code>yes</code></td>
+</tr>
+<tr>
+<td><code>AUNT ARRIVING FRIDAY LEAVING SUNDAY STOP</code></td>
+<td><code>no</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Patterns side by side must match one after the other.</li>
+<li>The blank between the words is a character of the subject, so it belongs inside the quotes.</li>
+<li>Concatenation is done before <code>|</code>: put the alternatives in parentheses.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Check if a telegram books a room</summary><div class="content"><p>The guest house next door gets its bookings by telegram.
+A booking names the first and the last day of a stay, with <code>TO</code> between them and one blank on each side of it.
+The days are <code>MONDAY</code>, <code>TUESDAY</code>, <code>WEDNESDAY</code>, <code>THURSDAY</code>, <code>FRIDAY</code>, <code>SATURDAY</code>, and <code>SUNDAY</code>.
+In the section <code>books_a_stay</code>, answer whether the telegram has a day, <code>TO</code>, and a day in it.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.telegram</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ROOM WANTED TUESDAY TO FRIDAY STOP</code></td>
+<td><code>yes</code></td>
+</tr>
+<tr>
+<td><code>COMING TO TOWN FRIDAY STOP</code></td>
+<td><code>no</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>The pattern for a day is needed twice. Assign it to a variable, and use the variable twice.</li>
+<li>All seven days end in the same three letters, which can be written once.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Choose a tray</summary><div class="content"><p>The clerk has three trays.
+A telegram that starts with <code>URGENT</code> goes into the tray <code>rush</code>.
+Any other telegram that ends with <code>STOP</code> is complete, and goes into the tray <code>post</code>.
+What is left was cut off on the wire, and goes into the tray <code>back</code>, to be asked for again.
+In the section <code>tray</code>, assign to <code>result</code> the name of the tray.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.telegram</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>URGENT SEND DOCTOR</code></td>
+<td><code>rush</code></td>
+</tr>
+<tr>
+<td><code>SHIP SAILS AT DAWN STOP</code></td>
+<td><code>post</code></td>
+</tr>
+<tr>
+<td><code>SHIP SAILS AT DAWN STOP BRING</code></td>
+<td><code>back</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>POS(0)</code> matches only at the start of the subject, and <code>RPOS(0)</code> only at its end.</li>
+<li>Two matches, one after the other, sort the telegrams three ways: each match that succeeds leaves the section with the answer that was assigned in front of it.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 5</span>Check if a telegram is a distress call</summary><div class="content"><p>A distress call is <code>SOS</code>, <code>MAYDAY</code>, or <code>HELP</code>, and nothing else.
+In the section <code>is_distress_call</code>, answer whether the telegram is one.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.telegram</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SOS</code></td>
+<td><code>yes</code></td>
+</tr>
+<tr>
+<td><code>MAYDAY</code></td>
+<td><code>yes</code></td>
+</tr>
+<tr>
+<td><code>SOS STOP</code></td>
+<td><code>no</code></td>
+</tr>
+<tr>
+<td><code>SEND HELP</code></td>
+<td><code>no</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>A pattern with <code>POS(0)</code> at its front and <code>RPOS(0)</code> at its back has to match the whole subject.</li>
+<li>The alternatives stand between the two, in parentheses.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 6</span>Check if somebody is ill</summary><div class="content"><p>A telegram that says somebody is ill goes to the doctor as well.
+In the section <code>is_sick_call</code>, answer whether the telegram has the word <code>ILL</code> in it, as a word of its own.
+The letters are also in <code>WILL</code> and in <code>VILLAGE</code>, and those do not count.
+A word of its own has a blank or the start of the telegram in front of it, and a blank or the end of the telegram behind it.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.telegram</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MOTHER ILL COME HOME STOP</code></td>
+<td><code>yes</code></td>
+</tr>
+<tr>
+<td><code>WILL ARRIVE TUESDAY STOP</code></td>
+<td><code>no</code></td>
+</tr>
+<tr>
+<td><code>FATHER VERY ILL</code></td>
+<td><code>yes</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>'ILL'</code> alone finds the letters inside <code>WILL</code>.</li>
+<li><code>POS(0)</code> and <code>RPOS(0)</code> are patterns like any other, so each can be one of two alternatives: a blank, or the end of the telegram.</li>
+<li>There is a second way: a subject may be an expression in parentheses, so a blank can be joined to each end of the telegram before the match.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

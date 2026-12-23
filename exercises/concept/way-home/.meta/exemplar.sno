@@ -1,0 +1,89 @@
+*  The Way Home
+*
+*  Every section walks one part of the way home.  It starts with the
+*  minutes walked so far, in input.minutes.  The statements of the ways
+*  are here, one under the other, so at the moment a walk goes along
+*  every way at once.  Add tests, labels of your own, and gotos, so
+*  that each walk takes one way only.  The last section leaves two
+*  ways for you to write.
+
+  :($property)
+
+*  1. From the school to the church.  When input.river is 'high', go
+*     round by the mill and the bridge.  Otherwise cross by the stones.
+cross_river
+  way = 'school'
+  minutes = input.minutes
+  IDENT(input.river, 'high')  :S(mill)
+  way = way ', stones'
+  minutes = minutes + 4  :(church)
+mill  way = way ', mill'
+  minutes = minutes + 9
+  way = way ', bridge'
+  minutes = minutes + 3
+church  way = way ', church'
+  minutes = minutes + 5
+  result = way ': ' minutes ' minutes'  :(done)
+
+*  2. From the church to the gate.  When input.weather is 'sun', go by
+*     the meadow and the wood.  When it is 'snow', go over the hill.
+*     In any other weather keep to the road, past the shop.
+by_weather
+  way = 'church'
+  minutes = input.minutes
+  IDENT(input.weather, 'sun')  :S(meadow)
+  IDENT(input.weather, 'snow')  :S(hill)F(road)
+meadow  way = way ', meadow'
+  minutes = minutes + 6
+  way = way ', wood'
+  minutes = minutes + 8  :(gate)
+hill  way = way ', hill'
+  minutes = minutes + 12  :(gate)
+road  way = way ', road'
+  minutes = minutes + 7
+  way = way ', shop'
+  minutes = minutes + 2
+gate  way = way ', gate'
+  minutes = minutes + 1
+  result = way ': ' minutes ' minutes'  :(done)
+
+*  3. From the gate to the jetty.  The ferry costs 2 coins, and it does
+*     not sail when input.weather is 'storm'.  When you cannot take it,
+*     walk along the shore, by the reeds and the boathouse.
+take_ferry
+  way = 'gate'
+  minutes = input.minutes
+  coins = input.coins
+  IDENT(input.weather, 'storm')  :S(shore)
+  coins = GE(coins, 2) coins - 2  :F(shore)
+  way = way ', ferry'
+  minutes = minutes + 5  :(jetty)
+shore  way = way ', reeds'
+  minutes = minutes + 10
+  way = way ', boathouse'
+  minutes = minutes + 9
+jetty  way = way ', jetty'
+  minutes = minutes + 1
+  result = way ': ' minutes ' minutes, coins left: ' coins  :(done)
+
+*  4. From the jetty to the farm, and home.  The two ways from the
+*     jetty to the farm are not written yet: the lane, and the footpath
+*     over the stile and across the field.
+last_stretch
+  way = 'jetty'
+  minutes = input.minutes
+  (IDENT(input.light, 'day') IDENT(input.bull, 'no'))  :S(stile)
+  way = way ', lane'
+  minutes = minutes + 8  :(farm)
+stile  way = way ', stile'
+  minutes = minutes + 2
+  way = way ', field'
+  minutes = minutes + 5
+farm  way = way ', farm'
+  minutes = minutes + 4
+  way = way ', home'
+  minutes = minutes + 3
+  result = way ': ' minutes ' minutes'  :(done)
+
+done
+END

@@ -1,0 +1,331 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./hopscotch.sno') :s(file.exists)
+ output = 'file ./hopscotch.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. a round of three moves
+ description = 'a round of three moves'
+ expected = 'yes'
+ property = 'is_round'
+ input.round = 'go hop skip jump home'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. a round with no moves
+ description = 'a round with no moves'
+ expected = 'yes'
+ property = 'is_round'
+ input.round = 'go home'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. a round must end at home
+ description = 'a round must end at home'
+ expected = 'no'
+ property = 'is_round'
+ input.round = 'go hop skip'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. a round of hops
+ description = 'a round of hops'
+ expected = 'yes'
+ property = 'is_round'
+ input.round = 'go hop hop hop hop home'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. a round must start with go
+ description = 'a round must start with go'
+ expected = 'no'
+ property = 'is_round'
+ input.round = 'hop skip home'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. a long round
+ description = 'a long round'
+ expected = 'yes'
+ property = 'is_round'
+ input.round = 'go jump skip jump skip hop home'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. a twirl is not a move
+ description = 'a twirl is not a move'
+ expected = 'no'
+ property = 'is_round'
+ input.round = 'go hop twirl home'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. home comes once
+ description = 'home comes once'
+ expected = 'no'
+ property = 'is_round'
+ input.round = 'go hop home home'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. a blank comes between two moves
+ description = 'a blank comes between two moves'
+ expected = 'no'
+ property = 'is_round'
+ input.round = 'go hophop home'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. nothing comes after home
+ description = 'nothing comes after home'
+ expected = 'no'
+ property = 'is_round'
+ input.round = 'go hop skip home again'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. the moves of a round of three
+ description = 'the moves of a round of three'
+ expected = 'hop skip jump'
+ property = 'moves'
+ input.round = 'go hop skip jump home'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. the one move of a short round
+ description = 'the one move of a short round'
+ expected = 'jump'
+ property = 'moves'
+ input.round = 'go jump home'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. no moves in a round without a move
+ description = 'no moves in a round without a move'
+ expected = 'none'
+ property = 'moves'
+ input.round = 'go home'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. the moves of a long round
+ description = 'the moves of a long round'
+ expected = 'skip skip hop jump hop'
+ property = 'moves'
+ input.round = 'go skip skip hop jump hop home'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. a skip, a hop, and a double jump
+ description = 'a skip, a hop, and a double jump'
+ expected = 'skip hop jump jump'
+ property = 'skip_to_double'
+ input.round = 'go skip hop jump jump home'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. a single jump on the way to the double jump
+ description = 'a single jump on the way to the double jump'
+ expected = 'skip jump hop jump jump'
+ property = 'skip_to_double'
+ input.round = 'go skip jump hop jump jump home'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. the double jump comes first
+ description = 'the double jump comes first'
+ expected = 'none'
+ property = 'skip_to_double'
+ input.round = 'go jump jump hop skip home'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. from the first skip
+ description = 'from the first skip'
+ expected = 'skip skip jump jump'
+ property = 'skip_to_double'
+ input.round = 'go hop skip skip jump jump home'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. no jump is double
+ description = 'no jump is double'
+ expected = 'none'
+ property = 'skip_to_double'
+ input.round = 'go skip jump hop jump home'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. three jumps in a row
+ description = 'three jumps in a row'
+ expected = 'skip jump jump'
+ property = 'skip_to_double'
+ input.round = 'go skip jump jump jump home'
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. a round without a skip
+ description = 'a round without a skip'
+ expected = 'none'
+ property = 'skip_to_double'
+ input.round = 'go hop jump jump hop home'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. a double jump in front of the skip, and one behind it
+ description = 'a double jump in front of the skip, and one behind it'
+ expected = 'skip hop jump jump'
+ property = 'skip_to_double'
+ input.round = 'go jump jump skip hop jump jump home'
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. two jumps, and a hop after the last
+ description = 'two jumps, and a hop after the last'
+ expected = 'skip jump hop'
+ property = 'before_last_jump'
+ input.round = 'go skip jump hop jump hop home'
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. one jump, and two skips after it
+ description = 'one jump, and two skips after it'
+ expected = 'hop'
+ property = 'before_last_jump'
+ input.round = 'go hop jump skip skip home'
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. three jumps in a row
+ description = 'three jumps in a row'
+ expected = 'jump jump'
+ property = 'before_last_jump'
+ input.round = 'go jump jump jump home'
+ :<compiled>
+ :(test.after)
+test.25.end
+test.26
+*#26. the last jump ends the round
+ description = 'the last jump ends the round'
+ expected = 'hop skip'
+ property = 'before_last_jump'
+ input.round = 'go hop skip jump home'
+ :<compiled>
+ :(test.after)
+test.26.end
+test.27
+*#27. jumps with skips between them
+ description = 'jumps with skips between them'
+ expected = 'hop jump skip'
+ property = 'before_last_jump'
+ input.round = 'go hop jump skip jump skip home'
+ :<compiled>
+ :(test.after)
+test.27.end
+test.28
+*#28. a note with a note inside, behind a note on a hop
+ description = 'a note with a note inside, behind a note on a hop'
+ expected = 'both feet (well done)'
+ property = 'jump_note'
+ input.round = 'go hop (left foot) jump (both feet (well done)) home'
+ :<compiled>
+ :(test.after)
+test.28.end
+test.29
+*#29. a plain note
+ description = 'a plain note'
+ expected = 'high'
+ property = 'jump_note'
+ input.round = 'go jump (high) hop home'
+ :<compiled>
+ :(test.after)
+test.29.end
+test.30
+*#30. a note on a hop only
+ description = 'a note on a hop only'
+ expected = 'none'
+ property = 'jump_note'
+ input.round = 'go hop (left foot) skip jump home'
+ :<compiled>
+ :(test.after)
+test.30.end
+test.31
+*#31. the first jump has no note
+ description = 'the first jump has no note'
+ expected = 'at last'
+ property = 'jump_note'
+ input.round = 'go jump hop (slowly) jump (at last) home'
+ :<compiled>
+ :(test.after)
+test.31.end
+test.32
+*#32. a note with two notes inside
+ description = 'a note with two notes inside'
+ expected = '(a) and (b)'
+ property = 'jump_note'
+ input.round = 'go skip jump ((a) and (b)) home'
+ :<compiled>
+ :(test.after)
+test.32.end
+test.33
+*#33. a note that is never closed
+ description = 'a note that is never closed'
+ expected = 'none'
+ property = 'jump_note'
+ input.round = 'go jump (both feet (well done) home'
+ :<compiled>
+ :(test.after)
+test.33.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

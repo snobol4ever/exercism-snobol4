@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basics · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Basics</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Ba</span>
+<div><h1>Basics</h1><p class="lead">A SNOBOL4 program is a list of statements. Learn how a line is laid out, how to assign a value to a variable, how to do arithmetic, and how to join strings by writing them side by side.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>SNOBOL4 is a language made for working with text.
+It was designed at Bell Telephone Laboratories in the 1960s, and it runs today as CSNOBOL4, the implementation that this track uses.</p>
+<h2>A whole program</h2>
+<pre><code class="language-snobol4">  OUTPUT = 'hop, skip, jump'
+END
+</code></pre>
+<pre><code class="language-text">hop, skip, jump
+</code></pre>
+<p>A program is a list of statements, one to a line.
+They run from the top to the bottom, and the program stops at the line that says <code>END</code>.
+<code>END</code> starts in the first column of its line; a statement has blanks in front of it, and these lessons use two.</p>
+<p>Every program needs its <code>END</code> line: without it CSNOBOL4 runs nothing, and answers <code>Missing END statement</code>.
+The lessons leave the line out of their examples to save room.</p>
+<h2>Variables</h2>
+<p>An assignment such as <code>squares = 10</code> gives a value to a variable.
+The <code>=</code> needs a blank on each side.</p>
+<p>A variable is created the first time it is used.
+There are no declarations, and no variable has a type: it can hold an integer now and a string a moment later.</p>
+<p>A name starts with a letter, and may go on with letters, digits, dots, and underscores.
+The dot is an ordinary character of a name: <code>input.minutes</code> is one variable, and has nothing to do with the built-in variable <code>INPUT</code>.</p>
+<h2>Capital letters and small letters</h2>
+<p>The names that SNOBOL4 itself provides are in capital letters: the special variable <code>OUTPUT</code>, functions such as <code>SIZE</code>, and the label <code>END</code>.</p>
+<p>CSNOBOL4 normally treats capital and small letters as the same in a name, so it would let you write <code>output</code> as well.
+That is a convenience, and it can be switched off, as it is in some other SNOBOL4 systems.
+With it off, <code>output</code> is a variable of your own, and assigning to it prints nothing.</p>
+<p>These lessons write every built-in name in capitals, and every name that a program makes up in small letters, spelled the same way each time.
+A program written like that runs the same with the convenience on or off.</p>
+<h2>Integers and strings</h2>
+<p>An integer is written with digits.
+A string is written between single quotes or between double quotes, which gives you a way to put a quote inside a string.
+There are no escape sequences: every character between the quotes stands for itself.</p>
+<pre><code class="language-snobol4">  OUTPUT = &quot;It is Ada's turn.&quot;
+  OUTPUT = 'Ben says &quot;jump&quot;.'
+</code></pre>
+<pre><code class="language-text">It is Ada's turn.
+Ben says &quot;jump&quot;.
+</code></pre>
+<h2>Printing and reading</h2>
+<p><code>OUTPUT</code> is a special variable.
+Whatever is assigned to it is printed as a line, and an assignment with nothing after the <code>=</code> prints an empty line.</p>
+<p>Its partner is <code>INPUT</code>: each time a program takes its value, as in <code>player = INPUT</code>, it gets the next line that was typed or piped into the program.
+On this track the tests hand your solution its data in variables, so <code>INPUT</code> waits for the <a href="../concepts/input-output.html">Input and Output</a> concept.
+<code>OUTPUT</code> is useful from the first day: printing a value is the plainest way to see what a solution is doing.</p>
+<h2>Arithmetic</h2>
+<p>The operators <code>+</code>, <code>-</code>, <code>*</code>, and <code>/</code> work on integers, and <code>**</code> raises to a power.
+Multiplication and division are done before addition and subtraction, and parentheses change the order.
+Dividing one integer by another gives an integer: the remainder is dropped.</p>
+<pre><code class="language-snobol4">  hop = 2
+  jump = 5
+  OUTPUT = 3 * hop + jump
+  OUTPUT = 3 * (hop + jump)
+  OUTPUT = 17 / 5
+  OUTPUT = 2 ** 10
+</code></pre>
+<pre><code class="language-text">11
+21
+3
+1024
+</code></pre>
+<p>An operator between two values needs a blank on each side.
+A minus sign that belongs to one value is written against it: <code>-hop</code>.</p>
+<p>When <code>*</code> and <code>/</code> meet in one expression, SNOBOL4 does something that few other languages do.
+The <a href="../concepts/numbers.html">Numbers</a> concept tells what; until then, use parentheses there.</p>
+<h2>Concatenation</h2>
+<p>To join two values, write them side by side with a blank between them.
+SNOBOL4 has no operator sign for this: the blank does the work.</p>
+<p>Numbers and strings convert by themselves.
+A number in a concatenation becomes a string, and a string of digits in a sum becomes a number.</p>
+<pre><code class="language-snobol4">  player = 'Ada'
+  hops = 3
+  jumps = 4
+  OUTPUT = 'Well done, ' player '!'
+  OUTPUT = hops ' hops and ' jumps ' jumps make ' hops + jumps ' moves'
+  OUTPUT = '12' + 3
+</code></pre>
+<pre><code class="language-text">Well done, Ada!
+3 hops and 4 jumps make 7 moves
+15
+</code></pre>
+<p>Arithmetic is done before concatenation, which is why the second <code>OUTPUT</code> statement needs no parentheses.</p>
+<h2>The null string</h2>
+<p>A variable that has never been given a value holds the null string, the string with no characters in it.
+An assignment with nothing after the <code>=</code>, such as <code>player =</code>, gives the null string back to a variable.
+Joining the null string to something changes nothing, and in a sum the null string counts as 0.
+The <a href="../concepts/null-string.html">Null String</a> concept shows what programs make of that.</p>
+<h2>More about the layout of a line</h2>
+<p>What a line means depends on its first column.</p>
+<table>
+<thead>
+<tr>
+<th>First column</th>
+<th>The line is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a letter or a digit</td>
+<td>a label, with or without a statement after it: the label runs up to the first blank</td>
+</tr>
+<tr>
+<td>a blank</td>
+<td>a statement without a label</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>a comment</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>the continuation of the statement on the line before</td>
+</tr>
+</tbody>
+</table>
+<p>So a statement must not start in the first column, or its first word would be taken for a label.
+A statement that is too long for one line goes on in a continuation line: break it where it has a blank.</p>
+<pre><code class="language-snobol4">*  The players of this round.
+  OUTPUT = 'Ada, Ben, and Cleo play hopscotch '
++ 'on a court of ten squares.'
+</code></pre>
+<pre><code class="language-text">Ada, Ben, and Cleo play hopscotch on a court of ten squares.
+</code></pre>
+<p>Several statements can share a line when a semicolon separates them, as in <code>hop = 2; jump = 5</code>.</p>
+<p>These lessons lay a line out in one way throughout: two blanks between a label and its statement, or in front of a statement that has no label, two blanks in front of the colon of a goto, and one blank everywhere else.</p>
+<h2>Labels and gotos</h2>
+<p>A label names a place in a program.
+A statement can end with a goto: a colon, and then a label in parentheses.
+The colon needs a blank in front of it.
+When the statement has run, the program goes on at the label.</p>
+<pre><code class="language-snobol4">  OUTPUT = 'hop'  :(landing)
+  OUTPUT = 'skip'
+landing
+  OUTPUT = 'jump'
+</code></pre>
+<pre><code class="language-text">hop
+jump
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/basics-goto" data-frames="4" data-seconds="8.2"><img class="bead" src="../img/flow/basics-goto-light.svg#s0" alt="The first statement prints hop, and its goto leads to the label landing, over the statement that would print skip. From landing the program runs on, prints jump, and stops at END."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/basics-goto-light.svg#f0">open alone</a></figcaption></figure>
+<p>This picture is a flow diagram, and it shows the program as it ran.
+The pointer goes from statement to statement, a statement turns green when it has done its work, and the arrow is the goto that was taken.
+Every flow diagram in these lessons is drawn from a record of what CSNOBOL4 did with the program, statement by statement.
+It plays by itself; click it to open it alone, where the two arrows at its top right take you through it one step at a time.</p>
+<p>A label can also stand in front of a statement on the same line: <code>landing  OUTPUT = 'jump'</code> does the same.</p>
+<p>SNOBOL4 has no <code>if</code> and no <code>while</code>.
+Every choice and every loop is made with gotos, and the <a href="../concepts/gotos.html">Gotos</a> concept is about them.</p>
+<h2>Mistakes that give no error</h2>
+<p>Some mistakes are answered with a wrong result, and with no message at all.</p>
+<pre><code class="language-snobol4">  points = 7
+  OUTPUT = points + 1
+  OUTPUT = points +1
+  OUTPUT = point + 1
+</code></pre>
+<pre><code class="language-text">8
+71
+1
+</code></pre>
+<p>With a blank in front of the <code>+</code> and none behind it, the <code>+</code> belongs to the <code>1</code>.
+Two values then stand side by side, and they are joined: <code>7</code> and <code>1</code> make <code>71</code>.</p>
+<p><code>point</code> is a spelling mistake, and SNOBOL4 takes it for a new variable.
+It holds the null string, which counts as 0 in a sum.</p>
+<p>So when a result surprises you, look at the blanks and at the spelling first.</p>
+<h2>Mistakes that give a message</h2>
+<p>A statement that is not written by the rules is found before the program starts, and then no statement runs.
+This program was in a file called <code>prog.sno</code>.</p>
+<pre><code class="language-snobol4">  OUTPUT = 2+3
+</code></pre>
+<pre><code class="language-text">          OUTPUT = 2+3
+                   ^
+prog.sno:1: *** Illegal character in element
+
+ERRORS DETECTED IN SOURCE PROGRAM
+</code></pre>
+<p>The answer shows the line, a mark under the place where SNOBOL4 gave up, and the name of the file with the number of the line.
+A missing blank beside <code>=</code> gets the same message.</p>
+<p>Other mistakes show up while the program runs, and stop it there.</p>
+<pre><code class="language-snobol4">  move = 'hop'
+  OUTPUT = move + 1
+</code></pre>
+<pre><code class="language-text">prog.sno:2: Error 1 in statement 2 at level 0
+Illegal data type
+</code></pre>
+<p>The first line names the file and the line, and the second line says what went wrong: here, a word in a sum.</p>
+<h2>A solution on this track</h2>
+<p>Your solution to an exercise is a file of statements that ends with <code>END</code>, but it does not run by itself.
+The tests read the file, and run its statements once for each test.</p>
+<p>Before each run, the tests put the data of the test in variables whose names start with <code>input.</code>, such as <code>input.minutes</code>, and the name of the task in the variable <code>property</code>.
+Your statements leave their answer in the variable <code>result</code>, which may hold an integer or a string and nothing else.
+These are variables of the tests, not of SNOBOL4, and the tests write them in small letters.
+Hello World wrote <code>RESULT</code>, and some stubs write <code>INPUT.YEAR</code>: the tests run with CSNOBOL4's usual setting, in which both spellings name the same variable.</p>
+<p>The file you start from is called a stub.
+Near its top stands <code>:($property)</code>, a goto to the label whose name is in <code>property</code>, so each test runs one section of the file.
+A section starts at its label and ends with <code>:(done)</code>, and <code>done</code> is the label on the line above <code>END</code>.
+No statement of a solution may go to <code>END</code> itself: that ends the tests as well, and they stop without an error and without their last line, the one that counts them.</p>
+<p>Your variables keep their values from one test to the next, and so does <code>result</code>.
+Give a variable its first value in the section that uses it, and do not count on it holding the null string.
+A statement above <code>:($property)</code> runs for every test, which makes that the place for a value that all the sections share.</p>
+<p>The tests keep values of their own in the variables <code>expected</code>, <code>description</code>, and <code>null</code>, and in variables whose names start with <code>test</code>.
+A solution that assigns to one of them gets verdicts that have nothing to do with its answers, so do not use those names, and do not use <code>compiled</code>, <code>cmprep</code>, or <code>nextword</code> either, which belong to the tests too.</p>
+<p>A test that fails does not show the answer it got.
+To see it, put <code>OUTPUT = result</code> on a line of its own under the label <code>done</code>: the answer is printed above the line of its test.</p>
+<p>On your own computer the messages differ from those of the website.
+A statement of your solution that is not written by the rules shows as <code>Undefined or erroneous goto</code> at a line of <code>test.sno</code>, before the first test; <code>snobol4 -n lasagna.sno</code>, with the name of your file, then shows the statement and a mark under the place.
+A mistake that shows up while a test runs is reported with a line of <code>test.sno</code> too, and not with the line of your file.</p>
+<h2>What is coming</h2>
+<p>Sums and joined strings can be had in any language.
+What SNOBOL4 was made for is the pattern: a statement can look for something in a string, and put something else in its place.</p>
+<pre><code class="language-snobol4">  game = 'HOPSCOTCH'
+  game ? 'HOP' = 'BUTTER'
+  OUTPUT = game
+</code></pre>
+<pre><code class="language-text">BUTTERSCOTCH
+</code></pre>
+<p>The concepts <a href="../concepts/pattern-matching.html">Pattern Matching</a> and <a href="../concepts/replacement.html">Replacement</a> lead there.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>SNOBOL4 is a language made for working with text.
+This lesson is the ground under all the others: how a program is laid out, and how it keeps values, does sums, and joins strings.</p>
+<h2>A whole program</h2>
+<pre><code class="language-snobol4">  OUTPUT = 'hop, skip, jump'
+END
+</code></pre>
+<pre><code class="language-text">hop, skip, jump
+</code></pre>
+<p>A program is a list of statements, one to a line.
+They run from the top to the bottom, and the program stops at the line that says <code>END</code>.</p>
+<p><code>OUTPUT</code> is a special variable: whatever is assigned to it is printed as a line.</p>
+<p>Look at where the two lines start.
+<code>END</code> starts in the first column of its line.
+The statement does not: it has blanks in front of it, and these lessons use two.
+The first column belongs to labels, which are names for places in a program, and <code>END</code> is one of them.</p>
+<p>Every program needs its <code>END</code> line.
+The lessons leave that line out from here on: add it when you try an example.</p>
+<h2>Variables</h2>
+<pre><code class="language-snobol4">  squares = 10
+  player = 'Ada'
+  OUTPUT = player
+  OUTPUT = squares
+</code></pre>
+<pre><code class="language-text">Ada
+10
+</code></pre>
+<p><code>squares = 10</code> is an assignment: it gives a value to a variable.
+The <code>=</code> needs a blank on each side.</p>
+<p>A variable is created the first time it is used.
+There are no declarations, and a variable can hold any kind of value: an integer now, a string a moment later.</p>
+<p>An integer is written with digits.
+A string is written between single quotes or between double quotes, so a string that holds one kind of quote can be written between the other kind.</p>
+<p>A name starts with a letter, and may go on with letters, digits, dots, and underscores: <code>squares</code>, <code>next_player</code>, and <code>input.minutes</code> are all names.
+The names that SNOBOL4 itself provides, such as <code>OUTPUT</code>, are written in capital letters.
+Write the names that you make up in small letters, and spell each one the same way every time.</p>
+<h2>Arithmetic</h2>
+<pre><code class="language-snobol4">  hop = 2
+  jump = 5
+  OUTPUT = 3 * hop + jump
+  OUTPUT = 3 * (hop + jump)
+</code></pre>
+<pre><code class="language-text">11
+21
+</code></pre>
+<p>The operators <code>+</code>, <code>-</code>, <code>*</code>, and <code>/</code> work on integers, and <code>**</code> raises to a power.
+Multiplication and division are done before addition and subtraction, and parentheses change the order.
+So three hops and a jump are worth 11 points, and three times a hop and a jump are worth 21.</p>
+<p>Each of these operators needs a blank on each side, as <code>=</code> does.
+<code>2+3</code> is an error, and a program with an error like that does not start.</p>
+<h2>Joining strings</h2>
+<pre><code class="language-snobol4">  player = 'Ada'
+  OUTPUT = 'Well done, ' player '!'
+</code></pre>
+<pre><code class="language-text">Well done, Ada!
+</code></pre>
+<p>To join two values, write them side by side with a blank between them.
+This is called concatenation, and SNOBOL4 has no operator sign for it: the blank does the work.</p>
+<p>A number in a concatenation turns into a string by itself.
+Arithmetic is done before concatenation, so a sum among the pieces needs no parentheses.</p>
+<pre><code class="language-snobol4">  hops = 3
+  jumps = 4
+  OUTPUT = hops ' hops and ' jumps ' jumps make ' hops + jumps ' moves'
+</code></pre>
+<pre><code class="language-text">3 hops and 4 jumps make 7 moves
+</code></pre>
+<h2>The null string</h2>
+<p>A variable that has never been given a value holds the null string, the string with no characters in it.
+An assignment with nothing after the <code>=</code>, such as <code>player =</code>, gives the null string back to a variable.
+Joining the null string to something changes nothing.</p>
+<h2>Comments and long statements</h2>
+<p>A <code>*</code> in the first column makes the whole line a comment.
+A <code>+</code> in the first column makes the line a continuation of the statement before it, which is how a statement that is too long for one line goes on.</p>
+<pre><code class="language-snobol4">*  The players of this round.
+  OUTPUT = 'Ada, Ben, and Cleo play hopscotch '
++ 'on a court of ten squares.'
+</code></pre>
+<pre><code class="language-text">Ada, Ben, and Cleo play hopscotch on a court of ten squares.
+</code></pre>
+<h2>Labels and gotos</h2>
+<p>A label is a name for a place in a program.
+It starts in the first column, on a line of its own or in front of a statement.</p>
+<p>A statement can end with a goto: a colon, and then a label in parentheses.
+The colon needs a blank in front of it.
+When the statement has run, the program goes on at the label, not at the next line.</p>
+<pre><code class="language-snobol4">  OUTPUT = 'hop'  :(landing)
+  OUTPUT = 'skip'
+landing
+  OUTPUT = 'jump'
+</code></pre>
+<pre><code class="language-text">hop
+jump
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/basics-goto" data-frames="4" data-seconds="8.2"><img class="bead" src="../img/flow/basics-goto-light.svg#s0" alt="The first statement prints hop, and its goto leads to the label landing, over the statement that would print skip. From landing the program runs on, prints jump, and stops at END."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/basics-goto-light.svg#f0">open alone</a></figcaption></figure>
+<p>This picture is a flow diagram, and it shows the program as it ran.
+The pointer goes from statement to statement, a statement turns green when it has done its work, and the arrow is the goto that was taken.
+Every flow diagram in these lessons is drawn from a record of what CSNOBOL4 did with the program, statement by statement.
+It plays by itself; click it to open it alone, where the two arrows at its top right take you through it one step at a time.</p>
+<p>Gotos have a lesson of their own later on.
+For now it is enough to recognize one when you see it.</p>
+<h2>Mistakes that give no error</h2>
+<p>Some mistakes are answered with a wrong result, and with no message at all.</p>
+<pre><code class="language-snobol4">  points = 7
+  OUTPUT = points + 1
+  OUTPUT = points +1
+  OUTPUT = point + 1
+</code></pre>
+<pre><code class="language-text">8
+71
+1
+</code></pre>
+<p>The second <code>OUTPUT</code> statement has a blank in front of its <code>+</code> and none behind it.
+The <code>+</code> then belongs to the <code>1</code>, two values stand side by side, and they are joined: <code>7</code> and <code>1</code> make <code>71</code>.</p>
+<p>The third one has a spelling mistake.
+<code>point</code> is a new variable, it holds the null string, and in a sum the null string counts as 0.</p>
+<p>So when a result surprises you, look at the blanks and at the spelling first.</p>
+<p>Other mistakes get a message of two lines: the first line names the file and the line, and the second says what went wrong.</p>
+<h2>A solution on this track</h2>
+<p>Your solution to an exercise is a file of statements that ends with <code>END</code>, but it does not run by itself.
+The tests read the file, and run its statements once for each test.</p>
+<p>Before each run, the tests put the data of the test in variables whose names start with <code>input.</code>, such as <code>input.minutes</code>, and the name of the task in the variable <code>property</code>.
+Your statements leave their answer in the variable <code>result</code>, which may hold an integer or a string and nothing else.
+Hello World wrote <code>RESULT</code>, which is the same variable: the tests run with a setting in which capital and small letters are the same in a name.</p>
+<p>The file you start from is called a stub.
+Near its top stands <code>:($property)</code>, a goto to the label whose name is in <code>property</code>, so each test runs one section of the file.
+A section starts at its label and ends with <code>:(done)</code>, and <code>done</code> is the label on the line above <code>END</code>.
+No statement of yours may go to <code>END</code> itself: that ends the tests as well, and they stop without their last line, the one that counts them.</p>
+<p>Four things about the tests are good to know from the start.</p>
+<ul>
+<li>Your variables keep their values from one test to the next, and so does <code>result</code>.
+Give a variable its first value in the section that uses it, and do not count on it holding the null string.</li>
+<li>The tests keep values of their own in the variables <code>expected</code>, <code>description</code>, and <code>null</code>, and in variables whose names start with <code>test</code>.
+Do not use those names, and do not use <code>compiled</code>, <code>cmprep</code>, or <code>nextword</code> either, which belong to the tests too.</li>
+<li>A test that fails does not show the answer it got.
+To see it, put <code>OUTPUT = result</code> on a line of its own under the label <code>done</code>: the answer is printed above the line of its test.</li>
+<li>On your own computer, a statement that is not written by the rules shows as <code>Undefined or erroneous goto</code> at a line of <code>test.sno</code>, before the first test.
+Then <code>snobol4 -n lasagna.sno</code>, with the name of your file, shows the statement and a mark under the place.</li>
+</ul>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/lasagna.html">Lucian&#x27;s Luscious Lasagna</a></p><h3>Needs</h3><ul><li class="muted">none</li></ul><h3>Opens</h3><ul><li><a href="success-and-failure.html">Success and Failure</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial by Mark Emmer</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">The Vanilla SNOBOL4 Reference Manual</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">CSNOBOL4, the implementation this track runs on</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

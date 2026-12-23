@@ -1,0 +1,50 @@
+*  Coat Check
+*
+*  The rack has eight hooks, numbered from 1 to 8.  input.rack holds what
+*  hangs on it when a test starts, such as 'scarf 5;raincoat 2;top hat 6':
+*  the thing, a blank, and the number of its hook.
+
+*  1. Make the rack here, in an array called hook, and hang the things of
+*     input.rack on their hooks.
+
+*  2. listing(rack) takes an array and returns its things as a list, in
+*     the order of the hooks.  Complete its body, and add the local
+*     variables that it needs to the prototype.
+  DEFINE('listing(rack)')  :(listing_end)
+listing
+  :(RETURN)
+listing_end
+
+*  4. hang(rack,thing) takes an array and a thing.  Complete its body, and
+*     add the local variables that it needs to the prototype.
+  DEFINE('hang(rack,thing)')  :(hang_end)
+hang
+  :(RETURN)
+hang_end
+
+  :($property)
+
+*  1. What hangs on the hook input.ticket: the thing, 'nothing on that
+*     hook', or 'no such hook'.
+claim
+  result =  :(done)
+
+*  2. The tests call your function listing from here.  Leave this section
+*     as it is.
+tickets
+  result = listing(hook)  :(done)
+
+*  3. Let the things on the hooks input.first and input.second change
+*     places.  The last statement shows the rack to the tests.
+trade
+  result = listing(hook)  :(done)
+
+*  4. The tests call your function hang from here.  Leave this section as
+*     it is.
+take_in
+  ticket = hang(hook, input.thing)  :F(take_in_full)
+  result = ticket ': ' listing(hook)  :(done)
+take_in_full  result = 'full'  :(done)
+
+done
+END

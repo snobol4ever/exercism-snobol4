@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Numbers</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Nu</span>
+<div><h1>Numbers</h1><p class="lead">SNOBOL4 has integers and reals. Learn the arithmetic operators and their order, which holds a surprise, what happens when two integers are divided, and how numbers and strings turn into each other.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>SNOBOL4 has two kinds of numbers: integers, which are whole numbers, and reals, which have a fraction.
+Most of the numbers in a SNOBOL4 program count characters, so integers do most of the work.</p>
+<h2>Integers</h2>
+<p>An integer is written with digits.
+CSNOBOL4 keeps an integer in 64 bits, so the largest one is 9223372036854775807.
+A sum or a product that grows beyond it wraps around to a negative number, and gives no error.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a + b</code></td>
+<td>sum</td>
+</tr>
+<tr>
+<td><code>a - b</code></td>
+<td>difference</td>
+</tr>
+<tr>
+<td><code>a * b</code></td>
+<td>product</td>
+</tr>
+<tr>
+<td><code>a / b</code></td>
+<td>quotient</td>
+</tr>
+<tr>
+<td><code>a ** b</code></td>
+<td><code>a</code> to the power <code>b</code></td>
+</tr>
+<tr>
+<td><code>-a</code></td>
+<td><code>a</code> with its sign changed</td>
+</tr>
+</tbody>
+</table>
+<p>Powers are done first, then multiplication, then division, then addition and subtraction.
+Parentheses change that order.</p>
+<pre><code class="language-snobol4">  OUTPUT = 2 + 3 * 4
+  OUTPUT = (2 + 3) * 4
+  OUTPUT = 2 * 3 ** 2
+</code></pre>
+<pre><code class="language-text">14
+20
+18
+</code></pre>
+<h2>Multiplication comes before division</h2>
+<p>In most languages, and at school, <code>12 / 2 * 3</code> is half of twelve, times three.
+In SNOBOL4 the multiplication is done first, so it is twelve divided by six.</p>
+<pre><code class="language-snobol4">  OUTPUT = 12 / 2 * 3
+  OUTPUT = (12 / 2) * 3
+  OUTPUT = 12 * 3 / 2
+</code></pre>
+<pre><code class="language-text">2
+18
+18
+</code></pre>
+<p>When a division has to come first, put it in parentheses.</p>
+<p>Operators of the same kind are done from left to right, except <code>**</code>, which is done from right to left.</p>
+<pre><code class="language-snobol4">  OUTPUT = 24 / 4 / 2
+  OUTPUT = 2 ** 3 ** 2
+</code></pre>
+<pre><code class="language-text">3
+512
+</code></pre>
+<p>An operator between two values needs a blank on each side.
+A <code>-</code> that belongs to one value is written against it, and it is applied before any other operator.</p>
+<pre><code class="language-snobol4">  debt = 3
+  OUTPUT = -debt ** 2
+  OUTPUT = -(debt ** 2)
+</code></pre>
+<pre><code class="language-text">9
+-9
+</code></pre>
+<h2>Dividing integers</h2>
+<p>Dividing one integer by another gives an integer.
+The fraction is dropped, so the result is rounded toward zero, for negative numbers too.
+The function <code>REMDR</code> gives what is left over, with the sign of the number that was divided.
+It takes integers only.</p>
+<p>To round a division up instead, add one less than the divisor before you divide.</p>
+<pre><code class="language-snobol4">  players = 17
+  OUTPUT = players / 5 ' full teams'
+  OUTPUT = REMDR(players, 5) ' players left over'
+  OUTPUT = (players + 4) / 5 ' teams when nobody is left out'
+  OUTPUT = -17 / 5
+  OUTPUT = REMDR(-17, 5)
+</code></pre>
+<pre><code class="language-text">3 full teams
+2 players left over
+4 teams when nobody is left out
+-3
+-2
+</code></pre>
+<p>A quotient and a remainder belong together: 135 minutes are 2 hours and 15 minutes.</p>
+<pre><code class="language-snobol4">  minutes = 135
+  OUTPUT = minutes / 60 ' h ' REMDR(minutes, 60) ' min'
+</code></pre>
+<pre><code class="language-text">2 h 15 min
+</code></pre>
+<p>Dividing by zero is an error that stops the program.</p>
+<h2>Reals</h2>
+<p>A real is written with a decimal point, and with at least one digit in front of the point: <code>2.5</code> or <code>0.75</code>, never <code>.75</code>.
+It can also have a power of ten after an <code>e</code>: <code>1.5e3</code> is 1500.
+When either side of an operator is a real, the result is a real.</p>
+<pre><code class="language-snobol4">  points = 30
+  rounds = 4
+  OUTPUT = points / rounds
+  OUTPUT = points / 4.0
+  OUTPUT = 2 ** 0.5
+</code></pre>
+<pre><code class="language-text">7
+7.5
+1.4142135623731
+</code></pre>
+<p>A real with no fraction is printed with its decimal point and nothing after it, such as <code>3.</code>, so that you can tell it from an integer.</p>
+<p>Reals are kept in binary, as in most languages, so some of them are a little off.</p>
+<pre><code class="language-snobol4">  OUTPUT = 0.1 + 0.2
+  OUTPUT = EQ(0.1 + 0.2, 0.3) 'equal'
+  OUTPUT = CONVERT(0.29 * 100, 'INTEGER')
+</code></pre>
+<pre><code class="language-text">0.3
+28
+</code></pre>
+<p>The sum prints as 0.3 and is still not equal to 0.3, and 29 cents have become 28.
+So do not test two reals with <code>EQ</code>, and count money and characters with integers.</p>
+<h2>Converting</h2>
+<p><code>CONVERT(x, 'INTEGER')</code> turns a real into an integer by dropping its fraction, and <code>CONVERT(x, 'REAL')</code> turns an integer into a real.
+To round to the nearest integer, add a half first, for a positive number.</p>
+<pre><code class="language-snobol4">  points = 30
+  rounds = 4
+  OUTPUT = CONVERT(points, 'REAL') / rounds
+  OUTPUT = CONVERT(7.5, 'INTEGER')
+  OUTPUT = CONVERT(7.5 + 0.5, 'INTEGER')
+  OUTPUT = CONVERT(0.29 * 100 + 0.5, 'INTEGER')
+</code></pre>
+<pre><code class="language-text">7.5
+7
+8
+29
+</code></pre>
+<p><code>CONVERT</code> fails when it cannot do what it is asked, as with <code>CONVERT('hop', 'INTEGER')</code>.
+That is a failure and not an error: the statement is given up, and the program goes on.</p>
+<p>CSNOBOL4 has more functions for reals, among them <code>SQRT</code>, <code>EXP</code>, <code>LOG</code>, <code>SIN</code>, <code>COS</code>, and <code>CHOP</code>, which drops the fraction of a real and leaves it a real.</p>
+<h2>Numbers and strings</h2>
+<p>A number that is joined to a string becomes a string.
+A string that reads as a number can be used as one, and the null string counts as 0.
+The result of arithmetic is always a number, even when it started as strings.
+The function <code>DATATYPE</code> tells which kind a value is.</p>
+<pre><code class="language-snobol4">  OUTPUT = CONVERT(7.5, 'INTEGER') ' points a round'
+  OUTPUT = '12' * 2
+  OUTPUT = never_set + 5
+  OUTPUT = DATATYPE(7) ' ' DATATYPE(7.5) ' ' DATATYPE('12') ' ' DATATYPE('12' * 2)
+</code></pre>
+<pre><code class="language-text">7 points a round
+24
+5
+INTEGER REAL STRING INTEGER
+</code></pre>
+<p>A string reads as a number when it holds digits, with a sign in front if it has one, and a decimal point for a real.
+Blanks in front are allowed, and blanks behind are not.
+Any other string in a sum is an error that stops the program, with the message <code>Illegal data type</code>.</p>
+<p>The predicate <code>INTEGER</code> is the way to ask first: it succeeds for an integer, and for a string that reads as one.</p>
+<pre><code class="language-snobol4">  OUTPUT = INTEGER('12') '12 reads as an integer'
+  OUTPUT = INTEGER('7.5') '7.5 reads as an integer'
+  OUTPUT = INTEGER('twelve') 'twelve reads as an integer'
+</code></pre>
+<pre><code class="language-text">12 reads as an integer
+</code></pre>
+<h2>Counting characters</h2>
+<p>The function <code>SIZE</code> gives the number of characters in a string.
+With it, arithmetic can lay out text: this statement works out how many places are left beside a word.</p>
+<pre><code class="language-snobol4">  word = 'hopscotch'
+  OUTPUT = 20 - SIZE(word) ' places are left on a line of 20'
+</code></pre>
+<pre><code class="language-text">11 places are left on a line of 20
+</code></pre>
+<p>The <a href="../concepts/strings.html">Strings</a> concept has the other functions for strings.</p>
+<h2>On this track</h2>
+<p>The tests of this track take an integer or a string in <code>result</code>.
+A real there stops them: on your own computer with <code>Undefined or erroneous goto</code> at a line of <code>lib/cmprep.sno</code>, on the website with a message that names <code>RESULT</code>.
+So turn a real answer into an integer with <code>CONVERT</code>, or join it to a string, before you leave it there.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>SNOBOL4 has two kinds of numbers: integers, which are whole numbers, and reals, which have a fraction.
+Most of the numbers in a SNOBOL4 program count characters, so integers do most of the work.</p>
+<p>The function <code>SIZE</code> gives the number of characters in a string, and it is the one string function that this lesson uses.</p>
+<pre><code class="language-snobol4">  OUTPUT = SIZE('hop') + 1 + SIZE('scotch')
+</code></pre>
+<pre><code class="language-text">10
+</code></pre>
+<h2>Multiplication comes before division</h2>
+<p>Multiplication is done first, then division, then addition and subtraction, and parentheses change that order.
+In most languages, and at school, <code>12 / 2 * 3</code> is half of twelve, times three.
+In SNOBOL4 the multiplication is done first, so it is twelve divided by six.</p>
+<pre><code class="language-snobol4">  OUTPUT = 2 + 3 * 4
+  OUTPUT = 12 / 2 * 3
+  OUTPUT = (12 / 2) * 3
+</code></pre>
+<pre><code class="language-text">14
+2
+18
+</code></pre>
+<p>When a division has to come first, put it in parentheses.</p>
+<h2>Dividing integers</h2>
+<p>Dividing one integer by another gives an integer.
+The fraction is dropped, so the result is rounded toward zero.
+The function <code>REMDR</code> gives what is left over.</p>
+<p>To round a division up instead, add one less than the divisor before you divide.</p>
+<pre><code class="language-snobol4">  players = 17
+  OUTPUT = players / 5 ' full teams'
+  OUTPUT = REMDR(players, 5) ' players left over'
+  OUTPUT = (players + 4) / 5 ' teams when nobody is left out'
+</code></pre>
+<pre><code class="language-text">3 full teams
+2 players left over
+4 teams when nobody is left out
+</code></pre>
+<h2>Reals</h2>
+<p>A real is written with a decimal point, and with at least one digit in front of the point: <code>2.5</code> or <code>0.75</code>.
+When either side of an operator is a real, the result is a real.</p>
+<pre><code class="language-snobol4">  points = 30
+  rounds = 4
+  OUTPUT = points / rounds
+  OUTPUT = points / 4.0
+</code></pre>
+<pre><code class="language-text">7
+7.5
+</code></pre>
+<p><code>CONVERT(x, 'INTEGER')</code> turns a real into an integer by dropping its fraction, and <code>CONVERT(x, 'REAL')</code> turns an integer into a real.</p>
+<pre><code class="language-snobol4">  points = 30
+  rounds = 4
+  OUTPUT = CONVERT(points, 'REAL') / rounds
+  OUTPUT = CONVERT(7.5, 'INTEGER')
+</code></pre>
+<pre><code class="language-text">7.5
+7
+</code></pre>
+<h2>Numbers and strings</h2>
+<p>A number that is joined to a string becomes a string, and a string that reads as a number can be used as one.</p>
+<pre><code class="language-snobol4">  OUTPUT = CONVERT(7.5, 'INTEGER') ' points a round'
+  OUTPUT = '12' * 2
+</code></pre>
+<pre><code class="language-text">7 points a round
+24
+</code></pre>
+<p>The tests of this track take an integer or a string in <code>result</code>.
+A real there stops them: on your own computer with <code>Undefined or erroneous goto</code> at a line of <code>lib/cmprep.sno</code>, on the website with a message that names <code>RESULT</code>.
+So turn a real answer into an integer with <code>CONVERT</code>, or join it to a string, before you leave it there.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/sign-painter.html">Sign Painter</a></p><h3>Needs</h3><ul><li><a href="success-and-failure.html">Success and Failure</a></li></ul><h3>Opens</h3><ul><li><a href="errors.html">Errors</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch1.htm#1.2">A SNOBOL4 Tutorial: Simple Operators (written for Vanilla SNOBOL4, which has no reals)</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4&#x27;s built-in functions (see REMDR, CONVERT, and INTEGER)</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

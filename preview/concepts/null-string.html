@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Null String · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Null String</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Nu</span>
+<div><h1>Null String</h1><p class="lead">SNOBOL4 has no null and no nil: it has the null string. Learn where it comes from, how to ask for it, and the two short statements that give a default and add a piece only when it is there.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>The null string is the string with no characters in it.
+Most languages keep a string with no characters apart from &quot;no value at all&quot;, and have a word such as <code>null</code> or <code>nil</code> for the second.
+SNOBOL4 has only the null string, and it turns up everywhere: it is what a variable holds before anything is assigned to it, what an argument is when the call leaves it out, and what a test gives back when it succeeds.</p>
+<h2>Building a string from nothing</h2>
+<p>A variable that was never set holds the null string, and an assignment with nothing after the <code>=</code> puts it back.
+In a concatenation the null string adds nothing, so a string can be built up piece by piece, with the null string as its beginning.</p>
+<pre><code class="language-snobol4">  round =
+  round = round 'HOP '
+  round = round 'SKIP '
+  round = round 'JUMP'
+  OUTPUT = round
+</code></pre>
+<pre><code class="language-text">HOP SKIP JUMP
+</code></pre>
+<p>The first statement looks as if it could be left out, and in a program that runs once it could.
+On this track your statements run once for each test, and a variable keeps what the test before left in it.
+So begin a string that you build up with a statement like <code>round =</code>.</p>
+<h2>Counting from nothing</h2>
+<p>In arithmetic the null string counts as 0, so a counter can begin as the null string too.
+But a counter that never counted is still the null string, and prints as nothing.
+A <code>+</code> written against it turns it into the number.</p>
+<pre><code class="language-snobol4">  hops =
+  jumps =
+  hops = hops + 1
+  OUTPUT = hops ' hops'
+  OUTPUT = jumps ' jumps'
+  OUTPUT = +jumps ' jumps'
+</code></pre>
+<pre><code class="language-text">1 hops
+ jumps
+0 jumps
+</code></pre>
+<h2>Asking whether a value is there</h2>
+<p>When a call leaves an argument out, the function gets the null string in its place.
+So <code>IDENT</code> and <code>DIFFER</code> with one argument compare it with the null string: <code>IDENT(x)</code> succeeds when <code>x</code> is the null string, and <code>DIFFER(x)</code> succeeds when it is anything else.</p>
+<pre><code class="language-snobol4">  nickname =
+  OUTPUT = IDENT(nickname) 'No nickname.'
+  nickname = 'Bea'
+  OUTPUT = DIFFER(nickname) 'Call me ' nickname '.'
+</code></pre>
+<pre><code class="language-text">No nickname.
+Call me Bea.
+</code></pre>
+<p>On a line of their own, with a goto, they choose between two stretches of a program.</p>
+<pre><code class="language-snobol4">  partner =
+  IDENT(partner)  :S(alone)
+  OUTPUT = 'Ada plays with ' partner '.'  :(played)
+alone  OUTPUT = 'Ada plays alone.'
+played
+</code></pre>
+<pre><code class="language-text">Ada plays alone.
+</code></pre>
+<h2>Null is not 0, and not a blank</h2>
+<p>The null string is not the string <code>'0'</code>, not the number 0, and not a blank.
+<code>IDENT</code> and <code>DIFFER</code> keep them all apart, and so does <code>SIZE</code>.
+Only arithmetic and the predicates for numbers take the null string for 0: <code>EQ</code> and its relatives, and <code>INTEGER</code>, which succeeds for the null string.</p>
+<pre><code class="language-snobol4">  OUTPUT = SIZE('') ' ' SIZE('0') ' ' SIZE(' ')
+  OUTPUT = DIFFER(0) 'The number 0 is not null.'
+  OUTPUT = DIFFER(' ') 'A blank is not null.'
+  OUTPUT = EQ('', 0) 'But to EQ the null string is 0.'
+</code></pre>
+<pre><code class="language-text">0 1 1
+The number 0 is not null.
+A blank is not null.
+But to EQ the null string is 0.
+</code></pre>
+<p>So a test with <code>EQ</code> or <code>INTEGER</code> cannot tell a missing number from a 0.
+When that difference matters, ask with <code>IDENT</code> or <code>DIFFER</code>.</p>
+<h2>A value that is there only sometimes</h2>
+<p>A test that succeeds gives back the null string, and a test that fails makes its whole statement fail.
+A test in front of a value therefore decides whether the statement happens at all, and adds nothing to the value when it does.
+Two short statements that are written again and again in SNOBOL4 rest on this.</p>
+<p>The first gives a variable a value only when it has none.</p>
+<pre><code class="language-snobol4">  drink =
+  drink = IDENT(drink) 'water'
+  OUTPUT = drink
+  drink = IDENT(drink) 'tea'
+  OUTPUT = drink
+</code></pre>
+<pre><code class="language-text">water
+water
+</code></pre>
+<p>The second adds a piece to a string only when there is a piece to add.
+Joining three names with blanks goes wrong when the one in the middle is missing, as the first line of output shows.</p>
+<pre><code class="language-snobol4">  first = 'Ada'
+  middle =
+  last = 'Lovelace'
+  OUTPUT = first ' ' middle ' ' last
+  name = first
+  name = DIFFER(middle) name ' ' middle
+  name = DIFFER(last) name ' ' last
+  OUTPUT = name
+</code></pre>
+<pre><code class="language-text">Ada  Lovelace
+Ada Lovelace
+</code></pre>
+<p>The statement for the middle name failed, so <code>name</code> was left as it was, and no second blank got into it.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/null-string-name" data-frames="10" data-seconds="17.2"><img class="bead" src="../img/flow/null-string-name-light.svg#s0" alt="The statement for the middle name fails, because middle is the null string, and name is left as it was. The statement for the last name succeeds and adds a blank and the name."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/null-string-name-light.svg#f0">open alone</a></figcaption></figure>
+<h2>More about null, zero, and blank</h2>
+<p>A string of blanks becomes the null string when <code>TRIM</code> has taken the blanks away.
+<code>INTEGER</code> takes the null string for an integer, because arithmetic takes it for 0.
+And with one argument, <code>EQ</code> and its relatives compare with 0, as <code>IDENT</code> compares with the null string.</p>
+<pre><code class="language-snobol4">  OUTPUT = IDENT(TRIM('   ')) 'A line of blanks is null after TRIM.'
+  OUTPUT = INTEGER('') 'INTEGER takes the null string for a number.'
+  points = 0
+  OUTPUT = EQ(points) 'No points yet.'
+</code></pre>
+<pre><code class="language-text">A line of blanks is null after TRIM.
+INTEGER takes the null string for a number.
+No points yet.
+</code></pre>
+<p>A value that is joined to the null string is not changed in any way: a number stays a number.
+That is why a guard in front of a number leaves a number.</p>
+<pre><code class="language-snobol4">  OUTPUT = IDENT(3 '', 3) 'Joined to the null string, 3 is still the number 3.'
+  OUTPUT = DIFFER(3 4, 34) 'But 3 joined to 4 is the string 34.'
+</code></pre>
+<pre><code class="language-text">Joined to the null string, 3 is still the number 3.
+But 3 joined to 4 is the string 34.
+</code></pre>
+<h2>In a pattern</h2>
+<p>As a pattern, the null string matches without taking a character, so it always succeeds.
+It is the alternative to write when a part of a pattern may be left out.</p>
+<pre><code class="language-snobol4">  'HOOP' ? POS(0) 'HOOP' ('S' | '') RPOS(0)  :F(skip)
+  OUTPUT = 'One hoop or several.'
+skip
+</code></pre>
+<pre><code class="language-text">One hoop or several.
+</code></pre>
+<p>Write the null alternative last.
+The scanner takes the first alternative that matches, and the null string always does, so an alternative behind it is tried only when something later in the pattern fails.
+Here nothing does, and the order decides what is taken.</p>
+<pre><code class="language-snobol4">  'HOOPS' ? 'HOOP' ('S' | '') . ending
+  OUTPUT = '[' ending ']'
+  'HOOPS' ? 'HOOP' ('' | 'S') . ending
+  OUTPUT = '[' ending ']'
+</code></pre>
+<pre><code class="language-text">[S]
+[]
+</code></pre>
+<p>The concepts <a href="../concepts/pattern-matching.html">Pattern Matching</a> and <a href="../concepts/capturing.html">Capturing</a> explain the statements of these two examples.</p>
+<h2>Taking something away</h2>
+<p>To delete a part of a string, replace it by the null string.
+The <a href="../concepts/replacement.html">Replacement</a> concept is about statements like the second one here.</p>
+<pre><code class="language-snobol4">  round = 'HOP SKIP HOP JUMP HOP'
+  round ? 'SKIP ' =
+  OUTPUT = round
+</code></pre>
+<pre><code class="language-text">HOP HOP JUMP HOP
+</code></pre>
+<h2>Other places where it turns up</h2>
+<ul>
+<li>An argument that a call leaves out is the null string, which is how a function of your own gives a parameter a default.</li>
+<li>A function that assigns nothing to its name returns the null string.</li>
+<li>A key that was never used in a table gives the null string.</li>
+<li>An element of a new array holds the null string, unless the array was made with another first value.</li>
+<li>A capture is left alone when its match fails, so a variable that was null before is null after.</li>
+</ul>
+<h2>What the tests of this track see</h2>
+<p>The tests compare <code>result</code> with the value they expect, and they take a null <code>result</code> for 0.
+So a solution that assigns nothing passes a test that expects 0, and fails one that expects a word.</p>
+<p><code>result</code> and your own variables keep their values from one test to the next.
+That is the reason to give each of them a first value in the section that uses it: the null string for a string that is built up, a default for an answer that a guard may change.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>The null string is the string with no characters in it.
+Most languages keep a string with no characters apart from &quot;no value at all&quot;, and have a word such as <code>null</code> or <code>nil</code> for the second.
+SNOBOL4 has only the null string, and it turns up everywhere: it is what a variable holds before anything is assigned to it, what an argument is when the call leaves it out, and what a test gives back when it succeeds.</p>
+<h2>Building a string from nothing</h2>
+<p>A variable that was never set holds the null string, and an assignment with nothing after the <code>=</code> puts it back.
+In a concatenation the null string adds nothing, so a string can be built up piece by piece, with the null string as its beginning.</p>
+<pre><code class="language-snobol4">  round =
+  round = round 'HOP '
+  round = round 'SKIP '
+  round = round 'JUMP'
+  OUTPUT = round
+</code></pre>
+<pre><code class="language-text">HOP SKIP JUMP
+</code></pre>
+<p>The first statement looks as if it could be left out, and in a program that runs once it could.
+On this track your statements run once for each test, and a variable keeps what the test before left in it.
+So begin a string that you build up with a statement like <code>round =</code>.</p>
+<h2>Asking whether a value is there</h2>
+<p>When a call leaves an argument out, the function gets the null string in its place.
+So <code>IDENT</code> and <code>DIFFER</code> with one argument compare it with the null string: <code>IDENT(x)</code> succeeds when <code>x</code> is the null string, and <code>DIFFER(x)</code> succeeds when it is anything else.</p>
+<pre><code class="language-snobol4">  nickname =
+  OUTPUT = IDENT(nickname) 'No nickname.'
+  nickname = 'Bea'
+  OUTPUT = DIFFER(nickname) 'Call me ' nickname '.'
+</code></pre>
+<pre><code class="language-text">No nickname.
+Call me Bea.
+</code></pre>
+<p>On a line of their own, with a goto, they choose between two stretches of a program.</p>
+<pre><code class="language-snobol4">  partner =
+  IDENT(partner)  :S(alone)
+  OUTPUT = 'Ada plays with ' partner '.'  :(played)
+alone  OUTPUT = 'Ada plays alone.'
+played
+</code></pre>
+<pre><code class="language-text">Ada plays alone.
+</code></pre>
+<h2>Null is not 0, and not a blank</h2>
+<p>The null string is not the string <code>'0'</code>, not the number 0, and not a blank.
+<code>IDENT</code> and <code>DIFFER</code> keep them all apart, and so does <code>SIZE</code>.
+Only arithmetic and the predicates for numbers take the null string for 0: <code>EQ</code> and its relatives, and <code>INTEGER</code>, which succeeds for the null string.</p>
+<pre><code class="language-snobol4">  OUTPUT = SIZE('') ' ' SIZE('0') ' ' SIZE(' ')
+  OUTPUT = DIFFER(0) 'The number 0 is not null.'
+  OUTPUT = DIFFER(' ') 'A blank is not null.'
+  OUTPUT = EQ('', 0) 'But to EQ the null string is 0.'
+</code></pre>
+<pre><code class="language-text">0 1 1
+The number 0 is not null.
+A blank is not null.
+But to EQ the null string is 0.
+</code></pre>
+<p>So a test with <code>EQ</code> or <code>INTEGER</code> cannot tell a missing number from a 0.
+When that difference matters, ask with <code>IDENT</code> or <code>DIFFER</code>.</p>
+<h2>A value that is there only sometimes</h2>
+<p>A test that succeeds gives back the null string, and a test that fails makes its whole statement fail.
+A test in front of a value therefore decides whether the statement happens at all, and adds nothing to the value when it does.
+Two short statements that are written again and again in SNOBOL4 rest on this.</p>
+<p>The first gives a variable a value only when it has none.</p>
+<pre><code class="language-snobol4">  drink =
+  drink = IDENT(drink) 'water'
+  OUTPUT = drink
+  drink = IDENT(drink) 'tea'
+  OUTPUT = drink
+</code></pre>
+<pre><code class="language-text">water
+water
+</code></pre>
+<p>The second adds a piece to a string only when there is a piece to add.
+Joining three names with blanks goes wrong when the one in the middle is missing, as the first line of output shows.</p>
+<pre><code class="language-snobol4">  first = 'Ada'
+  middle =
+  last = 'Lovelace'
+  OUTPUT = first ' ' middle ' ' last
+  name = first
+  name = DIFFER(middle) name ' ' middle
+  name = DIFFER(last) name ' ' last
+  OUTPUT = name
+</code></pre>
+<pre><code class="language-text">Ada  Lovelace
+Ada Lovelace
+</code></pre>
+<p>The statement for the middle name failed, so <code>name</code> was left as it was, and no second blank got into it.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/null-string-name" data-frames="10" data-seconds="17.2"><img class="bead" src="../img/flow/null-string-name-light.svg#s0" alt="The statement for the middle name fails, because middle is the null string, and name is left as it was. The statement for the last name succeeds and adds a blank and the name."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/null-string-name-light.svg#f0">open alone</a></figcaption></figure>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/name-badge.html">Name Badge</a></p><h3>Needs</h3><ul><li><a href="strings.html">Strings</a></li><li><a href="gotos.html">Gotos</a></li></ul><h3>Opens</h3><ul><li><a href="loops.html">Loops</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch1.htm#1.3">A SNOBOL4 Tutorial: Variables</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch2.htm#2.1">A SNOBOL4 Tutorial: Success and Failure</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

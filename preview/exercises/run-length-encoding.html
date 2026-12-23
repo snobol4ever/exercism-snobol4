@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run-Length Encoding · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Run-Length Encoding</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">RE</span><h1>Run-Length Encoding</h1>
+<span class="muted">practice exercise · <span class="diff medium">medium</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">run-length-encoding.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* STRING data from INPUT.STRING
+<span class="ln">2</span>* STRING data from PROPERTY
+<span class="ln">3</span>* Output to RESULT as STRING
+<span class="ln">4</span> RESULT = &#x27;&#x27;
+<span class="ln">5</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./run-length-encoding.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./run-length-encoding.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. empty string
+<span class="ln">33</span> description = &#x27;empty string&#x27;
+<span class="ln">34</span> expected = &#x27;&#x27;
+<span class="ln">35</span> property = &#x27;encode&#x27;
+<span class="ln">36</span> input.string = &#x27;&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. single characters only are encoded without count
+<span class="ln">42</span> description = &#x27;single characters only are encoded without count&#x27;
+<span class="ln">43</span> expected = &#x27;XYZ&#x27;
+<span class="ln">44</span> property = &#x27;encode&#x27;
+<span class="ln">45</span> input.string = &#x27;XYZ&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. string with no single characters
+<span class="ln">51</span> description = &#x27;string with no single characters&#x27;
+<span class="ln">52</span> expected = &#x27;2A3B4C&#x27;
+<span class="ln">53</span> property = &#x27;encode&#x27;
+<span class="ln">54</span> input.string = &#x27;AABBBCCCC&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. single characters mixed with repeated characters
+<span class="ln">60</span> description = &#x27;single characters mixed with repeated characters&#x27;
+<span class="ln">61</span> expected = &#x27;12WB12W3B24WB&#x27;
+<span class="ln">62</span> property = &#x27;encode&#x27;
+<span class="ln">63</span> input.string = &#x27;WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. multiple whitespace mixed in string
+<span class="ln">69</span> description = &#x27;multiple whitespace mixed in string&#x27;
+<span class="ln">70</span> expected = &#x27;2 hs2q q2w2 &#x27;
+<span class="ln">71</span> property = &#x27;encode&#x27;
+<span class="ln">72</span> input.string = &#x27;  hsqq qww  &#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. lowercase characters
+<span class="ln">78</span> description = &#x27;lowercase characters&#x27;
+<span class="ln">79</span> expected = &#x27;2a3b4c&#x27;
+<span class="ln">80</span> property = &#x27;encode&#x27;
+<span class="ln">81</span> input.string = &#x27;aabbbcccc&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. empty string
+<span class="ln">87</span> description = &#x27;empty string&#x27;
+<span class="ln">88</span> expected = &#x27;&#x27;
+<span class="ln">89</span> property = &#x27;decode&#x27;
+<span class="ln">90</span> input.string = &#x27;&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. single characters only
+<span class="ln">96</span> description = &#x27;single characters only&#x27;
+<span class="ln">97</span> expected = &#x27;XYZ&#x27;
+<span class="ln">98</span> property = &#x27;decode&#x27;
+<span class="ln">99</span> input.string = &#x27;XYZ&#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. string with no single characters
+<span class="ln">105</span> description = &#x27;string with no single characters&#x27;
+<span class="ln">106</span> expected = &#x27;AABBBCCCC&#x27;
+<span class="ln">107</span> property = &#x27;decode&#x27;
+<span class="ln">108</span> input.string = &#x27;2A3B4C&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. single characters with repeated characters
+<span class="ln">114</span> description = &#x27;single characters with repeated characters&#x27;
+<span class="ln">115</span> expected = &#x27;WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB&#x27;
+<span class="ln">116</span> property = &#x27;decode&#x27;
+<span class="ln">117</span> input.string = &#x27;12WB12W3B24WB&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. multiple whitespace mixed in string
+<span class="ln">123</span> description = &#x27;multiple whitespace mixed in string&#x27;
+<span class="ln">124</span> expected = &#x27;  hsqq qww  &#x27;
+<span class="ln">125</span> property = &#x27;decode&#x27;
+<span class="ln">126</span> input.string = &#x27;2 hs2q q2w2 &#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. lowercase string
+<span class="ln">132</span> description = &#x27;lowercase string&#x27;
+<span class="ln">133</span> expected = &#x27;aabbbcccc&#x27;
+<span class="ln">134</span> property = &#x27;decode&#x27;
+<span class="ln">135</span> input.string = &#x27;2a3b4c&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. encode followed by decode gives original string
+<span class="ln">141</span> description = &#x27;encode followed by decode gives original string&#x27;
+<span class="ln">142</span> expected = &#x27;zzz ZZ  zZ&#x27;
+<span class="ln">143</span> property = &#x27;consistency&#x27;
+<span class="ln">144</span> input.string = &#x27;zzz ZZ  zZ&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>tests.done
+<span class="ln">149</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">150</span> &amp;CODE = fail.count
+<span class="ln">151</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span> DEFINE(&#x27;clear_text()&#x27;)  :(clear_text_end)
+<span class="ln">2</span>clear_text built_text =
+<span class="ln">3</span> clear_text = .dummy  :(NRETURN)
+<span class="ln">4</span>clear_text_end
+<span class="ln">5</span>*-------------------------------------------------------------------------------
+<span class="ln">6</span> DEFINE(&#x27;append_run(run_text)run_length&#x27;)  :(append_run_end)
+<span class="ln">7</span>append_run run_length = SIZE(run_text)
+<span class="ln">8</span> run_length = EQ(run_length, 1) &#x27;&#x27;
+<span class="ln">9</span> built_text = built_text run_length SUBSTR(run_text, 1, 1)
+<span class="ln">10</span> append_run = .dummy  :(NRETURN)
+<span class="ln">11</span>append_run_end
+<span class="ln">12</span>*-------------------------------------------------------------------------------
+<span class="ln">13</span> DEFINE(&#x27;append_decoded(run_count,run_character)&#x27;)  :(append_decoded_end)
+<span class="ln">14</span>append_decoded run_count = IDENT(run_count) 1
+<span class="ln">15</span> built_text = built_text DUPL(run_character, run_count)
+<span class="ln">16</span> append_decoded = .dummy  :(NRETURN)
+<span class="ln">17</span>append_decoded_end
+<span class="ln">18</span>*-------------------------------------------------------------------------------
+<span class="ln">19</span> character_run      =   ( LEN(1) $ run_character
+<span class="ln">20</span>+                         (SPAN(*run_character) | epsilon)
+<span class="ln">21</span>+                       ) . run_text
+<span class="ln">22</span>+                         . *append_run(run_text)
+<span class="ln">23</span>
+<span class="ln">24</span> counted_character  =   ( (SPAN(&#x27;0123456789&#x27;) | epsilon) . run_count
+<span class="ln">25</span>+                         LEN(1)                         . run_character
+<span class="ln">26</span>+                       ) . *append_decoded(run_count, run_character)
+<span class="ln">27</span>
+<span class="ln">28</span> source_text = INPUT.STRING
+<span class="ln">29</span> IDENT(PROPERTY, &#x27;decode&#x27;)  :S(decode_text)
+<span class="ln">30</span> source_text            POS(0) . *clear_text()
+<span class="ln">31</span>+                       ARBNO(character_run)
+<span class="ln">32</span>+                       RPOS(0)
+<span class="ln">33</span> IDENT(PROPERTY, &#x27;consistency&#x27;)  :F(done)
+<span class="ln">34</span> source_text = built_text
+<span class="ln">35</span>*-------------------------------------------------------------------------------
+<span class="ln">36</span>decode_text
+<span class="ln">37</span> source_text            POS(0) . *clear_text()
+<span class="ln">38</span>+                       ARBNO(counted_character)
+<span class="ln">39</span>+                       RPOS(0)
+<span class="ln">40</span>*-------------------------------------------------------------------------------
+<span class="ln">41</span>done
+<span class="ln">42</span> RESULT = built_text
+<span class="ln">43</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    
+    
+    <article class="content"><h1>Instructions</h1><p>Implement run-length encoding and decoding.</p>
+<p>Run-length encoding (RLE) is a simple form of data compression, where runs (consecutive data elements) are replaced by just one data value and count.</p>
+<p>For example we can represent the original 53 characters with only 13.</p>
+<pre><code class="language-text">&quot;WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB&quot;  -&gt;  &quot;12WB12W3B24WB&quot;
+</code></pre>
+<p>RLE allows the original data to be perfectly reconstructed from the compressed data, which makes it a lossless data compression.</p>
+<pre><code class="language-text">&quot;AABCCCDEEEE&quot;  -&gt;  &quot;2AB3CD4E&quot;  -&gt;  &quot;AABCCCDEEEE&quot;
+</code></pre>
+<p>For simplicity, you can assume that the unencoded string will only contain the letters A through Z (either lower or upper case) and whitespace.
+This way data to be encoded will never contain any numbers and numbers inside data to be decoded always represent the count for the following character.</p>
+<h2>SNOBOL4 specifics</h2>
+<p>Your code in <code>run-length-encoding.sno</code> is run once for each test.
+Before each run the test sets these variables:</p>
+<ul>
+<li><code>INPUT.STRING</code></li>
+<li><code>PROPERTY</code>, the name of the property being tested</li>
+</ul>
+<p>Put in <code>RESULT</code> for <code>encode</code>, the encoded string; for <code>decode</code>, the decoded string; for <code>consistency</code>, the string encoded and then decoded.</p>
+</article>
+    
+    <article class="content"><h2>Source</h2><p>Wikipedia (<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Run-length_encoding">source</a>)</p></article>
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

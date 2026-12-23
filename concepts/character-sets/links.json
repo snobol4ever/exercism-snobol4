@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.8.4",
+    "description": "A SNOBOL4 Tutorial: Character Pattern Functions"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/manual/ch7.htm#7.2",
+    "description": "The Vanilla SNOBOL4 Reference Manual: Primitive Pattern Functions"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html",
+    "description": "CSNOBOL4: the built-in functions, with BREAKX"
+  }
+]

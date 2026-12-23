@@ -1,0 +1,311 @@
+{
+  "exercise": "weather-desk",
+  "cases": [
+    {
+      "description": "rain at the start",
+      "task": 1,
+      "property": "weather",
+      "input": {
+        "report": "rain in the north"
+      },
+      "expected": "rain"
+    },
+    {
+      "description": "no weather word",
+      "task": 1,
+      "property": "weather",
+      "input": {
+        "report": "a fine day"
+      },
+      "expected": "fair"
+    },
+    {
+      "description": "fog in the middle",
+      "task": 1,
+      "property": "weather",
+      "input": {
+        "report": "thick fog in the valleys"
+      },
+      "expected": "fog"
+    },
+    {
+      "description": "the first of two",
+      "task": 1,
+      "property": "weather",
+      "input": {
+        "report": "wind and rain on the coast"
+      },
+      "expected": "wind"
+    },
+    {
+      "description": "dry and bright",
+      "task": 1,
+      "property": "weather",
+      "input": {
+        "report": "dry and bright all day"
+      },
+      "expected": "fair"
+    },
+    {
+      "description": "sunshine",
+      "task": 1,
+      "property": "weather",
+      "input": {
+        "report": "sunshine in the south"
+      },
+      "expected": "sunshine"
+    },
+    {
+      "description": "snow after other words",
+      "task": 1,
+      "property": "weather",
+      "input": {
+        "report": "more snow on the hills"
+      },
+      "expected": "snow"
+    },
+    {
+      "description": "the north",
+      "task": 2,
+      "property": "place",
+      "input": {
+        "report": "rain in the north"
+      },
+      "expected": "north"
+    },
+    {
+      "description": "no place",
+      "task": 2,
+      "property": "place",
+      "input": {
+        "report": "rain all day"
+      },
+      "expected": "everywhere"
+    },
+    {
+      "description": "a place of several words",
+      "task": 2,
+      "property": "place",
+      "input": {
+        "report": "fog in the valleys until noon"
+      },
+      "expected": "valleys until noon"
+    },
+    {
+      "description": "one word and no place",
+      "task": 2,
+      "property": "place",
+      "input": {
+        "report": "sunshine"
+      },
+      "expected": "everywhere"
+    },
+    {
+      "description": "the hills",
+      "task": 2,
+      "property": "place",
+      "input": {
+        "report": "heavy snow in the hills"
+      },
+      "expected": "hills"
+    },
+    {
+      "description": "in the, without a blank in front of it",
+      "task": 2,
+      "property": "place",
+      "input": {
+        "report": "rain within the hour"
+      },
+      "expected": "everywhere"
+    },
+    {
+      "description": "rain in the north",
+      "task": 3,
+      "property": "headline",
+      "input": {
+        "report": "rain in the north"
+      },
+      "expected": "north: rain"
+    },
+    {
+      "description": "no weather and no place",
+      "task": 3,
+      "property": "headline",
+      "input": {
+        "report": "a fine day"
+      },
+      "expected": "no headline"
+    },
+    {
+      "description": "snow after another word",
+      "task": 3,
+      "property": "headline",
+      "input": {
+        "report": "heavy snow in the hills"
+      },
+      "expected": "hills: snow"
+    },
+    {
+      "description": "a place and no weather word",
+      "task": 3,
+      "property": "headline",
+      "input": {
+        "report": "warm in the south"
+      },
+      "expected": "no headline"
+    },
+    {
+      "description": "the second of two weather words",
+      "task": 3,
+      "property": "headline",
+      "input": {
+        "report": "wind and rain in the west"
+      },
+      "expected": "west: rain"
+    },
+    {
+      "description": "a weather word and no place",
+      "task": 3,
+      "property": "headline",
+      "input": {
+        "report": "fog until noon"
+      },
+      "expected": "no headline"
+    },
+    {
+      "description": "sunshine",
+      "task": 3,
+      "property": "headline",
+      "input": {
+        "report": "sunshine in the east"
+      },
+      "expected": "east: sunshine"
+    },
+    {
+      "description": "a snowstorm",
+      "task": 4,
+      "property": "storm",
+      "input": {
+        "report": "a snowstorm in the east"
+      },
+      "expected": "snowstorm"
+    },
+    {
+      "description": "snow",
+      "task": 4,
+      "property": "storm",
+      "input": {
+        "report": "snow in the east"
+      },
+      "expected": "snow"
+    },
+    {
+      "description": "no storm",
+      "task": 4,
+      "property": "storm",
+      "input": {
+        "report": "a fine day"
+      },
+      "expected": "calm"
+    },
+    {
+      "description": "a thunderstorm",
+      "task": 4,
+      "property": "storm",
+      "input": {
+        "report": "a thunderstorm at noon"
+      },
+      "expected": "thunderstorm"
+    },
+    {
+      "description": "thunder",
+      "task": 4,
+      "property": "storm",
+      "input": {
+        "report": "thunder in the south"
+      },
+      "expected": "thunder"
+    },
+    {
+      "description": "a storm",
+      "task": 4,
+      "property": "storm",
+      "input": {
+        "report": "a storm at sea"
+      },
+      "expected": "storm"
+    },
+    {
+      "description": "thunder and then a snowstorm",
+      "task": 4,
+      "property": "storm",
+      "input": {
+        "report": "thunder then a snowstorm"
+      },
+      "expected": "thunder"
+    },
+    {
+      "description": "three kinds of weather",
+      "task": 5,
+      "property": "at_last",
+      "input": {
+        "report": "rain then fog then sunshine"
+      },
+      "expected": "sunshine"
+    },
+    {
+      "description": "no weather word",
+      "task": 5,
+      "property": "at_last",
+      "input": {
+        "report": "a fine day"
+      },
+      "expected": "fair"
+    },
+    {
+      "description": "one kind of weather",
+      "task": 5,
+      "property": "at_last",
+      "input": {
+        "report": "rain in the north"
+      },
+      "expected": "rain"
+    },
+    {
+      "description": "the last word is not at the end",
+      "task": 5,
+      "property": "at_last",
+      "input": {
+        "report": "snow at dawn then wind all day"
+      },
+      "expected": "wind"
+    },
+    {
+      "description": "dry",
+      "task": 5,
+      "property": "at_last",
+      "input": {
+        "report": "dry and bright"
+      },
+      "expected": "fair"
+    },
+    {
+      "description": "the same weather twice",
+      "task": 5,
+      "property": "at_last",
+      "input": {
+        "report": "fog then sunshine then fog"
+      },
+      "expected": "fog"
+    },
+    {
+      "description": "the weather is the last word",
+      "task": 5,
+      "property": "at_last",
+      "input": {
+        "report": "a morning of sunshine then rain"
+      },
+      "expected": "rain"
+    }
+  ]
+}

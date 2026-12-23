@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch7.htm#7.1",
+    "description": "A SNOBOL4 Tutorial: The ARBNO Function"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch7.htm#7.3",
+    "description": "A SNOBOL4 Tutorial: Quickscan and Fullscan"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch7.htm#7.4",
+    "description": "A SNOBOL4 Tutorial: Other Primitive Patterns"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/manual/ch7.htm#7.1",
+    "description": "The Vanilla SNOBOL4 Reference Manual: Primitive Patterns"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html",
+    "description": "CSNOBOL4 functions: BREAKX and the other pattern functions"
+  }
+]

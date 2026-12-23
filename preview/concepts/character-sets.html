@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character Sets · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Character Sets</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Ch</span>
+<div><h1>Character Sets</h1><p class="lead">Match text by the kind of character it is made of. Learn ANY and NOTANY for one character, SPAN for a run of characters, BREAK for everything up to a character, and how to take a line apart with them.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>A string as a pattern matches one fixed piece of text.
+Four pattern functions match by the kind of character instead.
+Each takes a string as its argument and treats it as a set of characters: what counts is which characters are in it, not their order.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>One character</th>
+<th>A run of characters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In the set</td>
+<td><code>ANY(set)</code></td>
+<td><code>SPAN(set)</code>: one or more, as many as there are</td>
+</tr>
+<tr>
+<td>Not in the set</td>
+<td><code>NOTANY(set)</code></td>
+<td><code>BREAK(set)</code>: none or more, up to a character of the set</td>
+</tr>
+</tbody>
+</table>
+<p>The examples show what each pattern took.</p>
+<h2>One character</h2>
+<p><code>ANY</code> matches a single character out of its set.
+With the set <code>'AEIOU'</code> it matches a vowel.</p>
+<pre><code class="language-snobol4">  'HULA' ? ANY('AEIOU') . vowel
+  OUTPUT = vowel
+  'HULA' ? ANY('AEIOU') . vowel RPOS(0)
+  OUTPUT = vowel
+</code></pre>
+<pre><code class="language-text">U
+A
+</code></pre>
+<p>The first statement finds the first vowel.
+In the second, <code>RPOS(0)</code> makes the scanner give up the <code>U</code> and go on to a vowel at the end.</p>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-any" data-frames="9" data-seconds="13.5"><img class="bead" src="../img/beads/character-sets-any-light.svg#s0" alt="ANY('AEIOU') fails at H and takes the U at cursor 1, but RPOS(0) fails there, and the scanner gives the U up. At cursor 3 ANY takes the A, and RPOS(0) holds: vowel gets A."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 9</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-any-light.svg#f0">open alone</a></figcaption></figure>
+<p>A choice between single characters is what <code>ANY</code> is for.
+The first part of the word pattern, <code>('H' | 'L')</code>, can be written <code>ANY('HL')</code>.</p>
+<p><code>NOTANY</code> matches a single character that is not in its set.</p>
+<pre><code class="language-snobol4">  'AUDIO' ? NOTANY('AEIOU') . OUTPUT
+</code></pre>
+<pre><code class="language-text">D
+</code></pre>
+<p><code>NOTANY</code> still has to take a character.
+It does not mean &quot;nothing from the set here&quot;, and at the end of the subject it fails.</p>
+<pre><code class="language-snobol4">  'HOPPER' ? 'P' NOTANY('S') . after  :F(next)
+  OUTPUT = 'In HOPPER, a P is followed by ' after '.'
+next  'HOP' ? 'P' NOTANY('S') . after  :S(none)
+  OUTPUT = 'In HOP, nothing follows the P, and NOTANY has no character to take.'
+none
+</code></pre>
+<pre><code class="language-text">In HOPPER, a P is followed by P.
+In HOP, nothing follows the P, and NOTANY has no character to take.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-notany" data-frames="8" data-seconds="12"><img class="bead" src="../img/beads/character-sets-notany-light.svg#s0" alt="The bead 'P' matches at cursor 2, and then NOTANY('S') fails: the subject has ended, and NOTANY has no character to take."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-notany-light.svg#f0">open alone</a></figcaption></figure>
+<h2>A run of characters</h2>
+<p><code>SPAN</code> matches as many characters from its set as there are in a row, and at least one.</p>
+<pre><code class="language-snobol4">  'QUEUEING' ? SPAN('AEIOU') . run
+  OUTPUT = run
+</code></pre>
+<pre><code class="language-text">UEUEI
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-span" data-frames="4" data-seconds="7.6"><img class="bead" src="../img/beads/character-sets-span-light.svg#s0" alt="SPAN('AEIOU') fails at Q. At cursor 1 it takes all five vowels in a row and stops at N: run gets UEUEI."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-span-light.svg#f0">open alone</a></figcaption></figure>
+<p>The run in <code>QUEUEING</code> is five vowels long, and <code>SPAN</code> takes all five at once.</p>
+<p>A set is not a word.
+<code>SPAN('HOP')</code> does not look for <code>HOP</code>: it takes any run of the letters <code>H</code>, <code>O</code> and <code>P</code>.</p>
+<pre><code class="language-snobol4">  'POOH' ? SPAN('HOP') . OUTPUT
+</code></pre>
+<pre><code class="language-text">POOH
+</code></pre>
+<h2>Ready-made sets</h2>
+<p>The keywords <code>&amp;DIGITS</code>, <code>&amp;UCASE</code> and <code>&amp;LCASE</code> hold the digits, the capital letters and the small letters.
+A set is a string, so sets are joined like strings: <code>SPAN(&amp;UCASE &amp;LCASE)</code> matches a run of letters of either case.</p>
+<p>A pattern that is not pinned with <code>POS(0)</code> is found wherever it first fits, and its captures come from there.</p>
+<pre><code class="language-snobol4">  'OPEN 9:30' ? SPAN(&amp;DIGITS) . hour ':' SPAN(&amp;DIGITS) . minute  :F(skip)
+  OUTPUT = hour ' hours and ' minute ' minutes'
+skip
+</code></pre>
+<pre><code class="language-text">9 hours and 30 minutes
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-time" data-frames="8" data-seconds="12.6"><img class="bead" src="../img/beads/character-sets-time-light.svg#s0" alt="The scanner finds the first digits at cursor 5; the two SPAN beads take 9 and 30, which go to hour and minute."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-time-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Up to a character</h2>
+<p><code>BREAK</code> matches everything from the cursor up to the next character of its set, and stops in front of that character.
+When the cursor already stands in front of such a character, <code>BREAK</code> matches without taking a character.
+When no such character lies ahead, it fails.</p>
+<pre><code class="language-snobol4">  'HULA HOOPS' ? POS(0) BREAK(' ') . first ' ' REM . second  :F(skip)
+  OUTPUT = second ', ' first
+skip
+</code></pre>
+<pre><code class="language-text">HOOPS, HULA
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-break" data-frames="6" data-seconds="10.4"><img class="bead" src="../img/beads/character-sets-break-light.svg#s0" alt="BREAK(' ') runs up to the blank and stops in front of it, the blank is matched by the string after it, and REM takes the rest: first gets HULA and second gets HOOPS."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-break-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>BREAK</code> does not take the character it stops at.
+The pattern behind it has to match that character, as the <code>' '</code> does here.</p>
+<p>Two of them, with a <code>SPAN</code> between, take a short sentence apart into what it is about and what is said of it.</p>
+<pre><code class="language-snobol4">  'IT RUNS.' ? BREAK(' ') . subject SPAN(' ') BREAK('.') . predicate '.'  :F(skip)
+  OUTPUT = subject ' | ' predicate
+skip
+</code></pre>
+<pre><code class="language-text">IT | RUNS
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/slides-it-runs" data-frames="6" data-seconds="10.4"><img class="bead" src="../img/beads/slides-it-runs-light.svg#s0" alt="BREAK(' ') takes IT and stops before the blank, SPAN(' ') takes the blank, BREAK('.') takes RUNS, and the period matches. When the match has succeeded, subject gets IT and predicate gets RUNS."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/slides-it-runs-light.svg#f0">open alone</a></figcaption></figure>
+<p>The first <code>BREAK</code> runs up to the blank, <code>SPAN</code> takes the blank, and would take several, and the second <code>BREAK</code> runs up to the period.</p>
+<h2>The fields of a line</h2>
+<p><code>BREAK</code> and <code>SPAN</code> are how a program takes a line of text apart.
+The pattern says what the line looks like, and the captures name its pieces.</p>
+<p>A capture takes exactly what its pattern matched, blanks and all.
+To leave out the blanks in front of a piece, match them with a <code>SPAN</code> of their own, and use <code>TRIM</code> for the blanks at its end.</p>
+<pre><code class="language-snobol4">  entry = 'FLOUR:   2 CUPS  '
+  entry ? POS(0) BREAK(':') . food ':' SPAN(' ') REM . amount  :F(skip)
+  OUTPUT = '[' food ']'
+  OUTPUT = '[' TRIM(amount) ']'
+skip
+</code></pre>
+<pre><code class="language-text">[FLOUR]
+[2 CUPS]
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-fields" data-frames="7" data-seconds="11.7"><img class="bead" src="../img/beads/character-sets-fields-light.svg#s0" alt="BREAK(':') takes FLOUR, the colon matches, SPAN(' ') takes the three blanks, and REM takes the rest: 2 CUPS, with the two blanks behind it, which are still to be trimmed."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-fields-light.svg#f0">open alone</a></figcaption></figure>
+<p>A <code>BREAK</code> and a <code>SPAN</code> with the same set go from word to word: <code>SPAN</code> takes a word, and <code>BREAK</code> takes what lies between two words.</p>
+<pre><code class="language-snobol4">  letters = &amp;UCASE
+  'HOP, SKIP AND JUMP!' ? SPAN(letters) . first BREAK(letters) . gap SPAN(letters) . second
+  OUTPUT = first
+  OUTPUT = '[' gap ']'
+  OUTPUT = second
+</code></pre>
+<pre><code class="language-text">HOP
+[, ]
+SKIP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-words" data-frames="5" data-seconds="9.1"><img class="bead" src="../img/beads/character-sets-words-light.svg#s0" alt="SPAN takes the word HOP, BREAK takes the comma and the blank that lie in front of the next letter, and the second SPAN takes SKIP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-words-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Testing a whole string</h2>
+<p>To test that a string is made of certain characters only, pin the pattern at both ends.</p>
+<pre><code class="language-snobol4">  'HULA HOOPS' ? POS(0) SPAN(&amp;UCASE) RPOS(0)  :S(one)
+  OUTPUT = 'That is not one word.'
+one
+</code></pre>
+<pre><code class="language-text">That is not one word.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-whole" data-frames="10" data-seconds="14.6"><img class="bead" src="../img/beads/character-sets-whole-light.svg#s0" alt="SPAN(&amp;UCASE) takes HULA and stops at the blank, so RPOS(0) fails and the whole match fails."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-whole-light.svg#f0">open alone</a></figcaption></figure>
+<p>Patterns for single characters and for runs go together to describe the shape of a string.
+This one is a capital letter, then small letters, and an exclamation mark at the end.</p>
+<pre><code class="language-snobol4">  'Whoops!' ? POS(0) ANY(&amp;UCASE) SPAN(&amp;LCASE) '!' RPOS(0)  :F(calm)
+  OUTPUT = 'Somebody shouted one word.'
+calm
+</code></pre>
+<pre><code class="language-text">Somebody shouted one word.
+</code></pre>
+<p>A whole number is a sign or no sign, and then digits.
+The null string as the last alternative says &quot;or nothing&quot;.</p>
+<pre><code class="language-snobol4">  number = POS(0) (ANY('+-') | '') SPAN(&amp;DIGITS) RPOS(0)
+  '-40' ? number  :F(next)
+  OUTPUT = '-40 is a whole number.'
+next  '4 BELOW' ? number  :S(none)
+  OUTPUT = '4 BELOW is not.'
+none
+</code></pre>
+<pre><code class="language-text">-40 is a whole number.
+4 BELOW is not.
+</code></pre>
+<h2>What these patterns do not do</h2>
+<p><code>SPAN</code> and <code>BREAK</code> each match in one way only.
+<code>SPAN</code> takes the whole run and never gives a part of it back, and <code>BREAK</code> stops at the first character of its set and never goes on to a later one.</p>
+<p>That matters as soon as something has to follow them.
+The pattern below looks like a test for a word that ends in <code>S</code>, and it can never match: when <code>SPAN</code> has taken all the letters, no <code>S</code> is left for the string behind it.</p>
+<pre><code class="language-snobol4">  'LOOPS' ? POS(0) SPAN(&amp;UCASE) 'S' RPOS(0)  :S(plural)
+  OUTPUT = 'No match: SPAN took the S as well.'
+plural
+</code></pre>
+<pre><code class="language-text">No match: SPAN took the S as well.
+</code></pre>
+<p><code>SPAN</code> needs at least one character.
+A run that may be missing is written with a null alternative: <code>(SPAN(' ') | '')</code> matches blanks if there are any.</p>
+<p><code>BREAK</code> is often given a word in the hope that it will run up to that word.
+It runs up to the first character of the set.</p>
+<pre><code class="language-snobol4">  'MEET TRAIN STOP' ? POS(0) BREAK('STOP') . OUTPUT
+</code></pre>
+<pre><code class="language-text">MEE
+</code></pre>
+<p><code>BREAKX</code> is a <code>BREAK</code> that goes on: when the pattern behind it fails, it runs to the next character of its set and lets the pattern try again there.
+Give it the first letter of the word, and put the word behind it.</p>
+<pre><code class="language-snobol4">  'MEET TRAIN STOP' ? POS(0) BREAKX('S') . text 'STOP'  :F(skip)
+  OUTPUT = '[' text ']'
+skip
+</code></pre>
+<pre><code class="language-text">[MEET TRAIN ]
+</code></pre>
+<p>The <a href="../concepts/backtracking.html">Backtracking</a> concept has more patterns that try again with more or with less.</p>
+<h2>Sets are strings</h2>
+<p>The argument of these functions is an ordinary string, and can be built like one.
+A character that is in the set twice does no harm, and the order of the characters means nothing: there are no ranges such as <code>A-Z</code>, and a <code>-</code> in a set is a dash.</p>
+<p>The set can be data.
+In a game of hangman, the letters that were guessed so far are a set.</p>
+<pre><code class="language-snobol4">  secret = 'GRASSHOPPER'
+  guessed = 'HOP'
+  secret ? BREAK(guessed) . covered SPAN(guessed) . open  :F(skip)
+  OUTPUT = covered ' is still covered, and ' open ' lies open.'
+skip
+</code></pre>
+<pre><code class="language-text">GRASS is still covered, and HOPP lies open.
+</code></pre>
+<p>The set must not be the null string.
+<code>ANY('')</code> stops the program, and so does a set whose name has a typing mistake in it, because a variable that was never assigned is the null string.</p>
+<pre><code class="language-snobol4">  'LOOPS' ? SPAN(vowles) . OUTPUT
+</code></pre>
+<pre><code class="language-text">prog.sno:1: Error 4 in statement 1 at level 0
+Null string in illegal context
+</code></pre>
+<h2>Bytes</h2>
+<p>CSNOBOL4 works with bytes.
+A letter with an accent takes two bytes in UTF-8, and neither of them is in <code>&amp;UCASE</code> or <code>&amp;LCASE</code>, so these patterns see it as two characters that are not letters.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>A string as a pattern matches one fixed piece of text.
+Four pattern functions match by the kind of character instead.
+Each takes a string as its argument and treats it as a set of characters: what counts is which characters are in it, not their order.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>One character</th>
+<th>A run of characters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In the set</td>
+<td><code>ANY(set)</code></td>
+<td><code>SPAN(set)</code>: one or more, as many as there are</td>
+</tr>
+<tr>
+<td>Not in the set</td>
+<td><code>NOTANY(set)</code></td>
+<td><code>BREAK(set)</code>: none or more, up to a character of the set</td>
+</tr>
+</tbody>
+</table>
+<p>The examples show what each pattern took.</p>
+<h2>One character</h2>
+<p><code>ANY</code> matches a single character out of its set.
+With the set <code>'AEIOU'</code> it matches a vowel.</p>
+<pre><code class="language-snobol4">  'HULA' ? ANY('AEIOU') . vowel
+  OUTPUT = vowel
+  'HULA' ? ANY('AEIOU') . vowel RPOS(0)
+  OUTPUT = vowel
+</code></pre>
+<pre><code class="language-text">U
+A
+</code></pre>
+<p>The first statement finds the first vowel.
+In the second, <code>RPOS(0)</code> makes the scanner give up the <code>U</code> and go on to a vowel at the end.</p>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-any" data-frames="9" data-seconds="13.5"><img class="bead" src="../img/beads/character-sets-any-light.svg#s0" alt="ANY('AEIOU') fails at H and takes the U at cursor 1, but RPOS(0) fails there, and the scanner gives the U up. At cursor 3 ANY takes the A, and RPOS(0) holds: vowel gets A."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 9</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-any-light.svg#f0">open alone</a></figcaption></figure>
+<p>A choice between single characters is what <code>ANY</code> is for.
+The first part of the word pattern, <code>('H' | 'L')</code>, can be written <code>ANY('HL')</code>.</p>
+<p><code>NOTANY</code> matches a single character that is not in its set.</p>
+<pre><code class="language-snobol4">  'AUDIO' ? NOTANY('AEIOU') . OUTPUT
+</code></pre>
+<pre><code class="language-text">D
+</code></pre>
+<p><code>NOTANY</code> still has to take a character.
+It does not mean &quot;nothing from the set here&quot;, and at the end of the subject it fails.</p>
+<pre><code class="language-snobol4">  'HOPPER' ? 'P' NOTANY('S') . after  :F(next)
+  OUTPUT = 'In HOPPER, a P is followed by ' after '.'
+next  'HOP' ? 'P' NOTANY('S') . after  :S(none)
+  OUTPUT = 'In HOP, nothing follows the P, and NOTANY has no character to take.'
+none
+</code></pre>
+<pre><code class="language-text">In HOPPER, a P is followed by P.
+In HOP, nothing follows the P, and NOTANY has no character to take.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-notany" data-frames="8" data-seconds="12"><img class="bead" src="../img/beads/character-sets-notany-light.svg#s0" alt="The bead 'P' matches at cursor 2, and then NOTANY('S') fails: the subject has ended, and NOTANY has no character to take."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-notany-light.svg#f0">open alone</a></figcaption></figure>
+<h2>A run of characters</h2>
+<p><code>SPAN</code> matches as many characters from its set as there are in a row, and at least one.</p>
+<pre><code class="language-snobol4">  'QUEUEING' ? SPAN('AEIOU') . run
+  OUTPUT = run
+</code></pre>
+<pre><code class="language-text">UEUEI
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-span" data-frames="4" data-seconds="7.6"><img class="bead" src="../img/beads/character-sets-span-light.svg#s0" alt="SPAN('AEIOU') fails at Q. At cursor 1 it takes all five vowels in a row and stops at N: run gets UEUEI."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-span-light.svg#f0">open alone</a></figcaption></figure>
+<p>The run in <code>QUEUEING</code> is five vowels long, and <code>SPAN</code> takes all five at once.</p>
+<p>A set is not a word.
+<code>SPAN('HOP')</code> does not look for <code>HOP</code>: it takes any run of the letters <code>H</code>, <code>O</code> and <code>P</code>.</p>
+<pre><code class="language-snobol4">  'POOH' ? SPAN('HOP') . OUTPUT
+</code></pre>
+<pre><code class="language-text">POOH
+</code></pre>
+<h2>Ready-made sets</h2>
+<p>The keywords <code>&amp;DIGITS</code>, <code>&amp;UCASE</code> and <code>&amp;LCASE</code> hold the digits, the capital letters and the small letters.
+A set is a string, so sets are joined like strings: <code>SPAN(&amp;UCASE &amp;LCASE)</code> matches a run of letters of either case.</p>
+<p>A pattern that is not pinned with <code>POS(0)</code> is found wherever it first fits, and its captures come from there.</p>
+<pre><code class="language-snobol4">  'OPEN 9:30' ? SPAN(&amp;DIGITS) . hour ':' SPAN(&amp;DIGITS) . minute  :F(skip)
+  OUTPUT = hour ' hours and ' minute ' minutes'
+skip
+</code></pre>
+<pre><code class="language-text">9 hours and 30 minutes
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-time" data-frames="8" data-seconds="12.6"><img class="bead" src="../img/beads/character-sets-time-light.svg#s0" alt="The scanner finds the first digits at cursor 5; the two SPAN beads take 9 and 30, which go to hour and minute."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-time-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Up to a character</h2>
+<p><code>BREAK</code> matches everything from the cursor up to the next character of its set, and stops in front of that character.
+When the cursor already stands in front of such a character, <code>BREAK</code> matches without taking a character.
+When no such character lies ahead, it fails.</p>
+<pre><code class="language-snobol4">  'HULA HOOPS' ? POS(0) BREAK(' ') . first ' ' REM . second  :F(skip)
+  OUTPUT = second ', ' first
+skip
+</code></pre>
+<pre><code class="language-text">HOOPS, HULA
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-break" data-frames="6" data-seconds="10.4"><img class="bead" src="../img/beads/character-sets-break-light.svg#s0" alt="BREAK(' ') runs up to the blank and stops in front of it, the blank is matched by the string after it, and REM takes the rest: first gets HULA and second gets HOOPS."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-break-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>BREAK</code> does not take the character it stops at.
+The pattern behind it has to match that character, as the <code>' '</code> does here.</p>
+<p>Two of them, with a <code>SPAN</code> between, take a short sentence apart into what it is about and what is said of it.</p>
+<pre><code class="language-snobol4">  'IT RUNS.' ? BREAK(' ') . subject SPAN(' ') BREAK('.') . predicate '.'  :F(skip)
+  OUTPUT = subject ' | ' predicate
+skip
+</code></pre>
+<pre><code class="language-text">IT | RUNS
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/slides-it-runs" data-frames="6" data-seconds="10.4"><img class="bead" src="../img/beads/slides-it-runs-light.svg#s0" alt="BREAK(' ') takes IT and stops before the blank, SPAN(' ') takes the blank, BREAK('.') takes RUNS, and the period matches. When the match has succeeded, subject gets IT and predicate gets RUNS."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/slides-it-runs-light.svg#f0">open alone</a></figcaption></figure>
+<p>The first <code>BREAK</code> runs up to the blank, <code>SPAN</code> takes the blank, and would take several, and the second <code>BREAK</code> runs up to the period.</p>
+<h2>The fields of a line</h2>
+<p><code>BREAK</code> and <code>SPAN</code> are how a program takes a line of text apart.
+The pattern says what the line looks like, and the captures name its pieces.</p>
+<p>A capture takes exactly what its pattern matched, blanks and all.
+To leave out the blanks in front of a piece, match them with a <code>SPAN</code> of their own, and use <code>TRIM</code> for the blanks at its end.</p>
+<pre><code class="language-snobol4">  entry = 'FLOUR:   2 CUPS  '
+  entry ? POS(0) BREAK(':') . food ':' SPAN(' ') REM . amount  :F(skip)
+  OUTPUT = '[' food ']'
+  OUTPUT = '[' TRIM(amount) ']'
+skip
+</code></pre>
+<pre><code class="language-text">[FLOUR]
+[2 CUPS]
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-fields" data-frames="7" data-seconds="11.7"><img class="bead" src="../img/beads/character-sets-fields-light.svg#s0" alt="BREAK(':') takes FLOUR, the colon matches, SPAN(' ') takes the three blanks, and REM takes the rest: 2 CUPS, with the two blanks behind it, which are still to be trimmed."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-fields-light.svg#f0">open alone</a></figcaption></figure>
+<p>A <code>BREAK</code> and a <code>SPAN</code> with the same set go from word to word: <code>SPAN</code> takes a word, and <code>BREAK</code> takes what lies between two words.</p>
+<pre><code class="language-snobol4">  letters = &amp;UCASE
+  'HOP, SKIP AND JUMP!' ? SPAN(letters) . first BREAK(letters) . gap SPAN(letters) . second
+  OUTPUT = first
+  OUTPUT = '[' gap ']'
+  OUTPUT = second
+</code></pre>
+<pre><code class="language-text">HOP
+[, ]
+SKIP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-words" data-frames="5" data-seconds="9.1"><img class="bead" src="../img/beads/character-sets-words-light.svg#s0" alt="SPAN takes the word HOP, BREAK takes the comma and the blank that lie in front of the next letter, and the second SPAN takes SKIP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-words-light.svg#f0">open alone</a></figcaption></figure>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/postcards.html">Postcards</a></p><h3>Needs</h3><ul><li><a href="capturing.html">Capturing</a></li><li><a href="strings.html">Strings</a></li></ul><h3>Opens</h3><ul><li><a href="replacement.html">Replacement</a></li><li><a href="cursor-positions.html">Cursor Positions</a></li><li><a href="backtracking.html">Backtracking</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.8.4">A SNOBOL4 Tutorial: Character Pattern Functions</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/ch7.htm#7.2">The Vanilla SNOBOL4 Reference Manual: Primitive Pattern Functions</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4: the built-in functions, with BREAKX</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

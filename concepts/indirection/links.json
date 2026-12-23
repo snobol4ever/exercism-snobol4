@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.1",
+    "description": "A SNOBOL4 Tutorial: Indirect Reference"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.6",
+    "description": "A SNOBOL4 Tutorial: The Name Operator"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch6.htm#6.1.8",
+    "description": "A SNOBOL4 Tutorial: Call by Value and Call by Name"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html",
+    "description": "CSNOBOL4's built-in functions (see APPLY and LABEL)"
+  }
+]

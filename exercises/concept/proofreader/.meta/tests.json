@@ -1,0 +1,266 @@
+{
+  "exercise": "proofreader",
+  "cases": [
+    {
+      "description": "two ampersands",
+      "task": 1,
+      "property": "ampersands",
+      "input": {
+        "line": "it purred & slept & dreamed."
+      },
+      "expected": "it purred and slept and dreamed."
+    },
+    {
+      "description": "no ampersand",
+      "task": 1,
+      "property": "ampersands",
+      "input": {
+        "line": "salt and pepper"
+      },
+      "expected": "salt and pepper"
+    },
+    {
+      "description": "one ampersand",
+      "task": 1,
+      "property": "ampersands",
+      "input": {
+        "line": "salt & pepper"
+      },
+      "expected": "salt and pepper"
+    },
+    {
+      "description": "an ampersand at the end",
+      "task": 1,
+      "property": "ampersands",
+      "input": {
+        "line": "the cat sat &"
+      },
+      "expected": "the cat sat and"
+    },
+    {
+      "description": "two blanks and three blanks",
+      "task": 2,
+      "property": "blanks",
+      "input": {
+        "line": "the cat  sat on   the mat."
+      },
+      "expected": "the cat sat on the mat."
+    },
+    {
+      "description": "single blanks only",
+      "task": 2,
+      "property": "blanks",
+      "input": {
+        "line": "it purred and slept."
+      },
+      "expected": "it purred and slept."
+    },
+    {
+      "description": "five blanks in a row",
+      "task": 2,
+      "property": "blanks",
+      "input": {
+        "line": "the     end"
+      },
+      "expected": "the end"
+    },
+    {
+      "description": "several blanks at the ends become one",
+      "task": 2,
+      "property": "blanks",
+      "input": {
+        "line": "  the cat sat.  "
+      },
+      "expected": " the cat sat. "
+    },
+    {
+      "description": "a blank in front of a comma and of a period",
+      "task": 3,
+      "property": "marks",
+      "input": {
+        "line": "the cat sat , and it purred ."
+      },
+      "expected": "the cat sat, and it purred."
+    },
+    {
+      "description": "no blank in front of a mark",
+      "task": 3,
+      "property": "marks",
+      "input": {
+        "line": "the cat sat, and it purred."
+      },
+      "expected": "the cat sat, and it purred."
+    },
+    {
+      "description": "three blanks in front of a period",
+      "task": 3,
+      "property": "marks",
+      "input": {
+        "line": "it slept   ."
+      },
+      "expected": "it slept."
+    },
+    {
+      "description": "the blank behind a mark stays",
+      "task": 3,
+      "property": "marks",
+      "input": {
+        "line": "it purred . it slept ."
+      },
+      "expected": "it purred. it slept."
+    },
+    {
+      "description": "the blanks between words stay",
+      "task": 3,
+      "property": "marks",
+      "input": {
+        "line": "the  cat sat ,  and purred ."
+      },
+      "expected": "the  cat sat,  and purred."
+    },
+    {
+      "description": "two sentences",
+      "task": 4,
+      "property": "capitals",
+      "input": {
+        "line": "the cat sat. it purred."
+      },
+      "expected": "The cat sat. It purred."
+    },
+    {
+      "description": "capitals already",
+      "task": 4,
+      "property": "capitals",
+      "input": {
+        "line": "The cat sat. It purred."
+      },
+      "expected": "The cat sat. It purred."
+    },
+    {
+      "description": "three sentences",
+      "task": 4,
+      "property": "capitals",
+      "input": {
+        "line": "it purred. it slept. it dreamed."
+      },
+      "expected": "It purred. It slept. It dreamed."
+    },
+    {
+      "description": "a digit at the front",
+      "task": 4,
+      "property": "capitals",
+      "input": {
+        "line": "9 cats sat. they purred."
+      },
+      "expected": "9 cats sat. They purred."
+    },
+    {
+      "description": "one sentence",
+      "task": 4,
+      "property": "capitals",
+      "input": {
+        "line": "the cat sat on the mat."
+      },
+      "expected": "The cat sat on the mat."
+    },
+    {
+      "description": "periods without a blank behind them",
+      "task": 4,
+      "property": "capitals",
+      "input": {
+        "line": "see p.t.o. it purred."
+      },
+      "expected": "See p.t.o. It purred."
+    },
+    {
+      "description": "a period between two digits",
+      "task": 4,
+      "property": "capitals",
+      "input": {
+        "line": "at 9.30 the cat sat. it purred."
+      },
+      "expected": "At 9.30 the cat sat. It purred."
+    },
+    {
+      "description": "a word twice in the middle",
+      "task": 5,
+      "property": "doubled",
+      "input": {
+        "line": "the cat sat on on the mat"
+      },
+      "expected": "on"
+    },
+    {
+      "description": "no word twice in a row",
+      "task": 5,
+      "property": "doubled",
+      "input": {
+        "line": "the cat sat on the mat"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "the first word is the last word of the line before",
+      "task": 5,
+      "property": "doubled",
+      "input": {
+        "line": "mat and cat and hat"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "the first word twice",
+      "task": 5,
+      "property": "doubled",
+      "input": {
+        "line": "the the cat sat"
+      },
+      "expected": "the"
+    },
+    {
+      "description": "the same word again, but not in a row",
+      "task": 5,
+      "property": "doubled",
+      "input": {
+        "line": "on and on and on"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "the last word twice",
+      "task": 5,
+      "property": "doubled",
+      "input": {
+        "line": "the cat sat sat"
+      },
+      "expected": "sat"
+    },
+    {
+      "description": "one word",
+      "task": 5,
+      "property": "doubled",
+      "input": {
+        "line": "purr"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "two words twice: the first one counts",
+      "task": 5,
+      "property": "doubled",
+      "input": {
+        "line": "it is is what it it is"
+      },
+      "expected": "is"
+    },
+    {
+      "description": "a word that begins like the word before",
+      "task": 5,
+      "property": "doubled",
+      "input": {
+        "line": "the cat sat on one mat"
+      },
+      "expected": "none"
+    }
+  ]
+}

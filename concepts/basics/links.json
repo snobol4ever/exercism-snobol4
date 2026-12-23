@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm",
+    "description": "A SNOBOL4 Tutorial by Mark Emmer"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/manual/contents.htm",
+    "description": "The Vanilla SNOBOL4 Reference Manual"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/",
+    "description": "CSNOBOL4, the implementation this track runs on"
+  }
+]

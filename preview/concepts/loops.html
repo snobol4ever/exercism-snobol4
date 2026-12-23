@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loops · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Loops</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Lo</span>
+<div><h1>Loops</h1><p class="lead">A loop in SNOBOL4 is a goto that leads back up. Learn the guarded step that counts and tests in one statement, the loop of one statement, and how a loop gathers a string or runs until something fails.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>A loop is a goto that leads back up the program.
+SNOBOL4 has no other kind of loop: you build each one from a label, a test, and a goto back.</p>
+<h2>Counting</h2>
+<p>This loop runs three times.</p>
+<pre><code class="language-snobol4">  square = 0
+hop  square = LT(square, 3) square + 1  :F(home)
+  OUTPUT = 'Hop to square ' square  :(hop)
+home  OUTPUT = 'Home.'
+</code></pre>
+<pre><code class="language-text">Hop to square 1
+Hop to square 2
+Hop to square 3
+Home.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/loops-counting" data-frames="11" data-seconds="18.7"><img class="bead" src="../img/flow/loops-counting-light.svg#s0" alt="The statement at hop counts a square for as long as its guard succeeds, and the goto on the line after it leads back. When square is 3 the guard fails, and the failure goto leaves the loop."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/loops-counting-light.svg#f0">open alone</a></figcaption></figure>
+<p>The statement at <code>hop</code> does two jobs.
+Its guard, <code>LT(square, 3)</code>, tests whether there is another square to hop to, and its assignment counts that square.
+While the guard succeeds, the program goes on to the next line, and the goto <code>:(hop)</code> there closes the loop.
+When <code>square</code> has reached 3 the guard fails, nothing is assigned, and <code>:F(home)</code> leaves the loop.</p>
+<p>This one line, a guarded step with a goto for failure, is how SNOBOL4 programs count.</p>
+<h2>The loop of one statement</h2>
+<p>When the step is all the work there is, the statement goes back to itself.
+Here a sheet of paper is folded in half again and again, until it is at least 1000 layers thick.</p>
+<pre><code class="language-snobol4">  layers = 1
+fold  layers = LT(layers, 1000) layers * 2  :S(fold)
+  OUTPUT = layers
+</code></pre>
+<pre><code class="language-text">1024
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/loops-one-statement" data-frames="15" data-seconds="24.7"><img class="bead" src="../img/flow/loops-one-statement-light.svg#s0" alt="The statement at fold doubles layers and goes back to itself for as long as it succeeds. At 1024 its guard fails, and the program goes on with the next line."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 15</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/loops-one-statement-light.svg#f0">open alone</a></figcaption></figure>
+<p>The goto names the statement's own label, and it is taken for as long as the statement succeeds.
+When the statement fails, the program goes on with the next line.
+A label and a variable may even have the same name, because the two have nothing to do with each other.</p>
+<h2>Gathering a result</h2>
+<p>A loop often builds something up as it goes: a count, a sum, a string.
+Give the variable its first value before the loop.
+A string that is built up starts as the null string, and each time round a piece is joined to its end.</p>
+<pre><code class="language-snobol4">  square = 0
+  court =
+chalk  square = LT(square, 5) square + 1  :F(show)
+  court = DIFFER(court) court ' '
+  court = court square  :(chalk)
+show  OUTPUT = '[' court ']'
+</code></pre>
+<pre><code class="language-text">[1 2 3 4 5]
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/loops-gathering" data-frames="21" data-seconds="33.7"><img class="bead" src="../img/flow/loops-gathering-light.svg#s0" alt="Each time round, a number is joined to the end of court. The statement that adds a blank fails the first time, when court is still the null string, and succeeds every time after that."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 21</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/loops-gathering-light.svg#f0">open alone</a></figcaption></figure>
+<p>The picture shows a string in quotes and a number without.
+After the first time round, <code>court</code> is the number 1 and not the string <code>'1'</code>: joining the null string to a value gives that value back as it is.</p>
+<p>Five numbers need four blanks.
+The guard <code>DIFFER(court)</code> adds a blank only when something is there already, so no blank comes in front of the first number.
+The brackets in the last line show that no blank is left at either end.</p>
+<h2>Walking along a string</h2>
+<p>With <code>SUBSTR</code>, a counter can walk along a string, one character at a time.
+This loop counts the moves of a round of hopscotch by looking for the blanks between them.</p>
+<pre><code class="language-snobol4">  round = 'HOP SKIP HOP JUMP HOP'
+  place = 0
+  moves = 1
+look  place = LT(place, SIZE(round)) place + 1  :F(tell)
+  moves = IDENT(SUBSTR(round, place, 1), ' ') moves + 1  :(look)
+tell  OUTPUT = moves ' moves'
+</code></pre>
+<pre><code class="language-text">5 moves
+</code></pre>
+<p>The second statement of the loop is a guarded assignment as well: it counts only when the character is a blank, and the goto is taken either way.
+There is one move more than there are blanks, so the count starts at 1.</p>
+<h2>Looping until something happens</h2>
+<p>A loop does not need a fixed number of turns.
+Ben scores 7 points in every round, and the game is over when a player has 50.</p>
+<pre><code class="language-snobol4">  points = 0
+  rounds = 0
+play  points = LT(points, 50) points + 7  :F(report)
+  rounds = rounds + 1  :(play)
+report  OUTPUT = rounds ' rounds, ' points ' points'
+</code></pre>
+<pre><code class="language-text">8 rounds, 56 points
+</code></pre>
+<p>The loop ends when its test fails, however many turns that takes.</p>
+<h2>Where the test goes</h2>
+<p>The loops above test first, so they may run no times at all.
+A loop that must run at least once has its test at the bottom, with the goto back on success.</p>
+<pre><code class="language-snobol4">  throw = 0
+aim  throw = throw + 1
+  OUTPUT = 'Throw ' throw
+  LT(throw, 2)  :S(aim)
+</code></pre>
+<pre><code class="language-text">Throw 1
+Throw 2
+</code></pre>
+<h2>A loop that ends when its work fails</h2>
+<p>Many loops need no predicate at all, because the work itself fails when there is nothing left to do.
+<code>SUBSTR</code> fails when it is asked for a character past the end of the string, so this walk along a word has no <code>LT</code> and no <code>SIZE</code> in it.</p>
+<pre><code class="language-snobol4">  word = 'HOPSCOTCH'
+  place = 0
+  spelled =
+spell  place = place + 1
+  spelled = spelled SUBSTR(word, place, 1) '.'  :S(spell)
+  OUTPUT = spelled
+</code></pre>
+<pre><code class="language-text">H.O.P.S.C.O.T.C.H.
+</code></pre>
+<p>The tenth time round there is no tenth letter.
+<code>SUBSTR</code> fails, the whole statement fails with it, and the program goes on with the next line.</p>
+<p>This is the loop that SNOBOL4 programs use most.
+A pattern match that finds nothing more ends a loop in the same way: the <a href="../concepts/replacement.html">Replacement</a> concept takes a string apart, piece by piece, with such a loop.
+A read at the end of the data does too, and the <a href="../concepts/input-output.html">Input and Output</a> concept reads a file with one.</p>
+<h2>A loop inside a loop</h2>
+<p>The inner loop gets its first values inside the outer loop, so that it starts afresh each time round.</p>
+<pre><code class="language-snobol4">  row = 0
+rows  row = LT(row, 3) row + 1  :F(finish)
+  line = row ' times:'
+  column = 0
+cells  column = LT(column, 4) column + 1  :F(print)
+  line = line ' ' row * column  :(cells)
+print  OUTPUT = line  :(rows)
+finish
+</code></pre>
+<pre><code class="language-text">1 times: 1 2 3 4
+2 times: 2 4 6 8
+3 times: 3 6 9 12
+</code></pre>
+<h2>A loop that does not stop</h2>
+<p>A loop whose test never fails runs forever.
+The usual causes are a counter that is not counted, and a goto to the wrong label.
+In this program somebody left out the <code>+ 1</code>.</p>
+<pre><code class="language-snobol4">  &amp;STLIMIT = 100
+  square = 0
+hop  square = LT(square, 3) square  :F(home)
+  hops = hops + 1  :(hop)
+home  OUTPUT = 'Home.'
+</code></pre>
+<pre><code class="language-text">prog.sno:4: Error 22 in statement 4 at level 0
+Limit on statement execution exceeded
+</code></pre>
+<p>The keyword <code>&amp;STLIMIT</code> holds the number of statements that a program may run.
+CSNOBOL4 starts with no limit at all: the keyword is then -1.
+With a limit, the loop is stopped after 100 statements, and the message names a line inside it.</p>
+<p>On the website, the tests of an exercise get 15 seconds together, and a loop that does not stop uses them all up.
+The tests then say only that they were stopped.
+On your own computer nothing stops it.
+While you look for such a loop, make this the first line of your solution:</p>
+<pre><code class="language-snobol4">  &amp;STLIMIT = &amp;STCOUNT + 5000
+</code></pre>
+<p><code>&amp;STCOUNT</code> is the number of statements run so far, so every test gets 5000 statements of its own, and the loop is stopped with the error above.
+The website names the line of the loop in your file, and goes on with the other tests.
+On your own computer the message names a line of <code>test.sno</code>, the line that takes your solution in, and the run ends there: the loop is in the test after the last one that was printed.
+The count includes the statements of the tests themselves.
+Take a larger number when a right solution needs more, and take the line out again when the loop is mended.</p>
+<h2>Labels and first values on this track</h2>
+<p>Each example of this lesson stands alone.
+In a solution, the loops of all the sections are in one file, and every loop needs labels that no other section uses, or its goto lands in the other section without a word.
+Start the labels of a section with the name of the section, such as <code>picture_next</code>, and change the labels of an example that you copy.</p>
+<p>The tests run your solution once for each test, and the variables keep their values from one test to the next.
+A loop must therefore begin by giving every variable that it counts or builds its first value: <code>square = 0</code> for a number, and <code>court =</code> for a string.
+A solution that forgets this passes its first test and fails the ones after it.
+The same holds for a variable that is assigned by a statement that can fail: after a failure it still has the value of the test before.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>A loop is a goto that leads back up the program.
+SNOBOL4 has no other kind of loop: you build each one from a label, a test, and a goto back.</p>
+<h2>Counting</h2>
+<p>This loop runs three times.</p>
+<pre><code class="language-snobol4">  square = 0
+hop  square = LT(square, 3) square + 1  :F(home)
+  OUTPUT = 'Hop to square ' square  :(hop)
+home  OUTPUT = 'Home.'
+</code></pre>
+<pre><code class="language-text">Hop to square 1
+Hop to square 2
+Hop to square 3
+Home.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/loops-counting" data-frames="11" data-seconds="18.7"><img class="bead" src="../img/flow/loops-counting-light.svg#s0" alt="The statement at hop counts a square for as long as its guard succeeds, and the goto on the line after it leads back. When square is 3 the guard fails, and the failure goto leaves the loop."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/loops-counting-light.svg#f0">open alone</a></figcaption></figure>
+<p>The statement at <code>hop</code> does two jobs.
+Its guard, <code>LT(square, 3)</code>, tests whether there is another square to hop to, and its assignment counts that square.
+While the guard succeeds, the program goes on to the next line, and the goto <code>:(hop)</code> there closes the loop.
+When <code>square</code> has reached 3 the guard fails, nothing is assigned, and <code>:F(home)</code> leaves the loop.</p>
+<h2>The loop of one statement</h2>
+<p>When the step is all the work there is, the statement goes back to itself.
+Here a sheet of paper is folded in half again and again, until it is at least 1000 layers thick.</p>
+<pre><code class="language-snobol4">  layers = 1
+fold  layers = LT(layers, 1000) layers * 2  :S(fold)
+  OUTPUT = layers
+</code></pre>
+<pre><code class="language-text">1024
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/loops-one-statement" data-frames="15" data-seconds="24.7"><img class="bead" src="../img/flow/loops-one-statement-light.svg#s0" alt="The statement at fold doubles layers and goes back to itself for as long as it succeeds. At 1024 its guard fails, and the program goes on with the next line."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 15</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/loops-one-statement-light.svg#f0">open alone</a></figcaption></figure>
+<p>The goto names the statement's own label, and it is taken for as long as the statement succeeds.
+When the statement fails, the program goes on with the next line.
+Here it is a guard that fails, but any statement that can fail ends such a loop, and the concepts to come bring loops that stop when their work has nothing left to do.</p>
+<h2>Gathering a string</h2>
+<p>A loop often builds something up as it goes.
+A string that is built up starts as the null string, and each time round a piece is joined to its end.</p>
+<pre><code class="language-snobol4">  square = 0
+  court =
+chalk  square = LT(square, 5) square + 1  :F(show)
+  court = DIFFER(court) court ' '
+  court = court square  :(chalk)
+show  OUTPUT = '[' court ']'
+</code></pre>
+<pre><code class="language-text">[1 2 3 4 5]
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/loops-gathering" data-frames="21" data-seconds="33.7"><img class="bead" src="../img/flow/loops-gathering-light.svg#s0" alt="Each time round, a number is joined to the end of court. The statement that adds a blank fails the first time, when court is still the null string, and succeeds every time after that."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 21</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/loops-gathering-light.svg#f0">open alone</a></figcaption></figure>
+<p>The picture shows a string in quotes and a number without.
+After the first time round, <code>court</code> is the number 1 and not the string <code>'1'</code>: joining the null string to a value gives that value back as it is.</p>
+<p>Five numbers need four blanks.
+The guard <code>DIFFER(court)</code> adds a blank only when something is there already, so no blank comes in front of the first number.
+The brackets in the last line show that no blank is left at either end.</p>
+<h2>Looping until something happens</h2>
+<p>A loop does not need a fixed number of turns.
+Ben scores 7 points in every round, and the game is over when a player has 50.</p>
+<pre><code class="language-snobol4">  points = 0
+  rounds = 0
+play  points = LT(points, 50) points + 7  :F(report)
+  rounds = rounds + 1  :(play)
+report  OUTPUT = rounds ' rounds, ' points ' points'
+</code></pre>
+<pre><code class="language-text">8 rounds, 56 points
+</code></pre>
+<p>The loop ends when its test fails, however many turns that takes.</p>
+<h2>A loop inside a loop</h2>
+<p>The inner loop gets its first values inside the outer loop, so that it starts afresh each time round.</p>
+<pre><code class="language-snobol4">  row = 0
+rows  row = LT(row, 3) row + 1  :F(finish)
+  line = row ' times:'
+  column = 0
+cells  column = LT(column, 4) column + 1  :F(print)
+  line = line ' ' row * column  :(cells)
+print  OUTPUT = line  :(rows)
+finish
+</code></pre>
+<pre><code class="language-text">1 times: 1 2 3 4
+2 times: 2 4 6 8
+3 times: 3 6 9 12
+</code></pre>
+<h2>A loop that does not stop</h2>
+<p>A loop whose test never fails runs forever.
+The usual causes are a counter that is not counted, and a goto to the wrong label.
+In this program somebody left out the <code>+ 1</code>.</p>
+<pre><code class="language-snobol4">  &amp;STLIMIT = 100
+  square = 0
+hop  square = LT(square, 3) square  :F(home)
+  hops = hops + 1  :(hop)
+home  OUTPUT = 'Home.'
+</code></pre>
+<pre><code class="language-text">prog.sno:4: Error 22 in statement 4 at level 0
+Limit on statement execution exceeded
+</code></pre>
+<p>The keyword <code>&amp;STLIMIT</code> holds the number of statements that a program may run.
+CSNOBOL4 starts with no limit at all.
+With a limit, the loop is stopped after 100 statements, and the message names a line inside it.</p>
+<p>On the website, the tests of an exercise get 15 seconds together, and a loop that does not stop uses them all up.
+On your own computer nothing stops it.
+While you look for such a loop, make this the first line of your solution:</p>
+<pre><code class="language-snobol4">  &amp;STLIMIT = &amp;STCOUNT + 5000
+</code></pre>
+<p><code>&amp;STCOUNT</code> is the number of statements run so far, so every test gets 5000 statements of its own, and the loop is stopped with the error above.
+The website names the line of the loop in your file, and goes on with the other tests.
+On your own computer the message names a line of <code>test.sno</code>, and the run ends there: the loop is in the test after the last one that was printed.
+Take a larger number when a right solution needs more, and take the line out again when the loop is mended.</p>
+<h2>Labels and first values on this track</h2>
+<p>Each example of this lesson stands alone.
+In a solution, the loops of all the sections are in one file, and every loop needs labels that no other section uses, or its goto lands in the other section without a word.
+Start the labels of a section with the name of the section, such as <code>picture_next</code>, and change the labels of an example that you copy.</p>
+<p>The tests run your solution once for each test, and the variables keep their values from one test to the next.
+A loop must therefore begin by giving every variable that it counts or builds its first value: <code>square = 0</code> for a number, and <code>court =</code> for a string.
+A solution that forgets this passes its first test and fails the ones after it.
+The same holds for a variable that is assigned by a statement that can fail: after a failure it still has the value of the test before.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/block-stairs.html">Block Stairs</a></p><h3>Needs</h3><ul><li><a href="null-string.html">Null String</a></li></ul><h3>Opens</h3><ul><li><a href="replacement.html">Replacement</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch2.htm#2.3.1">A SNOBOL4 Tutorial: Conditional Functions, and the statement that counts</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4key.1.html">CSNOBOL4: keywords, &amp;STLIMIT and &amp;STCOUNT among them</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

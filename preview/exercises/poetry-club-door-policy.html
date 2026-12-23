@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poetry Club Door Policy · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Poetry Club Door Policy</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">PC</span><h1>Poetry Club Door Policy</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/strings.html">Strings</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">poetry-club-door-policy.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Poetry Club Door Policy
+<span class="ln">2</span>*
+<span class="ln">3</span>*  Complete each section so that it assigns the answer to result.  A
+<span class="ln">4</span>*  section may hold more than one statement: add lines above the one with
+<span class="ln">5</span>*  the goto.
+<span class="ln">6</span>
+<span class="ln">7</span>  :($property)
+<span class="ln">8</span>
+<span class="ln">9</span>*  1. The first letter of input.line.
+<span class="ln">10</span>front_door_response
+<span class="ln">11</span>  result =  :(done)
+<span class="ln">12</span>
+<span class="ln">13</span>*  2. input.word with its first letter as a capital and the rest in small
+<span class="ln">14</span>*     letters.
+<span class="ln">15</span>front_door_password
+<span class="ln">16</span>  result =  :(done)
+<span class="ln">17</span>
+<span class="ln">18</span>*  3. The last letter of input.line, which may end in blanks.
+<span class="ln">19</span>back_door_response
+<span class="ln">20</span>  result =  :(done)
+<span class="ln">21</span>
+<span class="ln">22</span>*  4. The word knock, once for every letter of input.word, with one blank
+<span class="ln">23</span>*     between two knocks.
+<span class="ln">24</span>knocks
+<span class="ln">25</span>  result =  :(done)
+<span class="ln">26</span>
+<span class="ln">27</span>done
+<span class="ln">28</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./poetry-club-door-policy.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./poetry-club-door-policy.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. the first letter of line 1 of the front door poem
+<span class="ln">33</span> description = &#x27;the first letter of line 1 of the front door poem&#x27;
+<span class="ln">34</span> expected = &#x27;S&#x27;
+<span class="ln">35</span> property = &#x27;front_door_response&#x27;
+<span class="ln">36</span> input.line = &#x27;Soft on the roof&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. the first letter of line 2 of the front door poem
+<span class="ln">42</span> description = &#x27;the first letter of line 2 of the front door poem&#x27;
+<span class="ln">43</span> expected = &#x27;N&#x27;
+<span class="ln">44</span> property = &#x27;front_door_response&#x27;
+<span class="ln">45</span> input.line = &#x27;Nothing to hear&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. the first letter of line 3 of the front door poem
+<span class="ln">51</span> description = &#x27;the first letter of line 3 of the front door poem&#x27;
+<span class="ln">52</span> expected = &#x27;O&#x27;
+<span class="ln">53</span> property = &#x27;front_door_response&#x27;
+<span class="ln">54</span> input.line = &#x27;Over the hedge&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. the first letter of line 4 of the front door poem
+<span class="ln">60</span> description = &#x27;the first letter of line 4 of the front door poem&#x27;
+<span class="ln">61</span> expected = &#x27;W&#x27;
+<span class="ln">62</span> property = &#x27;front_door_response&#x27;
+<span class="ln">63</span> input.line = &#x27;White by the door&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. the front door password from SNOW
+<span class="ln">69</span> description = &#x27;the front door password from SNOW&#x27;
+<span class="ln">70</span> expected = &#x27;Snow&#x27;
+<span class="ln">71</span> property = &#x27;front_door_password&#x27;
+<span class="ln">72</span> input.word = &#x27;SNOW&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. the front door password from snow
+<span class="ln">78</span> description = &#x27;the front door password from snow&#x27;
+<span class="ln">79</span> expected = &#x27;Snow&#x27;
+<span class="ln">80</span> property = &#x27;front_door_password&#x27;
+<span class="ln">81</span> input.word = &#x27;snow&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. the front door password from sNoW
+<span class="ln">87</span> description = &#x27;the front door password from sNoW&#x27;
+<span class="ln">88</span> expected = &#x27;Snow&#x27;
+<span class="ln">89</span> property = &#x27;front_door_password&#x27;
+<span class="ln">90</span> input.word = &#x27;sNoW&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. the front door password from WINTER
+<span class="ln">96</span> description = &#x27;the front door password from WINTER&#x27;
+<span class="ln">97</span> expected = &#x27;Winter&#x27;
+<span class="ln">98</span> property = &#x27;front_door_password&#x27;
+<span class="ln">99</span> input.word = &#x27;WINTER&#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. the front door password from a word of one letter
+<span class="ln">105</span> description = &#x27;the front door password from a word of one letter&#x27;
+<span class="ln">106</span> expected = &#x27;O&#x27;
+<span class="ln">107</span> property = &#x27;front_door_password&#x27;
+<span class="ln">108</span> input.word = &#x27;o&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. the last letter of line 1 of the back door poem
+<span class="ln">114</span> description = &#x27;the last letter of line 1 of the back door poem&#x27;
+<span class="ln">115</span> expected = &#x27;m&#x27;
+<span class="ln">116</span> property = &#x27;back_door_response&#x27;
+<span class="ln">117</span> input.line = &#x27;Quiet in the room&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. the last letter of line 2 of the back door poem (with blanks after it)
+<span class="ln">123</span> description = &#x27;the last letter of line 2 of the back door poem (with blanks after it)&#x27;
+<span class="ln">124</span> expected = &#x27;o&#x27;
+<span class="ln">125</span> property = &#x27;back_door_response&#x27;
+<span class="ln">126</span> input.line = &#x27;Nobody says hello   &#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. the last letter of line 3 of the back door poem (with blanks after it)
+<span class="ln">132</span> description = &#x27;the last letter of line 3 of the back door poem (with blanks after it)&#x27;
+<span class="ln">133</span> expected = &#x27;o&#x27;
+<span class="ln">134</span> property = &#x27;back_door_response&#x27;
+<span class="ln">135</span> input.line = &#x27;The kettle sings too &#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. the last letter of line 4 of the back door poem
+<span class="ln">141</span> description = &#x27;the last letter of line 4 of the back door poem&#x27;
+<span class="ln">142</span> expected = &#x27;n&#x27;
+<span class="ln">143</span> property = &#x27;back_door_response&#x27;
+<span class="ln">144</span> input.line = &#x27;And then the rain&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. four knocks for Snow
+<span class="ln">150</span> description = &#x27;four knocks for Snow&#x27;
+<span class="ln">151</span> expected = &#x27;knock knock knock knock&#x27;
+<span class="ln">152</span> property = &#x27;knocks&#x27;
+<span class="ln">153</span> input.word = &#x27;Snow&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. six knocks for Winter
+<span class="ln">159</span> description = &#x27;six knocks for Winter&#x27;
+<span class="ln">160</span> expected = &#x27;knock knock knock knock knock knock&#x27;
+<span class="ln">161</span> property = &#x27;knocks&#x27;
+<span class="ln">162</span> input.word = &#x27;Winter&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. three knocks for Sun
+<span class="ln">168</span> description = &#x27;three knocks for Sun&#x27;
+<span class="ln">169</span> expected = &#x27;knock knock knock&#x27;
+<span class="ln">170</span> property = &#x27;knocks&#x27;
+<span class="ln">171</span> input.word = &#x27;Sun&#x27;
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. one knock for a password of one letter
+<span class="ln">177</span> description = &#x27;one knock for a password of one letter&#x27;
+<span class="ln">178</span> expected = &#x27;knock&#x27;
+<span class="ln">179</span> property = &#x27;knocks&#x27;
+<span class="ln">180</span> input.word = &#x27;O&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>tests.done
+<span class="ln">185</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">186</span> &amp;CODE = fail.count
+<span class="ln">187</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Poetry Club Door Policy
+<span class="ln">2</span>*
+<span class="ln">3</span>*  Complete each section so that it assigns the answer to result.  A
+<span class="ln">4</span>*  section may hold more than one statement: add lines above the one with
+<span class="ln">5</span>*  the goto.
+<span class="ln">6</span>
+<span class="ln">7</span>  :($property)
+<span class="ln">8</span>
+<span class="ln">9</span>*  1. The first letter of input.line.
+<span class="ln">10</span>front_door_response
+<span class="ln">11</span>  result = SUBSTR(input.line, 1, 1)  :(done)
+<span class="ln">12</span>
+<span class="ln">13</span>*  2. input.word with its first letter as a capital and the rest in small
+<span class="ln">14</span>*     letters.
+<span class="ln">15</span>front_door_password
+<span class="ln">16</span>  first = REPLACE(SUBSTR(input.word, 1, 1), &amp;LCASE, &amp;UCASE)
+<span class="ln">17</span>  rest = REPLACE(SUBSTR(input.word, 2), &amp;UCASE, &amp;LCASE)
+<span class="ln">18</span>  result = first rest  :(done)
+<span class="ln">19</span>
+<span class="ln">20</span>*  3. The last letter of input.line, which may end in blanks.
+<span class="ln">21</span>back_door_response
+<span class="ln">22</span>  line = TRIM(input.line)
+<span class="ln">23</span>  result = SUBSTR(line, SIZE(line), 1)  :(done)
+<span class="ln">24</span>
+<span class="ln">25</span>*  4. The word knock, once for every letter of input.word, with one blank
+<span class="ln">26</span>*     between two knocks.
+<span class="ln">27</span>knocks
+<span class="ln">28</span>  result = TRIM(DUPL(&#x27;knock &#x27;, SIZE(input.word)))  :(done)
+<span class="ln">29</span>
+<span class="ln">30</span>done
+<span class="ln">31</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Strings</h2>
+<p>A string is a sequence of characters, of any length, written between single quotes or between double quotes.
+SNOBOL4 was built around strings, and it has functions for the things you do with them most often.</p>
+<p>A string function never changes the string it is given: it returns a new one.</p>
+<h3>Length</h3>
+<p><code>SIZE</code> gives the length of a string.</p>
+<pre><code class="language-snobol4">  game = 'HOPSCOTCH'
+  OUTPUT = SIZE(game)
+  OUTPUT = SIZE ('HOPSCOTCH')
+</code></pre>
+<pre><code class="language-text">9
+HOPSCOTCH
+</code></pre>
+<p>The second answer is a mistake that gives no error.
+With a blank behind it, <code>SIZE</code> is a variable that holds the null string, and the string in parentheses is joined to it.
+Write the name of a function directly against its <code>(</code>.</p>
+<h3>Parts of a string</h3>
+<p><code>SUBSTR(string, position, length)</code> gives a part of a string.
+The first character is at position 1.
+Without a length, the part runs to the end of the string.</p>
+<pre><code class="language-snobol4">  game = 'HOPSCOTCH'
+  OUTPUT = SUBSTR(game, 1, 3)
+  OUTPUT = SUBSTR(game, 5, 3)
+  OUTPUT = SUBSTR(game, 4)
+</code></pre>
+<pre><code class="language-text">HOP
+COT
+SCOTCH
+</code></pre>
+<p><code>SUBSTR</code> fails when the part does not lie inside the string.
+A part that starts directly behind the last character is still inside: it is the null string.</p>
+<h3>Repeating</h3>
+<p><code>DUPL(string, count)</code> repeats a string.</p>
+<pre><code class="language-snobol4">  OUTPUT = DUPL('hop ', 3) 'and stop'
+</code></pre>
+<pre><code class="language-text">hop hop hop and stop
+</code></pre>
+<h3>Trimming</h3>
+<p><code>TRIM</code> removes the blanks and tabs at the end of a string.</p>
+<pre><code class="language-snobol4">  OUTPUT = '[' TRIM('hop   ') ']'
+</code></pre>
+<pre><code class="language-text">[hop]
+</code></pre>
+<h3>Replacing characters</h3>
+<p><code>REPLACE(string, from, to)</code> goes through a string and swaps single characters.
+Each character that occurs in <code>from</code> is replaced by the character at the same place in <code>to</code>.</p>
+<pre><code class="language-snobol4">  OUTPUT = REPLACE('HOOP', 'H', 'L')
+  OUTPUT = REPLACE('LOOP', 'LP', 'PL')
+</code></pre>
+<pre><code class="language-text">LOOP
+POOL
+</code></pre>
+<p>In the second statement both letters change at once: every <code>L</code> becomes a <code>P</code>, and every <code>P</code> an <code>L</code>.
+<code>from</code> and <code>to</code> must have the same length, or <code>REPLACE</code> fails.</p>
+<h3>Keywords</h3>
+<p>A keyword is a name that starts with <code>&amp;</code>: a value that SNOBOL4 itself keeps.
+<code>&amp;LCASE</code> holds the small letters of the alphabet, <code>&amp;UCASE</code> the capital letters, and <code>&amp;DIGITS</code> the ten digits.
+With the two alphabets, <code>REPLACE</code> turns small letters into capitals, or capitals into small letters.</p>
+<pre><code class="language-snobol4">  OUTPUT = &amp;LCASE
+  OUTPUT = REPLACE('Hopscotch', &amp;LCASE, &amp;UCASE)
+  OUTPUT = REPLACE('Hopscotch', &amp;UCASE, &amp;LCASE)
+</code></pre>
+<pre><code class="language-text">abcdefghijklmnopqrstuvwxyz
+HOPSCOTCH
+hopscotch
+</code></pre>
+<h3>Putting strings together</h3>
+<p>Values written side by side, with a blank between them, are joined, and the pieces can be the results of functions.
+A function can also take the result of another function as its argument.</p>
+<pre><code class="language-snobol4">  game = 'HOPSCOTCH'
+  OUTPUT = SUBSTR(game, 1, 3) ' and ' SUBSTR(game, 4)
+  title = 'Hopscotch'
+  OUTPUT = title
+  OUTPUT = DUPL('=', SIZE(title))
+</code></pre>
+<pre><code class="language-text">HOP and SCOTCH
+Hopscotch
+=========
+</code></pre>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>A section may hold more than one statement: add lines above the one with the goto, and keep a helper value in a variable of your own.</li>
+<li>Write the name of a function directly against its <code>(</code>.</li>
+<li>When a statement fails, its variable keeps the value that the test before left in it.</li>
+<li>CSNOBOL4's manual lists the <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">built-in functions</a>.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>A friend has told you about a secret poetry club, and you would like to go to one of its evenings.
+The club has two doors, and each door has a guard who lets in only those who know the ritual.</p>
+<p>At the front door, the guard recites a poem, one line at a time.
+You answer each line with its first letter.
+The letters spell a word, and that word, written properly, is the password.</p>
+<p>At the back door, the guard also recites a poem, and there you answer each line with its last letter.</p>
+<p>At either door you knock before you speak.</p>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Get the first letter of a line</summary><div class="content"><p>In the section <code>front_door_response</code>, the variable <code>input.line</code> holds a line of the poem.
+Assign to <code>result</code> the first letter of the line.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.line</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tall in the hall</code></td>
+<td><code>T</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>SUBSTR</code> takes a part of a string, and the first character is at position 1.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Write the password</summary><div class="content"><p>In the section <code>front_door_password</code>, <code>input.word</code> holds the word that your answers spelled, with its letters capital or small as they came.
+Assign to <code>result</code> the password: the word with its first letter as a capital and the rest in small letters.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.word</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TREE</code></td>
+<td><code>Tree</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Take the word apart into its first letter and the rest, change each part, and join the parts again.</li>
+<li><code>SUBSTR</code> with two arguments gives everything from a position to the end.</li>
+<li><code>REPLACE</code> with <code>&amp;LCASE</code> and <code>&amp;UCASE</code> turns small letters into capitals, and with the two the other way round, capitals into small letters.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Get the last letter of a line</summary><div class="content"><p>In the section <code>back_door_response</code>, <code>input.line</code> holds a line of the poem.
+The guard is not careful with the paper, so there may be blanks after the last letter.
+Assign to <code>result</code> the last letter of the line.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.line</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Bread on the shelf</code> followed by two blanks</td>
+<td><code>f</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>TRIM</code> removes the blanks at the end of a string.</li>
+<li><code>SIZE</code> gives the length of a string, which is also the position of its last character.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Knock on the door</summary><div class="content"><p>The club's knock is the last part of the ritual: one knock for every letter of the password.
+In the section <code>knocks</code>, <code>input.word</code> holds the password.
+Assign to <code>result</code> the word <code>knock</code> once for each letter, with one blank between two knocks, and no blank after the last one.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.word</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tree</code></td>
+<td><code>knock knock knock knock</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>DUPL</code> repeats a string, and <code>SIZE</code> says how often.</li>
+<li>A string that is repeated with its blank ends in a blank.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

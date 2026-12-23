@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name Badge · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Name Badge</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">NB</span><h1>Name Badge</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/null-string.html">Null String</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">name-badge.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Name Badge
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.id, input.name, and input.department hold the pieces of a badge.
+<span class="ln">4</span>*  A piece that somebody does not have is the null string.
+<span class="ln">5</span>*
+<span class="ln">6</span>*  All the tasks are done in this one section.  Write your statements
+<span class="ln">7</span>*  between the label and the line with the goto, and leave the badge in
+<span class="ln">8</span>*  result.
+<span class="ln">9</span>
+<span class="ln">10</span>  :($property)
+<span class="ln">11</span>
+<span class="ln">12</span>*  1 to 4. The badge: the number in brackets, the name, and the
+<span class="ln">13</span>*     department in capitals, with &#x27; - &#x27; between them.
+<span class="ln">14</span>badge
+<span class="ln">15</span>  :(done)
+<span class="ln">16</span>
+<span class="ln">17</span>done
+<span class="ln">18</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./name-badge.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./name-badge.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. a badge with all three pieces
+<span class="ln">33</span> description = &#x27;a badge with all three pieces&#x27;
+<span class="ln">34</span> expected = &#x27;[67] - Katherine Williams - STRATEGIC COMMUNICATION&#x27;
+<span class="ln">35</span> property = &#x27;badge&#x27;
+<span class="ln">36</span> input.id = 67
+<span class="ln">37</span> input.name = &#x27;Katherine Williams&#x27;
+<span class="ln">38</span> input.department = &#x27;Strategic Communication&#x27;
+<span class="ln">39</span> :&lt;compiled&gt;
+<span class="ln">40</span> :(test.after)
+<span class="ln">41</span>test.1.end
+<span class="ln">42</span>test.2
+<span class="ln">43</span>*#2. a badge with a short department
+<span class="ln">44</span> description = &#x27;a badge with a short department&#x27;
+<span class="ln">45</span> expected = &#x27;[734] - Ernest Johnny Payne - FIRE&#x27;
+<span class="ln">46</span> property = &#x27;badge&#x27;
+<span class="ln">47</span> input.id = 734
+<span class="ln">48</span> input.name = &#x27;Ernest Johnny Payne&#x27;
+<span class="ln">49</span> input.department = &#x27;Fire&#x27;
+<span class="ln">50</span> :&lt;compiled&gt;
+<span class="ln">51</span> :(test.after)
+<span class="ln">52</span>test.2.end
+<span class="ln">53</span>test.3
+<span class="ln">54</span>*#3. a department that is in capitals already
+<span class="ln">55</span> description = &#x27;a department that is in capitals already&#x27;
+<span class="ln">56</span> expected = &#x27;[12] - Mia Lopez - IT&#x27;
+<span class="ln">57</span> property = &#x27;badge&#x27;
+<span class="ln">58</span> input.id = 12
+<span class="ln">59</span> input.name = &#x27;Mia Lopez&#x27;
+<span class="ln">60</span> input.department = &#x27;IT&#x27;
+<span class="ln">61</span> :&lt;compiled&gt;
+<span class="ln">62</span> :(test.after)
+<span class="ln">63</span>test.3.end
+<span class="ln">64</span>test.4
+<span class="ln">65</span>*#4. somebody new has no number
+<span class="ln">66</span> description = &#x27;somebody new has no number&#x27;
+<span class="ln">67</span> expected = &#x27;Robert Johnson - PROCUREMENT&#x27;
+<span class="ln">68</span> property = &#x27;badge&#x27;
+<span class="ln">69</span> input.id = &#x27;&#x27;
+<span class="ln">70</span> input.name = &#x27;Robert Johnson&#x27;
+<span class="ln">71</span> input.department = &#x27;Procurement&#x27;
+<span class="ln">72</span> :&lt;compiled&gt;
+<span class="ln">73</span> :(test.after)
+<span class="ln">74</span>test.4.end
+<span class="ln">75</span>test.5
+<span class="ln">76</span>*#5. another new face
+<span class="ln">77</span> description = &#x27;another new face&#x27;
+<span class="ln">78</span> expected = &#x27;Ada Kim - NIGHT SHIFT&#x27;
+<span class="ln">79</span> property = &#x27;badge&#x27;
+<span class="ln">80</span> input.id = &#x27;&#x27;
+<span class="ln">81</span> input.name = &#x27;Ada Kim&#x27;
+<span class="ln">82</span> input.department = &#x27;Night Shift&#x27;
+<span class="ln">83</span> :&lt;compiled&gt;
+<span class="ln">84</span> :(test.after)
+<span class="ln">85</span>test.5.end
+<span class="ln">86</span>test.6
+<span class="ln">87</span>*#6. the number 0 is a number
+<span class="ln">88</span> description = &#x27;the number 0 is a number&#x27;
+<span class="ln">89</span> expected = &#x27;[0] - Olive Stone - BOARD&#x27;
+<span class="ln">90</span> property = &#x27;badge&#x27;
+<span class="ln">91</span> input.id = 0
+<span class="ln">92</span> input.name = &#x27;Olive Stone&#x27;
+<span class="ln">93</span> input.department = &#x27;Board&#x27;
+<span class="ln">94</span> :&lt;compiled&gt;
+<span class="ln">95</span> :(test.after)
+<span class="ln">96</span>test.6.end
+<span class="ln">97</span>test.7
+<span class="ln">98</span>*#7. a number after a badge without one
+<span class="ln">99</span> description = &#x27;a number after a badge without one&#x27;
+<span class="ln">100</span> expected = &#x27;[59] - Julie Sokato - MARKETING&#x27;
+<span class="ln">101</span> property = &#x27;badge&#x27;
+<span class="ln">102</span> input.id = 59
+<span class="ln">103</span> input.name = &#x27;Julie Sokato&#x27;
+<span class="ln">104</span> input.department = &#x27;Marketing&#x27;
+<span class="ln">105</span> :&lt;compiled&gt;
+<span class="ln">106</span> :(test.after)
+<span class="ln">107</span>test.7.end
+<span class="ln">108</span>test.8
+<span class="ln">109</span>*#8. the owner has no department
+<span class="ln">110</span> description = &#x27;the owner has no department&#x27;
+<span class="ln">111</span> expected = &#x27;[204] - Rachel Miller - OWNER&#x27;
+<span class="ln">112</span> property = &#x27;badge&#x27;
+<span class="ln">113</span> input.id = 204
+<span class="ln">114</span> input.name = &#x27;Rachel Miller&#x27;
+<span class="ln">115</span> input.department = &#x27;&#x27;
+<span class="ln">116</span> :&lt;compiled&gt;
+<span class="ln">117</span> :(test.after)
+<span class="ln">118</span>test.8.end
+<span class="ln">119</span>test.9
+<span class="ln">120</span>*#9. a new owner has neither
+<span class="ln">121</span> description = &#x27;a new owner has neither&#x27;
+<span class="ln">122</span> expected = &#x27;Rachel Miller - OWNER&#x27;
+<span class="ln">123</span> property = &#x27;badge&#x27;
+<span class="ln">124</span> input.id = &#x27;&#x27;
+<span class="ln">125</span> input.name = &#x27;Rachel Miller&#x27;
+<span class="ln">126</span> input.department = &#x27;&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.9.end
+<span class="ln">130</span>test.10
+<span class="ln">131</span>*#10. a department after an owner
+<span class="ln">132</span> description = &#x27;a department after an owner&#x27;
+<span class="ln">133</span> expected = &#x27;[17] - Tom Baker - BAKERY&#x27;
+<span class="ln">134</span> property = &#x27;badge&#x27;
+<span class="ln">135</span> input.id = 17
+<span class="ln">136</span> input.name = &#x27;Tom Baker&#x27;
+<span class="ln">137</span> input.department = &#x27;Bakery&#x27;
+<span class="ln">138</span> :&lt;compiled&gt;
+<span class="ln">139</span> :(test.after)
+<span class="ln">140</span>test.10.end
+<span class="ln">141</span>test.11
+<span class="ln">142</span>*#11. a department of three blanks is no department
+<span class="ln">143</span> description = &#x27;a department of three blanks is no department&#x27;
+<span class="ln">144</span> expected = &#x27;[31] - Nora Quinn - OWNER&#x27;
+<span class="ln">145</span> property = &#x27;badge&#x27;
+<span class="ln">146</span> input.id = 31
+<span class="ln">147</span> input.name = &#x27;Nora Quinn&#x27;
+<span class="ln">148</span> input.department = &#x27;   &#x27;
+<span class="ln">149</span> :&lt;compiled&gt;
+<span class="ln">150</span> :(test.after)
+<span class="ln">151</span>test.11.end
+<span class="ln">152</span>test.12
+<span class="ln">153</span>*#12. blanks after a department do not belong to it
+<span class="ln">154</span> description = &#x27;blanks after a department do not belong to it&#x27;
+<span class="ln">155</span> expected = &#x27;[8] - Lee Wong - PAINT&#x27;
+<span class="ln">156</span> property = &#x27;badge&#x27;
+<span class="ln">157</span> input.id = 8
+<span class="ln">158</span> input.name = &#x27;Lee Wong&#x27;
+<span class="ln">159</span> input.department = &#x27;Paint  &#x27;
+<span class="ln">160</span> :&lt;compiled&gt;
+<span class="ln">161</span> :(test.after)
+<span class="ln">162</span>test.12.end
+<span class="ln">163</span>test.13
+<span class="ln">164</span>*#13. a new owner on a careless form
+<span class="ln">165</span> description = &#x27;a new owner on a careless form&#x27;
+<span class="ln">166</span> expected = &#x27;Sam Field - OWNER&#x27;
+<span class="ln">167</span> property = &#x27;badge&#x27;
+<span class="ln">168</span> input.id = &#x27;&#x27;
+<span class="ln">169</span> input.name = &#x27;Sam Field&#x27;
+<span class="ln">170</span> input.department = &#x27; &#x27;
+<span class="ln">171</span> :&lt;compiled&gt;
+<span class="ln">172</span> :(test.after)
+<span class="ln">173</span>test.13.end
+<span class="ln">174</span>tests.done
+<span class="ln">175</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">176</span> &amp;CODE = fail.count
+<span class="ln">177</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Name Badge
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.id, input.name, and input.department hold the pieces of a badge.
+<span class="ln">4</span>*  A piece that somebody does not have is the null string.
+<span class="ln">5</span>*
+<span class="ln">6</span>*  All the tasks are done in this one section.  Write your statements
+<span class="ln">7</span>*  between the label and the line with the goto, and leave the badge in
+<span class="ln">8</span>*  result.
+<span class="ln">9</span>
+<span class="ln">10</span>  :($property)
+<span class="ln">11</span>
+<span class="ln">12</span>*  1 to 4. The badge: the number in brackets, the name, and the
+<span class="ln">13</span>*     department in capitals, with &#x27; - &#x27; between them.
+<span class="ln">14</span>badge
+<span class="ln">15</span>  department = TRIM(input.department)
+<span class="ln">16</span>  department = IDENT(department) &#x27;owner&#x27;
+<span class="ln">17</span>  text =
+<span class="ln">18</span>  text = DIFFER(input.id) &#x27;[&#x27; input.id &#x27;] - &#x27;
+<span class="ln">19</span>  result = text input.name &#x27; - &#x27; REPLACE(department, &amp;LCASE, &amp;UCASE)
+<span class="ln">20</span>  :(done)
+<span class="ln">21</span>
+<span class="ln">22</span>done
+<span class="ln">23</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Null String</h2>
+<p>The null string is the string with no characters in it.
+Most languages keep a string with no characters apart from &quot;no value at all&quot;, and have a word such as <code>null</code> or <code>nil</code> for the second.
+SNOBOL4 has only the null string, and it turns up everywhere: it is what a variable holds before anything is assigned to it, what an argument is when the call leaves it out, and what a test gives back when it succeeds.</p>
+<h3>Building a string from nothing</h3>
+<p>A variable that was never set holds the null string, and an assignment with nothing after the <code>=</code> puts it back.
+In a concatenation the null string adds nothing, so a string can be built up piece by piece, with the null string as its beginning.</p>
+<pre><code class="language-snobol4">  round =
+  round = round 'HOP '
+  round = round 'SKIP '
+  round = round 'JUMP'
+  OUTPUT = round
+</code></pre>
+<pre><code class="language-text">HOP SKIP JUMP
+</code></pre>
+<p>The first statement looks as if it could be left out, and in a program that runs once it could.
+On this track your statements run once for each test, and a variable keeps what the test before left in it.
+So begin a string that you build up with a statement like <code>round =</code>.</p>
+<h3>Asking whether a value is there</h3>
+<p>When a call leaves an argument out, the function gets the null string in its place.
+So <code>IDENT</code> and <code>DIFFER</code> with one argument compare it with the null string: <code>IDENT(x)</code> succeeds when <code>x</code> is the null string, and <code>DIFFER(x)</code> succeeds when it is anything else.</p>
+<pre><code class="language-snobol4">  nickname =
+  OUTPUT = IDENT(nickname) 'No nickname.'
+  nickname = 'Bea'
+  OUTPUT = DIFFER(nickname) 'Call me ' nickname '.'
+</code></pre>
+<pre><code class="language-text">No nickname.
+Call me Bea.
+</code></pre>
+<p>On a line of their own, with a goto, they choose between two stretches of a program.</p>
+<pre><code class="language-snobol4">  partner =
+  IDENT(partner)  :S(alone)
+  OUTPUT = 'Ada plays with ' partner '.'  :(played)
+alone  OUTPUT = 'Ada plays alone.'
+played
+</code></pre>
+<pre><code class="language-text">Ada plays alone.
+</code></pre>
+<h3>Null is not 0, and not a blank</h3>
+<p>The null string is not the string <code>'0'</code>, not the number 0, and not a blank.
+<code>IDENT</code> and <code>DIFFER</code> keep them all apart, and so does <code>SIZE</code>.
+Only arithmetic and the predicates for numbers take the null string for 0: <code>EQ</code> and its relatives, and <code>INTEGER</code>, which succeeds for the null string.</p>
+<pre><code class="language-snobol4">  OUTPUT = SIZE('') ' ' SIZE('0') ' ' SIZE(' ')
+  OUTPUT = DIFFER(0) 'The number 0 is not null.'
+  OUTPUT = DIFFER(' ') 'A blank is not null.'
+  OUTPUT = EQ('', 0) 'But to EQ the null string is 0.'
+</code></pre>
+<pre><code class="language-text">0 1 1
+The number 0 is not null.
+A blank is not null.
+But to EQ the null string is 0.
+</code></pre>
+<p>So a test with <code>EQ</code> or <code>INTEGER</code> cannot tell a missing number from a 0.
+When that difference matters, ask with <code>IDENT</code> or <code>DIFFER</code>.</p>
+<h3>A value that is there only sometimes</h3>
+<p>A test that succeeds gives back the null string, and a test that fails makes its whole statement fail.
+A test in front of a value therefore decides whether the statement happens at all, and adds nothing to the value when it does.
+Two short statements that are written again and again in SNOBOL4 rest on this.</p>
+<p>The first gives a variable a value only when it has none.</p>
+<pre><code class="language-snobol4">  drink =
+  drink = IDENT(drink) 'water'
+  OUTPUT = drink
+  drink = IDENT(drink) 'tea'
+  OUTPUT = drink
+</code></pre>
+<pre><code class="language-text">water
+water
+</code></pre>
+<p>The second adds a piece to a string only when there is a piece to add.
+Joining three names with blanks goes wrong when the one in the middle is missing, as the first line of output shows.</p>
+<pre><code class="language-snobol4">  first = 'Ada'
+  middle =
+  last = 'Lovelace'
+  OUTPUT = first ' ' middle ' ' last
+  name = first
+  name = DIFFER(middle) name ' ' middle
+  name = DIFFER(last) name ' ' last
+  OUTPUT = name
+</code></pre>
+<pre><code class="language-text">Ada  Lovelace
+Ada Lovelace
+</code></pre>
+<p>The statement for the middle name failed, so <code>name</code> was left as it was, and no second blank got into it.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/null-string-name" data-frames="10" data-seconds="17.2"><img class="bead" src="../img/flow/null-string-name-light.svg#s0" alt="The statement for the middle name fails, because middle is the null string, and name is left as it was. The statement for the last name succeeds and adds a blank and the name."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/null-string-name-light.svg#f0">open alone</a></figcaption></figure>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>Build the badge up in a variable of your own, piece by piece, and assign it to <code>result</code> at the end.</li>
+<li>Begin with a statement such as <code>text =</code>: the variable still holds the badge of the test before.</li>
+<li><code>IDENT(x)</code> succeeds when <code>x</code> is the null string, and <code>DIFFER(x)</code> when it is not.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>The chalk factory at the edge of town has a new gate, and from Monday nobody gets through it without a badge.
+In this exercise you are going to write the name badges of the people who work there.</p>
+<p>Everybody has a name, and most people have a number and a department as well.
+A badge has the number in square brackets, then the name, and then the department in capital letters, with <code>-</code> between them.</p>
+<pre><code class="language-text">[67] - Katherine Williams - STRATEGIC COMMUNICATION
+</code></pre>
+<p>The tests put the three pieces in <code>input.id</code>, <code>input.name</code>, and <code>input.department</code>.
+A piece that somebody does not have is the null string.</p>
+<p>All four tasks are done in the one section of the stub, <code>badge</code>, and the badge goes in <code>result</code>.
+The same statements are run for one badge after another, and your variables keep what the badge before left in them.</p>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Write a badge</summary><div class="content"><p>Assign the badge to <code>result</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.id</code></th>
+<th><code>input.name</code></th>
+<th><code>input.department</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>67</code></td>
+<td><code>Katherine Williams</code></td>
+<td><code>Strategic Communication</code></td>
+<td><code>[67] - Katherine Williams - STRATEGIC COMMUNICATION</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>REPLACE(x, &amp;LCASE, &amp;UCASE)</code> gives <code>x</code> in capital letters.</li>
+<li>The square brackets and the <code>-</code> are strings in quotes.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Write a badge for somebody new</summary><div class="content"><p>People who have just started do not have a number yet.
+When <code>input.id</code> is the null string, leave the number out, with its brackets and the <code>-</code> after it.</p>
+<p>The first badge that the factory ever made has the number 0, and a 0 is a number like any other.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.id</code></th>
+<th><code>input.name</code></th>
+<th><code>input.department</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><code>Robert Johnson</code></td>
+<td><code>Procurement</code></td>
+<td><code>Robert Johnson - PROCUREMENT</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>Olive Stone</code></td>
+<td><code>Board</code></td>
+<td><code>[0] - Olive Stone - BOARD</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>A statement that starts with a test happens only when the test succeeds.</li>
+<li>Start the badge with the number only when there is one: <code>text = DIFFER(input.id) ...</code>.</li>
+<li>A test that compares numbers takes the null string for 0, so it cannot tell the first badge from a missing number.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Write a badge for the owner</summary><div class="content"><p>The owner of the factory wears a badge too, and does not belong to a department.
+When <code>input.department</code> is the null string, put <code>OWNER</code> in its place.
+The owner may be new as well, and have no number.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.id</code></th>
+<th><code>input.name</code></th>
+<th><code>input.department</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>204</code></td>
+<td><code>Rachel Miller</code></td>
+<td></td>
+<td><code>[204] - Rachel Miller - OWNER</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>Rachel Miller</code></td>
+<td></td>
+<td><code>Rachel Miller - OWNER</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Copy <code>input.department</code> into a variable of your own first, and change that one.</li>
+<li>Give the variable its value only when it has none: <code>department = IDENT(department) ...</code>.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Write a badge from a careless form</summary><div class="content"><p>Some forms were filled in carelessly, with blanks behind the department, or with nothing but blanks where the department should be.
+Blanks behind a department do not belong to it, and a department of nothing but blanks is no department.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.id</code></th>
+<th><code>input.name</code></th>
+<th><code>input.department</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>8</code></td>
+<td><code>Lee Wong</code></td>
+<td><code>Paint</code> followed by two blanks</td>
+<td><code>[8] - Lee Wong - PAINT</code></td>
+</tr>
+<tr>
+<td><code>31</code></td>
+<td><code>Nora Quinn</code></td>
+<td>three blanks</td>
+<td><code>[31] - Nora Quinn - OWNER</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>A blank is not the null string.</li>
+<li>A function from the Strings concept removes the blanks at the end of a string, and leaves the null string when there was nothing else.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bake Sale · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Bake Sale</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">BS</span><h1>Bake Sale</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/tables.html">Tables</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">bake-sale.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Bake Sale
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.sales holds the sales of the day as a string, such as
+<span class="ln">4</span>*  &#x27;bun;scone;bun;pie;bun;scone&#x27;.
+<span class="ln">5</span>
+<span class="ln">6</span>*  1. Count the sales here: make a table called tally that holds, for each
+<span class="ln">7</span>*     kind of cake on the list, the number sold.
+<span class="ln">8</span>
+<span class="ln">9</span>  :($property)
+<span class="ln">10</span>
+<span class="ln">11</span>*  1. The kind input.cake, a colon, a blank, and the number sold, such as
+<span class="ln">12</span>*     &#x27;bun: 3&#x27;.
+<span class="ln">13</span>sold
+<span class="ln">14</span>  result =  :(done)
+<span class="ln">15</span>
+<span class="ln">16</span>*  2. The kind that sold the most and the kind that sold the least, each
+<span class="ln">17</span>*     with its number, such as &#x27;bun 3;pie 1&#x27;.
+<span class="ln">18</span>best_and_worst
+<span class="ln">19</span>  result =  :(done)
+<span class="ln">20</span>
+<span class="ln">21</span>*  3. The kinds in alphabetical order, each with the number sold, such as
+<span class="ln">22</span>*     &#x27;bun 3;pie 1;scone 2&#x27;.
+<span class="ln">23</span>summary
+<span class="ln">24</span>  result =  :(done)
+<span class="ln">25</span>
+<span class="ln">26</span>*  4. The money that the day brought in, by the prices of input.prices,
+<span class="ln">27</span>*     such as &#x27;bun 2;scone 3;pie 5&#x27;.
+<span class="ln">28</span>takings
+<span class="ln">29</span>  result =  :(done)
+<span class="ln">30</span>
+<span class="ln">31</span>*  5. The kinds of input.prices that nobody bought, in alphabetical order,
+<span class="ln">32</span>*     such as &#x27;flan;tart&#x27;, or &#x27;none&#x27;.
+<span class="ln">33</span>unsold
+<span class="ln">34</span>  result =  :(done)
+<span class="ln">35</span>
+<span class="ln">36</span>done
+<span class="ln">37</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./bake-sale.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./bake-sale.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. the buns of a day with three kinds
+<span class="ln">33</span> description = &#x27;the buns of a day with three kinds&#x27;
+<span class="ln">34</span> expected = &#x27;bun: 3&#x27;
+<span class="ln">35</span> property = &#x27;sold&#x27;
+<span class="ln">36</span> input.sales = &#x27;bun;scone;bun;pie;bun;scone&#x27;
+<span class="ln">37</span> input.cake = &#x27;bun&#x27;
+<span class="ln">38</span> :&lt;compiled&gt;
+<span class="ln">39</span> :(test.after)
+<span class="ln">40</span>test.1.end
+<span class="ln">41</span>test.2
+<span class="ln">42</span>*#2. the pies of a day with three kinds
+<span class="ln">43</span> description = &#x27;the pies of a day with three kinds&#x27;
+<span class="ln">44</span> expected = &#x27;pie: 1&#x27;
+<span class="ln">45</span> property = &#x27;sold&#x27;
+<span class="ln">46</span> input.sales = &#x27;bun;scone;bun;pie;bun;scone&#x27;
+<span class="ln">47</span> input.cake = &#x27;pie&#x27;
+<span class="ln">48</span> :&lt;compiled&gt;
+<span class="ln">49</span> :(test.after)
+<span class="ln">50</span>test.2.end
+<span class="ln">51</span>test.3
+<span class="ln">52</span>*#3. the only sale of a quiet day
+<span class="ln">53</span> description = &#x27;the only sale of a quiet day&#x27;
+<span class="ln">54</span> expected = &#x27;tart: 1&#x27;
+<span class="ln">55</span> property = &#x27;sold&#x27;
+<span class="ln">56</span> input.sales = &#x27;tart&#x27;
+<span class="ln">57</span> input.cake = &#x27;tart&#x27;
+<span class="ln">58</span> :&lt;compiled&gt;
+<span class="ln">59</span> :(test.after)
+<span class="ln">60</span>test.3.end
+<span class="ln">61</span>test.4
+<span class="ln">62</span>*#4. the pies of a busy day
+<span class="ln">63</span> description = &#x27;the pies of a busy day&#x27;
+<span class="ln">64</span> expected = &#x27;pie: 4&#x27;
+<span class="ln">65</span> property = &#x27;sold&#x27;
+<span class="ln">66</span> input.sales = &#x27;pie;bun;pie;flan;pie;bun;tart;flan;pie&#x27;
+<span class="ln">67</span> input.cake = &#x27;pie&#x27;
+<span class="ln">68</span> :&lt;compiled&gt;
+<span class="ln">69</span> :(test.after)
+<span class="ln">70</span>test.4.end
+<span class="ln">71</span>test.5
+<span class="ln">72</span>*#5. a kind that was not sold
+<span class="ln">73</span> description = &#x27;a kind that was not sold&#x27;
+<span class="ln">74</span> expected = &#x27;tart: 0&#x27;
+<span class="ln">75</span> property = &#x27;sold&#x27;
+<span class="ln">76</span> input.sales = &#x27;bun;scone;bun;pie;bun;scone&#x27;
+<span class="ln">77</span> input.cake = &#x27;tart&#x27;
+<span class="ln">78</span> :&lt;compiled&gt;
+<span class="ln">79</span> :(test.after)
+<span class="ln">80</span>test.5.end
+<span class="ln">81</span>test.6
+<span class="ln">82</span>*#6. the best and the worst of a day with three kinds
+<span class="ln">83</span> description = &#x27;the best and the worst of a day with three kinds&#x27;
+<span class="ln">84</span> expected = &#x27;bun 3;pie 1&#x27;
+<span class="ln">85</span> property = &#x27;best_and_worst&#x27;
+<span class="ln">86</span> input.sales = &#x27;bun;scone;bun;pie;bun;scone&#x27;
+<span class="ln">87</span> :&lt;compiled&gt;
+<span class="ln">88</span> :(test.after)
+<span class="ln">89</span>test.6.end
+<span class="ln">90</span>test.7
+<span class="ln">91</span>*#7. the best and the worst of a busy day
+<span class="ln">92</span> description = &#x27;the best and the worst of a busy day&#x27;
+<span class="ln">93</span> expected = &#x27;pie 4;tart 1&#x27;
+<span class="ln">94</span> property = &#x27;best_and_worst&#x27;
+<span class="ln">95</span> input.sales = &#x27;pie;bun;pie;flan;pie;bun;tart;flan;pie&#x27;
+<span class="ln">96</span> :&lt;compiled&gt;
+<span class="ln">97</span> :(test.after)
+<span class="ln">98</span>test.7.end
+<span class="ln">99</span>test.8
+<span class="ln">100</span>*#8. the best and the worst of a day of scones
+<span class="ln">101</span> description = &#x27;the best and the worst of a day of scones&#x27;
+<span class="ln">102</span> expected = &#x27;scone 2;bun 1&#x27;
+<span class="ln">103</span> property = &#x27;best_and_worst&#x27;
+<span class="ln">104</span> input.sales = &#x27;scone;scone;bun&#x27;
+<span class="ln">105</span> :&lt;compiled&gt;
+<span class="ln">106</span> :(test.after)
+<span class="ln">107</span>test.8.end
+<span class="ln">108</span>test.9
+<span class="ln">109</span>*#9. the best and the worst of a day with one kind
+<span class="ln">110</span> description = &#x27;the best and the worst of a day with one kind&#x27;
+<span class="ln">111</span> expected = &#x27;tart 1;tart 1&#x27;
+<span class="ln">112</span> property = &#x27;best_and_worst&#x27;
+<span class="ln">113</span> input.sales = &#x27;tart&#x27;
+<span class="ln">114</span> :&lt;compiled&gt;
+<span class="ln">115</span> :(test.after)
+<span class="ln">116</span>test.9.end
+<span class="ln">117</span>test.10
+<span class="ln">118</span>*#10. the summary of a day with three kinds
+<span class="ln">119</span> description = &#x27;the summary of a day with three kinds&#x27;
+<span class="ln">120</span> expected = &#x27;bun 3;pie 1;scone 2&#x27;
+<span class="ln">121</span> property = &#x27;summary&#x27;
+<span class="ln">122</span> input.sales = &#x27;bun;scone;bun;pie;bun;scone&#x27;
+<span class="ln">123</span> :&lt;compiled&gt;
+<span class="ln">124</span> :(test.after)
+<span class="ln">125</span>test.10.end
+<span class="ln">126</span>test.11
+<span class="ln">127</span>*#11. the summary of a quiet day
+<span class="ln">128</span> description = &#x27;the summary of a quiet day&#x27;
+<span class="ln">129</span> expected = &#x27;tart 1&#x27;
+<span class="ln">130</span> property = &#x27;summary&#x27;
+<span class="ln">131</span> input.sales = &#x27;tart&#x27;
+<span class="ln">132</span> :&lt;compiled&gt;
+<span class="ln">133</span> :(test.after)
+<span class="ln">134</span>test.11.end
+<span class="ln">135</span>test.12
+<span class="ln">136</span>*#12. the summary of a busy day
+<span class="ln">137</span> description = &#x27;the summary of a busy day&#x27;
+<span class="ln">138</span> expected = &#x27;bun 2;flan 2;pie 4;tart 1&#x27;
+<span class="ln">139</span> property = &#x27;summary&#x27;
+<span class="ln">140</span> input.sales = &#x27;pie;bun;pie;flan;pie;bun;tart;flan;pie&#x27;
+<span class="ln">141</span> :&lt;compiled&gt;
+<span class="ln">142</span> :(test.after)
+<span class="ln">143</span>test.12.end
+<span class="ln">144</span>test.13
+<span class="ln">145</span>*#13. the takings of a day with three kinds
+<span class="ln">146</span> description = &#x27;the takings of a day with three kinds&#x27;
+<span class="ln">147</span> expected = 17
+<span class="ln">148</span> property = &#x27;takings&#x27;
+<span class="ln">149</span> input.sales = &#x27;bun;scone;bun;pie;bun;scone&#x27;
+<span class="ln">150</span> input.prices = &#x27;bun 2;scone 3;pie 5;tart 4;flan 6&#x27;
+<span class="ln">151</span> :&lt;compiled&gt;
+<span class="ln">152</span> :(test.after)
+<span class="ln">153</span>test.13.end
+<span class="ln">154</span>test.14
+<span class="ln">155</span>*#14. the takings of a quiet day
+<span class="ln">156</span> description = &#x27;the takings of a quiet day&#x27;
+<span class="ln">157</span> expected = 4
+<span class="ln">158</span> property = &#x27;takings&#x27;
+<span class="ln">159</span> input.sales = &#x27;tart&#x27;
+<span class="ln">160</span> input.prices = &#x27;bun 2;scone 3;pie 5;tart 4;flan 6&#x27;
+<span class="ln">161</span> :&lt;compiled&gt;
+<span class="ln">162</span> :(test.after)
+<span class="ln">163</span>test.14.end
+<span class="ln">164</span>test.15
+<span class="ln">165</span>*#15. the takings of a busy day
+<span class="ln">166</span> description = &#x27;the takings of a busy day&#x27;
+<span class="ln">167</span> expected = 40
+<span class="ln">168</span> property = &#x27;takings&#x27;
+<span class="ln">169</span> input.sales = &#x27;pie;bun;pie;flan;pie;bun;tart;flan;pie&#x27;
+<span class="ln">170</span> input.prices = &#x27;bun 2;scone 3;pie 5;tart 4;flan 6&#x27;
+<span class="ln">171</span> :&lt;compiled&gt;
+<span class="ln">172</span> :(test.after)
+<span class="ln">173</span>test.15.end
+<span class="ln">174</span>test.16
+<span class="ln">175</span>*#16. the takings of a day of scones at other prices
+<span class="ln">176</span> description = &#x27;the takings of a day of scones at other prices&#x27;
+<span class="ln">177</span> expected = 9
+<span class="ln">178</span> property = &#x27;takings&#x27;
+<span class="ln">179</span> input.sales = &#x27;scone;scone;bun&#x27;
+<span class="ln">180</span> input.prices = &#x27;scone 3;bun 3&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.16.end
+<span class="ln">184</span>test.17
+<span class="ln">185</span>*#17. what nobody bought on a day with three kinds
+<span class="ln">186</span> description = &#x27;what nobody bought on a day with three kinds&#x27;
+<span class="ln">187</span> expected = &#x27;flan;tart&#x27;
+<span class="ln">188</span> property = &#x27;unsold&#x27;
+<span class="ln">189</span> input.sales = &#x27;bun;scone;bun;pie;bun;scone&#x27;
+<span class="ln">190</span> input.prices = &#x27;bun 2;scone 3;pie 5;tart 4;flan 6&#x27;
+<span class="ln">191</span> :&lt;compiled&gt;
+<span class="ln">192</span> :(test.after)
+<span class="ln">193</span>test.17.end
+<span class="ln">194</span>test.18
+<span class="ln">195</span>*#18. what nobody bought on a quiet day
+<span class="ln">196</span> description = &#x27;what nobody bought on a quiet day&#x27;
+<span class="ln">197</span> expected = &#x27;bun;flan;pie;scone&#x27;
+<span class="ln">198</span> property = &#x27;unsold&#x27;
+<span class="ln">199</span> input.sales = &#x27;tart&#x27;
+<span class="ln">200</span> input.prices = &#x27;bun 2;scone 3;pie 5;tart 4;flan 6&#x27;
+<span class="ln">201</span> :&lt;compiled&gt;
+<span class="ln">202</span> :(test.after)
+<span class="ln">203</span>test.18.end
+<span class="ln">204</span>test.19
+<span class="ln">205</span>*#19. what nobody bought on a busy day
+<span class="ln">206</span> description = &#x27;what nobody bought on a busy day&#x27;
+<span class="ln">207</span> expected = &#x27;scone&#x27;
+<span class="ln">208</span> property = &#x27;unsold&#x27;
+<span class="ln">209</span> input.sales = &#x27;pie;bun;pie;flan;pie;bun;tart;flan;pie&#x27;
+<span class="ln">210</span> input.prices = &#x27;bun 2;scone 3;pie 5;tart 4;flan 6&#x27;
+<span class="ln">211</span> :&lt;compiled&gt;
+<span class="ln">212</span> :(test.after)
+<span class="ln">213</span>test.19.end
+<span class="ln">214</span>test.20
+<span class="ln">215</span>*#20. a day on which every kind was bought
+<span class="ln">216</span> description = &#x27;a day on which every kind was bought&#x27;
+<span class="ln">217</span> expected = &#x27;none&#x27;
+<span class="ln">218</span> property = &#x27;unsold&#x27;
+<span class="ln">219</span> input.sales = &#x27;scone;scone;bun&#x27;
+<span class="ln">220</span> input.prices = &#x27;scone 3;bun 3&#x27;
+<span class="ln">221</span> :&lt;compiled&gt;
+<span class="ln">222</span> :(test.after)
+<span class="ln">223</span>test.20.end
+<span class="ln">224</span>tests.done
+<span class="ln">225</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">226</span> &amp;CODE = fail.count
+<span class="ln">227</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Bake Sale
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.sales holds the sales of the day as a string, such as
+<span class="ln">4</span>*  &#x27;bun;scone;bun;pie;bun;scone&#x27;.
+<span class="ln">5</span>
+<span class="ln">6</span>*  1. Count the sales here: make a table called tally that holds, for each
+<span class="ln">7</span>*     kind of cake on the list, the number sold.
+<span class="ln">8</span>  sales = input.sales &#x27;;&#x27;
+<span class="ln">9</span>  tally = TABLE()
+<span class="ln">10</span>count_sale  sales ? POS(0) BREAK(&#x27;;&#x27;) . cake &#x27;;&#x27; =  :F(counted)
+<span class="ln">11</span>  tally[cake] = tally[cake] + 1  :(count_sale)
+<span class="ln">12</span>counted
+<span class="ln">13</span>
+<span class="ln">14</span>  :($property)
+<span class="ln">15</span>
+<span class="ln">16</span>*  1. The kind input.cake, a colon, a blank, and the number sold, such as
+<span class="ln">17</span>*     &#x27;bun: 3&#x27;.
+<span class="ln">18</span>sold
+<span class="ln">19</span>  result = input.cake &#x27;: &#x27; tally[input.cake] + 0  :(done)
+<span class="ln">20</span>
+<span class="ln">21</span>*  2. The kind that sold the most and the kind that sold the least, each
+<span class="ln">22</span>*     with its number, such as &#x27;bun 3;pie 1&#x27;.
+<span class="ln">23</span>best_and_worst
+<span class="ln">24</span>  most = RSORT(tally, 2)
+<span class="ln">25</span>  least = SORT(tally, 2)
+<span class="ln">26</span>  result = most[1,1] &#x27; &#x27; most[1,2] &#x27;;&#x27; least[1,1] &#x27; &#x27; least[1,2]  :(done)
+<span class="ln">27</span>
+<span class="ln">28</span>*  3. The kinds in alphabetical order, each with the number sold, such as
+<span class="ln">29</span>*     &#x27;bun 3;pie 1;scone 2&#x27;.
+<span class="ln">30</span>summary
+<span class="ln">31</span>  rows = SORT(tally)
+<span class="ln">32</span>  row = 0
+<span class="ln">33</span>  list =
+<span class="ln">34</span>summary_next  row = row + 1
+<span class="ln">35</span>  list = list rows[row,1] &#x27; &#x27; rows[row,2] &#x27;;&#x27;  :S(summary_next)
+<span class="ln">36</span>  list ? &#x27;;&#x27; RPOS(0) =
+<span class="ln">37</span>  result = list  :(done)
+<span class="ln">38</span>
+<span class="ln">39</span>*  4. The money that the day brought in, by the prices of input.prices,
+<span class="ln">40</span>*     such as &#x27;bun 2;scone 3;pie 5&#x27;.
+<span class="ln">41</span>takings
+<span class="ln">42</span>  prices = input.prices &#x27;;&#x27;
+<span class="ln">43</span>  total = 0
+<span class="ln">44</span>takings_next  prices ? POS(0) BREAK(&#x27; &#x27;) . cake &#x27; &#x27; BREAK(&#x27;;&#x27;) . cost &#x27;;&#x27; =  :F(takings_made)
+<span class="ln">45</span>  total = total + cost * tally[cake]  :(takings_next)
+<span class="ln">46</span>takings_made  result = total  :(done)
+<span class="ln">47</span>
+<span class="ln">48</span>*  5. The kinds of input.prices that nobody bought, in alphabetical order,
+<span class="ln">49</span>*     such as &#x27;flan;tart&#x27;, or &#x27;none&#x27;.  The kinds that tally does not have
+<span class="ln">50</span>*     go into a table of their own.  SORT fails when that table is empty,
+<span class="ln">51</span>*     which is the day on which every kind was bought.
+<span class="ln">52</span>unsold
+<span class="ln">53</span>  prices = input.prices &#x27;;&#x27;
+<span class="ln">54</span>  left = TABLE()
+<span class="ln">55</span>unsold_next  prices ? POS(0) BREAK(&#x27; &#x27;) . cake &#x27; &#x27; BREAK(&#x27;;&#x27;) &#x27;;&#x27; =  :F(unsold_sort)
+<span class="ln">56</span>  left[cake] = IDENT(tally[cake]) 1  :(unsold_next)
+<span class="ln">57</span>unsold_sort  result = &#x27;none&#x27;
+<span class="ln">58</span>  rows = SORT(left)  :F(done)
+<span class="ln">59</span>  row = 0
+<span class="ln">60</span>  list =
+<span class="ln">61</span>unsold_row  row = row + 1
+<span class="ln">62</span>  list = list rows[row,1] &#x27;;&#x27;  :S(unsold_row)
+<span class="ln">63</span>  list ? &#x27;;&#x27; RPOS(0) =
+<span class="ln">64</span>  result = list  :(done)
+<span class="ln">65</span>
+<span class="ln">66</span>done
+<span class="ln">67</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Tables</h2>
+<p>A table holds values, like an array, but its elements are not numbered.
+Each value is kept under a key, and the key can be any value, most often a string.
+A table has no fixed size: it grows as keys are added.</p>
+<h3>Making and using a table</h3>
+<p>The function <code>TABLE</code> makes an empty table.
+An element is written as the table followed by the key in square brackets, and it is used like a variable.
+In a game of hopscotch a hop is worth 1 point, a skip 2, and a jump 3.</p>
+<pre><code class="language-snobol4">  worth = TABLE()
+  worth['HOP'] = 1
+  worth['SKIP'] = 2
+  worth['JUMP'] = 3
+  move = 'SKIP'
+  OUTPUT = 'A ' move ' is worth ' worth[move] '.'
+</code></pre>
+<pre><code class="language-text">A SKIP is worth 2.
+</code></pre>
+<p>The key in the brackets can be any expression.
+Most often it is a variable, and most often that variable holds a word that a pattern took out of a text.</p>
+<p>A key keeps its kind: the number <code>3</code> and the string <code>'3'</code> are two keys.
+Digits that a pattern took out of a text are a string, so a table that was filled from a text does not answer to a number that is written in the program, as an array does.</p>
+<h3>Keys that are not there</h3>
+<p>Looking up a key that was never used does not fail.
+It gives the null string, which counts as 0 in arithmetic.
+The round below holds a word that is not a move, and it adds nothing to the score.</p>
+<pre><code class="language-snobol4">  worth = TABLE()
+  worth['HOP'] = 1
+  worth['SKIP'] = 2
+  worth['JUMP'] = 3
+  round = 'HOP TWIRL JUMP '
+  score = 0
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(show)
+  score = score + worth[move]  :(next)
+show  OUTPUT = score
+  OUTPUT = 'A TWIRL is worth (' worth['TWIRL'] ') or (' worth['TWIRL'] + 0 ').'
+  OUTPUT = IDENT(worth['TWIRL']) 'A TWIRL is not on the list.'
+</code></pre>
+<pre><code class="language-text">4
+A TWIRL is worth () or (0).
+A TWIRL is not on the list.
+</code></pre>
+<p>Joined to a string, the value of a missing key shows as nothing: add 0 to it where a <code>0</code> should be seen.
+<code>IDENT</code> with one argument asks whether a key has a value, and <code>DIFFER</code> asks the opposite.</p>
+<h3>Counting</h3>
+<p>Because a missing key counts as 0, a table can count things without first asking whether it has seen them before.
+The first time a word comes by, 1 is added to the null string; after that, to the count so far.</p>
+<pre><code class="language-snobol4">  round = 'SKIP HOP JUMP HOP SKIP HOP '
+  tally = TABLE()
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(show)
+  tally[move] = tally[move] + 1  :(next)
+show  OUTPUT = tally['HOP'] ' hops, ' tally['SKIP'] ' skips, ' tally['JUMP'] ' jump'
+</code></pre>
+<pre><code class="language-text">3 hops, 2 skips, 1 jump
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/tables-counting" data-frames="18" data-seconds="29.2"><img class="bead" src="../img/flow/tables-counting-light.svg#s0" alt="Each time round, the loop takes a move off the front of round and adds 1 to the entry of the table that has the move as its key. An entry that was never set counts as 0."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 18</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/tables-counting-light.svg#f0">open alone</a></figcaption></figure>
+<p>The program never names the moves while it counts: the keys come out of the data.
+A value can come out of the data too: a string of digits counts as a number in a sum, so a number that a pattern took out of a text can be added and multiplied as it is.</p>
+<h3>Going through a table</h3>
+<p>The last statement above had to know which keys to ask for.
+The keys of a table have no numbers, so a counter cannot walk through it.
+The function <code>SORT</code> turns a table into an array with a row for each key, in the order of the keys.
+The array has two columns, the key in column 1 and the value in column 2, and an element of it is written with two numbers: the row, a comma, and the column.</p>
+<pre><code class="language-snobol4">  round = 'SKIP HOP JUMP HOP SKIP HOP '
+  tally = TABLE()
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(walk)
+  tally[move] = tally[move] + 1  :(next)
+walk  rows = SORT(tally)
+  row = 0
+print  row = row + 1
+  OUTPUT = rows[row,1] ': ' rows[row,2]  :S(print)
+</code></pre>
+<pre><code class="language-text">HOP: 3
+JUMP: 1
+SKIP: 2
+</code></pre>
+<p>The loop ends when <code>rows[row,1]</code> asks for a row that the array does not have.</p>
+<p><code>RSORT</code> sorts the other way round, and a second argument of <code>2</code> makes either function sort by the values instead of the keys.</p>
+<p><code>SORT</code> and <code>RSORT</code> fail when the table has no key with a value, because there is no array without rows.
+The variable on the left then keeps what it held before, which on this track is the array of the test before, so give the statement a goto when the table may be empty.</p>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>A key that has not been used yet gives the null string, which counts as 0.</li>
+<li>The key in the brackets can be a variable that holds a word.</li>
+<li>Give your counters and lists their first values in each section: variables keep their values from one test to the next.</li>
+<li>Every label in the file must be different, so give the labels of each section names of their own.</li>
+<li>The tutorial has a section on <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.5">tables</a>, and <code>SORT</code> and <code>RSORT</code> are in the list of <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4's functions</a>.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>The school fair is over, the cake stall is sold out, and the money box is heavy.
+In this exercise you are going to write some code for the stall.</p>
+<p>Each time a cake is sold, the children at the stall write down what kind it was.
+At the end of the day the list is a long row of words, and somebody has to make sense of it.</p>
+<p>The tests hand the list to your solution as one string, in the variable <code>input.sales</code>, with semicolons between the sales.</p>
+<pre><code class="language-text">bun;scone;bun;pie;bun;scone
+</code></pre>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Count the sales</summary><div class="content"><p>Every task needs to know how many cakes of each kind were sold, so count them first.
+In the upper part of the stub, above the goto that leads to the tasks, make a table in the variable <code>tally</code>, and fill it so that it holds, for each kind of cake on the list, the number sold.</p>
+<p>Then, in the section <code>sold</code>, the variable <code>input.cake</code> holds a kind of cake.
+Assign to <code>result</code> that kind, a colon, a blank, and the number of cakes of that kind that were sold, which is <code>0</code> for a kind that is not on the list.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.sales</code></th>
+<th><code>input.cake</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bun;scone;bun;pie;bun;scone</code></td>
+<td><code>bun</code></td>
+<td><code>bun: 3</code></td>
+</tr>
+<tr>
+<td><code>bun;scone;bun;pie;bun;scone</code></td>
+<td><code>tart</code></td>
+<td><code>tart: 0</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>TABLE()</code> makes the table.</li>
+<li>Join a semicolon to the end of <code>input.sales</code>, and take one sale off its front at a time, as the Replacement concept shows.</li>
+<li>For each sale, add 1 to the element of <code>tally</code> that has the sale as its key.</li>
+<li>Adding 0 to a table element turns the null string of a missing key into the number 0.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Find the best seller and the slowest</summary><div class="content"><p>In the section <code>best_and_worst</code>, assign to <code>result</code> the kind of cake that sold the most, a blank, and its number; then a semicolon; then the kind that sold the least, a blank, and its number.
+In the lists of the tests, no two kinds share the first place or the last.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.sales</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bun;scone;bun;pie;bun;scone</code></td>
+<td><code>bun 3;pie 1</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>A second argument of <code>2</code> makes <code>SORT</code> and <code>RSORT</code> go by the values.</li>
+<li>One of the two has the largest value in its first row, and the other the smallest.</li>
+<li>The key of a row is in its first column, and the value in its second.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Write the summary for the notice board</summary><div class="content"><p>In the section <code>summary</code>, assign to <code>result</code> a list of the kinds in alphabetical order, each followed by a blank and the number sold, with semicolons between them.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.sales</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bun;scone;bun;pie;bun;scone</code></td>
+<td><code>bun 3;pie 1;scone 2</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>SORT(tally)</code> gives the rows in the order of their keys.</li>
+<li>Build the string up row by row in a loop that ends when a row is missing.</li>
+<li>Put a semicolon behind every row, and take the last one off at the end.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Count the money</summary><div class="content"><p>The teacher brings the price list: each kind of cake, a blank, and its price in cents, again with semicolons between them.
+It names every kind that was on the stall, also the kinds that nobody bought, in no particular order.</p>
+<pre><code class="language-text">bun 2;scone 3;pie 5;tart 4;flan 6
+</code></pre>
+<p>In the section <code>takings</code>, the variable <code>input.prices</code> holds the price list.
+Assign to <code>result</code> the money that the sales of the day brought in.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.sales</code></th>
+<th><code>input.prices</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bun;scone;bun;pie;bun;scone</code></td>
+<td><code>bun 2;scone 3;pie 5;tart 4;flan 6</code></td>
+<td><code>17</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Take the price list apart as you did the sales, and look each kind up in <code>tally</code>.</li>
+<li>Two captures in one pattern take the kind and the price off the front of the list.</li>
+<li>The price is a string of digits, which counts as a number in a sum.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 5</span>See what was left over</summary><div class="content"><p>In the section <code>unsold</code>, assign to <code>result</code> the kinds of the price list of which not one was sold, in alphabetical order, with semicolons between them.
+When every kind was bought, assign the word <code>none</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.sales</code></th>
+<th><code>input.prices</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bun;scone;bun;pie;bun;scone</code></td>
+<td><code>bun 2;scone 3;pie 5;tart 4;flan 6</code></td>
+<td><code>flan;tart</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Put every kind of the price list that <code>tally</code> does not have into a table of its own, and go through that table with <code>SORT</code>.</li>
+<li><code>IDENT</code> with one argument succeeds when a key has no value.</li>
+<li><code>SORT</code> fails when the table has no key at all, which is the day on which every kind was bought.</li>
+<li>A statement that fails leaves its variable as it was, with the rows of the test before: give that statement a goto.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

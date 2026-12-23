@@ -1,0 +1,6 @@
+{
+  "blurb": "A program can compile and run new SNOBOL4 while it runs. Learn EVAL, which works out an expression held in a string, and CODE, which compiles whole statements.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

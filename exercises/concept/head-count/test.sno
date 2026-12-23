@@ -1,0 +1,365 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./head-count.sno') :s(file.exists)
+ output = 'file ./head-count.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. the plural of cat
+ description = 'the plural of cat'
+ expected = 'cats'
+ property = 'plural'
+ input.word = 'cat'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. the plural of pony
+ description = 'the plural of pony'
+ expected = 'ponies'
+ property = 'plural'
+ input.word = 'pony'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. the plural of fox
+ description = 'the plural of fox'
+ expected = 'foxes'
+ property = 'plural'
+ input.word = 'fox'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. the plural of monkey
+ description = 'the plural of monkey'
+ expected = 'monkeys'
+ property = 'plural'
+ input.word = 'monkey'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. the plural of ostrich
+ description = 'the plural of ostrich'
+ expected = 'ostriches'
+ property = 'plural'
+ input.word = 'ostrich'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. the plural of thrush
+ description = 'the plural of thrush'
+ expected = 'thrushes'
+ property = 'plural'
+ input.word = 'thrush'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. the plural of walrus
+ description = 'the plural of walrus'
+ expected = 'walruses'
+ property = 'plural'
+ input.word = 'walrus'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. the plural of canary
+ description = 'the plural of canary'
+ expected = 'canaries'
+ property = 'plural'
+ input.word = 'canary'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. the plural of hen
+ description = 'the plural of hen'
+ expected = 'hens'
+ property = 'plural'
+ input.word = 'hen'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. goose has an odd plural
+ description = 'goose has an odd plural'
+ expected = 'geese'
+ property = 'odd_plural'
+ input.word = 'goose'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. ox has an odd plural
+ description = 'ox has an odd plural'
+ expected = 'oxen'
+ property = 'odd_plural'
+ input.word = 'ox'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. fox is not in the list of odd plurals
+ description = 'fox is not in the list of odd plurals'
+ expected = 'not in the list'
+ property = 'odd_plural'
+ input.word = 'fox'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. mouse has an odd plural
+ description = 'mouse has an odd plural'
+ expected = 'mice'
+ property = 'odd_plural'
+ input.word = 'mouse'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. dormouse has an odd plural
+ description = 'dormouse has an odd plural'
+ expected = 'dormice'
+ property = 'odd_plural'
+ input.word = 'dormouse'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. mice is not in the list of odd plurals
+ description = 'mice is not in the list of odd plurals'
+ expected = 'not in the list'
+ property = 'odd_plural'
+ input.word = 'mice'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. calf has an odd plural
+ description = 'calf has an odd plural'
+ expected = 'calves'
+ property = 'odd_plural'
+ input.word = 'calf'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. cat is not in the list of odd plurals
+ description = 'cat is not in the list of odd plurals'
+ expected = 'not in the list'
+ property = 'odd_plural'
+ input.word = 'cat'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. the plural of goose, which the list knows
+ description = 'the plural of goose, which the list knows'
+ expected = 'geese'
+ property = 'plural'
+ input.word = 'goose'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. the plural of sheep, which the list knows
+ description = 'the plural of sheep, which the list knows'
+ expected = 'sheep'
+ property = 'plural'
+ input.word = 'sheep'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. the plural of mouse, which the list knows
+ description = 'the plural of mouse, which the list knows'
+ expected = 'mice'
+ property = 'plural'
+ input.word = 'mouse'
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. the plural of calf, which the list knows
+ description = 'the plural of calf, which the list knows'
+ expected = 'calves'
+ property = 'plural'
+ input.word = 'calf'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. the plural of lynx, which the list does not know
+ description = 'the plural of lynx, which the list does not know'
+ expected = 'lynxes'
+ property = 'plural'
+ input.word = 'lynx'
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. the plural of ox, which the list knows
+ description = 'the plural of ox, which the list knows'
+ expected = 'oxen'
+ property = 'plural'
+ input.word = 'ox'
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. 3 and pony
+ description = '3 and pony'
+ expected = '3 ponies'
+ property = 'counted'
+ input.number = 3
+ input.word = 'pony'
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. 1 and pony
+ description = '1 and pony'
+ expected = '1 pony'
+ property = 'counted'
+ input.number = 1
+ input.word = 'pony'
+ :<compiled>
+ :(test.after)
+test.25.end
+test.26
+*#26. 0 and pony
+ description = '0 and pony'
+ expected = 'no ponies'
+ property = 'counted'
+ input.number = 0
+ input.word = 'pony'
+ :<compiled>
+ :(test.after)
+test.26.end
+test.27
+*#27. 2 and goose
+ description = '2 and goose'
+ expected = '2 geese'
+ property = 'counted'
+ input.number = 2
+ input.word = 'goose'
+ :<compiled>
+ :(test.after)
+test.27.end
+test.28
+*#28. 1 and goose
+ description = '1 and goose'
+ expected = '1 goose'
+ property = 'counted'
+ input.number = 1
+ input.word = 'goose'
+ :<compiled>
+ :(test.after)
+test.28.end
+test.29
+*#29. 0 and sheep
+ description = '0 and sheep'
+ expected = 'no sheep'
+ property = 'counted'
+ input.number = 0
+ input.word = 'sheep'
+ :<compiled>
+ :(test.after)
+test.29.end
+test.30
+*#30. 12 and fox
+ description = '12 and fox'
+ expected = '12 foxes'
+ property = 'counted'
+ input.number = 12
+ input.word = 'fox'
+ :<compiled>
+ :(test.after)
+test.30.end
+test.31
+*#31. a tally of three kinds
+ description = 'a tally of three kinds'
+ expected = '3 geese, 2 sheep, 1 pony'
+ property = 'tally'
+ input.animals = 'goose sheep goose pony goose sheep'
+ :<compiled>
+ :(test.after)
+test.31.end
+test.32
+*#32. a tally of one animal
+ description = 'a tally of one animal'
+ expected = '1 walrus'
+ property = 'tally'
+ input.animals = 'walrus'
+ :<compiled>
+ :(test.after)
+test.32.end
+test.33
+*#33. a tally of the same animal four times
+ description = 'a tally of the same animal four times'
+ expected = '4 monkeys'
+ property = 'tally'
+ input.animals = 'monkey monkey monkey monkey'
+ :<compiled>
+ :(test.after)
+test.33.end
+test.34
+*#34. a tally in which an ox hides in a fox
+ description = 'a tally in which an ox hides in a fox'
+ expected = '2 oxen, 1 fox'
+ property = 'tally'
+ input.animals = 'ox fox ox'
+ :<compiled>
+ :(test.after)
+test.34.end
+test.35
+*#35. a tally in which a mouse hides in a dormouse
+ description = 'a tally in which a mouse hides in a dormouse'
+ expected = '3 mice, 2 dormice'
+ property = 'tally'
+ input.animals = 'mouse dormouse mouse dormouse mouse'
+ :<compiled>
+ :(test.after)
+test.35.end
+test.36
+*#36. a tally of four kinds, one of each
+ description = 'a tally of four kinds, one of each'
+ expected = '1 cat, 1 calf, 1 canary, 1 lynx'
+ property = 'tally'
+ input.animals = 'cat calf canary lynx'
+ :<compiled>
+ :(test.after)
+test.36.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

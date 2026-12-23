@@ -1,0 +1,24 @@
+*  Block Stairs
+*
+*  Complete each section so that it assigns the answer to result.  Each
+*  one needs a loop.  Variables keep their values from one test to the
+*  next, so give your variables their first values in each section, and
+*  give the labels of each section names that no other section has.
+
+  :($property)
+
+*  1. A picture of stairs of input.steps steps, such as '# ## ###'.
+picture
+  result =  :(done)
+
+*  2. The largest number of steps that input.blocks blocks can build,
+*     and the blocks left over, such as 'steps: 3, left over: 3'.
+tallest_stairs
+  result =  :(done)
+
+*  3. The number of blocks in the picture input.picture.
+count_blocks
+  result =  :(done)
+
+done
+END

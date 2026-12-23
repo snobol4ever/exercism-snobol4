@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errors · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Errors</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Er</span>
+<div><h1>Errors</h1><p class="lead">An error stops a program, unlike a failure. Learn to ask before you calculate, how &amp;ERRLIMIT turns an error into a failure, and how &amp;ERRTYPE and &amp;ERRTEXT tell what went wrong.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>A statement that fails is an everyday thing in SNOBOL4: a pattern is not found, a comparison does not hold, a guard keeps a value back.
+An error is something else.
+It is what happens when a statement asks for something that cannot be done at all, such as arithmetic with a word, a division by zero, or a call of a function that does not exist.</p>
+<h2>What an error looks like</h2>
+<p>An error stops the program, with a message.
+Here twelve points are to be shared among the players of a game, and nobody has come.</p>
+<pre><code class="language-snobol4">*  Sharing out the points
+  points = 12
+  players = 0
+  OUTPUT = 'Each player gets ' points / players
+  OUTPUT = 'Next round.'
+</code></pre>
+<pre><code class="language-text">prog.sno:4: Error 2 in statement 3 at level 0
+Error in arithmetic operation
+</code></pre>
+<p>The first line of the message says where and what.</p>
+<ul>
+<li><code>prog.sno:4</code> is the name of the file and the number of the line.</li>
+<li><code>Error 2</code> is the number of the error, and the second line of the message is its text.</li>
+<li><code>statement 3</code> counts statements, not lines.
+A comment line is not a statement, a continuation line belongs to the statement it continues, and an empty line is a statement of its own.</li>
+<li><code>level 0</code> is the main program.
+Inside a function the level is the number of calls that are under way.</li>
+</ul>
+<p>That is the message of a program that is run by itself.
+A solution on this track runs as a part of the test program, and the statement number then counts the statements of the tests as well.
+On the website the message names your file and your line, and the tests after it are run all the same.
+On your own computer it names <code>test.sno:14</code>, the line of the tests that takes your solution in, whichever line of yours is at fault, and the run ends there.</p>
+<h2>Failure or error</h2>
+<p>It is not always plain which things fail and which are errors.
+As a rule, a question that has the answer no is a failure, and a request that makes no sense is an error.</p>
+<table>
+<thead>
+<tr>
+<th>A failure</th>
+<th>An error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GT(players, 0)</code> when there are no players</td>
+<td><code>points / players</code> when there are no players</td>
+</tr>
+<tr>
+<td><code>INTEGER('twelve')</code>, which asks whether it is a whole number</td>
+<td><code>'twelve' + 1</code>, which needs a number</td>
+</tr>
+<tr>
+<td>a pattern that does not match</td>
+<td>a pattern match with a table as its subject</td>
+</tr>
+<tr>
+<td><code>squares[11]</code> in an array of ten elements</td>
+<td><code>squares[11]</code> when <code>squares</code> is a number</td>
+</tr>
+<tr>
+<td>reading <code>INPUT</code> at the end of the data</td>
+<td>a call of a function that is not defined</td>
+</tr>
+</tbody>
+</table>
+<p>The lower rows draw on other concepts: <a href="../concepts/pattern-matching.html">Pattern Matching</a>, <a href="../concepts/arrays.html">Arrays</a>, <a href="../concepts/input-output.html">Input and Output</a>, and <a href="../concepts/functions.html">Functions</a>.</p>
+<p>The rule has exceptions, and they lean towards failure.
+<code>SUBSTR('HOP', 4, 1)</code> and <code>DUPL('HOP', -1)</code> ask for something that makes no sense, and they only fail.</p>
+<h2>The errors you will meet</h2>
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Text</th>
+<th>A statement that causes it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td><code>Illegal data type</code></td>
+<td><code>'twelve' + 1</code></td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td><code>Error in arithmetic operation</code></td>
+<td><code>12 / 0</code>, or <code>REMDR(12, 0)</code></td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td><code>Erroneous array or table reference</code></td>
+<td><code>points[1]</code> when <code>points</code> is a number</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td><code>Null string in illegal context</code></td>
+<td><code>$name</code> when <code>name</code> holds the null string</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td><code>Undefined function or operation</code></td>
+<td>a call of a function that was never defined, or a misspelled name</td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td><code>Erroneous prototype</code></td>
+<td><code>DEFINE('count(round, move)')</code>, with a blank in the string</td>
+</tr>
+<tr>
+<td><code>14</code></td>
+<td><code>Negative number in illegal context</code></td>
+<td><code>LEN(-1)</code></td>
+</tr>
+<tr>
+<td><code>18</code></td>
+<td><code>Return from level zero</code></td>
+<td>the program ran into the body of a function</td>
+</tr>
+<tr>
+<td><code>21</code></td>
+<td><code>Stack overflow</code></td>
+<td>a function that calls itself without end</td>
+</tr>
+<tr>
+<td><code>22</code></td>
+<td><code>Limit on statement execution exceeded</code></td>
+<td>a loop that ran into <code>&amp;STLIMIT</code></td>
+</tr>
+<tr>
+<td><code>24</code></td>
+<td><code>Undefined or erroneous goto</code></td>
+<td>a goto to a label that does not exist</td>
+</tr>
+</tbody>
+</table>
+<p>A whole number that grows too large is no error in CSNOBOL4: <code>9223372036854775807 + 1</code> gives a negative number without a word.
+A real number that grows too large is error 2.
+A power is in between: <code>2 ** 63</code> is error 2, and so are most powers that are too large, but <code>2 ** 64</code> gives 0 without a word.</p>
+<h2>Ask first</h2>
+<p>The best way to deal with an error is not to cause it.
+A predicate asks, and the failure of a predicate is easy to handle.</p>
+<pre><code class="language-snobol4">  players = 'three'
+  (INTEGER(players) GT(players, 0))  :S(share)
+  OUTPUT = 'How many is ' players '?'  :(over)
+share  OUTPUT = 'Each player gets ' 12 / players
+over
+</code></pre>
+<pre><code class="language-text">How many is three?
+</code></pre>
+<p>The test asks two things, and the second is asked only when the first holds.
+It is needed because the null string passes <code>INTEGER</code>: it counts as 0, and a variable that was never given a value would get through to the division.</p>
+<p>Asking has a second use.
+It finds what you do not want, where the interpreter sees nothing wrong.
+SNOBOL4 is content to divide 12 by <code>'2.5'</code>, but a game has no two and a half players, and only <code>INTEGER('2.5')</code>, which fails, will tell you.</p>
+<h2>Turning an error into a failure</h2>
+<p>Some trouble cannot be asked about beforehand.
+<code>2 ** 62</code> is a number, and <code>2 ** 63</code> is an error, because it is too large for the machine: no predicate tells the two apart before the power is worked out.
+Other trouble would take a question for every way in which a statement can go wrong.
+For that there is <code>&amp;ERRLIMIT</code>.
+It is a keyword: a name that starts with <code>&amp;</code>, for a value that SNOBOL4 itself keeps.
+It holds the number of errors that the program may survive.
+It starts at 0, which is why the first error is the end.
+While it is above 0, an error makes its statement fail, and takes 1 off the number.</p>
+<pre><code class="language-snobol4">  &amp;ERRLIMIT = 1
+  share = 12 / 0  :S(shared)
+  OUTPUT = 'That cannot be shared.'
+shared
+</code></pre>
+<pre><code class="language-text">That cannot be shared.
+</code></pre>
+<p>The statement failed, so nothing was assigned to <code>share</code>, and the goto took the program on.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/errors-limit" data-frames="5" data-seconds="9.7"><img class="bead" src="../img/flow/errors-limit-light.svg#s0" alt="With &amp;ERRLIMIT at 1, the division by zero does not end the program: the statement fails, 1 is taken off &amp;ERRLIMIT, and the program goes on with the next line."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/errors-limit-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Finding out what went wrong</h2>
+<p>Two keywords tell what the last error was.
+<code>&amp;ERRTYPE</code> holds its number, and <code>&amp;ERRTEXT</code> holds its text.</p>
+<pre><code class="language-snobol4">  &amp;ERRLIMIT = 2
+  share = 12 / 0
+  OUTPUT = 'Error ' &amp;ERRTYPE ': ' &amp;ERRTEXT
+  share = 'twelve' / 3
+  OUTPUT = 'Error ' &amp;ERRTYPE ': ' &amp;ERRTEXT
+</code></pre>
+<pre><code class="language-text">Error 2: Error in arithmetic operation
+Error 1: Illegal data type
+</code></pre>
+<p>They tell what the last error was, and not whether there was one.
+<code>&amp;ERRTYPE</code> is never cleared: it keeps its number until the next error, through every statement that works and every statement that fails in the ordinary way.
+A program cannot clear it either, because an assignment to <code>&amp;ERRTYPE</code> is itself an error.</p>
+<pre><code class="language-snobol4">  &amp;ERRLIMIT = 1
+  share = 12 / 0
+  OUTPUT = 'After the error: ' &amp;ERRTYPE
+  share = 12 / 4
+  OUTPUT = 'After a division that worked: ' &amp;ERRTYPE
+  share = GT(share, 5) share - 5
+  OUTPUT = 'After an ordinary failure: ' &amp;ERRTYPE
+</code></pre>
+<pre><code class="language-text">After the error: 2
+After a division that worked: 2
+After an ordinary failure: 2
+</code></pre>
+<p>So look at <code>&amp;ERRTYPE</code> only on the failure path of a statement that can fail in no other way than by an error.
+On this track the number even lasts from one test to the next.
+The one sure sign of an error in the last statement is <code>&amp;ERRLIMIT</code> itself, which has gone down by 1.</p>
+<h2>Putting the limit back</h2>
+<p>A limit that is still above 0 when the risky statement is over turns the next error into a failure too, wherever it happens.
+A mistake somewhere else then passes without a word.
+In this program the division goes well, so the limit is still 1 when a misspelled <code>REMDR</code> is called.</p>
+<pre><code class="language-snobol4">  &amp;ERRLIMIT = 1
+  share = 12 / 4
+  OUTPUT = 'Each player gets ' share
+  OUTPUT = 'Left over: ' REMDER(12, 4)
+  OUTPUT = 'Done.'
+</code></pre>
+<pre><code class="language-text">Each player gets 3
+Done.
+</code></pre>
+<p>A whole line of output is missing, and nothing says why.
+So set <code>&amp;ERRLIMIT</code> on the line before the statement that may go wrong, and set it back to 0 after it, on every path.</p>
+<pre><code class="language-snobol4">  &amp;ERRLIMIT = 1
+  share = 12 / 4  :F(off)
+  OUTPUT = 'Each player gets ' share
+off  &amp;ERRLIMIT = 0
+</code></pre>
+<pre><code class="language-text">Each player gets 3
+</code></pre>
+<h2>A handler for errors</h2>
+<p>The function <code>SETEXIT</code> names a label that the program goes to when an error happens, as long as <code>&amp;ERRLIMIT</code> is above 0.
+The statements at that label are the handler.
+The dot in front of the label's name gives the name itself to <code>SETEXIT</code>, where the plain word would give the value of a variable; the <a href="../concepts/indirection.html">Indirection</a> concept has more about it.</p>
+<pre><code class="language-snobol4">  &amp;ERRLIMIT = 5
+  SETEXIT(.oops)
+  share = 12 / 0
+  OUTPUT = 'The program goes on.'  :(over)
+oops  OUTPUT = 'Line ' &amp;LASTLINE ': ' &amp;ERRTEXT
+  SETEXIT(.oops)  :(CONTINUE)
+over  SETEXIT()
+  &amp;ERRLIMIT = 0
+</code></pre>
+<pre><code class="language-text">Line 3: Error in arithmetic operation
+The program goes on.
+</code></pre>
+<p><code>&amp;LASTLINE</code> is the line of the statement that ran before the one that reads the keyword, and <code>&amp;LASTNO</code> is the number of that statement.
+In the first statement of a handler they point at the statement that had the error, so read them there and nowhere later.</p>
+<p>A handler has two ways out.
+The goto <code>:(CONTINUE)</code> goes back to the statement that had the error and lets it fail.
+The goto <code>:(ABORT)</code> gives up: the program stops with the usual message, as if there had been no handler.</p>
+<p>A handler is used up by one error, so it calls <code>SETEXIT</code> again when it should catch the next one as well.
+<code>SETEXIT()</code> with no argument takes the handler away.</p>
+<h2>Errors that cannot be turned</h2>
+<p>Some errors end the program whatever the limit is.</p>
+<ul>
+<li>A statement that cannot be compiled is found before the program starts, and then nothing runs at all.</li>
+<li>A goto to a label that does not exist (error 24) ends the program.</li>
+<li>So do a run into the body of a function (18), a function that calls itself without end (21), a loop that reaches <code>&amp;STLIMIT</code> (22), and a built-in function that is called with too many arguments.</li>
+<li>A program that has used up its storage has nothing left to go on with.</li>
+</ul>
+<h2>Turning a failure into an error</h2>
+<p>The opposite is useful too.
+A statement that fails where nobody expected it gives no message, and the program runs on with a value missing.
+A goto to a label that does not exist, on a statement that must not fail, stops the program at that statement.</p>
+<pre><code class="language-snobol4">  players = 0
+  share = GT(players, 0) 12 / players  :F(error)
+  OUTPUT = 'Each player gets ' share
+</code></pre>
+<pre><code class="language-text">prog.sno:2: Error 24 in statement 2 at level 0
+Undefined or erroneous goto
+</code></pre>
+<p>No line in the program has the label <code>error</code>, and that is the point: the message names the line where the statement failed.
+Without the goto, the guard would fail in silence, and the last line would print a share of nothing.</p>
+<h2>On this track</h2>
+<p>The tests run your solution once for each test.
+On the website, when an error stops a run, that test is reported with the message of the error and the line of your file, and the tests after it are run again by themselves.
+So an error costs you one test there and not the rest.
+On your own computer the run ends at the first error, and the tests after it are not shown.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>A statement that fails is an everyday thing in SNOBOL4: a comparison does not hold, a guard keeps a value back.
+An error is something else.
+It is what happens when a statement asks for something that cannot be done at all, such as arithmetic with a word, or a division by zero.</p>
+<h2>What an error looks like</h2>
+<p>An error stops the program, with a message.
+Here twelve points are to be shared among the players of a game, and nobody has come.</p>
+<pre><code class="language-snobol4">*  Sharing out the points
+  points = 12
+  players = 0
+  OUTPUT = 'Each player gets ' points / players
+  OUTPUT = 'Next round.'
+</code></pre>
+<pre><code class="language-text">prog.sno:4: Error 2 in statement 3 at level 0
+Error in arithmetic operation
+</code></pre>
+<p>The first line of the message says where and what.</p>
+<ul>
+<li><code>prog.sno:4</code> is the name of the file and the number of the line.</li>
+<li><code>Error 2</code> is the number of the error, and the second line of the message is its text.</li>
+<li><code>statement 3</code> counts statements, not lines: the comment line is not a statement.</li>
+<li><code>level 0</code> is the main program.</li>
+</ul>
+<p>That is the message of a program that is run by itself.
+A solution on this track runs as a part of the test program.
+On the website the message names your file and your line, and the tests after it are run all the same.
+On your own computer it names <code>test.sno:14</code>, the line of the tests that takes your solution in, whichever line of yours is at fault, and the run ends there.</p>
+<h2>Failure or error</h2>
+<p>As a rule, a question that has the answer no is a failure, and a request that makes no sense is an error.</p>
+<table>
+<thead>
+<tr>
+<th>A failure</th>
+<th>An error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GT(players, 0)</code> when there are no players</td>
+<td><code>points / players</code> when there are no players</td>
+</tr>
+<tr>
+<td><code>INTEGER('twelve')</code>, which asks whether it is a whole number</td>
+<td><code>'twelve' + 1</code>, which needs a number</td>
+</tr>
+<tr>
+<td><code>LT(3, 2)</code></td>
+<td><code>LT('three', 2)</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Ask first</h2>
+<p>The best way to deal with an error is not to cause it.
+A predicate asks, and the failure of a predicate is easy to handle.</p>
+<pre><code class="language-snobol4">  players = 'three'
+  (INTEGER(players) GT(players, 0))  :S(share)
+  OUTPUT = 'How many is ' players '?'  :(over)
+share  OUTPUT = 'Each player gets ' 12 / players
+over
+</code></pre>
+<pre><code class="language-text">How many is three?
+</code></pre>
+<p>The test asks two things, and the second is asked only when the first holds.
+It is needed because the null string passes <code>INTEGER</code>: it counts as 0, and a variable that was never given a value would get through to the division.</p>
+<p>Asking has a second use.
+It finds what you do not want, where the interpreter sees nothing wrong.
+SNOBOL4 is content to divide 12 by <code>'2.5'</code>, but a game has no two and a half players, and only <code>INTEGER('2.5')</code>, which fails, will tell you.</p>
+<h2>Turning an error into a failure</h2>
+<p>Some trouble cannot be asked about beforehand.
+<code>2 ** 62</code> is a number, and <code>2 ** 63</code> is an error, because it is too large for the machine: no predicate tells the two apart before the power is worked out.
+For that there is <code>&amp;ERRLIMIT</code>.
+It is a keyword: a name that starts with <code>&amp;</code>, for a value that SNOBOL4 itself keeps.
+It holds the number of errors that the program may survive.
+It starts at 0, which is why the first error is the end.
+While it is above 0, an error makes its statement fail, and takes 1 off the number.</p>
+<pre><code class="language-snobol4">  &amp;ERRLIMIT = 1
+  share = 12 / 0  :S(shared)
+  OUTPUT = 'That cannot be shared.'
+shared
+</code></pre>
+<pre><code class="language-text">That cannot be shared.
+</code></pre>
+<p>The statement failed, so nothing was assigned to <code>share</code>, and the goto took the program on.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/errors-limit" data-frames="5" data-seconds="9.7"><img class="bead" src="../img/flow/errors-limit-light.svg#s0" alt="With &amp;ERRLIMIT at 1, the division by zero does not end the program: the statement fails, 1 is taken off &amp;ERRLIMIT, and the program goes on with the next line."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/errors-limit-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Finding out what went wrong</h2>
+<p>Two keywords tell what the last error was.
+<code>&amp;ERRTYPE</code> holds its number, and <code>&amp;ERRTEXT</code> holds its text.</p>
+<pre><code class="language-snobol4">  &amp;ERRLIMIT = 2
+  share = 12 / 0
+  OUTPUT = 'Error ' &amp;ERRTYPE ': ' &amp;ERRTEXT
+  share = 'twelve' / 3
+  OUTPUT = 'Error ' &amp;ERRTYPE ': ' &amp;ERRTEXT
+</code></pre>
+<pre><code class="language-text">Error 2: Error in arithmetic operation
+Error 1: Illegal data type
+</code></pre>
+<p>They tell what the last error was, and not whether there was one.
+<code>&amp;ERRTYPE</code> is never cleared: it keeps its number until the next error, through every statement that works and every statement that fails in the ordinary way.
+A program cannot clear it either.</p>
+<pre><code class="language-snobol4">  &amp;ERRLIMIT = 1
+  share = 12 / 0
+  OUTPUT = 'After the error: ' &amp;ERRTYPE
+  share = 12 / 4
+  OUTPUT = 'After a division that worked: ' &amp;ERRTYPE
+  share = GT(share, 5) share - 5
+  OUTPUT = 'After an ordinary failure: ' &amp;ERRTYPE
+</code></pre>
+<pre><code class="language-text">After the error: 2
+After a division that worked: 2
+After an ordinary failure: 2
+</code></pre>
+<p>So look at <code>&amp;ERRTYPE</code> only on the failure path of a statement that can fail in no other way than by an error.
+On this track the number even lasts from one test to the next.</p>
+<h2>Putting the limit back</h2>
+<p>A limit that is still above 0 when the risky statement is over turns the next error into a failure too, wherever it happens.
+A mistake somewhere else then passes without a word.
+In this program the division goes well, so the limit is still 1 when a misspelled <code>REMDR</code> is called.</p>
+<pre><code class="language-snobol4">  &amp;ERRLIMIT = 1
+  share = 12 / 4
+  OUTPUT = 'Each player gets ' share
+  OUTPUT = 'Left over: ' REMDER(12, 4)
+  OUTPUT = 'Done.'
+</code></pre>
+<pre><code class="language-text">Each player gets 3
+Done.
+</code></pre>
+<p>A whole line of output is missing, and nothing says why.
+So set <code>&amp;ERRLIMIT</code> on the line before the statement that may go wrong, and set it back to 0 after it, on every path.
+A statement <code>&amp;ERRLIMIT = 0</code> at a label where the paths meet does that.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/calculator-conundrum.html">Calculator Conundrum</a></p><h3>Needs</h3><ul><li><a href="gotos.html">Gotos</a></li><li><a href="numbers.html">Numbers</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4error.1.html">CSNOBOL4: the errors, with their numbers and texts</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4key.1.html">CSNOBOL4: keywords, &amp;ERRLIMIT, &amp;ERRTYPE and &amp;ERRTEXT among them</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4: built-in functions (see SETEXIT)</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch8.htm#8.1.2">A SNOBOL4 Tutorial: Execution Errors, and the mistakes to look for first</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

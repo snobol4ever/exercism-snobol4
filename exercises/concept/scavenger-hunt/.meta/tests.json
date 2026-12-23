@@ -1,0 +1,166 @@
+{
+  "exercise": "scavenger-hunt",
+  "cases": [
+    {
+      "description": "a clue has a place and a hint",
+      "task": 1,
+      "property": "fields",
+      "input": {
+        "place": "the bird bath",
+        "hint": "Look where the letters land."
+      },
+      "expected": "the bird bath / Look where the letters land."
+    },
+    {
+      "description": "another clue has its own place and hint",
+      "task": 1,
+      "property": "fields",
+      "input": {
+        "place": "the shed",
+        "hint": "The treasure is under the blue bucket."
+      },
+      "expected": "the shed / The treasure is under the blue bucket."
+    },
+    {
+      "description": "describe the first clue",
+      "task": 2,
+      "property": "describe",
+      "input": {
+        "place": "the bird bath",
+        "hint": "Look where the letters land."
+      },
+      "expected": "the bird bath: Look where the letters land."
+    },
+    {
+      "description": "describe the clue at the oak tree",
+      "task": 2,
+      "property": "describe",
+      "input": {
+        "place": "the oak tree",
+        "hint": "Look where the garden tools sleep."
+      },
+      "expected": "the oak tree: Look where the garden tools sleep."
+    },
+    {
+      "description": "move the first clue out of the rain",
+      "task": 3,
+      "property": "move",
+      "input": {
+        "place": "the bird bath",
+        "hint": "Look where the letters land.",
+        "spot": "the porch"
+      },
+      "expected": "the porch: Look where the letters land."
+    },
+    {
+      "description": "move the clue from the oak tree",
+      "task": 3,
+      "property": "move",
+      "input": {
+        "place": "the oak tree",
+        "hint": "Look where the garden tools sleep.",
+        "spot": "the garage"
+      },
+      "expected": "the garage: Look where the garden tools sleep."
+    },
+    {
+      "description": "a hunt with the treasure and nothing else",
+      "task": 4,
+      "property": "lay_trail",
+      "input": {
+        "places": "the shed"
+      },
+      "expected": "the shed: The treasure is here."
+    },
+    {
+      "description": "the first card of a hunt of two",
+      "task": 4,
+      "property": "lay_trail",
+      "input": {
+        "places": "the shed;the oak tree"
+      },
+      "expected": "the oak tree: Go to the shed."
+    },
+    {
+      "description": "the first card of the hunt in the garden",
+      "task": 4,
+      "property": "lay_trail",
+      "input": {
+        "places": "the shed;the oak tree;the mailbox;the bird bath"
+      },
+      "expected": "the bird bath: Go to the mailbox."
+    },
+    {
+      "description": "the first card of the hunt for a rainy day",
+      "task": 4,
+      "property": "lay_trail",
+      "input": {
+        "places": "the old trunk;the attic;the stairs;the hall;the porch"
+      },
+      "expected": "the porch: Go to the hall."
+    },
+    {
+      "description": "the second card of a hunt of two",
+      "task": 4,
+      "property": "second",
+      "input": {
+        "places": "the shed;the oak tree"
+      },
+      "expected": "the shed: The treasure is here."
+    },
+    {
+      "description": "the second card of the hunt in the garden",
+      "task": 4,
+      "property": "second",
+      "input": {
+        "places": "the shed;the oak tree;the mailbox;the bird bath"
+      },
+      "expected": "the mailbox: Go to the oak tree."
+    },
+    {
+      "description": "the second card of the hunt for a rainy day",
+      "task": 4,
+      "property": "second",
+      "input": {
+        "places": "the old trunk;the attic;the stairs;the hall;the porch"
+      },
+      "expected": "the hall: Go to the stairs."
+    },
+    {
+      "description": "the trail of a hunt with the treasure and nothing else",
+      "task": 5,
+      "property": "trail",
+      "input": {
+        "places": "the shed"
+      },
+      "expected": "the shed"
+    },
+    {
+      "description": "the trail of a hunt of two",
+      "task": 5,
+      "property": "trail",
+      "input": {
+        "places": "the shed;the oak tree"
+      },
+      "expected": "the oak tree > the shed"
+    },
+    {
+      "description": "the trail of the hunt in the garden",
+      "task": 5,
+      "property": "trail",
+      "input": {
+        "places": "the shed;the oak tree;the mailbox;the bird bath"
+      },
+      "expected": "the bird bath > the mailbox > the oak tree > the shed"
+    },
+    {
+      "description": "the trail of the hunt for a rainy day",
+      "task": 5,
+      "property": "trail",
+      "input": {
+        "places": "the old trunk;the attic;the stairs;the hall;the porch"
+      },
+      "expected": "the porch > the hall > the stairs > the attic > the old trunk"
+    }
+  ]
+}

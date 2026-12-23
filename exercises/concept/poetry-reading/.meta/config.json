@@ -1,0 +1,29 @@
+{
+  "authors": [
+    "LCherryholmes"
+  ],
+  "files": {
+    "solution": [
+      "poetry-reading.sno"
+    ],
+    "test": [
+      "test.sno"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sno"
+    ],
+    "editor": [
+      "garden.txt",
+      "kite.txt"
+    ],
+    "invalidator": [
+      "lib/cmprep.sno",
+      "lib/inhale.sno",
+      "lib/listtests.sno",
+      "lib/nextword.sno",
+      "lib/whereami.sno"
+    ]
+  },
+  "icon": "word-count",
+  "blurb": "Learn about input and output by reading the poems of a poetry evening from their files."
+}

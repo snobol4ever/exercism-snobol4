@@ -1,0 +1,6 @@
+{
+  "blurb": "SNOBOL4 has no if and no while. A statement ends with a goto that can depend on its success or failure. Learn how labels and gotos choose between stretches of a program.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

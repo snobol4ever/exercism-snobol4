@@ -1,0 +1,304 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./nesting-dolls.sno') :s(file.exists)
+ output = 'file ./nesting-dolls.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. one doll
+ description = 'one doll'
+ expected = 'Olga'
+ property = 'smallest'
+ input.dolls = '[Olga]'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. three dolls
+ description = 'three dolls'
+ expected = 'Mia'
+ property = 'smallest'
+ input.dolls = '[Olga[Ana[Mia]]]'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. a set that is not closed
+ description = 'a set that is not closed'
+ expected = 'none'
+ property = 'smallest'
+ input.dolls = '[Olga[Ana[Mia]]'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. two dolls
+ description = 'two dolls'
+ expected = 'Lena'
+ property = 'smallest'
+ input.dolls = '[Vera[Lena]]'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. an inner doll without a name
+ description = 'an inner doll without a name'
+ expected = 'none'
+ property = 'smallest'
+ input.dolls = '[Olga[]]'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. an outer doll without a name
+ description = 'an outer doll without a name'
+ expected = 'none'
+ property = 'smallest'
+ input.dolls = '[[Ana]]'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. another single doll
+ description = 'another single doll'
+ expected = 'Mia'
+ property = 'smallest'
+ input.dolls = '[Mia]'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. two dolls inside one
+ description = 'two dolls inside one'
+ expected = 'none'
+ property = 'smallest'
+ input.dolls = '[Olga[Ana][Mia]]'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. a digit in a name
+ description = 'a digit in a name'
+ expected = 'none'
+ property = 'smallest'
+ input.dolls = '[Olga[Ana2]]'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. one doll
+ description = 'one doll'
+ expected = 'yes'
+ property = 'is_family'
+ input.dolls = '[Olga]'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. two dolls inside, one of them holding another
+ description = 'two dolls inside, one of them holding another'
+ expected = 'yes'
+ property = 'is_family'
+ input.dolls = '[Olga[Ana][Vera[Mia]]]'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. a doll that is not closed
+ description = 'a doll that is not closed'
+ expected = 'no'
+ property = 'is_family'
+ input.dolls = '[Olga[Ana][Vera[Mia]]'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. three dolls inside
+ description = 'three dolls inside'
+ expected = 'yes'
+ property = 'is_family'
+ input.dolls = '[Olga[Ana][Mia][Lena]]'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. two dolls with no doll around them
+ description = 'two dolls with no doll around them'
+ expected = 'no'
+ property = 'is_family'
+ input.dolls = '[Olga][Ana]'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. a name that stands outside its doll
+ description = 'a name that stands outside its doll'
+ expected = 'no'
+ property = 'is_family'
+ input.dolls = '[Olga[Ana]Vera]'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. two small families inside
+ description = 'two small families inside'
+ expected = 'yes'
+ property = 'is_family'
+ input.dolls = '[Olga[Vera[Lena[Mia]][Ana]][Bo]]'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. a doll without a name
+ description = 'a doll without a name'
+ expected = 'no'
+ property = 'is_family'
+ input.dolls = '[Olga[][Ana]]'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. twins called Ana
+ description = 'twins called Ana'
+ expected = 'Ana'
+ property = 'twins'
+ input.dolls = '[Olga[Ana][Ana]]'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. Ana and Anna are not twins
+ description = 'Ana and Anna are not twins'
+ expected = 'none'
+ property = 'twins'
+ input.dolls = '[Olga[Ana][Anna]]'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. twins behind a doll with a long name
+ description = 'twins behind a doll with a long name'
+ expected = 'Bo'
+ property = 'twins'
+ input.dolls = '[Olga[Anastasia][Bo][Bo]]'
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. the same name, but not side by side
+ description = 'the same name, but not side by side'
+ expected = 'none'
+ property = 'twins'
+ input.dolls = '[Olga[Mia][Ana][Mia]]'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. twins deep inside
+ description = 'twins deep inside'
+ expected = 'Mia'
+ property = 'twins'
+ input.dolls = '[Vera[Lena[Mia][Mia]][Lena]]'
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. two dolls with two names
+ description = 'two dolls with two names'
+ expected = 'none'
+ property = 'twins'
+ input.dolls = '[Olga[Ana][Mia]]'
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. twins right inside the biggest doll
+ description = 'twins right inside the biggest doll'
+ expected = 'Olga'
+ property = 'holder'
+ input.dolls = '[Olga[Ana][Ana]]'
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. twins deep inside
+ description = 'twins deep inside'
+ expected = 'Lena'
+ property = 'holder'
+ input.dolls = '[Vera[Lena[Mia][Mia]][Olga]]'
+ :<compiled>
+ :(test.after)
+test.25.end
+test.26
+*#26. no twins
+ description = 'no twins'
+ expected = 'none'
+ property = 'holder'
+ input.dolls = '[Olga[Ana][Mia]]'
+ :<compiled>
+ :(test.after)
+test.26.end
+test.27
+*#27. a doll in front of the twins
+ description = 'a doll in front of the twins'
+ expected = 'Olga'
+ property = 'holder'
+ input.dolls = '[Olga[Mia][Ana][Ana]]'
+ :<compiled>
+ :(test.after)
+test.27.end
+test.28
+*#28. a doll that holds a doll in front of the twins
+ description = 'a doll that holds a doll in front of the twins'
+ expected = 'Olga'
+ property = 'holder'
+ input.dolls = '[Olga[Vera[Mia]][Bo][Bo]]'
+ :<compiled>
+ :(test.after)
+test.28.end
+test.29
+*#29. the same name, but not side by side
+ description = 'the same name, but not side by side'
+ expected = 'none'
+ property = 'holder'
+ input.dolls = '[Vera[Mia][Ana][Mia]]'
+ :<compiled>
+ :(test.after)
+test.29.end
+test.30
+*#30. twins in the second doll inside
+ description = 'twins in the second doll inside'
+ expected = 'Lena'
+ property = 'holder'
+ input.dolls = '[Vera[Olga[Ana]][Lena[Bo][Bo]]]'
+ :<compiled>
+ :(test.after)
+test.30.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

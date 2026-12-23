@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defined Data Types · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Defined Data Types</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">De</span>
+<div><h1>Defined Data Types</h1><p class="lead">A program can define record types of its own with DATA. Learn how to make a record, read and change its fields, and build chains of records.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>A SNOBOL4 program can define data types of its own.
+A value of such a type is a record: a few fields, each with a name, that travel together as one value.</p>
+<h2>Defining a type</h2>
+<p>The function <code>DATA</code> defines a type from a prototype string.
+The prototype gives the name of the type and, in parentheses, the names of its fields.
+Write it without blanks, like the prototype of <code>DEFINE</code>: a blank in it is an error.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+</code></pre>
+<p>That one call makes three functions.
+<code>planet</code> makes a new record, and its arguments become the fields, in the order of the prototype.
+<code>called</code> and <code>moons</code> each take a record and give the value of that field.
+A field and a variable may have the same name: they do not get in each other's way.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  mars = planet('Mars', 2)
+  OUTPUT = called(mars) ' has ' moons(mars) ' moons'
+</code></pre>
+<pre><code class="language-text">Mars has 2 moons
+</code></pre>
+<p>A field that gets no argument holds the null string.</p>
+<p>Printing a record does not show its fields: <code>OUTPUT = mars</code> prints only the name of the type, in capitals, <code>PLANET</code>.
+A record cannot be joined to a string either: <code>'[' mars ']'</code> stops the program with the error <code>Illegal data type</code>.
+A program that wants to see a record has a function that makes a string from the fields.</p>
+<h2>Changing a field</h2>
+<p>A field function can also stand on the left of an assignment, and then it changes the field.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  neptune = planet('Neptune', 14)
+  moons(neptune) = moons(neptune) + 2
+  OUTPUT = called(neptune) ' has ' moons(neptune) ' moons'
+</code></pre>
+<pre><code class="language-text">Neptune has 16 moons
+</code></pre>
+<h2>One record, several names</h2>
+<p>A record is not copied when it is assigned to another variable or passed to a function.
+Both names then stand for the same record, and a change made through one is seen through the other.
+That is what lets a function change the record that it was given.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  DEFINE('discover(world)')  :(discover_end)
+discover  moons(world) = moons(world) + 1  :(RETURN)
+discover_end
+  neptune = planet('Neptune', 14)
+  discover(neptune)
+  discover(neptune)
+  OUTPUT = moons(neptune)
+</code></pre>
+<pre><code class="language-text">16
+</code></pre>
+<p><code>COPY</code> makes a second record with the same fields, which can then be changed on its own.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  earth = planet('Earth', 1)
+  twin = COPY(earth)
+  called(twin) = 'Tellus'
+  OUTPUT = called(earth) ' and ' called(twin)
+</code></pre>
+<pre><code class="language-text">Earth and Tellus
+</code></pre>
+<p>The copy goes one level deep: a field that holds another record holds that same record in the copy.</p>
+<h2>The functions of a type</h2>
+<p>A type of your own brings nothing with it but its fields.
+What can be done with its records is what the program's functions do with them.
+A function can take records apart, and it can make a new one and give it back.</p>
+<pre><code class="language-snobol4">  DATA('player(called,points)')
+  DEFINE('team(first,second)')  :(team_end)
+team  team = player(called(first) ' and ' called(second), points(first) + points(second))  :(RETURN)
+team_end
+  DEFINE('show(who)')  :(show_end)
+show  show = called(who) ': ' points(who)  :(RETURN)
+show_end
+  ada = player('Ada', 12)
+  ben = player('Ben', 9)
+  OUTPUT = show(ada)
+  OUTPUT = show(team(ada, ben))
+</code></pre>
+<pre><code class="language-text">Ada: 12
+Ada and Ben: 21
+</code></pre>
+<h2>Comparing records</h2>
+<p><code>IDENT</code> and <code>DIFFER</code> do not look inside a record.
+Two records are the same only when they are one and the same record, and two records that were made apart differ, whatever their fields hold.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  earth = planet('Earth', 1)
+  again = earth
+  other = planet('Earth', 1)
+  OUTPUT = IDENT(earth, again) 'One record under two names.'
+  OUTPUT = DIFFER(earth, other) 'Two records with the same fields.'
+</code></pre>
+<pre><code class="language-text">One record under two names.
+Two records with the same fields.
+</code></pre>
+<p>To compare what two records hold, compare their fields.</p>
+<h2>Records that lead to records</h2>
+<p>A field can hold any value, and that includes another record.
+A type with a field for the record that comes next makes a chain, which can be as long as you like.</p>
+<p>A chain is built from its far end, and each new record is put in front of the chain that is there already.
+The new record gets the chain so far as its last field.
+Then the variable is given the new record, and so it holds the longer chain.
+The null string is the chain without records, so one statement in a loop does all the building.</p>
+<pre><code class="language-snobol4">  DATA('port(town,onward)')
+  towns = 'SOUTHEND MIDWAY NORTHPORT '
+  route =
+more  towns ? POS(0) BREAK(' ') . stop ' ' =  :F(sail)
+  route = port(stop, route)  :(more)
+sail  here = route
+step  OUTPUT = DIFFER(here) town(here)  :F(ashore)
+  here = onward(here)  :(step)
+ashore
+</code></pre>
+<pre><code class="language-text">NORTHPORT
+MIDWAY
+SOUTHEND
+</code></pre>
+<p>The town that was put in front last comes out first, and <code>route = onward(route)</code> takes it off the chain again.</p>
+<p>The second loop follows the chain.
+<code>here</code> steps from record to record through the field <code>onward</code>, and the null string in that field of the last record ends the loop.
+The test stands in front of the field function, so the loop is safe on a chain without records too.</p>
+<p>With two such fields a record can branch, and the records make a tree.
+The program below hangs each new word in a tree, to the left of a word that it comes before in the alphabet and to the right of any other.
+Reading the tree from left to right then gives the words in order.
+Both functions call themselves, because every branch of a tree is a tree again.</p>
+<pre><code class="language-snobol4">  DATA('node(word,left,right)')
+  DEFINE('insert(tree,text)')  :(insert_end)
+insert  insert = IDENT(tree) node(text)  :S(RETURN)
+  insert = tree
+  LLT(text, word(tree))  :S(insert_left)
+  right(tree) = insert(right(tree), text)  :(RETURN)
+insert_left  left(tree) = insert(left(tree), text)  :(RETURN)
+insert_end
+  DEFINE('in_order(tree)')  :(in_order_end)
+in_order  IDENT(tree)  :S(RETURN)
+  in_order = in_order(left(tree)) word(tree) ' ' in_order(right(tree))  :(RETURN)
+in_order_end
+  words = 'PEAR FIG APPLE QUINCE LIME '
+more  words ? POS(0) BREAK(' ') . fruit ' ' =  :F(show)
+  root = insert(root, fruit)  :(more)
+show  OUTPUT = TRIM(in_order(root))
+</code></pre>
+<pre><code class="language-text">APPLE FIG LIME PEAR QUINCE
+</code></pre>
+<h2>Records in a table</h2>
+<p>A <a href="../concepts/tables.html">table</a> with a record under each key is an index: the key finds the record, and the field functions take it from there.
+A field of a record in a table can be changed where it is.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  sky = TABLE()
+  sky['Mars'] = planet('Mars', 2)
+  sky['Neptune'] = planet('Neptune', 14)
+  moons(sky['Neptune']) = moons(sky['Neptune']) + 2
+  wanted = 'Neptune'
+  OUTPUT = wanted ' has ' moons(sky[wanted]) ' moons'
+</code></pre>
+<pre><code class="language-text">Neptune has 16 moons
+</code></pre>
+<h2>Choosing names</h2>
+<p>The functions that <code>DATA</code> makes are ordinary functions, and they take the place of any function that had the same name.
+A variable of the same name is not touched, but a function is.
+So do not give a type or a field the name of a function that the program still needs.
+CSNOBOL4 normally treats capital and small letters as the same, and a field called <code>size</code> would then replace the built-in function <code>SIZE</code>, without a word of warning.
+Other everyday words that are built-in functions are <code>value</code>, <code>item</code>, <code>date</code>, <code>time</code>, <code>label</code>, <code>file</code>, <code>field</code>, <code>table</code>, <code>set</code>, <code>log</code>, <code>delete</code>, <code>trim</code>, <code>reverse</code>, and <code>replace</code>.</p>
+<p>Two types may have a field of the same name: the field function finds out which type of record it was given.</p>
+<h2>The type of a value</h2>
+<p><code>DATATYPE</code> gives the name of a value's type as a string, also for a record.
+CSNOBOL4 in its usual setting keeps names in capitals, so for a planet it gives <code>PLANET</code>; when capital and small letters are kept apart it gives the name as the prototype spelled it.</p>
+<p>A field function wants a record that has its field.
+Given the null string, it stops the program with the error <code>Null string in illegal context</code>: that is the error you see when a chain is followed one step past its end.
+Given anything else, such as a word or a record of another type, it stops the program with <code>Illegal data type</code>.</p>
+<p>On this track a solution cannot leave a record in <code>result</code>, because the tests compare numbers and strings only.</p>
+<h2>Define a type once</h2>
+<p>Each call of <code>DATA</code> makes a new type, even when the prototype is the same as before, and CSNOBOL4 allows 899 types in one run.
+The next call stops the program with the error <code>Limit on defined data types exceeded</code>.
+Call <code>DATA</code> in the part of a program that runs once, not inside a loop.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>A SNOBOL4 program can define data types of its own.
+A value of such a type is a record: a few fields, each with a name, that travel together as one value.</p>
+<h2>Defining a type</h2>
+<p>The function <code>DATA</code> defines a type from a prototype string.
+The prototype gives the name of the type and, in parentheses, the names of its fields.
+Write it without blanks, like the prototype of <code>DEFINE</code>.</p>
+<p>The call <code>DATA('planet(called,moons)')</code> makes three functions.
+<code>planet</code> makes a new record, and its arguments become the fields, in the order of the prototype.
+<code>called</code> and <code>moons</code> each take a record and give the value of that field.
+A field and a variable may have the same name: they do not get in each other's way.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  mars = planet('Mars', 2)
+  OUTPUT = called(mars) ' has ' moons(mars) ' moons'
+</code></pre>
+<pre><code class="language-text">Mars has 2 moons
+</code></pre>
+<p>A field that gets no argument holds the null string.</p>
+<p>Printing a record does not show its fields: <code>OUTPUT = mars</code> prints only the name of the type, in capitals, <code>PLANET</code>.
+A record cannot be joined to a string either: <code>'[' mars ']'</code> stops the program with the error <code>Illegal data type</code>.
+A program that wants to see a record has a function that makes a string from the fields.</p>
+<h2>Changing a field</h2>
+<p>A field function can also stand on the left of an assignment, and then it changes the field.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  neptune = planet('Neptune', 14)
+  moons(neptune) = moons(neptune) + 2
+  OUTPUT = called(neptune) ' has ' moons(neptune) ' moons'
+</code></pre>
+<pre><code class="language-text">Neptune has 16 moons
+</code></pre>
+<h2>Records and functions</h2>
+<p>A record is not copied when it is assigned to another variable or passed to a function.
+The function works on the very record that it was given, so a change that it makes is still there after it returns.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  DEFINE('discover(world)')  :(discover_end)
+discover  moons(world) = moons(world) + 1  :(RETURN)
+discover_end
+  neptune = planet('Neptune', 14)
+  discover(neptune)
+  discover(neptune)
+  OUTPUT = moons(neptune)
+</code></pre>
+<pre><code class="language-text">16
+</code></pre>
+<h2>Records that lead to records</h2>
+<p>A field can hold any value, and that includes another record.
+A type with a field for the record that comes next makes a chain, which can be as long as you like.</p>
+<p>A chain is built from its far end, and each new record is put in front of the chain that is there already.
+The new record gets the chain so far as its last field.
+Then the variable is given the new record, and so it holds the longer chain.
+The null string is the chain without records, so one statement in a loop does all the building.</p>
+<pre><code class="language-snobol4">  DATA('port(town,onward)')
+  towns = 'SOUTHEND MIDWAY NORTHPORT '
+  route =
+more  towns ? POS(0) BREAK(' ') . stop ' ' =  :F(sail)
+  route = port(stop, route)  :(more)
+sail  here = route
+step  OUTPUT = DIFFER(here) town(here)  :F(ashore)
+  here = onward(here)  :(step)
+ashore
+</code></pre>
+<pre><code class="language-text">NORTHPORT
+MIDWAY
+SOUTHEND
+</code></pre>
+<p>The town that was put in front last comes out first.</p>
+<p>The second loop follows the chain.
+<code>here</code> steps from record to record through the field <code>onward</code>, and the null string in that field of the last record ends the loop.
+The test stands in front of the field function, because a field function that is given the null string stops the program with the error <code>Null string in illegal context</code>.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/scavenger-hunt.html">Scavenger Hunt</a></p><h3>Needs</h3><ul><li><a href="functions.html">Functions</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch6.htm#6.2">A SNOBOL4 Tutorial: Program-Defined Data Types</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4&#x27;s built-in functions (see DATA, COPY and DATATYPE)</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

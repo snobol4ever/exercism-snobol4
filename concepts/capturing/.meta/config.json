@@ -1,0 +1,6 @@
+{
+  "blurb": "A match can hand you the pieces it matched. Learn conditional assignment, which captures a piece when the whole match succeeds, immediate assignment, which shows what the scanner tries on the way, and the pattern that takes the rest of the subject.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

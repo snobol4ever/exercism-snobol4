@@ -1,0 +1,76 @@
+*  Switchboard
+*
+*  Each subscriber has a variable with its own name.  The variable holds
+*  the subscriber at the other end of the call, and nothing when the line
+*  is free.  The board is set again at the start of every test.
+  bakery =
+  doctor = 'mill'
+  inn = 'station'
+  mill = 'doctor'
+  school =
+  station = 'inn'
+
+*  The night list: who answers for each subscriber at night.
+  night_bakery = 'baker'
+  night_doctor = 'nurse'
+  night_inn = 'porter'
+  night_mill = 'watchman'
+  night_school = 'caretaker'
+  night_station = 'signalman'
+
+*  board() makes one line of the whole board for the tests, with a '-' for
+*  a line that is free.  Leave these two functions as they are.
+  DEFINE('show(who)')  :(show_end)
+show  show = '-'
+  show = DIFFER(who) who  :(RETURN)
+show_end
+  DEFINE('board()')  :(board_end)
+board  board = 'bakery: ' show(bakery) ', doctor: ' show(doctor) ', inn: ' show(inn)
+  board = board ', mill: ' show(mill) ', school: ' show(school) ', station: ' show(station)  :(RETURN)
+board_end
+
+*  4. hang_up(party) takes the name of a subscriber.  Complete its body.
+  DEFINE('hang_up(party)')  :(hang_up_end)
+hang_up
+  :(RETURN)
+hang_up_end
+
+  :($property)
+
+*  1. The subscriber that input.party is talking to, or 'nobody'.
+talking_to
+  result =  :(done)
+
+*  2. Put input.caller through to input.wanted.  When input.wanted is
+*     talking already, leave the board as it is, and put 'busy; ' in
+*     front of the board in the answer.
+connect
+  result = board()  :(done)
+
+*  3. Who answers at night for input.party.
+night
+  result =  :(done)
+
+*  4. The tests call your function hang_up from here, twice for the same
+*     subscriber: the second call finds a line that is free already.
+*     Leave this section as it is.
+receiver_down
+  hang_up(input.party)
+  hang_up(input.party)
+  result = board()  :(done)
+
+*  5. Hang up for every subscriber in input.parties.
+closing
+  result = board()  :(done)
+
+*  6. Replace the statement of this section by a goto to the label that
+*     is 'ring_' followed by input.kind.
+ring
+  result =  :(done)
+ring_local  result = 'Connecting you now.'  :(done)
+ring_trunk  result = 'Please hold for the trunk line.'  :(done)
+ring_fire  result = 'The fire brigade is on its way.'  :(done)
+ring_telegram  result = 'Please spell it slowly.'  :(done)
+
+done
+END

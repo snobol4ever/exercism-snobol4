@@ -1,0 +1,216 @@
+{
+  "exercise": "way-home",
+  "cases": [
+    {
+      "description": "the river is low",
+      "task": 1,
+      "property": "cross_river",
+      "input": {
+        "minutes": 0,
+        "river": "low"
+      },
+      "expected": "school, stones, church: 9 minutes"
+    },
+    {
+      "description": "the river is high",
+      "task": 1,
+      "property": "cross_river",
+      "input": {
+        "minutes": 0,
+        "river": "high"
+      },
+      "expected": "school, mill, bridge, church: 17 minutes"
+    },
+    {
+      "description": "the river is falling, and you left 6 minutes late",
+      "task": 1,
+      "property": "cross_river",
+      "input": {
+        "minutes": 6,
+        "river": "falling"
+      },
+      "expected": "school, stones, church: 15 minutes"
+    },
+    {
+      "description": "the river is high again, and you left 2 minutes late",
+      "task": 1,
+      "property": "cross_river",
+      "input": {
+        "minutes": 2,
+        "river": "high"
+      },
+      "expected": "school, mill, bridge, church: 19 minutes"
+    },
+    {
+      "description": "a day of sun",
+      "task": 2,
+      "property": "by_weather",
+      "input": {
+        "minutes": 9,
+        "weather": "sun"
+      },
+      "expected": "church, meadow, wood, gate: 24 minutes"
+    },
+    {
+      "description": "a day of snow",
+      "task": 2,
+      "property": "by_weather",
+      "input": {
+        "minutes": 9,
+        "weather": "snow"
+      },
+      "expected": "church, hill, gate: 22 minutes"
+    },
+    {
+      "description": "a day of rain",
+      "task": 2,
+      "property": "by_weather",
+      "input": {
+        "minutes": 17,
+        "weather": "rain"
+      },
+      "expected": "church, road, shop, gate: 27 minutes"
+    },
+    {
+      "description": "a day of fog",
+      "task": 2,
+      "property": "by_weather",
+      "input": {
+        "minutes": 15,
+        "weather": "fog"
+      },
+      "expected": "church, road, shop, gate: 25 minutes"
+    },
+    {
+      "description": "the sun is out again",
+      "task": 2,
+      "property": "by_weather",
+      "input": {
+        "minutes": 19,
+        "weather": "sun"
+      },
+      "expected": "church, meadow, wood, gate: 34 minutes"
+    },
+    {
+      "description": "five coins on a fine day",
+      "task": 3,
+      "property": "take_ferry",
+      "input": {
+        "minutes": 24,
+        "weather": "sun",
+        "coins": 5
+      },
+      "expected": "gate, ferry, jetty: 30 minutes, coins left: 3"
+    },
+    {
+      "description": "two coins are enough, and none is left",
+      "task": 3,
+      "property": "take_ferry",
+      "input": {
+        "minutes": 27,
+        "weather": "rain",
+        "coins": 2
+      },
+      "expected": "gate, ferry, jetty: 33 minutes, coins left: 0"
+    },
+    {
+      "description": "one coin is not enough",
+      "task": 3,
+      "property": "take_ferry",
+      "input": {
+        "minutes": 24,
+        "weather": "sun",
+        "coins": 1
+      },
+      "expected": "gate, reeds, boathouse, jetty: 44 minutes, coins left: 1"
+    },
+    {
+      "description": "no coins at all",
+      "task": 3,
+      "property": "take_ferry",
+      "input": {
+        "minutes": 25,
+        "weather": "fog",
+        "coins": 0
+      },
+      "expected": "gate, reeds, boathouse, jetty: 45 minutes, coins left: 0"
+    },
+    {
+      "description": "five coins in a storm",
+      "task": 3,
+      "property": "take_ferry",
+      "input": {
+        "minutes": 27,
+        "weather": "storm",
+        "coins": 5
+      },
+      "expected": "gate, reeds, boathouse, jetty: 47 minutes, coins left: 5"
+    },
+    {
+      "description": "four coins after the storm",
+      "task": 3,
+      "property": "take_ferry",
+      "input": {
+        "minutes": 22,
+        "weather": "sun",
+        "coins": 4
+      },
+      "expected": "gate, ferry, jetty: 28 minutes, coins left: 2"
+    },
+    {
+      "description": "by day, and the bull is away",
+      "task": 4,
+      "property": "last_stretch",
+      "input": {
+        "minutes": 30,
+        "light": "day",
+        "bull": "no"
+      },
+      "expected": "jetty, stile, field, farm, home: 44 minutes"
+    },
+    {
+      "description": "by day, and the bull is in the field",
+      "task": 4,
+      "property": "last_stretch",
+      "input": {
+        "minutes": 30,
+        "light": "day",
+        "bull": "yes"
+      },
+      "expected": "jetty, lane, farm, home: 45 minutes"
+    },
+    {
+      "description": "by night, and the bull is away",
+      "task": 4,
+      "property": "last_stretch",
+      "input": {
+        "minutes": 47,
+        "light": "night",
+        "bull": "no"
+      },
+      "expected": "jetty, lane, farm, home: 62 minutes"
+    },
+    {
+      "description": "by night, and the bull is in the field",
+      "task": 4,
+      "property": "last_stretch",
+      "input": {
+        "minutes": 44,
+        "light": "night",
+        "bull": "yes"
+      },
+      "expected": "jetty, lane, farm, home: 59 minutes"
+    },
+    {
+      "description": "by day again, and the bull is away",
+      "task": 4,
+      "property": "last_stretch",
+      "input": {
+        "minutes": 33,
+        "light": "day",
+        "bull": "no"
+      },
+      "expected": "jetty, stile, field, farm, home: 47 minutes"
+    }
+  ]
+}

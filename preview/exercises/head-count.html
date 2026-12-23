@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head Count · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Head Count</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">HC</span><h1>Head Count</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/functions.html">Functions</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">head-count.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Head Count
+<span class="ln">2</span>*
+<span class="ln">3</span>*  Define the four functions here, in the upper part of the file.  The
+<span class="ln">4</span>*  first definition is laid out for you: complete its body, and write
+<span class="ln">5</span>*  the other three in the same way.
+<span class="ln">6</span>
+<span class="ln">7</span>*  The plurals that follow no rule.  Your functions may use this variable.
+<span class="ln">8</span>  odd_plurals = &#x27;goose geese, dormouse dormice, mouse mice, sheep sheep, ox oxen, calf calves,&#x27;
+<span class="ln">9</span>
+<span class="ln">10</span>*  1 and 3. plural(word)
+<span class="ln">11</span>  DEFINE(&#x27;plural(word)&#x27;)  :(plural_end)
+<span class="ln">12</span>plural
+<span class="ln">13</span>  plural =  :(RETURN)
+<span class="ln">14</span>plural_end
+<span class="ln">15</span>
+<span class="ln">16</span>*  2. odd_plural(word)
+<span class="ln">17</span>
+<span class="ln">18</span>*  4. counted(number,word)
+<span class="ln">19</span>
+<span class="ln">20</span>*  5. tally(animals), with the local variables kind and number
+<span class="ln">21</span>
+<span class="ln">22</span>*-----------------------------------------------------------------------
+<span class="ln">23</span>*  The tests call your functions from here.  Leave these lines as they are.
+<span class="ln">24</span>
+<span class="ln">25</span>  :($(&#x27;call_&#x27; property))
+<span class="ln">26</span>
+<span class="ln">27</span>call_plural
+<span class="ln">28</span>  result = plural(input.word)  :(done)
+<span class="ln">29</span>
+<span class="ln">30</span>call_odd_plural
+<span class="ln">31</span>  result = &#x27;not in the list&#x27;
+<span class="ln">32</span>  result = odd_plural(input.word)  :(done)
+<span class="ln">33</span>
+<span class="ln">34</span>call_counted
+<span class="ln">35</span>  result = counted(input.number, input.word)  :(done)
+<span class="ln">36</span>
+<span class="ln">37</span>*  The program has variables called kind and number too, and looks at
+<span class="ln">38</span>*  them after the call.
+<span class="ln">39</span>call_tally
+<span class="ln">40</span>  kind = &#x27;kept&#x27;
+<span class="ln">41</span>  number = &#x27;kept&#x27;
+<span class="ln">42</span>  result = tally(input.animals)
+<span class="ln">43</span>  result = DIFFER(kind number, &#x27;keptkept&#x27;) &#x27;tally has changed a variable of the program&#x27;  :(done)
+<span class="ln">44</span>
+<span class="ln">45</span>done
+<span class="ln">46</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./head-count.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./head-count.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. the plural of cat
+<span class="ln">33</span> description = &#x27;the plural of cat&#x27;
+<span class="ln">34</span> expected = &#x27;cats&#x27;
+<span class="ln">35</span> property = &#x27;plural&#x27;
+<span class="ln">36</span> input.word = &#x27;cat&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. the plural of pony
+<span class="ln">42</span> description = &#x27;the plural of pony&#x27;
+<span class="ln">43</span> expected = &#x27;ponies&#x27;
+<span class="ln">44</span> property = &#x27;plural&#x27;
+<span class="ln">45</span> input.word = &#x27;pony&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. the plural of fox
+<span class="ln">51</span> description = &#x27;the plural of fox&#x27;
+<span class="ln">52</span> expected = &#x27;foxes&#x27;
+<span class="ln">53</span> property = &#x27;plural&#x27;
+<span class="ln">54</span> input.word = &#x27;fox&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. the plural of monkey
+<span class="ln">60</span> description = &#x27;the plural of monkey&#x27;
+<span class="ln">61</span> expected = &#x27;monkeys&#x27;
+<span class="ln">62</span> property = &#x27;plural&#x27;
+<span class="ln">63</span> input.word = &#x27;monkey&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. the plural of ostrich
+<span class="ln">69</span> description = &#x27;the plural of ostrich&#x27;
+<span class="ln">70</span> expected = &#x27;ostriches&#x27;
+<span class="ln">71</span> property = &#x27;plural&#x27;
+<span class="ln">72</span> input.word = &#x27;ostrich&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. the plural of thrush
+<span class="ln">78</span> description = &#x27;the plural of thrush&#x27;
+<span class="ln">79</span> expected = &#x27;thrushes&#x27;
+<span class="ln">80</span> property = &#x27;plural&#x27;
+<span class="ln">81</span> input.word = &#x27;thrush&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. the plural of walrus
+<span class="ln">87</span> description = &#x27;the plural of walrus&#x27;
+<span class="ln">88</span> expected = &#x27;walruses&#x27;
+<span class="ln">89</span> property = &#x27;plural&#x27;
+<span class="ln">90</span> input.word = &#x27;walrus&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. the plural of canary
+<span class="ln">96</span> description = &#x27;the plural of canary&#x27;
+<span class="ln">97</span> expected = &#x27;canaries&#x27;
+<span class="ln">98</span> property = &#x27;plural&#x27;
+<span class="ln">99</span> input.word = &#x27;canary&#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. the plural of hen
+<span class="ln">105</span> description = &#x27;the plural of hen&#x27;
+<span class="ln">106</span> expected = &#x27;hens&#x27;
+<span class="ln">107</span> property = &#x27;plural&#x27;
+<span class="ln">108</span> input.word = &#x27;hen&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. goose has an odd plural
+<span class="ln">114</span> description = &#x27;goose has an odd plural&#x27;
+<span class="ln">115</span> expected = &#x27;geese&#x27;
+<span class="ln">116</span> property = &#x27;odd_plural&#x27;
+<span class="ln">117</span> input.word = &#x27;goose&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. ox has an odd plural
+<span class="ln">123</span> description = &#x27;ox has an odd plural&#x27;
+<span class="ln">124</span> expected = &#x27;oxen&#x27;
+<span class="ln">125</span> property = &#x27;odd_plural&#x27;
+<span class="ln">126</span> input.word = &#x27;ox&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. fox is not in the list of odd plurals
+<span class="ln">132</span> description = &#x27;fox is not in the list of odd plurals&#x27;
+<span class="ln">133</span> expected = &#x27;not in the list&#x27;
+<span class="ln">134</span> property = &#x27;odd_plural&#x27;
+<span class="ln">135</span> input.word = &#x27;fox&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. mouse has an odd plural
+<span class="ln">141</span> description = &#x27;mouse has an odd plural&#x27;
+<span class="ln">142</span> expected = &#x27;mice&#x27;
+<span class="ln">143</span> property = &#x27;odd_plural&#x27;
+<span class="ln">144</span> input.word = &#x27;mouse&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. dormouse has an odd plural
+<span class="ln">150</span> description = &#x27;dormouse has an odd plural&#x27;
+<span class="ln">151</span> expected = &#x27;dormice&#x27;
+<span class="ln">152</span> property = &#x27;odd_plural&#x27;
+<span class="ln">153</span> input.word = &#x27;dormouse&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. mice is not in the list of odd plurals
+<span class="ln">159</span> description = &#x27;mice is not in the list of odd plurals&#x27;
+<span class="ln">160</span> expected = &#x27;not in the list&#x27;
+<span class="ln">161</span> property = &#x27;odd_plural&#x27;
+<span class="ln">162</span> input.word = &#x27;mice&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. calf has an odd plural
+<span class="ln">168</span> description = &#x27;calf has an odd plural&#x27;
+<span class="ln">169</span> expected = &#x27;calves&#x27;
+<span class="ln">170</span> property = &#x27;odd_plural&#x27;
+<span class="ln">171</span> input.word = &#x27;calf&#x27;
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. cat is not in the list of odd plurals
+<span class="ln">177</span> description = &#x27;cat is not in the list of odd plurals&#x27;
+<span class="ln">178</span> expected = &#x27;not in the list&#x27;
+<span class="ln">179</span> property = &#x27;odd_plural&#x27;
+<span class="ln">180</span> input.word = &#x27;cat&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>test.18
+<span class="ln">185</span>*#18. the plural of goose, which the list knows
+<span class="ln">186</span> description = &#x27;the plural of goose, which the list knows&#x27;
+<span class="ln">187</span> expected = &#x27;geese&#x27;
+<span class="ln">188</span> property = &#x27;plural&#x27;
+<span class="ln">189</span> input.word = &#x27;goose&#x27;
+<span class="ln">190</span> :&lt;compiled&gt;
+<span class="ln">191</span> :(test.after)
+<span class="ln">192</span>test.18.end
+<span class="ln">193</span>test.19
+<span class="ln">194</span>*#19. the plural of sheep, which the list knows
+<span class="ln">195</span> description = &#x27;the plural of sheep, which the list knows&#x27;
+<span class="ln">196</span> expected = &#x27;sheep&#x27;
+<span class="ln">197</span> property = &#x27;plural&#x27;
+<span class="ln">198</span> input.word = &#x27;sheep&#x27;
+<span class="ln">199</span> :&lt;compiled&gt;
+<span class="ln">200</span> :(test.after)
+<span class="ln">201</span>test.19.end
+<span class="ln">202</span>test.20
+<span class="ln">203</span>*#20. the plural of mouse, which the list knows
+<span class="ln">204</span> description = &#x27;the plural of mouse, which the list knows&#x27;
+<span class="ln">205</span> expected = &#x27;mice&#x27;
+<span class="ln">206</span> property = &#x27;plural&#x27;
+<span class="ln">207</span> input.word = &#x27;mouse&#x27;
+<span class="ln">208</span> :&lt;compiled&gt;
+<span class="ln">209</span> :(test.after)
+<span class="ln">210</span>test.20.end
+<span class="ln">211</span>test.21
+<span class="ln">212</span>*#21. the plural of calf, which the list knows
+<span class="ln">213</span> description = &#x27;the plural of calf, which the list knows&#x27;
+<span class="ln">214</span> expected = &#x27;calves&#x27;
+<span class="ln">215</span> property = &#x27;plural&#x27;
+<span class="ln">216</span> input.word = &#x27;calf&#x27;
+<span class="ln">217</span> :&lt;compiled&gt;
+<span class="ln">218</span> :(test.after)
+<span class="ln">219</span>test.21.end
+<span class="ln">220</span>test.22
+<span class="ln">221</span>*#22. the plural of lynx, which the list does not know
+<span class="ln">222</span> description = &#x27;the plural of lynx, which the list does not know&#x27;
+<span class="ln">223</span> expected = &#x27;lynxes&#x27;
+<span class="ln">224</span> property = &#x27;plural&#x27;
+<span class="ln">225</span> input.word = &#x27;lynx&#x27;
+<span class="ln">226</span> :&lt;compiled&gt;
+<span class="ln">227</span> :(test.after)
+<span class="ln">228</span>test.22.end
+<span class="ln">229</span>test.23
+<span class="ln">230</span>*#23. the plural of ox, which the list knows
+<span class="ln">231</span> description = &#x27;the plural of ox, which the list knows&#x27;
+<span class="ln">232</span> expected = &#x27;oxen&#x27;
+<span class="ln">233</span> property = &#x27;plural&#x27;
+<span class="ln">234</span> input.word = &#x27;ox&#x27;
+<span class="ln">235</span> :&lt;compiled&gt;
+<span class="ln">236</span> :(test.after)
+<span class="ln">237</span>test.23.end
+<span class="ln">238</span>test.24
+<span class="ln">239</span>*#24. 3 and pony
+<span class="ln">240</span> description = &#x27;3 and pony&#x27;
+<span class="ln">241</span> expected = &#x27;3 ponies&#x27;
+<span class="ln">242</span> property = &#x27;counted&#x27;
+<span class="ln">243</span> input.number = 3
+<span class="ln">244</span> input.word = &#x27;pony&#x27;
+<span class="ln">245</span> :&lt;compiled&gt;
+<span class="ln">246</span> :(test.after)
+<span class="ln">247</span>test.24.end
+<span class="ln">248</span>test.25
+<span class="ln">249</span>*#25. 1 and pony
+<span class="ln">250</span> description = &#x27;1 and pony&#x27;
+<span class="ln">251</span> expected = &#x27;1 pony&#x27;
+<span class="ln">252</span> property = &#x27;counted&#x27;
+<span class="ln">253</span> input.number = 1
+<span class="ln">254</span> input.word = &#x27;pony&#x27;
+<span class="ln">255</span> :&lt;compiled&gt;
+<span class="ln">256</span> :(test.after)
+<span class="ln">257</span>test.25.end
+<span class="ln">258</span>test.26
+<span class="ln">259</span>*#26. 0 and pony
+<span class="ln">260</span> description = &#x27;0 and pony&#x27;
+<span class="ln">261</span> expected = &#x27;no ponies&#x27;
+<span class="ln">262</span> property = &#x27;counted&#x27;
+<span class="ln">263</span> input.number = 0
+<span class="ln">264</span> input.word = &#x27;pony&#x27;
+<span class="ln">265</span> :&lt;compiled&gt;
+<span class="ln">266</span> :(test.after)
+<span class="ln">267</span>test.26.end
+<span class="ln">268</span>test.27
+<span class="ln">269</span>*#27. 2 and goose
+<span class="ln">270</span> description = &#x27;2 and goose&#x27;
+<span class="ln">271</span> expected = &#x27;2 geese&#x27;
+<span class="ln">272</span> property = &#x27;counted&#x27;
+<span class="ln">273</span> input.number = 2
+<span class="ln">274</span> input.word = &#x27;goose&#x27;
+<span class="ln">275</span> :&lt;compiled&gt;
+<span class="ln">276</span> :(test.after)
+<span class="ln">277</span>test.27.end
+<span class="ln">278</span>test.28
+<span class="ln">279</span>*#28. 1 and goose
+<span class="ln">280</span> description = &#x27;1 and goose&#x27;
+<span class="ln">281</span> expected = &#x27;1 goose&#x27;
+<span class="ln">282</span> property = &#x27;counted&#x27;
+<span class="ln">283</span> input.number = 1
+<span class="ln">284</span> input.word = &#x27;goose&#x27;
+<span class="ln">285</span> :&lt;compiled&gt;
+<span class="ln">286</span> :(test.after)
+<span class="ln">287</span>test.28.end
+<span class="ln">288</span>test.29
+<span class="ln">289</span>*#29. 0 and sheep
+<span class="ln">290</span> description = &#x27;0 and sheep&#x27;
+<span class="ln">291</span> expected = &#x27;no sheep&#x27;
+<span class="ln">292</span> property = &#x27;counted&#x27;
+<span class="ln">293</span> input.number = 0
+<span class="ln">294</span> input.word = &#x27;sheep&#x27;
+<span class="ln">295</span> :&lt;compiled&gt;
+<span class="ln">296</span> :(test.after)
+<span class="ln">297</span>test.29.end
+<span class="ln">298</span>test.30
+<span class="ln">299</span>*#30. 12 and fox
+<span class="ln">300</span> description = &#x27;12 and fox&#x27;
+<span class="ln">301</span> expected = &#x27;12 foxes&#x27;
+<span class="ln">302</span> property = &#x27;counted&#x27;
+<span class="ln">303</span> input.number = 12
+<span class="ln">304</span> input.word = &#x27;fox&#x27;
+<span class="ln">305</span> :&lt;compiled&gt;
+<span class="ln">306</span> :(test.after)
+<span class="ln">307</span>test.30.end
+<span class="ln">308</span>test.31
+<span class="ln">309</span>*#31. a tally of three kinds
+<span class="ln">310</span> description = &#x27;a tally of three kinds&#x27;
+<span class="ln">311</span> expected = &#x27;3 geese, 2 sheep, 1 pony&#x27;
+<span class="ln">312</span> property = &#x27;tally&#x27;
+<span class="ln">313</span> input.animals = &#x27;goose sheep goose pony goose sheep&#x27;
+<span class="ln">314</span> :&lt;compiled&gt;
+<span class="ln">315</span> :(test.after)
+<span class="ln">316</span>test.31.end
+<span class="ln">317</span>test.32
+<span class="ln">318</span>*#32. a tally of one animal
+<span class="ln">319</span> description = &#x27;a tally of one animal&#x27;
+<span class="ln">320</span> expected = &#x27;1 walrus&#x27;
+<span class="ln">321</span> property = &#x27;tally&#x27;
+<span class="ln">322</span> input.animals = &#x27;walrus&#x27;
+<span class="ln">323</span> :&lt;compiled&gt;
+<span class="ln">324</span> :(test.after)
+<span class="ln">325</span>test.32.end
+<span class="ln">326</span>test.33
+<span class="ln">327</span>*#33. a tally of the same animal four times
+<span class="ln">328</span> description = &#x27;a tally of the same animal four times&#x27;
+<span class="ln">329</span> expected = &#x27;4 monkeys&#x27;
+<span class="ln">330</span> property = &#x27;tally&#x27;
+<span class="ln">331</span> input.animals = &#x27;monkey monkey monkey monkey&#x27;
+<span class="ln">332</span> :&lt;compiled&gt;
+<span class="ln">333</span> :(test.after)
+<span class="ln">334</span>test.33.end
+<span class="ln">335</span>test.34
+<span class="ln">336</span>*#34. a tally in which an ox hides in a fox
+<span class="ln">337</span> description = &#x27;a tally in which an ox hides in a fox&#x27;
+<span class="ln">338</span> expected = &#x27;2 oxen, 1 fox&#x27;
+<span class="ln">339</span> property = &#x27;tally&#x27;
+<span class="ln">340</span> input.animals = &#x27;ox fox ox&#x27;
+<span class="ln">341</span> :&lt;compiled&gt;
+<span class="ln">342</span> :(test.after)
+<span class="ln">343</span>test.34.end
+<span class="ln">344</span>test.35
+<span class="ln">345</span>*#35. a tally in which a mouse hides in a dormouse
+<span class="ln">346</span> description = &#x27;a tally in which a mouse hides in a dormouse&#x27;
+<span class="ln">347</span> expected = &#x27;3 mice, 2 dormice&#x27;
+<span class="ln">348</span> property = &#x27;tally&#x27;
+<span class="ln">349</span> input.animals = &#x27;mouse dormouse mouse dormouse mouse&#x27;
+<span class="ln">350</span> :&lt;compiled&gt;
+<span class="ln">351</span> :(test.after)
+<span class="ln">352</span>test.35.end
+<span class="ln">353</span>test.36
+<span class="ln">354</span>*#36. a tally of four kinds, one of each
+<span class="ln">355</span> description = &#x27;a tally of four kinds, one of each&#x27;
+<span class="ln">356</span> expected = &#x27;1 cat, 1 calf, 1 canary, 1 lynx&#x27;
+<span class="ln">357</span> property = &#x27;tally&#x27;
+<span class="ln">358</span> input.animals = &#x27;cat calf canary lynx&#x27;
+<span class="ln">359</span> :&lt;compiled&gt;
+<span class="ln">360</span> :(test.after)
+<span class="ln">361</span>test.36.end
+<span class="ln">362</span>tests.done
+<span class="ln">363</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">364</span> &amp;CODE = fail.count
+<span class="ln">365</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Head Count
+<span class="ln">2</span>*
+<span class="ln">3</span>*  Define the four functions here, in the upper part of the file.  The
+<span class="ln">4</span>*  first definition is laid out for you: complete its body, and write
+<span class="ln">5</span>*  the other three in the same way.
+<span class="ln">6</span>
+<span class="ln">7</span>*  The plurals that follow no rule.  Your functions may use this variable.
+<span class="ln">8</span>  odd_plurals = &#x27;goose geese, dormouse dormice, mouse mice, sheep sheep, ox oxen, calf calves,&#x27;
+<span class="ln">9</span>
+<span class="ln">10</span>*  1 and 3. plural(word)
+<span class="ln">11</span>  DEFINE(&#x27;plural(word)letter,ending&#x27;)  :(plural_end)
+<span class="ln">12</span>plural
+<span class="ln">13</span>  plural = odd_plural(word)  :S(RETURN)
+<span class="ln">14</span>  word ? NOTANY(&#x27;aeiou&#x27;) . letter &#x27;y&#x27; RPOS(0) = letter &#x27;ie&#x27;
+<span class="ln">15</span>  word ? (&#x27;s&#x27; | &#x27;x&#x27; | &#x27;ch&#x27; | &#x27;sh&#x27;) . ending RPOS(0) = ending &#x27;e&#x27;
+<span class="ln">16</span>  plural = word &#x27;s&#x27;  :(RETURN)
+<span class="ln">17</span>plural_end
+<span class="ln">18</span>
+<span class="ln">19</span>*  2. odd_plural(word)
+<span class="ln">20</span>  DEFINE(&#x27;odd_plural(word)list&#x27;)  :(odd_plural_end)
+<span class="ln">21</span>odd_plural
+<span class="ln">22</span>  list = &#x27; &#x27; odd_plurals
+<span class="ln">23</span>  list ? &#x27; &#x27; word &#x27; &#x27; BREAK(&#x27;,&#x27;) . odd_plural  :S(RETURN)F(FRETURN)
+<span class="ln">24</span>odd_plural_end
+<span class="ln">25</span>
+<span class="ln">26</span>*  4. counted(number,word)
+<span class="ln">27</span>  DEFINE(&#x27;counted(number,word)&#x27;)  :(counted_end)
+<span class="ln">28</span>counted
+<span class="ln">29</span>  counted = EQ(number, 1) &#x27;1 &#x27; word  :S(RETURN)
+<span class="ln">30</span>  counted = &#x27;no &#x27; plural(word)
+<span class="ln">31</span>  counted = GT(number, 1) number &#x27; &#x27; plural(word)  :(RETURN)
+<span class="ln">32</span>counted_end
+<span class="ln">33</span>
+<span class="ln">34</span>*  5. tally(animals), with the local variables kind and number
+<span class="ln">35</span>  DEFINE(&#x27;tally(animals)kind,number&#x27;)  :(tally_end)
+<span class="ln">36</span>tally
+<span class="ln">37</span>  animals = &#x27; &#x27; animals &#x27; &#x27;
+<span class="ln">38</span>tally_next
+<span class="ln">39</span>  animals ? POS(0) &#x27; &#x27; BREAK(&#x27; &#x27;) . kind &#x27; &#x27; = &#x27; &#x27;  :F(RETURN)
+<span class="ln">40</span>  number = 1
+<span class="ln">41</span>tally_more
+<span class="ln">42</span>  animals ? &#x27; &#x27; kind &#x27; &#x27; = &#x27; &#x27;  :F(tally_add)
+<span class="ln">43</span>  number = number + 1  :(tally_more)
+<span class="ln">44</span>tally_add
+<span class="ln">45</span>  tally = DIFFER(tally) tally &#x27;, &#x27;
+<span class="ln">46</span>  tally = tally counted(number, kind)  :(tally_next)
+<span class="ln">47</span>tally_end
+<span class="ln">48</span>
+<span class="ln">49</span>*-----------------------------------------------------------------------
+<span class="ln">50</span>*  The tests call your functions from here.  Leave these lines as they are.
+<span class="ln">51</span>
+<span class="ln">52</span>  :($(&#x27;call_&#x27; property))
+<span class="ln">53</span>
+<span class="ln">54</span>call_plural
+<span class="ln">55</span>  result = plural(input.word)  :(done)
+<span class="ln">56</span>
+<span class="ln">57</span>call_odd_plural
+<span class="ln">58</span>  result = &#x27;not in the list&#x27;
+<span class="ln">59</span>  result = odd_plural(input.word)  :(done)
+<span class="ln">60</span>
+<span class="ln">61</span>call_counted
+<span class="ln">62</span>  result = counted(input.number, input.word)  :(done)
+<span class="ln">63</span>
+<span class="ln">64</span>*  The program has variables called kind and number too, and looks at
+<span class="ln">65</span>*  them after the call.
+<span class="ln">66</span>call_tally
+<span class="ln">67</span>  kind = &#x27;kept&#x27;
+<span class="ln">68</span>  number = &#x27;kept&#x27;
+<span class="ln">69</span>  result = tally(input.animals)
+<span class="ln">70</span>  result = DIFFER(kind number, &#x27;keptkept&#x27;) &#x27;tally has changed a variable of the program&#x27;  :(done)
+<span class="ln">71</span>
+<span class="ln">72</span>done
+<span class="ln">73</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Functions</h2>
+<p>By now you have written the same few statements more than once: the match that takes a word off a string, the loop that replaces every match.
+A function gives such a stretch of program a name.
+You call it with some values, its arguments, and it gives a value back.
+<code>SIZE</code> and <code>REPLACE</code> are functions that SNOBOL4 brings with it, and <code>DEFINE</code> lets you add your own.</p>
+<h3>Defining a function</h3>
+<pre><code class="language-snobol4">  DEFINE('first_move(round)')  :(first_move_end)
+first_move  round ? BREAK(' ') . first_move  :(RETURN)
+first_move_end
+  OUTPUT = first_move('HOP SKIP JUMP')
+</code></pre>
+<pre><code class="language-text">HOP
+</code></pre>
+<p>A definition has three parts.</p>
+<ul>
+<li>The call of <code>DEFINE</code> announces the function.
+Its argument is a string, the prototype: the name of the function, and in parentheses the names of its parameters, with commas between them and no blanks.</li>
+<li>The body starts at the label that has the name of the function.
+Inside the body, the parameters hold the arguments of the call.</li>
+<li>The goto <code>:(first_move_end)</code> on the first line jumps over the body, to a label placed after it.
+<code>DEFINE</code> is a function like any other, and it does its work when the program reaches it; the body must not run until somebody calls the function.</li>
+</ul>
+<p>Inside the body, the name of the function is also a variable.
+The value it holds when the body goes to <code>RETURN</code> is the value of the call.
+Here the match captures the first move straight into it.
+<code>RETURN</code> is not a label of your own: it is the way out of every function.</p>
+<p>A call is written with the <code>(</code> directly after the name, without a blank, and it can stand wherever a value can.</p>
+<h3>A body of several statements</h3>
+<p>The variable with the function's name holds the null string when the body starts, and the body can build its answer up in it.
+The <a href="../concepts/replacement.html">Replacement</a> concept counted the hops of a round with a loop.
+Here such a loop gets a name, and counts any move: it takes one out for as long as it finds one.</p>
+<pre><code class="language-snobol4">  DEFINE('count(round,move)')  :(count_end)
+count  count = 0
+  round = ' ' round ' '
+count_next  round ? ' ' move ' ' = ' '  :F(RETURN)
+  count = count + 1  :(count_next)
+count_end
+  game = 'HOP SKIP HOP JUMP HOP'
+  OUTPUT = count(game, 'HOP') ' hops and ' count(game, 'SKIP') ' skip'
+  OUTPUT = game
+</code></pre>
+<pre><code class="language-text">3 hops and 1 skip
+HOP SKIP HOP JUMP HOP
+</code></pre>
+<p>The body first puts a blank at each end of the round, so that every move has a blank on both sides.
+The pattern asks for both blanks, and the replacement puts one of them back.
+That way only a whole move is counted: without the blanks, a <code>HOP</code> would also be found in <code>HOPS</code> and in <code>HOPSCOTCH</code>.</p>
+<p>A parameter holds a copy of the value that the call gave.
+The function changed its <code>round</code> and took every <code>HOP</code> out of it, and the caller's <code>game</code> is whole all the same.</p>
+<p>The labels inside a body are not the function's own.
+Every label in a file must differ from every other, so start the labels of a function with its name, as <code>count_next</code> does.</p>
+<h3>Failing</h3>
+<p>A function can fail, like a predicate, by going to <code>FRETURN</code> instead of <code>RETURN</code>.
+The most usual reason is a match that fails: the function was asked for something that is not there.</p>
+<pre><code class="language-snobol4">  DEFINE('points(sheet,player)')  :(points_end)
+points  sheet = ', ' sheet
+  sheet ? ', ' player ' ' SPAN(&amp;DIGITS) . points  :S(RETURN)F(FRETURN)
+points_end
+  scores = 'ADA 12, BEN 9, CLEO 15'
+  OUTPUT = 'BEN has ' points(scores, 'BEN') ' points.'
+  OUTPUT = 'DAN has ' points(scores, 'DAN') ' points.'  :S(told)
+  OUTPUT = 'DAN is not on the sheet.'
+told
+</code></pre>
+<pre><code class="language-text">BEN has 9 points.
+DAN is not on the sheet.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/functions-call" data-frames="13" data-seconds="21.7"><img class="bead" src="../img/flow/functions-call-light.svg#s0" alt="DEFINE announces the function and its goto leads over the body. Each call sends the program to the label points and back: the call for BEN returns 9, and the call for DAN fails, so the statement that made it fails too."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 13</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/functions-call-light.svg#f0">open alone</a></figcaption></figure>
+<p>In the picture, <code>player</code> and <code>sheet</code> are the parameters: they hold the arguments while a call is under way, and the null string before and after.</p>
+<p>In the second statement of the body, the match is the test, the capture is the value, and the goto has the two ways out.
+The first statement puts a comma and a blank in front of the sheet, and the pattern asks for them, so that only a whole name is found: <code>EN</code> is not taken for the end of <code>BEN</code>.</p>
+<p>When the call fails, the statement that made the call fails as a whole, so the caller can test and fetch in one statement.</p>
+<h3>Local variables</h3>
+<p>A function often needs variables of its own.
+Name them in the prototype, after the closing parenthesis, with commas between them.
+They hold the null string when the body starts, and whatever the rest of the program keeps in variables of the same names is left untouched.</p>
+<pre><code class="language-snobol4">  DEFINE('initials(names)name')  :(initials_end)
+initials  names = names ' '
+initials_next  names ? POS(0) BREAK(' ') . name ' ' =  :F(RETURN)
+  initials = initials SUBSTR(name, 1, 1)  :(initials_next)
+initials_end
+  name = 'Dan'
+  OUTPUT = initials('ADA BEN CLEO')
+  OUTPUT = name
+</code></pre>
+<pre><code class="language-text">ABC
+Dan
+</code></pre>
+<p>Without <code>name</code> after the parenthesis, the function would work on the program's own <code>name</code>, and the last line would print <code>CLEO</code>.
+A variable that is neither a parameter nor a local is the program's variable: a body can read it, and a change to it stays.</p>
+<h3>When a definition goes wrong</h3>
+<p>Four messages belong to definitions, and each has one usual cause.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Return from level zero</code></td>
+<td>the goto over the body is missing, and the program ran into the body</td>
+</tr>
+<tr>
+<td><code>Undefined function or operation</code></td>
+<td>the call came before its <code>DEFINE</code> had run, or a name is misspelled</td>
+</tr>
+<tr>
+<td><code>Erroneous prototype</code></td>
+<td>a blank in the prototype, as in <code>'count(round, move)'</code></td>
+</tr>
+<tr>
+<td><code>Undefined or erroneous goto</code></td>
+<td>the label after the body is missing or misspelled</td>
+</tr>
+</tbody>
+</table>
+<p>The first one names what happened, and not what you forgot: the body ran without a call, and its <code>RETURN</code> had nowhere to return to.
+On this track it ends every test of the exercise, because the body is run into before any test has called anything.</p>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>A definition is a call of <code>DEFINE</code> with a goto over the body, the body under a label with the function's name, and a label after the body for that goto.</li>
+<li>Inside the body, the answer goes into the variable that has the function's name, and <code>:(RETURN)</code> leaves the function.</li>
+<li>Write the prototype without blanks: <code>'counted(number,word)'</code>.</li>
+<li>Every label in the file must be different, so start the labels inside a function with the function's name.</li>
+<li>When every test ends with <code>Return from level zero</code>, a goto over a body is missing.</li>
+<li>When the tests are stopped after 15 seconds, a loop in a function does not end: <code>&amp;STLIMIT</code>, from the <code>loops</code> concept, finds it.</li>
+<li>The tutorial has a section on <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch6.htm#6.1">program-defined functions</a>.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>Every evening, before the gate of the animal park is locked, somebody has to walk round and count: nobody goes home until every pony and every goose is accounted for.
+In this exercise you are going to write the functions that the park uses for this head count.
+The keeper counts the animals, and she wants the count in good English: <code>1 pony</code>, <code>3 ponies</code>, <code>2 geese</code>, <code>no sheep</code>.</p>
+<p>You have five tasks, and they make four functions.
+Define the functions in the upper part of the stub.
+The lower part of the stub, below the line of dashes, is where the tests call them: leave it as it is.</p>
+<p>The first definition is laid out for you, so that only its body has to be completed.
+Write the other three in the same way.
+Until a function is defined, its tests stop with the error <code>Undefined function or operation</code>.</p>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Make a plural by the rules</summary><div class="content"><p>Complete the function <code>plural(word)</code>.
+Its argument is the name of one animal, in small letters, and it returns the name for more than one.</p>
+<ul>
+<li>A word that ends in a consonant and a <code>y</code> gets <code>ies</code> in place of the <code>y</code>: <code>pony</code> gives <code>ponies</code>, but <code>monkey</code> gives <code>monkeys</code>.</li>
+<li>A word that ends in <code>s</code>, <code>x</code>, <code>ch</code>, or <code>sh</code> gets <code>es</code> at its end.</li>
+<li>Any other word gets an <code>s</code> at its end.</li>
+</ul>
+<p>The vowels are <code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, and <code>u</code>, and every other letter is a consonant.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plural('cat')</code></td>
+<td><code>cats</code></td>
+</tr>
+<tr>
+<td><code>plural('pony')</code></td>
+<td><code>ponies</code></td>
+</tr>
+<tr>
+<td><code>plural('fox')</code></td>
+<td><code>foxes</code></td>
+</tr>
+<tr>
+<td><code>plural('ostrich')</code></td>
+<td><code>ostriches</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>RPOS(0)</code> pins a pattern to the end of the word.</li>
+<li><code>NOTANY('aeiou')</code> matches one character that is not a vowel.</li>
+<li>A replacement that fails changes nothing, so a rule that does not apply can be tried and left behind.</li>
+<li>A variable that a capture needs is best made a local variable.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Look up the plurals that follow no rule</summary><div class="content"><p>Some animals follow no rule.
+The stub keeps them in the variable <code>odd_plurals</code>, each name followed by its plural and a comma.</p>
+<pre><code class="language-text">goose geese, dormouse dormice, mouse mice, sheep sheep, ox oxen, calf calves,
+</code></pre>
+<p>Define the function <code>odd_plural(word)</code>.
+It returns the plural that the list gives for the word.
+When the list does not have the word as the name of one animal, the function fails.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>odd_plural('goose')</code></td>
+<td><code>geese</code></td>
+</tr>
+<tr>
+<td><code>odd_plural('mouse')</code></td>
+<td><code>mice</code></td>
+</tr>
+<tr>
+<td><code>odd_plural('fox')</code></td>
+<td>fails</td>
+</tr>
+<tr>
+<td><code>odd_plural('mice')</code></td>
+<td>fails</td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>One match does the work, as in the function <code>points</code> of the introduction: the word, a blank, and then everything up to the comma.</li>
+<li>The word must be found whole, and <code>mouse</code> is also the end of <code>dormouse</code>.
+Put a blank in front of the list, as <code>points</code> puts a comma and a blank in front of its sheet, and every word has a blank on both sides.</li>
+<li>Do that to a copy of the list in a local variable, and not to <code>odd_plurals</code> itself, which is a variable of the program.</li>
+<li>A goto with <code>S(RETURN)</code> and <code>F(FRETURN)</code> on the match makes the function fail when the match fails.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Ask the list first</summary><div class="content"><p>Change <code>plural(word)</code> so that it returns the plural from the list when there is one, and makes a plural by the rules only when <code>odd_plural</code> fails.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plural('goose')</code></td>
+<td><code>geese</code></td>
+</tr>
+<tr>
+<td><code>plural('sheep')</code></td>
+<td><code>sheep</code></td>
+</tr>
+<tr>
+<td><code>plural('lynx')</code></td>
+<td><code>lynxes</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>A statement that assigns the value of <code>odd_plural(word)</code> fails when the function fails, and its goto can tell the two cases apart.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Put a number in front</summary><div class="content"><p>Define the function <code>counted(number,word)</code>.
+It returns the number and the name as the keeper says them: the name of one animal after <code>1</code>, the plural after any larger number, and <code>no</code> with the plural when the number is 0.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>counted(1, 'goose')</code></td>
+<td><code>1 goose</code></td>
+</tr>
+<tr>
+<td><code>counted(3, 'goose')</code></td>
+<td><code>3 geese</code></td>
+</tr>
+<tr>
+<td><code>counted(0, 'goose')</code></td>
+<td><code>no geese</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>EQ(number, 1)</code> and <code>EQ(number, 0)</code> pick out the two special cases.</li>
+<li>Call <code>plural</code> for the plural.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 5</span>Tally the animals</summary><div class="content"><p>On her round the keeper calls out every animal she sees, and a helper writes the names down as they come, with a blank between two names.</p>
+<p>Define the function <code>tally(animals)</code>.
+It returns the count of every kind of animal, in the order in which the kinds first come, with a comma and a blank between two counts.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tally('goose sheep goose pony goose sheep')</code></td>
+<td><code>3 geese, 2 sheep, 1 pony</code></td>
+</tr>
+<tr>
+<td><code>tally('ox fox ox')</code></td>
+<td><code>2 oxen, 1 fox</code></td>
+</tr>
+</tbody>
+</table>
+<p>The function needs two variables of its own: <code>kind</code>, for the kind of animal that it is counting, and <code>number</code>, for the count.
+Make them local variables.
+The program has variables called <code>kind</code> and <code>number</code> too: the lower part of the stub gives them values before it calls <code>tally</code>, and looks at them after the call.
+A function must leave the variables of the program as they were.</p>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Take the first name off the front of the string, with the loop that takes a string apart, and keep it in <code>kind</code>.</li>
+<li>Then count that name: take each one of it that is left out of the string, in a loop of its own, and add 1 each time.
+The function <code>count</code> of the introduction has such a loop.</li>
+<li>A name must be found whole, and <code>ox</code> is also the end of <code>fox</code>.
+With a blank at each end of the string, every name has a blank on both sides.
+Put one blank back in the place of what you take out.</li>
+<li>Join <code>counted(number, kind)</code> to the answer, with <code>', '</code> in front of every count but the first.</li>
+<li>Name <code>kind</code> and <code>number</code> behind the <code>)</code> of the prototype, and they are the function's own.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

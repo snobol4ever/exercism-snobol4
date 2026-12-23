@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run-Time Compilation · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Run-Time Compilation</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Ru</span>
+<div><h1>Run-Time Compilation</h1><p class="lead">A program can compile and run new SNOBOL4 while it runs. Learn EVAL, which works out an expression held in a string, and CODE, which compiles whole statements.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>A SNOBOL4 program can compile new pieces of SNOBOL4 while it is running, and run them.
+<code>EVAL</code> does this for an expression, and <code>CODE</code> for whole statements.</p>
+<h2>EVAL</h2>
+<p><code>EVAL</code> takes a string, reads it as an expression, and gives the value of that expression.</p>
+<pre><code class="language-snobol4">  OUTPUT = EVAL('2 + 3 * 4')
+</code></pre>
+<pre><code class="language-text">14
+</code></pre>
+<p>The expression is worked out in the program as it stands at that moment, so it can use the variables and the functions of the program.
+In a game of hopscotch a hop is worth 1 point, a skip 2, and a jump 3, and a round can be written down as a sum.</p>
+<pre><code class="language-snobol4">  hop = 1
+  skip = 2
+  jump = 3
+  OUTPUT = EVAL('3 * hop + skip + jump')
+  OUTPUT = EVAL(&quot;SIZE('hopscotch') - SIZE('hop')&quot;)
+</code></pre>
+<pre><code class="language-text">8
+6
+</code></pre>
+<p>So the text of a calculation does not have to be in the program.
+It can be typed in by a person, or read from a file, or put together by the program itself.</p>
+<h2>A pattern from text</h2>
+<p>The value of an expression can be of any kind, and so can the value that <code>EVAL</code> gives.
+When the text describes a pattern, <code>EVAL</code> gives the pattern, ready to be matched.</p>
+<pre><code class="language-snobol4">  typed = &quot;('H' | 'L') ('O' | 'OO') ('P' | 'PS')&quot;
+  word = EVAL(typed)
+  'HULA HOOPS' ? word . found
+  OUTPUT = found
+  'GALLOPS' ? word . found
+  OUTPUT = found
+</code></pre>
+<pre><code class="language-text">HOOP
+LOP
+</code></pre>
+<p>A program that is written this way can look for things that nobody had thought of when it was written.
+Few languages can do the like: here the whole language of patterns is there to be typed in.</p>
+<h2>When EVAL fails, and when it does not</h2>
+<p><code>EVAL</code> fails when its string cannot be read as an expression.
+The text follows the rules of a program, so an operator needs a blank on each side: without the blanks, <code>2*hop</code> is not a sum.</p>
+<p><code>EVAL</code> also fails when the expression can be read, but fails when it is worked out, as a test does that does not hold.</p>
+<p>A name that the program has never set is not a mistake.
+It is a variable that holds the null string, which counts as 0 in a sum, so a name that is spelled wrong gives a wrong answer and no warning.</p>
+<pre><code class="language-snobol4">  hop = 1
+  OUTPUT = EVAL('2*hop')  :S(next)
+  OUTPUT = 'Without blanks it is not a sum.'
+next  OUTPUT = EVAL(&quot;GT(hop, 5) 'a long hop'&quot;)  :S(last)
+  OUTPUT = 'A test that fails makes EVAL fail.'
+last  OUTPUT = EVAL('2 * hopp + 10')
+</code></pre>
+<pre><code class="language-text">Without blanks it is not a sum.
+A test that fails makes EVAL fail.
+10
+</code></pre>
+<p>A blank on one side only is worse than none.
+<code>2 *hop</code> can be read: it is the number 2 joined to <code>*hop</code>, an expression that is kept for later, and <code>EVAL</code> gives a pattern where a number was meant, without failing.</p>
+<p>When <code>EVAL</code> fails in an assignment, the variable on the left keeps the value that it had, so give it its first value in the statement before.</p>
+<p>An error is not a failure.
+An expression that divides by zero, or that calls a function that does not exist, stops the program when <code>EVAL</code> works it out, as it would anywhere else: <code>EVAL('8 / 0')</code> ends with the error <code>Error in arithmetic operation</code>.
+A test in front of the division keeps it from being reached: <code>EVAL('GT(n, 0) 8 / n')</code> fails when <code>n</code> is 0, and a failure can be dealt with.</p>
+<h2>EVAL in a replacement</h2>
+<p>The new piece of a replacement statement is worked out after the match has succeeded, so it can use what the pattern captured.
+When what was captured is an expression, the new piece can be the <code>EVAL</code> of it.</p>
+<pre><code class="language-snobol4">  eggs = 12
+  note = 'EACH OF THE FOUR CAKES TAKES {eggs / 4} EGGS.'
+  note ? '{' BREAK('}') . inside '}' = EVAL(inside)
+  OUTPUT = note
+</code></pre>
+<pre><code class="language-text">EACH OF THE FOUR CAKES TAKES 3 EGGS.
+</code></pre>
+<p>When <code>EVAL</code> fails, the whole statement fails, and nothing is replaced.
+A loop that fills in many pieces this way stops at the first piece that fails, so such a loop finds the piece in one statement and works it out in the next.</p>
+<h2>CODE</h2>
+<p><code>CODE</code> takes a string of statements and compiles them.
+The statements have semicolons between them, and each is written as it would be on a line of its own: with its label first, or with a blank where it has no label.</p>
+<p><code>CODE</code> gives the compiled statements back as a value, which is kept in a variable.
+A goto with angle brackets, <code>:&lt;variable&gt;</code>, goes to them.
+It is called a direct goto.</p>
+<p>A game that was put away comes back as text: when it stopped, the program wrote down the statements that set its variables.</p>
+<pre><code class="language-snobol4">  saved = &quot;ada = 12; ben = 9; turn = 'Cleo'&quot;
+  game = CODE(' ' saved '; :(resume)')
+  :&lt;game&gt;
+resume  OUTPUT = 'Ada ' ada ', Ben ' ben '. ' turn ' is next.'
+</code></pre>
+<pre><code class="language-text">Ada 12, Ben 9. Cleo is next.
+</code></pre>
+<p>The string for <code>CODE</code> needs two things that the saved text does not have.
+It needs a blank in front: a statement starts where its label would be, so without the blank <code>CODE</code> takes the first word, <code>ada</code>, for a label, and fails.
+And the new statements have to say where the program goes on: here a goto to a label of the program is joined to their end.
+Without it, the program would end where the new statements end.</p>
+<p>This is how the tests of this track run your solution: they read your file into a string, hand the string to <code>CODE</code>, and go to the result with a direct goto for every test.</p>
+<h2>The blanks in the string</h2>
+<p>A statement in the string starts at its first character, and the first character is where a label would be.
+So a statement without a label needs a blank in front of it, also the first one, and so does each statement after a semicolon.
+<code>CODE('ada = 12')</code> fails: <code>ada</code> is taken for a label, and what is left, <code>= 12</code>, is not a statement.</p>
+<p><code>CODE</code> fails when one of the statements cannot be compiled.
+The keyword <code>&amp;ERRTEXT</code> then holds the message of the compiler, which says what was wrong.</p>
+<pre><code class="language-snobol4">  game = CODE('ada = 12')  :S(skip)
+  OUTPUT = &amp;ERRTEXT
+skip
+</code></pre>
+<pre><code class="language-text">Erroneous subject
+</code></pre>
+<h2>Labels in new code</h2>
+<p>A statement in the string for <code>CODE</code> may have a label.
+The label then belongs to the program like any other, and an ordinary goto reaches it.</p>
+<p>When the program already had that label, a goto to it now reaches the new statement.
+Nothing is replaced, though.
+The old statement is still where it was, and the program runs it whenever it comes to it from the statement above.</p>
+<pre><code class="language-snobol4">  round = 0
+top  round = round + 1
+  OUTPUT = 'Round ' round
+shout  OUTPUT = 'Hop!'
+  GT(round, 1)  :S(over)
+  CODE(&quot;shout OUTPUT = 'Jump!'; :(top)&quot;)
+  :(shout)
+over
+</code></pre>
+<pre><code class="language-text">Round 1
+Hop!
+Jump!
+Round 2
+Hop!
+</code></pre>
+<p>In round 1 the goto <code>:(shout)</code> reaches the new statement, which prints <code>Jump!</code>.
+In round 2 the program comes down from <code>top</code> into the old one, which still prints <code>Hop!</code>.
+A program that changes its own labels is hard to follow, so keep this for the few cases that need it.</p>
+<h2>Compile once, run often</h2>
+<p>Compiling takes time.
+When the same statements are to run many times, call <code>CODE</code> once, keep the result, and go to it as often as needed.</p>
+<p>For an expression, <code>CONVERT(text, 'EXPRESSION')</code> does the compiling without the working out.
+It gives a value that <code>EVAL</code> takes in place of a string, and works out again each time, several times as fast as it works out the string.
+It is the kind of value that the <code>*</code> of the <a href="../concepts/deferred-evaluation.html">Deferred Evaluation</a> concept makes from an expression in the program.</p>
+<pre><code class="language-snobol4">  hop = 1
+  jump = 3
+  typed = '2 * hop + jump'
+  rule = CONVERT(typed, 'EXPRESSION')  :F(skip)
+  OUTPUT = EVAL(rule)
+  jump = 6
+  OUTPUT = EVAL(rule)
+skip  rule = CONVERT('2 * hop +', 'EXPRESSION')  :S(over)
+  OUTPUT = 'That is not a sum, and nothing was worked out.'
+over
+</code></pre>
+<pre><code class="language-text">5
+8
+That is not a sum, and nothing was worked out.
+</code></pre>
+<p>The conversion fails for text that cannot be read, so it is also a way to check an expression without working it out.</p>
+<h2>Text from outside</h2>
+<p><code>EVAL</code> and <code>CODE</code> do whatever the text says.
+The text can call any function, and it can change any variable: an expression may hold an assignment, so <code>EVAL('hop = 5')</code> gives 5 and leaves 5 in <code>hop</code>.
+Evaluate only text that you can trust, or check it first with a pattern that lets through nothing but what you expect.</p>
+<p>This pattern lets through digits, blanks, parentheses, and three operators.</p>
+<pre><code class="language-snobol4">  typed = '(4 + 5) * 2'
+  typed ? POS(0) SPAN(&amp;DIGITS ' +-*()') RPOS(0)  :F(skip)
+  OUTPUT = EVAL(typed)
+skip
+</code></pre>
+<pre><code class="language-text">18
+</code></pre>
+<p>No name and no function can pass it.
+The <code>/</code> is left out on purpose: with it, <code>8 / 0</code> would pass the check and stop the program in the next statement.</p>
+<h2>Do not use the string again</h2>
+<p>Older versions of CSNOBOL4 change the string that they compile: the names in it are turned into capital letters, in the string itself.
+A program that still needs the text afterwards, to print it for example, should hand <code>EVAL</code> or <code>CODE</code> a copy and keep the original.
+Joining a blank to the text makes a copy, and the blank does no harm: <code>EVAL(text ' ')</code>.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>A SNOBOL4 program can compile new pieces of SNOBOL4 while it is running, and run them.
+<code>EVAL</code> does this for an expression, and <code>CODE</code> for whole statements.</p>
+<h2>EVAL</h2>
+<p><code>EVAL</code> takes a string, reads it as an expression, and gives the value of that expression.</p>
+<pre><code class="language-snobol4">  OUTPUT = EVAL('2 + 3 * 4')
+</code></pre>
+<pre><code class="language-text">14
+</code></pre>
+<p>The expression is worked out in the program as it stands at that moment, so it can use the variables and the functions of the program.
+In a game of hopscotch a hop is worth 1 point, a skip 2, and a jump 3, and a round can be written down as a sum.</p>
+<pre><code class="language-snobol4">  hop = 1
+  skip = 2
+  jump = 3
+  OUTPUT = EVAL('3 * hop + skip + jump')
+  OUTPUT = EVAL(&quot;SIZE('hopscotch') - SIZE('hop')&quot;)
+</code></pre>
+<pre><code class="language-text">8
+6
+</code></pre>
+<p>So the text of a calculation does not have to be in the program.
+It can be typed in by a person, or read from a file, or put together by the program itself.
+The value can be of any kind that an expression can give: a number, a string, also a pattern.</p>
+<h2>When EVAL fails, and when it does not</h2>
+<p><code>EVAL</code> fails when its string cannot be read as an expression.
+The text follows the rules of a program, so an operator needs a blank on each side: without the blanks, <code>2*hop</code> is not a sum.</p>
+<p><code>EVAL</code> also fails when the expression can be read, but fails when it is worked out, as a test does that does not hold.</p>
+<p>A name that the program has never set is not a mistake.
+It is a variable that holds the null string, which counts as 0 in a sum, so a name that is spelled wrong gives a wrong answer and no warning.</p>
+<pre><code class="language-snobol4">  hop = 1
+  OUTPUT = EVAL('2*hop')  :S(next)
+  OUTPUT = 'Without blanks it is not a sum.'
+next  OUTPUT = EVAL(&quot;GT(hop, 5) 'a long hop'&quot;)  :S(last)
+  OUTPUT = 'A test that fails makes EVAL fail.'
+last  OUTPUT = EVAL('2 * hopp + 10')
+</code></pre>
+<pre><code class="language-text">Without blanks it is not a sum.
+A test that fails makes EVAL fail.
+10
+</code></pre>
+<p>When <code>EVAL</code> fails in an assignment, the variable on the left keeps the value that it had, so give it its first value in the statement before.</p>
+<p>An error is not a failure.
+An expression that divides by zero, or that calls a function that does not exist, stops the program when <code>EVAL</code> works it out, as it would anywhere else: <code>EVAL('8 / 0')</code> ends with the error <code>Error in arithmetic operation</code>.</p>
+<h2>EVAL in a replacement</h2>
+<p>The new piece of a replacement statement is worked out after the match has succeeded, so it can use what the pattern captured.
+When what was captured is an expression, the new piece can be the <code>EVAL</code> of it.</p>
+<pre><code class="language-snobol4">  eggs = 12
+  note = 'EACH OF THE FOUR CAKES TAKES {eggs / 4} EGGS.'
+  note ? '{' BREAK('}') . inside '}' = EVAL(inside)
+  OUTPUT = note
+</code></pre>
+<pre><code class="language-text">EACH OF THE FOUR CAKES TAKES 3 EGGS.
+</code></pre>
+<p>When <code>EVAL</code> fails, the whole statement fails, and nothing is replaced.</p>
+<h2>CODE</h2>
+<p><code>CODE</code> takes a string of statements and compiles them.
+The statements have semicolons between them, and each is written as it would be on a line of its own: with its label first, or with a blank where it has no label.</p>
+<p><code>CODE</code> gives the compiled statements back as a value, which is kept in a variable.
+A goto with angle brackets, <code>:&lt;variable&gt;</code>, goes to them.
+It is called a direct goto.</p>
+<p>A game that was put away comes back as text: when it stopped, the program wrote down the statements that set its variables.</p>
+<pre><code class="language-snobol4">  saved = &quot;ada = 12; ben = 9; turn = 'Cleo'&quot;
+  game = CODE(' ' saved '; :(resume)')
+  :&lt;game&gt;
+resume  OUTPUT = 'Ada ' ada ', Ben ' ben '. ' turn ' is next.'
+</code></pre>
+<pre><code class="language-text">Ada 12, Ben 9. Cleo is next.
+</code></pre>
+<p>The string for <code>CODE</code> needs two things that the saved text does not have.
+It needs a blank in front: a statement starts where its label would be, so without the blank <code>CODE</code> takes the first word, <code>ada</code>, for a label, and fails.
+And the new statements have to say where the program goes on: here a goto to a label of the program is joined to their end.
+Without it, the program would end where the new statements end.</p>
+<p><code>CODE</code> fails when one of the statements cannot be compiled.</p>
+<p>This is how the tests of this track run your solution: they read your file into a string, hand the string to <code>CODE</code>, and go to the result with a direct goto for every test.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/form-letter.html">Form Letter</a></p><h3>Needs</h3><ul><li><a href="replacement.html">Replacement</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch7.htm#7.7">A SNOBOL4 Tutorial: Run-Time Compilation</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4&#x27;s built-in functions (see EVAL, CODE and CONVERT)</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

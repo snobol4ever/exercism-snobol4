@@ -1,0 +1,40 @@
+*  Telegram Office
+*
+*  input.telegram holds the text of a telegram.  Every answer is a word, and
+*  it goes in result.  The sections are empty: write your statements between
+*  the label of a section and its line with the goto.  A question that is
+*  answered with yes or no takes three statements, like these:
+*
+*      result = 'no'
+*      input.telegram ? 'TELEGRAM'  :F(done)
+*      result = 'yes'
+
+  :($property)
+
+*  1. Does the telegram have BIRTHDAY, WEDDING, or ANNIVERSARY in it?
+is_celebration
+  :(done)
+
+*  2. Does the telegram have ARRIVING SATURDAY or ARRIVING SUNDAY in it?
+is_weekend_visit
+  :(done)
+
+*  3. Does the telegram have a day, TO, and a day in it?
+books_a_stay
+  :(done)
+
+*  4. The tray: rush for a telegram that starts with URGENT, post for any
+*     other that ends with STOP, and back for the rest.
+tray
+  :(done)
+
+*  5. Is the telegram SOS, MAYDAY, or HELP, and nothing else?
+is_distress_call
+  :(done)
+
+*  6. Does the telegram have ILL in it as a word of its own?
+is_sick_call
+  :(done)
+
+done
+END

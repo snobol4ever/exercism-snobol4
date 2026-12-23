@@ -1,0 +1,321 @@
+{
+  "exercise": "hidden-words",
+  "cases": [
+    {
+      "description": "hole in loophole",
+      "task": 1,
+      "property": "place_of",
+      "input": {
+        "word": "loophole",
+        "hidden": "hole"
+      },
+      "expected": 5
+    },
+    {
+      "description": "lop in gallops",
+      "task": 1,
+      "property": "place_of",
+      "input": {
+        "word": "gallops",
+        "hidden": "lop"
+      },
+      "expected": 4
+    },
+    {
+      "description": "hoop in whoops",
+      "task": 1,
+      "property": "place_of",
+      "input": {
+        "word": "whoops",
+        "hidden": "hoop"
+      },
+      "expected": 2
+    },
+    {
+      "description": "hop in hopscotch",
+      "task": 1,
+      "property": "place_of",
+      "input": {
+        "word": "hopscotch",
+        "hidden": "hop"
+      },
+      "expected": 1
+    },
+    {
+      "description": "no hoop in loophole",
+      "task": 1,
+      "property": "place_of",
+      "input": {
+        "word": "loophole",
+        "hidden": "hoop"
+      },
+      "expected": 0
+    },
+    {
+      "description": "flower in sunflower",
+      "task": 1,
+      "property": "place_of",
+      "input": {
+        "word": "sunflower",
+        "hidden": "flower"
+      },
+      "expected": 4
+    },
+    {
+      "description": "hop in grasshopper",
+      "task": 1,
+      "property": "place_of",
+      "input": {
+        "word": "grasshopper",
+        "hidden": "hop"
+      },
+      "expected": 6
+    },
+    {
+      "description": "no hip in grasshopper",
+      "task": 1,
+      "property": "place_of",
+      "input": {
+        "word": "grasshopper",
+        "hidden": "hip"
+      },
+      "expected": 0
+    },
+    {
+      "description": "in front of flower in sunflower",
+      "task": 2,
+      "property": "front_of",
+      "input": {
+        "word": "sunflower",
+        "hidden": "flower"
+      },
+      "expected": "sun"
+    },
+    {
+      "description": "in front of lop in gallops",
+      "task": 2,
+      "property": "front_of",
+      "input": {
+        "word": "gallops",
+        "hidden": "lop"
+      },
+      "expected": "gal"
+    },
+    {
+      "description": "no hoop in loophole",
+      "task": 2,
+      "property": "front_of",
+      "input": {
+        "word": "loophole",
+        "hidden": "hoop"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "in front of hole in loophole",
+      "task": 2,
+      "property": "front_of",
+      "input": {
+        "word": "loophole",
+        "hidden": "hole"
+      },
+      "expected": "loop"
+    },
+    {
+      "description": "in front of hopper in grasshopper",
+      "task": 2,
+      "property": "front_of",
+      "input": {
+        "word": "grasshopper",
+        "hidden": "hopper"
+      },
+      "expected": "grass"
+    },
+    {
+      "description": "no hip in grasshopper",
+      "task": 2,
+      "property": "front_of",
+      "input": {
+        "word": "grasshopper",
+        "hidden": "hip"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "in front of scotch in hopscotch",
+      "task": 2,
+      "property": "front_of",
+      "input": {
+        "word": "hopscotch",
+        "hidden": "scotch"
+      },
+      "expected": "hop"
+    },
+    {
+      "description": "in front of lope in antelope",
+      "task": 2,
+      "property": "front_of",
+      "input": {
+        "word": "antelope",
+        "hidden": "lope"
+      },
+      "expected": "ante"
+    },
+    {
+      "description": "four letters from s to p in grasshopper",
+      "task": 3,
+      "property": "clue",
+      "input": {
+        "word": "grasshopper",
+        "first": "s",
+        "last": "p",
+        "count": 4
+      },
+      "expected": "shop"
+    },
+    {
+      "description": "four letters from l to s in gallops, where the first l does not fit",
+      "task": 3,
+      "property": "clue",
+      "input": {
+        "word": "gallops",
+        "first": "l",
+        "last": "s",
+        "count": 4
+      },
+      "expected": "lops"
+    },
+    {
+      "description": "no five letters from l to p in loophole",
+      "task": 3,
+      "property": "clue",
+      "input": {
+        "word": "loophole",
+        "first": "l",
+        "last": "p",
+        "count": 5
+      },
+      "expected": "none"
+    },
+    {
+      "description": "six letters from s to h in hopscotch",
+      "task": 3,
+      "property": "clue",
+      "input": {
+        "word": "hopscotch",
+        "first": "s",
+        "last": "h",
+        "count": 6
+      },
+      "expected": "scotch"
+    },
+    {
+      "description": "six letters from h to r in grasshopper",
+      "task": 3,
+      "property": "clue",
+      "input": {
+        "word": "grasshopper",
+        "first": "h",
+        "last": "r",
+        "count": 6
+      },
+      "expected": "hopper"
+    },
+    {
+      "description": "no four letters from b to p in bishop",
+      "task": 3,
+      "property": "clue",
+      "input": {
+        "word": "bishop",
+        "first": "b",
+        "last": "p",
+        "count": 4
+      },
+      "expected": "none"
+    },
+    {
+      "description": "two letters, c and h, in hopscotch",
+      "task": 3,
+      "property": "clue",
+      "input": {
+        "word": "hopscotch",
+        "first": "c",
+        "last": "h",
+        "count": 2
+      },
+      "expected": "ch"
+    },
+    {
+      "description": "six letters from f to r in sunflower",
+      "task": 3,
+      "property": "clue",
+      "input": {
+        "word": "sunflower",
+        "first": "f",
+        "last": "r",
+        "count": 6
+      },
+      "expected": "flower"
+    },
+    {
+      "description": "four letters from l to e in antelope",
+      "task": 3,
+      "property": "clue",
+      "input": {
+        "word": "antelope",
+        "first": "l",
+        "last": "e",
+        "count": 4
+      },
+      "expected": "lope"
+    },
+    {
+      "description": "five letters from h to s in whoops",
+      "task": 3,
+      "property": "clue",
+      "input": {
+        "word": "whoops",
+        "first": "h",
+        "last": "s",
+        "count": 5
+      },
+      "expected": "hoops"
+    },
+    {
+      "description": "Ada wins a book token",
+      "task": 4,
+      "property": "winner",
+      "input": {
+        "line": "Ada Lake, Hopton Wick       a book token"
+      },
+      "expected": "Ada Lake of Hopton Wick wins a book token"
+    },
+    {
+      "description": "Ben wins two tickets to the fair",
+      "task": 4,
+      "property": "winner",
+      "input": {
+        "line": "Ben Marsh, Loop Head on Sea two tickets to the fair"
+      },
+      "expected": "Ben Marsh of Loop Head on Sea wins two tickets to the fair"
+    },
+    {
+      "description": "Cleo wins a year of the magazine",
+      "task": 4,
+      "property": "winner",
+      "input": {
+        "line": "Cleo Hart, Skipton          a year of the magazine"
+      },
+      "expected": "Cleo Hart of Skipton wins a year of the magazine"
+    },
+    {
+      "description": "Dan wins a pen",
+      "task": 4,
+      "property": "winner",
+      "input": {
+        "line": "Dan Low, Hope               a pen"
+      },
+      "expected": "Dan Low of Hope wins a pen"
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input and Output · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Input and Output</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">In</span>
+<div><h1>Input and Output</h1><p class="lead">A program reads and writes through variables that are attached to files: each use of such a variable reads a line, and the end of the file is a failure. Learn how to read a file in a loop, how to write one, and how to close what you have opened.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>So far, every program in these lessons has had its text written into it.
+A program that is put to work reads its text from outside, from the keyboard or from a file, and often writes a file of its own.</p>
+<p>SNOBOL4 has no statements for reading and writing.
+It has variables that are attached to a file: using the value of such a variable reads a line, and assigning to it writes one.</p>
+<h2>Three variables that are ready</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INPUT</code></td>
+<td>reads a line from the keyboard</td>
+</tr>
+<tr>
+<td><code>OUTPUT</code></td>
+<td>writes a line to the screen</td>
+</tr>
+<tr>
+<td><code>TERMINAL</code></td>
+<td>writes a line to the screen too, also when <code>OUTPUT</code> has been sent somewhere else</td>
+</tr>
+</tbody>
+</table>
+<p>The command line can put a file in the place of the keyboard or the screen: <code>snobol4 number.sno &lt; kite.txt</code> lets <code>INPUT</code> read the file <code>kite.txt</code>, and <code>&gt; list.txt</code> at the end sends what <code>OUTPUT</code> writes to the file <code>list.txt</code>.
+<code>TERMINAL</code> is for a message to the person who runs the program, which should not get lost in such a file.</p>
+<h2>INPUT</h2>
+<p>You know <code>OUTPUT</code>: whatever is assigned to it is printed as a line.
+<code>INPUT</code> is its partner.
+Whenever a statement uses the value of <code>INPUT</code>, a line is read, and that line is the value.</p>
+<p>Each use reads the next line, and a line that has been read does not come back.
+So the first thing to do with a line is to put it in a variable of your own.</p>
+<p>When no line is left, <code>INPUT</code> fails, and the statement fails with it.
+That failure is how a program finds the end of its data, and it is the natural end of a loop.</p>
+<pre><code class="language-snobol4">  count = 0
+next  text = INPUT  :F(finished)
+  count = count + 1
+  OUTPUT = count ': ' text  :(next)
+finished  OUTPUT = 'That was all.'
+</code></pre>
+<p>Here two lines are piped into the program in place of the keyboard.</p>
+<pre><code class="language-shell">printf 'hop skip jump\nhop hop\n' | snobol4 number.sno
+</code></pre>
+<pre><code class="language-text">1: hop skip jump
+2: hop hop
+That was all.
+</code></pre>
+<p>At a keyboard, the key that ends the input is Control-D on most systems.
+Started with the option <code>-r</code>, CSNOBOL4 lets <code>INPUT</code> read the lines that stand behind the <code>END</code> line of the program's own file, which is where the programs in old books keep their data.</p>
+<p>An empty line is a line like any other: <code>INPUT</code> succeeds, and its value is the null string.
+Only the end of the data is a failure, so let the goto find the end, and never the value.</p>
+<h2>Reading a file</h2>
+<p>Suppose the file <code>kite.txt</code> holds a poem of four lines.</p>
+<pre><code class="language-text">High on the hill the kite flies free
+Over the roofs and out to sea
+Pull on the string and watch it climb
+Still it is up at supper time
+</code></pre>
+<p><code>INPUT</code> is also the name of a function, written with the parenthesis directly after the name.
+It makes a variable of your own read from a file, in the way that <code>INPUT</code> reads from the keyboard.</p>
+<pre><code class="language-snobol4">  INPUT(.line, 20, , 'kite.txt')
+</code></pre>
+<p>The function has four arguments.</p>
+<ul>
+<li><code>.line</code> is the variable that will do the reading.
+The dot in front makes it the name of the variable; without the dot, the value of <code>line</code> would be handed over.
+The <a href="../concepts/indirection.html">Indirection</a> concept has more about names.</li>
+<li><code>20</code> is the unit, a number that stands for the open file from here on.
+Any number from 1 to 256 will do, except 5 to 8, which are in use: 5 is the unit of <code>INPUT</code> and 6 that of <code>OUTPUT</code>.
+These lessons take 20.</li>
+<li>The third argument is for options and is left empty here, which is why two commas stand side by side.</li>
+<li><code>'kite.txt'</code> is the name of the file, looked for in the folder in which the program is run.</li>
+</ul>
+<p>The function is a predicate: it fails when the file cannot be opened, so give the statement a goto for that case.
+Without the goto the program would go on, and its loop would read from an ordinary variable, which never fails, so the loop would never end.
+After it, every use of <code>line</code> reads the next line of the file, and at the end of the file it fails.</p>
+<pre><code class="language-snobol4">  INPUT(.line, 20, , 'kite.txt')  :S(next)
+  OUTPUT = 'There is no kite.txt here.'  :(over)
+next  text = line  :F(closing)
+  OUTPUT = '[' text ']'  :(next)
+closing  ENDFILE(20)
+over
+</code></pre>
+<pre><code class="language-text">[High on the hill the kite flies free]
+[Over the roofs and out to sea   ]
+[Pull on the string and watch it climb]
+[Still it is up at supper time]
+</code></pre>
+<p>The brackets show exactly what was read.
+The end of a line in the file is not a part of the value, and a line may be as long as it likes.
+<code>ENDFILE(20)</code> closes the file on unit 20 when the program is done with it.</p>
+<h2>Blanks at the end of a line</h2>
+<p>Look at the second line.
+Whoever typed the poem left three blanks after <code>sea</code>, and in the file nobody sees them.
+A pattern that expects the line to end with a word would not match it.</p>
+<p>The keyword <code>&amp;TRIM</code> takes care of that.
+While it is 1, the blanks at the end of every line that is read are dropped.
+It starts at 0, and it works on <code>INPUT</code> as well as on a file.
+This program reads two lines and prints the second.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  text = line
+  text = line
+  OUTPUT = '[' text ']'
+  ENDFILE(20)
+over
+</code></pre>
+<pre><code class="language-text">[Over the roofs and out to sea]
+</code></pre>
+<h2>One line, one use</h2>
+<p>Each use of the variable reads a line, so a statement that uses it twice reads two lines.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  OUTPUT = SIZE(line) ' characters: ' line
+  ENDFILE(20)
+over
+</code></pre>
+<pre><code class="language-text">36 characters: Over the roofs and out to sea
+</code></pre>
+<p>The number is the length of the first line, and the words are the second line.
+Put the line in a plain variable first, as the loops of this lesson do with <code>text</code>, and work with that.</p>
+<h2>Two reasons to fail</h2>
+<p>A statement that reads a line and matches it at once can fail for two reasons: the line does not match, or there is no line.
+Its goto cannot tell which.
+So the read and the match get a statement each.
+This program prints the first line that has the word <code>string</code> in it.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+next  text = line  :F(closing)
+  text ? 'string'  :F(next)
+  OUTPUT = text
+closing  ENDFILE(20)
+over
+</code></pre>
+<pre><code class="language-text">Pull on the string and watch it climb
+</code></pre>
+<p>Written as the one statement <code>next  line ? 'string'  :F(next)</code>, the loop would never end for a word that is in no line: at the end of the file the read fails, and the goto sends the program back to read again.</p>
+<h2>A loop inside a loop</h2>
+<p>The loop that takes a string apart, piece by piece, has its place inside the loop that reads the lines.
+This program finds the longest word of the poem.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  longest =
+next_line  text = line ' '  :F(closing)
+next_word  text ? POS(0) BREAK(' ') . word ' ' =  :F(next_line)
+  longest = GT(SIZE(word), SIZE(longest)) word  :(next_word)
+closing  ENDFILE(20)
+  OUTPUT = longest
+over
+</code></pre>
+<pre><code class="language-text">string
+</code></pre>
+<p>The statement at <code>next_line</code> reads a line and puts a blank behind it, so that the last word ends in a blank like the others.
+When a line is used up, the inner loop fails and goes back for the next line.
+When the file is used up, the read fails, and that ends the outer loop.
+<code>string</code> and <code>supper</code> have six letters each, and the first one stays, because the guard asks for a word that is longer.</p>
+<p>Most programs that work on text have this shape: read a line, take it apart, keep what is wanted, and report at the end.</p>
+<h2>Closing, and starting again</h2>
+<p>Three functions end what <code>INPUT</code> began.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENDFILE(20)</code></td>
+<td>closes the file on unit 20; a read from it fails from then on</td>
+</tr>
+<tr>
+<td><code>REWIND(20)</code></td>
+<td>goes back to the first line of the file that is open on unit 20</td>
+</tr>
+<tr>
+<td><code>DETACH(.line)</code></td>
+<td>sets the variable free: <code>line</code> is an ordinary variable again</td>
+</tr>
+</tbody>
+</table>
+<p>Closing a unit that is not open, or detaching a variable that is not attached, does nothing.
+Opening a file again, with <code>INPUT</code> and its name, also starts at the first line, whether the unit was closed or not.</p>
+<pre><code class="language-snobol4">  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  text = line
+  text = line
+  REWIND(20)
+  text = line
+  OUTPUT = text
+  ENDFILE(20)
+  DETACH(.line)
+  line = 'an ordinary variable again'
+  OUTPUT = line
+over
+</code></pre>
+<pre><code class="language-text">High on the hill the kite flies free
+an ordinary variable again
+</code></pre>
+<p>Without the <code>DETACH</code>, the last statement would print nothing: <code>line</code> would still try to read, from a unit that is closed, and fail.</p>
+<h2>Writing a file</h2>
+<p><code>OUTPUT</code> is a function as well, with the same four arguments.
+It makes a variable write to a file: every value that is assigned to the variable becomes a line of the file.
+A number is turned into a string on the way, as it is by <code>OUTPUT</code>.</p>
+<pre><code class="language-snobol4">  OUTPUT(.sheet, 21, , 'points.txt')  :F(over)
+  sheet = 'Ada 7'
+  sheet = 'Ben ' 2 + 3
+  ENDFILE(21)
+over
+</code></pre>
+<pre><code class="language-shell">snobol4 points.sno
+</code></pre>
+<p>The program prints nothing, and the file <code>points.txt</code> holds two lines.</p>
+<pre><code class="language-text">Ada 7
+Ben 5
+</code></pre>
+<p>The function fails when the file cannot be made.
+A file of that name that was there before is emptied first.
+With the option <code>'A'</code> as the third argument, the lines are added behind what the file holds: after <code>OUTPUT(.sheet, 21, 'A', 'points.txt')</code> and <code>sheet = 'Cleo 9'</code>, the file has three lines.</p>
+<p>The lines are kept in memory for a while before they reach the file.
+<code>ENDFILE</code> sends them on and closes the file, and so does the end of the program.
+A program that wants to read what it has written closes the file first.</p>
+<p>Assigning to the variable after its unit has been closed is an error, which ends the program.
+With <code>sheet = 'Cleo 9'</code> as a fifth statement, behind the <code>ENDFILE</code>, the program above ends like this.</p>
+<pre><code class="language-text">points.sno:5: Error 33 in statement 5 at level 0
+Output error
+</code></pre>
+<h2>From one file to another</h2>
+<p>With one variable that reads and one that writes, a program copies a file and changes it on the way.
+Each file has a unit of its own.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  OUTPUT(.copy, 21, , 'loud.txt')  :F(over)
+next  copy = REPLACE(line, &amp;LCASE, &amp;UCASE)  :S(next)
+  ENDFILE(20)
+  ENDFILE(21)
+over
+</code></pre>
+<pre><code class="language-shell">snobol4 loud.sno
+</code></pre>
+<p>The loop is one statement: it reads a line, turns it into capitals, and writes it.
+When the read fails, nothing is written and the loop ends.
+The first line of <code>loud.txt</code> is <code>HIGH ON THE HILL THE KITE FLIES FREE</code>.</p>
+<h2>Points to watch</h2>
+<ul>
+<li><code>INPUT</code> is a variable, and <code>INPUT(</code> with its parenthesis is a function; the same goes for <code>OUTPUT</code>.</li>
+<li>Do not forget the dot in front of the variable.</li>
+<li>Keep away from the units 5 to 8.</li>
+<li>An attached variable reads at every use: copy the line into a plain variable, and detach the variable when the work is done.</li>
+<li>Test for the end of a file with the goto of the statement that reads, and never with the value that was read.</li>
+<li><code>IO_FINDUNIT()</code> gives the number of a unit that is not in use.
+A <a href="../concepts/functions.html">function</a> of your own that opens a file can ask for one, and need not hope that 20 is free.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4io.1.html">CSNOBOL4's page on input and output</a> lists the other options, and the special names that stand for a pipe or a network connection.</li>
+</ul>
+<h2>Files on this track</h2>
+<p>The tests run your solution once for each test, from its first line, in the folder of the exercise.
+So a file of the exercise is opened by its plain name.</p>
+<p>What one run leaves behind is still there in the next one.
+A unit stays open at the place where the reading stopped, and a variable that reads a file goes on reading it.
+Two habits keep the runs apart.</p>
+<ul>
+<li>Open the file at the top of the solution, so that every run starts at its first line.</li>
+<li>Before the solution ends, close the file and detach the variable.</li>
+</ul>
+<p>The second habit matters more than it seems.
+A variable that is still attached reads a line wherever its name is used, and that includes the statements of the tests, which have variables of their own: <code>text</code>, <code>first</code>, and <code>result</code> are three of them.
+With <code>text</code> as the variable that reads, and no <code>DETACH</code>, the tests stop after the first one with <code>Undefined or erroneous goto</code> at a line of <code>test.sno</code>: their own <code>text</code> has read a line of your file.</p>
+<p>There is no keyboard under the tests: <code>INPUT</code> fails at once.
+What a solution prints with <code>OUTPUT</code> is shown with the result of the test, which makes it the way to look at what was read.
+A solution does not write files: the tests do not look at them, and the answer goes in <code>result</code>.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>So far, every program in these lessons has had its text written into it.
+A program that is put to work reads its text from outside: from the keyboard, or from a file.</p>
+<h2>INPUT</h2>
+<p>You know <code>OUTPUT</code>: whatever is assigned to it is printed as a line.
+<code>INPUT</code> is its partner.
+Whenever a statement uses the value of <code>INPUT</code>, a line is read from the keyboard, and that line is the value.</p>
+<p>Each use reads the next line, and a line that has been read does not come back.
+So the first thing to do with a line is to put it in a variable of your own.</p>
+<p>When no line is left, <code>INPUT</code> fails, and the statement fails with it.
+That failure is how a program finds the end of its data, and it is the natural end of a loop.</p>
+<p>An empty line is a line like any other: <code>INPUT</code> succeeds, and its value is the null string.
+Only the end of the data is a failure, so let the goto find the end, and never the value.</p>
+<h2>Reading a file</h2>
+<p>Suppose the file <code>kite.txt</code> holds a poem of four lines.</p>
+<pre><code class="language-text">High on the hill the kite flies free
+Over the roofs and out to sea
+Pull on the string and watch it climb
+Still it is up at supper time
+</code></pre>
+<p><code>INPUT</code> is also the name of a function, written with the parenthesis directly after the name.
+It makes a variable of your own read from a file, in the way that <code>INPUT</code> reads from the keyboard.</p>
+<pre><code class="language-snobol4">  INPUT(.line, 20, , 'kite.txt')
+</code></pre>
+<p>The function has four arguments.</p>
+<ul>
+<li><code>.line</code> is the variable that will do the reading.
+The dot in front makes it the name of the variable; without the dot, the value of <code>line</code> would be handed over.</li>
+<li><code>20</code> is the unit, a number that stands for the open file from here on.
+Any number from 1 to 256 will do, except 5 to 8, which are in use: 5 is the unit of <code>INPUT</code> and 6 that of <code>OUTPUT</code>.
+These lessons take 20.</li>
+<li>The third argument is for options and is left empty here, which is why two commas stand side by side.</li>
+<li><code>'kite.txt'</code> is the name of the file.</li>
+</ul>
+<p>The function is a predicate: it fails when the file cannot be opened, so give the statement a goto for that case.
+Without the goto the program would go on, and its loop would read from an ordinary variable, which never fails, so the loop would never end.
+After it, every use of <code>line</code> reads the next line of the file, and at the end of the file it fails.</p>
+<pre><code class="language-snobol4">  INPUT(.line, 20, , 'kite.txt')  :S(next)
+  OUTPUT = 'There is no kite.txt here.'  :(over)
+next  text = line  :F(closing)
+  OUTPUT = '[' text ']'  :(next)
+closing  ENDFILE(20)
+over
+</code></pre>
+<pre><code class="language-text">[High on the hill the kite flies free]
+[Over the roofs and out to sea   ]
+[Pull on the string and watch it climb]
+[Still it is up at supper time]
+</code></pre>
+<p>The brackets show exactly what was read.
+<code>ENDFILE(20)</code> closes the file on unit 20 when the program is done with it.</p>
+<h2>Blanks at the end of a line</h2>
+<p>Look at the second line.
+Whoever typed the poem left three blanks after <code>sea</code>, and in the file nobody sees them.
+A pattern that expects the line to end with a word would not match it.</p>
+<p>The keyword <code>&amp;TRIM</code> takes care of that.
+While it is 1, the blanks at the end of every line that is read are dropped.
+This program reads two lines and prints the second.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  text = line
+  text = line
+  OUTPUT = '[' text ']'
+  ENDFILE(20)
+over
+</code></pre>
+<pre><code class="language-text">[Over the roofs and out to sea]
+</code></pre>
+<h2>One line, one use</h2>
+<p>Each use of the variable reads a line, so a statement that uses it twice reads two lines.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  OUTPUT = SIZE(line) ' characters: ' line
+  ENDFILE(20)
+over
+</code></pre>
+<pre><code class="language-text">36 characters: Over the roofs and out to sea
+</code></pre>
+<p>The number is the length of the first line, and the words are the second line.
+Put the line in a plain variable first, as the loops of this lesson do with <code>text</code>, and work with that.</p>
+<h2>A loop inside a loop</h2>
+<p>The loop that takes a string apart, piece by piece, has its place inside the loop that reads the lines.
+This program finds the longest word of the poem.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  longest =
+next_line  text = line ' '  :F(closing)
+next_word  text ? POS(0) BREAK(' ') . word ' ' =  :F(next_line)
+  longest = GT(SIZE(word), SIZE(longest)) word  :(next_word)
+closing  ENDFILE(20)
+  OUTPUT = longest
+over
+</code></pre>
+<pre><code class="language-text">string
+</code></pre>
+<p>The statement at <code>next_line</code> reads a line and puts a blank behind it, so that the last word ends in a blank like the others.
+When a line is used up, the inner loop fails and goes back for the next line.
+When the file is used up, the read fails, and that ends the outer loop.
+<code>string</code> and <code>supper</code> have six letters each, and the first one stays, because the guard asks for a word that is longer.</p>
+<h2>Closing, and starting again</h2>
+<p>Three functions end what <code>INPUT</code> began.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENDFILE(20)</code></td>
+<td>closes the file on unit 20; a read from it fails from then on</td>
+</tr>
+<tr>
+<td><code>REWIND(20)</code></td>
+<td>goes back to the first line of the file that is open on unit 20</td>
+</tr>
+<tr>
+<td><code>DETACH(.line)</code></td>
+<td>sets the variable free: <code>line</code> is an ordinary variable again</td>
+</tr>
+</tbody>
+</table>
+<p>Closing a unit that is not open, or detaching a variable that is not attached, does nothing.
+Opening a file again, with <code>INPUT</code> and its name, also starts at the first line, whether the unit was closed or not.</p>
+<p>A variable stays attached when its unit is closed.
+It still tries to read at every use, and fails, until <code>DETACH</code> sets it free.</p>
+<h2>Files on this track</h2>
+<p>The tests run your solution once for each test, from its first line, in the folder of the exercise.
+So a file of the exercise is opened by its plain name.</p>
+<p>What one run leaves behind is still there in the next one.
+A unit stays open at the place where the reading stopped, and a variable that reads a file goes on reading it.
+Two habits keep the runs apart.</p>
+<ul>
+<li>Open the file at the top of the solution, so that every run starts at its first line.</li>
+<li>Before the solution ends, close the file and detach the variable.</li>
+</ul>
+<p>The second habit matters more than it seems.
+A variable that is still attached reads a line wherever its name is used, and that includes the statements of the tests, which have variables of their own: <code>text</code>, <code>first</code>, and <code>result</code> are three of them.
+With <code>text</code> as the variable that reads, and no <code>DETACH</code>, the tests stop after the first one with <code>Undefined or erroneous goto</code> at a line of <code>test.sno</code>: their own <code>text</code> has read a line of your file.</p>
+<p>There is no keyboard under the tests: <code>INPUT</code> fails at once.
+What a solution prints with <code>OUTPUT</code> is shown with the result of the test, which makes it the way to look at what was read.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/poetry-reading.html">Poetry Reading</a></p><h3>Needs</h3><ul><li><a href="replacement.html">Replacement</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4io.1.html">CSNOBOL4&#x27;s page on input and output: units, file names, and options</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4&#x27;s built-in functions (see INPUT, OUTPUT, ENDFILE, REWIND, and DETACH)</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch3.htm#3.1">A SNOBOL4 Tutorial: Input/Output (written for Vanilla SNOBOL4, where the third argument is a line length)</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

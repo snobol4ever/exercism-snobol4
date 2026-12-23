@@ -1,0 +1,67 @@
+*  Bake Sale
+*
+*  input.sales holds the sales of the day as a string, such as
+*  'bun;scone;bun;pie;bun;scone'.
+
+*  1. Count the sales here: make a table called tally that holds, for each
+*     kind of cake on the list, the number sold.
+  sales = input.sales ';'
+  tally = TABLE()
+count_sale  sales ? POS(0) BREAK(';') . cake ';' =  :F(counted)
+  tally[cake] = tally[cake] + 1  :(count_sale)
+counted
+
+  :($property)
+
+*  1. The kind input.cake, a colon, a blank, and the number sold, such as
+*     'bun: 3'.
+sold
+  result = input.cake ': ' tally[input.cake] + 0  :(done)
+
+*  2. The kind that sold the most and the kind that sold the least, each
+*     with its number, such as 'bun 3;pie 1'.
+best_and_worst
+  most = RSORT(tally, 2)
+  least = SORT(tally, 2)
+  result = most[1,1] ' ' most[1,2] ';' least[1,1] ' ' least[1,2]  :(done)
+
+*  3. The kinds in alphabetical order, each with the number sold, such as
+*     'bun 3;pie 1;scone 2'.
+summary
+  rows = SORT(tally)
+  row = 0
+  list =
+summary_next  row = row + 1
+  list = list rows[row,1] ' ' rows[row,2] ';'  :S(summary_next)
+  list ? ';' RPOS(0) =
+  result = list  :(done)
+
+*  4. The money that the day brought in, by the prices of input.prices,
+*     such as 'bun 2;scone 3;pie 5'.
+takings
+  prices = input.prices ';'
+  total = 0
+takings_next  prices ? POS(0) BREAK(' ') . cake ' ' BREAK(';') . cost ';' =  :F(takings_made)
+  total = total + cost * tally[cake]  :(takings_next)
+takings_made  result = total  :(done)
+
+*  5. The kinds of input.prices that nobody bought, in alphabetical order,
+*     such as 'flan;tart', or 'none'.  The kinds that tally does not have
+*     go into a table of their own.  SORT fails when that table is empty,
+*     which is the day on which every kind was bought.
+unsold
+  prices = input.prices ';'
+  left = TABLE()
+unsold_next  prices ? POS(0) BREAK(' ') . cake ' ' BREAK(';') ';' =  :F(unsold_sort)
+  left[cake] = IDENT(tally[cake]) 1  :(unsold_next)
+unsold_sort  result = 'none'
+  rows = SORT(left)  :F(done)
+  row = 0
+  list =
+unsold_row  row = row + 1
+  list = list rows[row,1] ';'  :S(unsold_row)
+  list ? ';' RPOS(0) =
+  result = list  :(done)
+
+done
+END

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../docs/installation.html">Docs</a><span class="sep">/</span><span>Installation</span></div>
+<main class="wide">
+<div class="with-side"><article class="content"><h1>Installation</h1>
+<p>This track runs your solutions with <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">CSNOBOL4</a>, Phil Budne's portable implementation of SNOBOL4.
+It is built from the SIL source of the original Bell Labs SNOBOL4, so your programs behave as SNOBOL4 programs always have.
+It runs on Linux, macOS, and other Unix systems, and on Windows under the Windows Subsystem for Linux (WSL).</p>
+<h2>Building from source</h2>
+<p>You need a C compiler, <code>make</code>, and <code>m4</code>.
+Download the source of CSNOBOL4 2.3.3 from <a target="_blank" rel="noopener" href="https://ftp.regressive.org/snobol4/">the CSNOBOL4 download area</a>, then build and install it:</p>
+<pre><code class="language-shell">tar xzf snobol4-2.3.3.tar.gz
+cd snobol4-2.3.3
+./configure
+make
+sudo make install
+</code></pre>
+<p><code>make install</code> puts the <code>snobol4</code> command and its library of include files on your system.
+The tests of this track include one of those files, <code>bq.sno</code>.</p>
+<h2>Checking the installation</h2>
+<p>Save this two-line program as <code>hello.sno</code>:</p>
+<pre><code class="language-snobol4">        OUTPUT  =  'Hello, World!'
+END
+</code></pre>
+<p>Then run it:</p>
+<pre><code class="language-shell">snobol4 -b hello.sno
+</code></pre>
+<p>It should print <code>Hello, World!</code>.
+The <code>-b</code> option leaves out the startup banner.</p>
+</article><aside class="side"><h3>Track docs</h3><ul><li><a href="installation.html" class=strong>Installation</a></li><li><a href="tests.html">Testing</a></li><li><a href="learning.html">Learning</a></li><li><a href="resources.html">Resources</a></li></ul><p class="small muted">On the website: exercism.org/docs/tracks/snobol4/installation, from <code>docs/INSTALLATION.md</code>.</p></aside></div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

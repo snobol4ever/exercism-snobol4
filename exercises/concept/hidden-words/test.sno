@@ -1,0 +1,350 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./hidden-words.sno') :s(file.exists)
+ output = 'file ./hidden-words.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. hole in loophole
+ description = 'hole in loophole'
+ expected = 5
+ property = 'place_of'
+ input.word = 'loophole'
+ input.hidden = 'hole'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. lop in gallops
+ description = 'lop in gallops'
+ expected = 4
+ property = 'place_of'
+ input.word = 'gallops'
+ input.hidden = 'lop'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. hoop in whoops
+ description = 'hoop in whoops'
+ expected = 2
+ property = 'place_of'
+ input.word = 'whoops'
+ input.hidden = 'hoop'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. hop in hopscotch
+ description = 'hop in hopscotch'
+ expected = 1
+ property = 'place_of'
+ input.word = 'hopscotch'
+ input.hidden = 'hop'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. no hoop in loophole
+ description = 'no hoop in loophole'
+ expected = 0
+ property = 'place_of'
+ input.word = 'loophole'
+ input.hidden = 'hoop'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. flower in sunflower
+ description = 'flower in sunflower'
+ expected = 4
+ property = 'place_of'
+ input.word = 'sunflower'
+ input.hidden = 'flower'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. hop in grasshopper
+ description = 'hop in grasshopper'
+ expected = 6
+ property = 'place_of'
+ input.word = 'grasshopper'
+ input.hidden = 'hop'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. no hip in grasshopper
+ description = 'no hip in grasshopper'
+ expected = 0
+ property = 'place_of'
+ input.word = 'grasshopper'
+ input.hidden = 'hip'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. in front of flower in sunflower
+ description = 'in front of flower in sunflower'
+ expected = 'sun'
+ property = 'front_of'
+ input.word = 'sunflower'
+ input.hidden = 'flower'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. in front of lop in gallops
+ description = 'in front of lop in gallops'
+ expected = 'gal'
+ property = 'front_of'
+ input.word = 'gallops'
+ input.hidden = 'lop'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. no hoop in loophole
+ description = 'no hoop in loophole'
+ expected = 'none'
+ property = 'front_of'
+ input.word = 'loophole'
+ input.hidden = 'hoop'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. in front of hole in loophole
+ description = 'in front of hole in loophole'
+ expected = 'loop'
+ property = 'front_of'
+ input.word = 'loophole'
+ input.hidden = 'hole'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. in front of hopper in grasshopper
+ description = 'in front of hopper in grasshopper'
+ expected = 'grass'
+ property = 'front_of'
+ input.word = 'grasshopper'
+ input.hidden = 'hopper'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. no hip in grasshopper
+ description = 'no hip in grasshopper'
+ expected = 'none'
+ property = 'front_of'
+ input.word = 'grasshopper'
+ input.hidden = 'hip'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. in front of scotch in hopscotch
+ description = 'in front of scotch in hopscotch'
+ expected = 'hop'
+ property = 'front_of'
+ input.word = 'hopscotch'
+ input.hidden = 'scotch'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. in front of lope in antelope
+ description = 'in front of lope in antelope'
+ expected = 'ante'
+ property = 'front_of'
+ input.word = 'antelope'
+ input.hidden = 'lope'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. four letters from s to p in grasshopper
+ description = 'four letters from s to p in grasshopper'
+ expected = 'shop'
+ property = 'clue'
+ input.word = 'grasshopper'
+ input.first = 's'
+ input.last = 'p'
+ input.count = 4
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. four letters from l to s in gallops, where the first l does not fit
+ description = 'four letters from l to s in gallops, where the first l does not fit'
+ expected = 'lops'
+ property = 'clue'
+ input.word = 'gallops'
+ input.first = 'l'
+ input.last = 's'
+ input.count = 4
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. no five letters from l to p in loophole
+ description = 'no five letters from l to p in loophole'
+ expected = 'none'
+ property = 'clue'
+ input.word = 'loophole'
+ input.first = 'l'
+ input.last = 'p'
+ input.count = 5
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. six letters from s to h in hopscotch
+ description = 'six letters from s to h in hopscotch'
+ expected = 'scotch'
+ property = 'clue'
+ input.word = 'hopscotch'
+ input.first = 's'
+ input.last = 'h'
+ input.count = 6
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. six letters from h to r in grasshopper
+ description = 'six letters from h to r in grasshopper'
+ expected = 'hopper'
+ property = 'clue'
+ input.word = 'grasshopper'
+ input.first = 'h'
+ input.last = 'r'
+ input.count = 6
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. no four letters from b to p in bishop
+ description = 'no four letters from b to p in bishop'
+ expected = 'none'
+ property = 'clue'
+ input.word = 'bishop'
+ input.first = 'b'
+ input.last = 'p'
+ input.count = 4
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. two letters, c and h, in hopscotch
+ description = 'two letters, c and h, in hopscotch'
+ expected = 'ch'
+ property = 'clue'
+ input.word = 'hopscotch'
+ input.first = 'c'
+ input.last = 'h'
+ input.count = 2
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. six letters from f to r in sunflower
+ description = 'six letters from f to r in sunflower'
+ expected = 'flower'
+ property = 'clue'
+ input.word = 'sunflower'
+ input.first = 'f'
+ input.last = 'r'
+ input.count = 6
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. four letters from l to e in antelope
+ description = 'four letters from l to e in antelope'
+ expected = 'lope'
+ property = 'clue'
+ input.word = 'antelope'
+ input.first = 'l'
+ input.last = 'e'
+ input.count = 4
+ :<compiled>
+ :(test.after)
+test.25.end
+test.26
+*#26. five letters from h to s in whoops
+ description = 'five letters from h to s in whoops'
+ expected = 'hoops'
+ property = 'clue'
+ input.word = 'whoops'
+ input.first = 'h'
+ input.last = 's'
+ input.count = 5
+ :<compiled>
+ :(test.after)
+test.26.end
+test.27
+*#27. Ada wins a book token
+ description = 'Ada wins a book token'
+ expected = 'Ada Lake of Hopton Wick wins a book token'
+ property = 'winner'
+ input.line = 'Ada Lake, Hopton Wick       a book token'
+ :<compiled>
+ :(test.after)
+test.27.end
+test.28
+*#28. Ben wins two tickets to the fair
+ description = 'Ben wins two tickets to the fair'
+ expected = 'Ben Marsh of Loop Head on Sea wins two tickets to the fair'
+ property = 'winner'
+ input.line = 'Ben Marsh, Loop Head on Sea two tickets to the fair'
+ :<compiled>
+ :(test.after)
+test.28.end
+test.29
+*#29. Cleo wins a year of the magazine
+ description = 'Cleo wins a year of the magazine'
+ expected = 'Cleo Hart of Skipton wins a year of the magazine'
+ property = 'winner'
+ input.line = 'Cleo Hart, Skipton          a year of the magazine'
+ :<compiled>
+ :(test.after)
+test.29.end
+test.30
+*#30. Dan wins a pen
+ description = 'Dan wins a pen'
+ expected = 'Dan Low of Hope wins a pen'
+ property = 'winner'
+ input.line = 'Dan Low, Hope               a pen'
+ :<compiled>
+ :(test.after)
+test.30.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

@@ -1,0 +1,31 @@
+*  Hidden Words
+*
+*  Complete each section so that it assigns the answer to result.
+
+  :($property)
+
+*  1. The place of the letter at which input.hidden starts in input.word,
+*     counting from 1, or 0 when it is not there.
+place_of
+  result = 0
+  :(done)
+
+*  2. The letters of input.word in front of input.hidden, or 'none' when
+*     input.hidden is not there.
+front_of
+  result =  :(done)
+
+*  3. The first piece of input.word that starts with input.first, ends
+*     with input.last and has input.count letters, or 'none' when no
+*     piece does.
+clue
+  result =  :(done)
+
+*  4. The announcement for input.line: the name stands in front of a
+*     comma, the town behind it, and the prize starts at the 29th
+*     character. Name, 'of', town, 'wins', prize.
+winner
+  result =  :(done)
+
+done
+END

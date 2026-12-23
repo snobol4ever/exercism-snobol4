@@ -1,0 +1,274 @@
+{
+  "exercise": "poetry-reading",
+  "cases": [
+    {
+      "description": "the lines of the garden poem",
+      "task": 1,
+      "property": "lines",
+      "input": {
+        "file": "garden.txt"
+      },
+      "expected": 8
+    },
+    {
+      "description": "the lines of the kite poem",
+      "task": 1,
+      "property": "lines",
+      "input": {
+        "file": "kite.txt"
+      },
+      "expected": 4
+    },
+    {
+      "description": "the lines of the garden poem, once more",
+      "task": 1,
+      "property": "lines",
+      "input": {
+        "file": "garden.txt"
+      },
+      "expected": 8
+    },
+    {
+      "description": "after its lines were counted, the variable that read the garden poem is free",
+      "task": 1,
+      "property": "tidy",
+      "input": {
+        "file": "kite.txt",
+        "opening": "High on the hill the kite flies free"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "line 1 of the garden poem",
+      "task": 2,
+      "property": "line_number",
+      "input": {
+        "file": "garden.txt",
+        "number": 1
+      },
+      "expected": "Leaves drift down on the garden wall"
+    },
+    {
+      "description": "line 5 of the garden poem, after the empty line",
+      "task": 2,
+      "property": "line_number",
+      "input": {
+        "file": "garden.txt",
+        "number": 5
+      },
+      "expected": "Home they come when the lamps are lit"
+    },
+    {
+      "description": "after a line was found in its middle, the garden poem is closed and the variable is free",
+      "task": 2,
+      "property": "tidy",
+      "input": {
+        "file": "garden.txt",
+        "opening": "Leaves drift down on the garden wall"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "line 8 of the garden poem, the last",
+      "task": 2,
+      "property": "line_number",
+      "input": {
+        "file": "garden.txt",
+        "number": 8
+      },
+      "expected": "Evening comes and the gate will close"
+    },
+    {
+      "description": "line 9 of the garden poem",
+      "task": 2,
+      "property": "line_number",
+      "input": {
+        "file": "garden.txt",
+        "number": 9
+      },
+      "expected": "no such line"
+    },
+    {
+      "description": "line 2 of the kite poem, without the blanks at its end",
+      "task": 2,
+      "property": "line_number",
+      "input": {
+        "file": "kite.txt",
+        "number": 2
+      },
+      "expected": "Over the roofs and out to sea"
+    },
+    {
+      "description": "line 4 of the kite poem",
+      "task": 2,
+      "property": "line_number",
+      "input": {
+        "file": "kite.txt",
+        "number": 4
+      },
+      "expected": "Still it is up at supper time"
+    },
+    {
+      "description": "the hidden word of the garden poem",
+      "task": 3,
+      "property": "hidden_word",
+      "input": {
+        "file": "garden.txt"
+      },
+      "expected": "LOOPHOLE"
+    },
+    {
+      "description": "the hidden word of the kite poem",
+      "task": 3,
+      "property": "hidden_word",
+      "input": {
+        "file": "kite.txt"
+      },
+      "expected": "HOPS"
+    },
+    {
+      "description": "the in the garden poem",
+      "task": 4,
+      "property": "count_word",
+      "input": {
+        "file": "garden.txt",
+        "word": "the"
+      },
+      "expected": 12
+    },
+    {
+      "description": "garden in the garden poem",
+      "task": 4,
+      "property": "count_word",
+      "input": {
+        "file": "garden.txt",
+        "word": "garden"
+      },
+      "expected": 1
+    },
+    {
+      "description": "one in the garden poem, with and without a capital",
+      "task": 4,
+      "property": "count_word",
+      "input": {
+        "file": "garden.txt",
+        "word": "one"
+      },
+      "expected": 2
+    },
+    {
+      "description": "Gate in the garden poem",
+      "task": 4,
+      "property": "count_word",
+      "input": {
+        "file": "garden.txt",
+        "word": "Gate"
+      },
+      "expected": 2
+    },
+    {
+      "description": "the in the kite poem",
+      "task": 4,
+      "property": "count_word",
+      "input": {
+        "file": "kite.txt",
+        "word": "the"
+      },
+      "expected": 4
+    },
+    {
+      "description": "it in the kite poem",
+      "task": 4,
+      "property": "count_word",
+      "input": {
+        "file": "kite.txt",
+        "word": "it"
+      },
+      "expected": 2
+    },
+    {
+      "description": "sea in the kite poem, at the end of a line",
+      "task": 4,
+      "property": "count_word",
+      "input": {
+        "file": "kite.txt",
+        "word": "sea"
+      },
+      "expected": 1
+    },
+    {
+      "description": "the rhymes of the garden poem",
+      "task": 5,
+      "property": "rhymes",
+      "input": {
+        "file": "garden.txt"
+      },
+      "expected": "wall call play day lit sit goes close"
+    },
+    {
+      "description": "the rhymes of the kite poem",
+      "task": 5,
+      "property": "rhymes",
+      "input": {
+        "file": "kite.txt"
+      },
+      "expected": "free sea climb time"
+    },
+    {
+      "description": "the lines of a poem that is not there",
+      "task": 6,
+      "property": "lines",
+      "input": {
+        "file": "nowhere.txt"
+      },
+      "expected": "no such poem"
+    },
+    {
+      "description": "line 3 of a poem that is not there",
+      "task": 6,
+      "property": "line_number",
+      "input": {
+        "file": "nowhere.txt",
+        "number": 3
+      },
+      "expected": "no such poem"
+    },
+    {
+      "description": "the hidden word of a poem that is not there",
+      "task": 6,
+      "property": "hidden_word",
+      "input": {
+        "file": "nowhere.txt"
+      },
+      "expected": "no such poem"
+    },
+    {
+      "description": "a word in a poem that is not there",
+      "task": 6,
+      "property": "count_word",
+      "input": {
+        "file": "nowhere.txt",
+        "word": "the"
+      },
+      "expected": "no such poem"
+    },
+    {
+      "description": "the rhymes of a poem that is not there",
+      "task": 6,
+      "property": "rhymes",
+      "input": {
+        "file": "nowhere.txt"
+      },
+      "expected": "no such poem"
+    },
+    {
+      "description": "the lines of the kite poem, after a poem that was not there",
+      "task": 6,
+      "property": "lines",
+      "input": {
+        "file": "kite.txt"
+      },
+      "expected": 4
+    }
+  ]
+}

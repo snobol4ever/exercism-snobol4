@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../docs/installation.html">Docs</a><span class="sep">/</span><span>Testing</span></div>
+<main class="wide">
+<div class="with-side"><article class="content"><h1>Tests</h1>
+<p>Each exercise has a test program, <code>test.sno</code>.
+It reads your solution file, compiles it with <code>CODE</code>, and runs it once for each test case.</p>
+<p>Before each run, the test program sets the variables your solution reads: those whose names start with <code>INPUT.</code>, such as <code>INPUT.YEAR</code>, and <code>PROPERTY</code>, the name of the property being tested.
+Your solution leaves its answer in <code>RESULT</code>.
+The stub of each exercise shows the input variables it uses.</p>
+<h2>Running the tests</h2>
+<p>From the exercise's folder, run:</p>
+<pre><code class="language-shell">snobol4 test.sno
+</code></pre>
+<p>The program prints one line per test, ending in <code>... OK</code> or <code>... FAIL</code>, and then a summary such as <code>9 tests. 9 passes, 0 failures.</code>.
+Its exit status is the number of failures.</p>
+<p>To run only some tests, give their numbers:</p>
+<pre><code class="language-shell">snobol4 test.sno 2 5 7
+</code></pre>
+<p>To list the tests and their numbers:</p>
+<pre><code class="language-shell">snobol4 test.sno -list
+</code></pre>
+<h2>Running your solution by itself</h2>
+<p>The first line of each stub reads the input from the keyboard when you run the solution by itself:</p>
+<pre><code class="language-snobol4"> INPUT.YEAR = IDENT(DESCRIPTION) INPUT
+</code></pre>
+<p>The test program sets <code>DESCRIPTION</code>, so during the tests <code>IDENT</code> fails and the line does nothing.
+To see your answer when you run <code>snobol4 leap.sno</code> and type a year, add <code>OUTPUT = RESULT</code> just before the <code>END</code> line.</p>
+<h2>Writing your solution</h2>
+<ul>
+<li>Keep your whole solution above the <code>END</code> line of the solution file.</li>
+<li>Do not jump to <code>END</code> from your solution.
+Let it run off its last statement, or jump to a label of your own placed just before <code>END</code>.</li>
+<li>Comment lines, which start with <code>*</code>, and continuation lines, which start with <code>+</code> or <code>.</code>, work as in any SNOBOL4 program.</li>
+<li>Variables keep their values from one test to the next, so set every variable before you use it.</li>
+</ul>
+</article><aside class="side"><h3>Track docs</h3><ul><li><a href="installation.html">Installation</a></li><li><a href="tests.html" class=strong>Testing</a></li><li><a href="learning.html">Learning</a></li><li><a href="resources.html">Resources</a></li></ul><p class="small muted">On the website: exercism.org/docs/tracks/snobol4/tests, from <code>docs/TESTS.md</code>.</p></aside></div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

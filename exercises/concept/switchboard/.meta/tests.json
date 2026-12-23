@@ -1,0 +1,234 @@
+{
+  "exercise": "switchboard",
+  "cases": [
+    {
+      "description": "the doctor is talking to the mill",
+      "task": 1,
+      "property": "talking_to",
+      "input": {
+        "party": "doctor"
+      },
+      "expected": "mill"
+    },
+    {
+      "description": "the station is talking to the inn",
+      "task": 1,
+      "property": "talking_to",
+      "input": {
+        "party": "station"
+      },
+      "expected": "inn"
+    },
+    {
+      "description": "the bakery is talking to nobody",
+      "task": 1,
+      "property": "talking_to",
+      "input": {
+        "party": "bakery"
+      },
+      "expected": "nobody"
+    },
+    {
+      "description": "the mill is talking to the doctor",
+      "task": 1,
+      "property": "talking_to",
+      "input": {
+        "party": "mill"
+      },
+      "expected": "doctor"
+    },
+    {
+      "description": "the school is talking to nobody",
+      "task": 1,
+      "property": "talking_to",
+      "input": {
+        "party": "school"
+      },
+      "expected": "nobody"
+    },
+    {
+      "description": "the bakery asks for the school",
+      "task": 2,
+      "property": "connect",
+      "input": {
+        "caller": "bakery",
+        "wanted": "school"
+      },
+      "expected": "bakery: school, doctor: mill, inn: station, mill: doctor, school: bakery, station: inn"
+    },
+    {
+      "description": "the school asks for the bakery",
+      "task": 2,
+      "property": "connect",
+      "input": {
+        "caller": "school",
+        "wanted": "bakery"
+      },
+      "expected": "bakery: school, doctor: mill, inn: station, mill: doctor, school: bakery, station: inn"
+    },
+    {
+      "description": "the bakery asks for the doctor, who is talking",
+      "task": 2,
+      "property": "connect",
+      "input": {
+        "caller": "bakery",
+        "wanted": "doctor"
+      },
+      "expected": "busy; bakery: -, doctor: mill, inn: station, mill: doctor, school: -, station: inn"
+    },
+    {
+      "description": "the school asks for the station, which is talking",
+      "task": 2,
+      "property": "connect",
+      "input": {
+        "caller": "school",
+        "wanted": "station"
+      },
+      "expected": "busy; bakery: -, doctor: mill, inn: station, mill: doctor, school: -, station: inn"
+    },
+    {
+      "description": "a night call for the doctor",
+      "task": 3,
+      "property": "night",
+      "input": {
+        "party": "doctor"
+      },
+      "expected": "nurse"
+    },
+    {
+      "description": "a night call for the inn",
+      "task": 3,
+      "property": "night",
+      "input": {
+        "party": "inn"
+      },
+      "expected": "porter"
+    },
+    {
+      "description": "a night call for the station",
+      "task": 3,
+      "property": "night",
+      "input": {
+        "party": "station"
+      },
+      "expected": "signalman"
+    },
+    {
+      "description": "a night call for the school",
+      "task": 3,
+      "property": "night",
+      "input": {
+        "party": "school"
+      },
+      "expected": "caretaker"
+    },
+    {
+      "description": "the doctor hangs up",
+      "task": 4,
+      "property": "receiver_down",
+      "input": {
+        "party": "doctor"
+      },
+      "expected": "bakery: -, doctor: -, inn: station, mill: -, school: -, station: inn"
+    },
+    {
+      "description": "the station hangs up",
+      "task": 4,
+      "property": "receiver_down",
+      "input": {
+        "party": "station"
+      },
+      "expected": "bakery: -, doctor: mill, inn: -, mill: doctor, school: -, station: -"
+    },
+    {
+      "description": "the mill hangs up",
+      "task": 4,
+      "property": "receiver_down",
+      "input": {
+        "party": "mill"
+      },
+      "expected": "bakery: -, doctor: -, inn: station, mill: -, school: -, station: inn"
+    },
+    {
+      "description": "the inn hangs up",
+      "task": 4,
+      "property": "receiver_down",
+      "input": {
+        "party": "inn"
+      },
+      "expected": "bakery: -, doctor: mill, inn: -, mill: doctor, school: -, station: -"
+    },
+    {
+      "description": "closing time for the doctor and the inn",
+      "task": 5,
+      "property": "closing",
+      "input": {
+        "parties": "doctor inn"
+      },
+      "expected": "bakery: -, doctor: -, inn: -, mill: -, school: -, station: -"
+    },
+    {
+      "description": "closing time for the bakery and the station",
+      "task": 5,
+      "property": "closing",
+      "input": {
+        "parties": "bakery station"
+      },
+      "expected": "bakery: -, doctor: mill, inn: -, mill: doctor, school: -, station: -"
+    },
+    {
+      "description": "closing time for both ends of one call",
+      "task": 5,
+      "property": "closing",
+      "input": {
+        "parties": "mill doctor"
+      },
+      "expected": "bakery: -, doctor: -, inn: station, mill: -, school: -, station: inn"
+    },
+    {
+      "description": "closing time for everybody",
+      "task": 5,
+      "property": "closing",
+      "input": {
+        "parties": "bakery doctor inn mill school station"
+      },
+      "expected": "bakery: -, doctor: -, inn: -, mill: -, school: -, station: -"
+    },
+    {
+      "description": "a local call",
+      "task": 6,
+      "property": "ring",
+      "input": {
+        "kind": "local"
+      },
+      "expected": "Connecting you now."
+    },
+    {
+      "description": "a trunk call",
+      "task": 6,
+      "property": "ring",
+      "input": {
+        "kind": "trunk"
+      },
+      "expected": "Please hold for the trunk line."
+    },
+    {
+      "description": "a call for the fire brigade",
+      "task": 6,
+      "property": "ring",
+      "input": {
+        "kind": "fire"
+      },
+      "expected": "The fire brigade is on its way."
+    },
+    {
+      "description": "a telegram",
+      "task": 6,
+      "property": "ring",
+      "input": {
+        "kind": "telegram"
+      },
+      "expected": "Please spell it slowly."
+    }
+  ]
+}

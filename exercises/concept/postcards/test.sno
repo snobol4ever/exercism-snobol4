@@ -1,0 +1,367 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./postcards.sno') :s(file.exists)
+ output = 'file ./postcards.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. an exclamation mark first
+ description = 'an exclamation mark first'
+ expected = '!'
+ property = 'mood'
+ input.card = 'Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. a card without a mark
+ description = 'a card without a mark'
+ expected = 'none'
+ property = 'mood'
+ input.card = 'Dear Ben, back soon'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. a period first
+ description = 'a period first'
+ expected = '.'
+ property = 'mood'
+ input.card = 'Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. a question mark first
+ description = 'a question mark first'
+ expected = '?'
+ property = 'mood'
+ input.card = 'Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. one sentence
+ description = 'one sentence'
+ expected = '.'
+ property = 'mood'
+ input.card = 'Dear Cleo, wish you were here.'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. an ampersand
+ description = 'an ampersand'
+ expected = '&'
+ property = 'stray'
+ input.card = 'Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. nothing that the press does not have
+ description = 'nothing that the press does not have'
+ expected = 'none'
+ property = 'stray'
+ input.card = 'Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. a colon
+ description = 'a colon'
+ expected = ':'
+ property = 'stray'
+ input.card = 'Dear Ben, the plan: swim, eat, sleep. Ada'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. commas and a question mark are on the press
+ description = 'commas and a question mark are on the press'
+ expected = 'none'
+ property = 'stray'
+ input.card = 'Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. a plus sign
+ description = 'a plus sign'
+ expected = '+'
+ property = 'stray'
+ input.card = 'Dear Ada, 2 + 2 days to go! Ben'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. a number of two digits
+ description = 'a number of two digits'
+ expected = 'long'
+ property = 'stay'
+ input.card = 'Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. no number
+ description = 'no number'
+ expected = 'not said'
+ property = 'stay'
+ input.card = 'Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. a small number
+ description = 'a small number'
+ expected = 'short'
+ property = 'stay'
+ input.card = 'Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. the first of two numbers counts
+ description = 'the first of two numbers counts'
+ expected = 'long'
+ property = 'stay'
+ input.card = 'Dear Ben, the tent is up, and the fire is lit. We sleep at 9 and wake at 5! Cleo'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. a number of three digits
+ description = 'a number of three digits'
+ expected = 'long'
+ property = 'stay'
+ input.card = 'Dear Ada, we walked for 120 days. Ben'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. seven days
+ description = 'seven days'
+ expected = 'short'
+ property = 'stay'
+ input.card = 'Dear Ben, 7 days to go! Cleo'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. eight days
+ description = 'eight days'
+ expected = 'long'
+ property = 'stay'
+ input.card = 'Dear Ben, 8 days to go! Cleo'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. one blank behind the comma
+ description = 'one blank behind the comma'
+ expected = 'the sea is cold'
+ property = 'headline'
+ input.card = 'Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. a card without a greeting
+ description = 'a card without a greeting'
+ expected = 'none'
+ property = 'headline'
+ input.card = 'Greetings from the coast! Ada'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. three blanks behind the comma
+ description = 'three blanks behind the comma'
+ expected = 'we arrived on Monday'
+ property = 'headline'
+ input.card = 'Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben'
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. a question
+ description = 'a question'
+ expected = 'is it warm at home'
+ property = 'headline'
+ input.card = 'Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. a comma inside the sentence
+ description = 'a comma inside the sentence'
+ expected = 'the tent is up, and the fire is lit'
+ property = 'headline'
+ input.card = 'Dear Ben, the tent is up, and the fire is lit. We sleep at 9 and wake at 5! Cleo'
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. one sentence
+ description = 'one sentence'
+ expected = 'wish you were here'
+ property = 'headline'
+ input.card = 'Dear Cleo, wish you were here.'
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. a signed card
+ description = 'a signed card'
+ expected = 'Ada writes to Ben'
+ property = 'byline'
+ input.card = 'Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada'
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. a period at the end
+ description = 'a period at the end'
+ expected = 'somebody writes to Cleo'
+ property = 'byline'
+ input.card = 'Dear Cleo, wish you were here.'
+ :<compiled>
+ :(test.after)
+test.25.end
+test.26
+*#26. a reader of two words
+ description = 'a reader of two words'
+ expected = 'Ben writes to Aunt Cleo'
+ property = 'byline'
+ input.card = 'Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben'
+ :<compiled>
+ :(test.after)
+test.26.end
+test.27
+*#27. a small letter at the end
+ description = 'a small letter at the end'
+ expected = 'somebody writes to Ben'
+ property = 'byline'
+ input.card = 'Dear Ben, back on monday'
+ :<compiled>
+ :(test.after)
+test.27.end
+test.28
+*#28. the last of two names
+ description = 'the last of two names'
+ expected = 'Cleo writes to Ada'
+ property = 'byline'
+ input.card = 'Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo'
+ :<compiled>
+ :(test.after)
+test.28.end
+test.29
+*#29. a last word with a capital in the middle
+ description = 'a last word with a capital in the middle'
+ expected = 'somebody writes to Ada'
+ property = 'byline'
+ input.card = 'Dear Ada, we watched it all on YouTube'
+ :<compiled>
+ :(test.after)
+test.29.end
+test.30
+*#30. a name behind a comma
+ description = 'a name behind a comma'
+ expected = 'Ada writes to Cleo'
+ property = 'byline'
+ input.card = 'Dear Cleo, home soon. Love, Ada'
+ :<compiled>
+ :(test.after)
+test.30.end
+test.31
+*#31. a sentence with a period
+ description = 'a sentence with a period'
+ expected = 'We swim every day'
+ property = 'second'
+ input.card = 'Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada'
+ :<compiled>
+ :(test.after)
+test.31.end
+test.32
+*#32. one sentence
+ description = 'one sentence'
+ expected = 'none'
+ property = 'second'
+ input.card = 'Dear Cleo, wish you were here.'
+ :<compiled>
+ :(test.after)
+test.32.end
+test.33
+*#33. a sentence with an exclamation mark
+ description = 'a sentence with an exclamation mark'
+ expected = 'It rains & rains'
+ property = 'second'
+ input.card = 'Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben'
+ :<compiled>
+ :(test.after)
+test.33.end
+test.34
+*#34. a sentence with a number
+ description = 'a sentence with a number'
+ expected = 'Here it snowed for 3 days'
+ property = 'second'
+ input.card = 'Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo'
+ :<compiled>
+ :(test.after)
+test.34.end
+test.35
+*#35. one sentence and a name
+ description = 'one sentence and a name'
+ expected = 'none'
+ property = 'second'
+ input.card = 'Greetings from the coast! Ada'
+ :<compiled>
+ :(test.after)
+test.35.end
+test.36
+*#36. three blanks behind the first mark
+ description = 'three blanks behind the first mark'
+ expected = 'We missed the boat'
+ property = 'second'
+ input.card = 'Dear Ben, the bus was late.   We missed the boat! Ada'
+ :<compiled>
+ :(test.after)
+test.36.end
+test.37
+*#37. a long sentence
+ description = 'a long sentence'
+ expected = 'We sleep at 9 and wake at 5'
+ property = 'second'
+ input.card = 'Dear Ben, the tent is up, and the fire is lit. We sleep at 9 and wake at 5! Cleo'
+ :<compiled>
+ :(test.after)
+test.37.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

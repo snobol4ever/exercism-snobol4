@@ -1,0 +1,6 @@
+{
+  "blurb": "The $ operator reaches a variable or a label through a string that holds its name. Learn how to read, assign, and jump by names that a program makes while it runs, and how to hand a variable to a function.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

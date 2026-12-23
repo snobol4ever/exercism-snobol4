@@ -1,0 +1,275 @@
+{
+  "exercise": "nesting-dolls",
+  "cases": [
+    {
+      "description": "one doll",
+      "task": 1,
+      "property": "smallest",
+      "input": {
+        "dolls": "[Olga]"
+      },
+      "expected": "Olga"
+    },
+    {
+      "description": "three dolls",
+      "task": 1,
+      "property": "smallest",
+      "input": {
+        "dolls": "[Olga[Ana[Mia]]]"
+      },
+      "expected": "Mia"
+    },
+    {
+      "description": "a set that is not closed",
+      "task": 1,
+      "property": "smallest",
+      "input": {
+        "dolls": "[Olga[Ana[Mia]]"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "two dolls",
+      "task": 1,
+      "property": "smallest",
+      "input": {
+        "dolls": "[Vera[Lena]]"
+      },
+      "expected": "Lena"
+    },
+    {
+      "description": "an inner doll without a name",
+      "task": 1,
+      "property": "smallest",
+      "input": {
+        "dolls": "[Olga[]]"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "an outer doll without a name",
+      "task": 1,
+      "property": "smallest",
+      "input": {
+        "dolls": "[[Ana]]"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "another single doll",
+      "task": 1,
+      "property": "smallest",
+      "input": {
+        "dolls": "[Mia]"
+      },
+      "expected": "Mia"
+    },
+    {
+      "description": "two dolls inside one",
+      "task": 1,
+      "property": "smallest",
+      "input": {
+        "dolls": "[Olga[Ana][Mia]]"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "a digit in a name",
+      "task": 1,
+      "property": "smallest",
+      "input": {
+        "dolls": "[Olga[Ana2]]"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "one doll",
+      "task": 2,
+      "property": "is_family",
+      "input": {
+        "dolls": "[Olga]"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "two dolls inside, one of them holding another",
+      "task": 2,
+      "property": "is_family",
+      "input": {
+        "dolls": "[Olga[Ana][Vera[Mia]]]"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "a doll that is not closed",
+      "task": 2,
+      "property": "is_family",
+      "input": {
+        "dolls": "[Olga[Ana][Vera[Mia]]"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "three dolls inside",
+      "task": 2,
+      "property": "is_family",
+      "input": {
+        "dolls": "[Olga[Ana][Mia][Lena]]"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "two dolls with no doll around them",
+      "task": 2,
+      "property": "is_family",
+      "input": {
+        "dolls": "[Olga][Ana]"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "a name that stands outside its doll",
+      "task": 2,
+      "property": "is_family",
+      "input": {
+        "dolls": "[Olga[Ana]Vera]"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "two small families inside",
+      "task": 2,
+      "property": "is_family",
+      "input": {
+        "dolls": "[Olga[Vera[Lena[Mia]][Ana]][Bo]]"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "a doll without a name",
+      "task": 2,
+      "property": "is_family",
+      "input": {
+        "dolls": "[Olga[][Ana]]"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "twins called Ana",
+      "task": 3,
+      "property": "twins",
+      "input": {
+        "dolls": "[Olga[Ana][Ana]]"
+      },
+      "expected": "Ana"
+    },
+    {
+      "description": "Ana and Anna are not twins",
+      "task": 3,
+      "property": "twins",
+      "input": {
+        "dolls": "[Olga[Ana][Anna]]"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "twins behind a doll with a long name",
+      "task": 3,
+      "property": "twins",
+      "input": {
+        "dolls": "[Olga[Anastasia][Bo][Bo]]"
+      },
+      "expected": "Bo"
+    },
+    {
+      "description": "the same name, but not side by side",
+      "task": 3,
+      "property": "twins",
+      "input": {
+        "dolls": "[Olga[Mia][Ana][Mia]]"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "twins deep inside",
+      "task": 3,
+      "property": "twins",
+      "input": {
+        "dolls": "[Vera[Lena[Mia][Mia]][Lena]]"
+      },
+      "expected": "Mia"
+    },
+    {
+      "description": "two dolls with two names",
+      "task": 3,
+      "property": "twins",
+      "input": {
+        "dolls": "[Olga[Ana][Mia]]"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "twins right inside the biggest doll",
+      "task": 4,
+      "property": "holder",
+      "input": {
+        "dolls": "[Olga[Ana][Ana]]"
+      },
+      "expected": "Olga"
+    },
+    {
+      "description": "twins deep inside",
+      "task": 4,
+      "property": "holder",
+      "input": {
+        "dolls": "[Vera[Lena[Mia][Mia]][Olga]]"
+      },
+      "expected": "Lena"
+    },
+    {
+      "description": "no twins",
+      "task": 4,
+      "property": "holder",
+      "input": {
+        "dolls": "[Olga[Ana][Mia]]"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "a doll in front of the twins",
+      "task": 4,
+      "property": "holder",
+      "input": {
+        "dolls": "[Olga[Mia][Ana][Ana]]"
+      },
+      "expected": "Olga"
+    },
+    {
+      "description": "a doll that holds a doll in front of the twins",
+      "task": 4,
+      "property": "holder",
+      "input": {
+        "dolls": "[Olga[Vera[Mia]][Bo][Bo]]"
+      },
+      "expected": "Olga"
+    },
+    {
+      "description": "the same name, but not side by side",
+      "task": 4,
+      "property": "holder",
+      "input": {
+        "dolls": "[Vera[Mia][Ana][Mia]]"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "twins in the second doll inside",
+      "task": 4,
+      "property": "holder",
+      "input": {
+        "dolls": "[Vera[Olga[Ana]][Lena[Bo][Bo]]]"
+      },
+      "expected": "Lena"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+*  Head Count
+*
+*  Define the four functions here, in the upper part of the file.  The
+*  first definition is laid out for you: complete its body, and write
+*  the other three in the same way.
+
+*  The plurals that follow no rule.  Your functions may use this variable.
+  odd_plurals = 'goose geese, dormouse dormice, mouse mice, sheep sheep, ox oxen, calf calves,'
+
+*  1 and 3. plural(word)
+  DEFINE('plural(word)')  :(plural_end)
+plural
+  plural =  :(RETURN)
+plural_end
+
+*  2. odd_plural(word)
+
+*  4. counted(number,word)
+
+*  5. tally(animals), with the local variables kind and number
+
+*-----------------------------------------------------------------------
+*  The tests call your functions from here.  Leave these lines as they are.
+
+  :($('call_' property))
+
+call_plural
+  result = plural(input.word)  :(done)
+
+call_odd_plural
+  result = 'not in the list'
+  result = odd_plural(input.word)  :(done)
+
+call_counted
+  result = counted(input.number, input.word)  :(done)
+
+*  The program has variables called kind and number too, and looks at
+*  them after the call.
+call_tally
+  kind = 'kept'
+  number = 'kept'
+  result = tally(input.animals)
+  result = DIFFER(kind number, 'keptkept') 'tally has changed a variable of the program'  :(done)
+
+done
+END

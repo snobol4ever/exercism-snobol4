@@ -1,0 +1,305 @@
+{
+  "exercise": "sign-painter",
+  "cases": [
+    {
+      "description": "the blanks in front of hopscotch on a board of 20 places",
+      "task": 1,
+      "property": "front",
+      "input": {
+        "word": "hopscotch",
+        "room": 20
+      },
+      "expected": 5
+    },
+    {
+      "description": "the blanks in front of hop on a board of 9 places",
+      "task": 1,
+      "property": "front",
+      "input": {
+        "word": "hop",
+        "room": 9
+      },
+      "expected": 3
+    },
+    {
+      "description": "the blanks in front of skip on a board of 9 places",
+      "task": 1,
+      "property": "front",
+      "input": {
+        "word": "skip",
+        "room": 9
+      },
+      "expected": 2
+    },
+    {
+      "description": "the blanks in front of jump on a board of 6 places",
+      "task": 1,
+      "property": "front",
+      "input": {
+        "word": "jump",
+        "room": 6
+      },
+      "expected": 1
+    },
+    {
+      "description": "the blanks in front of hop on a board of 20 places",
+      "task": 1,
+      "property": "front",
+      "input": {
+        "word": "hop",
+        "room": 20
+      },
+      "expected": 8
+    },
+    {
+      "description": "the blanks behind hopscotch on a board of 20 places",
+      "task": 2,
+      "property": "behind",
+      "input": {
+        "word": "hopscotch",
+        "room": 20
+      },
+      "expected": 6
+    },
+    {
+      "description": "the blanks behind hop on a board of 9 places",
+      "task": 2,
+      "property": "behind",
+      "input": {
+        "word": "hop",
+        "room": 9
+      },
+      "expected": 3
+    },
+    {
+      "description": "the blanks behind skip on a board of 9 places",
+      "task": 2,
+      "property": "behind",
+      "input": {
+        "word": "skip",
+        "room": 9
+      },
+      "expected": 3
+    },
+    {
+      "description": "the blanks behind jump on a board of 6 places",
+      "task": 2,
+      "property": "behind",
+      "input": {
+        "word": "jump",
+        "room": 6
+      },
+      "expected": 1
+    },
+    {
+      "description": "the blanks behind hop on a board of 20 places",
+      "task": 2,
+      "property": "behind",
+      "input": {
+        "word": "hop",
+        "room": 20
+      },
+      "expected": 9
+    },
+    {
+      "description": "the copies of hop in a border of 20 places",
+      "task": 3,
+      "property": "copies",
+      "input": {
+        "word": "hop",
+        "room": 20
+      },
+      "expected": 5
+    },
+    {
+      "description": "the copies of hop in a border of 19 places",
+      "task": 3,
+      "property": "copies",
+      "input": {
+        "word": "hop",
+        "room": 19
+      },
+      "expected": 5
+    },
+    {
+      "description": "the copies of hop in a border of 18 places",
+      "task": 3,
+      "property": "copies",
+      "input": {
+        "word": "hop",
+        "room": 18
+      },
+      "expected": 4
+    },
+    {
+      "description": "the copies of skip in a border of 20 places",
+      "task": 3,
+      "property": "copies",
+      "input": {
+        "word": "skip",
+        "room": 20
+      },
+      "expected": 4
+    },
+    {
+      "description": "the copies of hopscotch in a border of 20 places",
+      "task": 3,
+      "property": "copies",
+      "input": {
+        "word": "hopscotch",
+        "room": 20
+      },
+      "expected": 2
+    },
+    {
+      "description": "the copies of jump in a border of 4 places",
+      "task": 3,
+      "property": "copies",
+      "input": {
+        "word": "jump",
+        "room": 4
+      },
+      "expected": 1
+    },
+    {
+      "description": "the places left over when hop borders a board of 20 places",
+      "task": 4,
+      "property": "left_over",
+      "input": {
+        "word": "hop",
+        "room": 20
+      },
+      "expected": 1
+    },
+    {
+      "description": "the places left over when hop borders a board of 18 places",
+      "task": 4,
+      "property": "left_over",
+      "input": {
+        "word": "hop",
+        "room": 18
+      },
+      "expected": 3
+    },
+    {
+      "description": "the places left over when skip borders a board of 20 places",
+      "task": 4,
+      "property": "left_over",
+      "input": {
+        "word": "skip",
+        "room": 20
+      },
+      "expected": 1
+    },
+    {
+      "description": "the places left over when hop borders a board of 21 places",
+      "task": 4,
+      "property": "left_over",
+      "input": {
+        "word": "hop",
+        "room": 21
+      },
+      "expected": 2
+    },
+    {
+      "description": "the places left over when jump borders a board of 7 places",
+      "task": 4,
+      "property": "left_over",
+      "input": {
+        "word": "jump",
+        "room": 7
+      },
+      "expected": 3
+    },
+    {
+      "description": "the places left over when hopscotch borders a board of 25 places",
+      "task": 4,
+      "property": "left_over",
+      "input": {
+        "word": "hopscotch",
+        "room": 25
+      },
+      "expected": 6
+    },
+    {
+      "description": "letters of 7.5 centimeters on a board of 100",
+      "task": 5,
+      "property": "measure",
+      "input": {
+        "board": 100,
+        "letter": 7.5
+      },
+      "expected": "13 letters"
+    },
+    {
+      "description": "letters of 7.5 centimeters on a board of 90",
+      "task": 5,
+      "property": "measure",
+      "input": {
+        "board": 90,
+        "letter": 7.5
+      },
+      "expected": "12 letters"
+    },
+    {
+      "description": "letters of 7.5 centimeters on a board of 110",
+      "task": 5,
+      "property": "measure",
+      "input": {
+        "board": 110,
+        "letter": 7.5
+      },
+      "expected": "14 letters"
+    },
+    {
+      "description": "one letter of 7.5 centimeters on a board of 10",
+      "task": 5,
+      "property": "measure",
+      "input": {
+        "board": 10,
+        "letter": 7.5
+      },
+      "expected": "1 letter"
+    },
+    {
+      "description": "letters of 6 centimeters on a board of 61",
+      "task": 5,
+      "property": "measure",
+      "input": {
+        "board": 61,
+        "letter": 6
+      },
+      "expected": "10 letters"
+    },
+    {
+      "description": "one letter of 7.5 centimeters on a board of 14",
+      "task": 5,
+      "property": "measure",
+      "input": {
+        "board": 14,
+        "letter": 7.5
+      },
+      "expected": "1 letter"
+    },
+    {
+      "description": "letters of 12.5 centimeters on a board of 50",
+      "task": 5,
+      "property": "measure",
+      "input": {
+        "board": 50,
+        "letter": 12.5
+      },
+      "expected": "4 letters"
+    },
+    {
+      "description": "no letter of 7.5 centimeters on a board of 5",
+      "task": 5,
+      "property": "measure",
+      "input": {
+        "board": 5,
+        "letter": 7.5
+      },
+      "expected": "0 letters"
+    }
+  ]
+}

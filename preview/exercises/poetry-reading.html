@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poetry Reading · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Poetry Reading</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">PR</span><h1>Poetry Reading</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/input-output.html">Input and Output</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">poetry-reading.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Poetry Reading
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.file holds the name of a file with a poem in it.  Two poems are in
+<span class="ln">4</span>*  this folder, garden.txt and kite.txt.
+<span class="ln">5</span>*
+<span class="ln">6</span>*  The six statements below belong to the tests: leave them as they are.
+<span class="ln">7</span>*  The first stops a loop that does not end, with the error &#x27;Limit on
+<span class="ln">8</span>*  statement execution exceeded&#x27;.  The others look whether the run before
+<span class="ln">9</span>*  this one closed unit 20 and detached the variable line.
+<span class="ln">10</span>  &amp;STLIMIT = &amp;STCOUNT + 5000
+<span class="ln">11</span>  line = &#x27;free&#x27;
+<span class="ln">12</span>  put_away = &#x27;no&#x27;
+<span class="ln">13</span>  put_away = IDENT(line, &#x27;free&#x27;) &#x27;yes&#x27;
+<span class="ln">14</span>  put_away = INPUT(.probe, 20) &#x27;no&#x27;
+<span class="ln">15</span>  DETACH(.probe)
+<span class="ln">16</span>
+<span class="ln">17</span>*  1. Open the poem here, in front of the goto that leads to the tasks: the
+<span class="ln">18</span>*     tests run this file from the top for every test.  Open it on unit 20,
+<span class="ln">19</span>*     with the variable line to read it.
+<span class="ln">20</span>*  6. When the poem cannot be opened, the answer of every task is
+<span class="ln">21</span>*     &#x27;no such poem&#x27;.
+<span class="ln">22</span>
+<span class="ln">23</span>  :($property)
+<span class="ln">24</span>
+<span class="ln">25</span>*  1. The number of lines of the poem, not counting the empty ones.
+<span class="ln">26</span>lines
+<span class="ln">27</span>  result =  :(done)
+<span class="ln">28</span>
+<span class="ln">29</span>*  2. The line with the number input.number, not counting the empty ones,
+<span class="ln">30</span>*     or &#x27;no such line&#x27;.
+<span class="ln">31</span>line_number
+<span class="ln">32</span>  result =  :(done)
+<span class="ln">33</span>
+<span class="ln">34</span>*  3. The first letters of the lines, as one word.
+<span class="ln">35</span>hidden_word
+<span class="ln">36</span>  result =  :(done)
+<span class="ln">37</span>
+<span class="ln">38</span>*  4. The number of times the word input.word stands in the poem, in
+<span class="ln">39</span>*     capitals or in small letters.
+<span class="ln">40</span>count_word
+<span class="ln">41</span>  result =  :(done)
+<span class="ln">42</span>
+<span class="ln">43</span>*  5. The last words of the lines, with one blank between them.
+<span class="ln">44</span>rhymes
+<span class="ln">45</span>  result =  :(done)
+<span class="ln">46</span>
+<span class="ln">47</span>*  The tests ask here whether the poem of the test before was put away.
+<span class="ln">48</span>*  Leave this section as it is.
+<span class="ln">49</span>tidy
+<span class="ln">50</span>  result = &#x27;the poem is not open&#x27;
+<span class="ln">51</span>  result = IDENT(line, input.opening) put_away  :(done)
+<span class="ln">52</span>
+<span class="ln">53</span>*  Every task ends here.  Close the file and detach the variable.
+<span class="ln">54</span>done
+<span class="ln">55</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./poetry-reading.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./poetry-reading.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. the lines of the garden poem
+<span class="ln">33</span> description = &#x27;the lines of the garden poem&#x27;
+<span class="ln">34</span> expected = 8
+<span class="ln">35</span> property = &#x27;lines&#x27;
+<span class="ln">36</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. the lines of the kite poem
+<span class="ln">42</span> description = &#x27;the lines of the kite poem&#x27;
+<span class="ln">43</span> expected = 4
+<span class="ln">44</span> property = &#x27;lines&#x27;
+<span class="ln">45</span> input.file = &#x27;kite.txt&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. the lines of the garden poem, once more
+<span class="ln">51</span> description = &#x27;the lines of the garden poem, once more&#x27;
+<span class="ln">52</span> expected = 8
+<span class="ln">53</span> property = &#x27;lines&#x27;
+<span class="ln">54</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. after its lines were counted, the variable that read the garden poem is free
+<span class="ln">60</span> description = &#x27;after its lines were counted, the variable that read the garden poem is free&#x27;
+<span class="ln">61</span> expected = &#x27;yes&#x27;
+<span class="ln">62</span> property = &#x27;tidy&#x27;
+<span class="ln">63</span> input.file = &#x27;kite.txt&#x27;
+<span class="ln">64</span> input.opening = &#x27;High on the hill the kite flies free&#x27;
+<span class="ln">65</span> :&lt;compiled&gt;
+<span class="ln">66</span> :(test.after)
+<span class="ln">67</span>test.4.end
+<span class="ln">68</span>test.5
+<span class="ln">69</span>*#5. line 1 of the garden poem
+<span class="ln">70</span> description = &#x27;line 1 of the garden poem&#x27;
+<span class="ln">71</span> expected = &#x27;Leaves drift down on the garden wall&#x27;
+<span class="ln">72</span> property = &#x27;line_number&#x27;
+<span class="ln">73</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">74</span> input.number = 1
+<span class="ln">75</span> :&lt;compiled&gt;
+<span class="ln">76</span> :(test.after)
+<span class="ln">77</span>test.5.end
+<span class="ln">78</span>test.6
+<span class="ln">79</span>*#6. line 5 of the garden poem, after the empty line
+<span class="ln">80</span> description = &#x27;line 5 of the garden poem, after the empty line&#x27;
+<span class="ln">81</span> expected = &#x27;Home they come when the lamps are lit&#x27;
+<span class="ln">82</span> property = &#x27;line_number&#x27;
+<span class="ln">83</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">84</span> input.number = 5
+<span class="ln">85</span> :&lt;compiled&gt;
+<span class="ln">86</span> :(test.after)
+<span class="ln">87</span>test.6.end
+<span class="ln">88</span>test.7
+<span class="ln">89</span>*#7. after a line was found in its middle, the garden poem is closed and the variable is free
+<span class="ln">90</span> description = &#x27;after a line was found in its middle, the garden poem is closed and the variable is free&#x27;
+<span class="ln">91</span> expected = &#x27;yes&#x27;
+<span class="ln">92</span> property = &#x27;tidy&#x27;
+<span class="ln">93</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">94</span> input.opening = &#x27;Leaves drift down on the garden wall&#x27;
+<span class="ln">95</span> :&lt;compiled&gt;
+<span class="ln">96</span> :(test.after)
+<span class="ln">97</span>test.7.end
+<span class="ln">98</span>test.8
+<span class="ln">99</span>*#8. line 8 of the garden poem, the last
+<span class="ln">100</span> description = &#x27;line 8 of the garden poem, the last&#x27;
+<span class="ln">101</span> expected = &#x27;Evening comes and the gate will close&#x27;
+<span class="ln">102</span> property = &#x27;line_number&#x27;
+<span class="ln">103</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">104</span> input.number = 8
+<span class="ln">105</span> :&lt;compiled&gt;
+<span class="ln">106</span> :(test.after)
+<span class="ln">107</span>test.8.end
+<span class="ln">108</span>test.9
+<span class="ln">109</span>*#9. line 9 of the garden poem
+<span class="ln">110</span> description = &#x27;line 9 of the garden poem&#x27;
+<span class="ln">111</span> expected = &#x27;no such line&#x27;
+<span class="ln">112</span> property = &#x27;line_number&#x27;
+<span class="ln">113</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">114</span> input.number = 9
+<span class="ln">115</span> :&lt;compiled&gt;
+<span class="ln">116</span> :(test.after)
+<span class="ln">117</span>test.9.end
+<span class="ln">118</span>test.10
+<span class="ln">119</span>*#10. line 2 of the kite poem, without the blanks at its end
+<span class="ln">120</span> description = &#x27;line 2 of the kite poem, without the blanks at its end&#x27;
+<span class="ln">121</span> expected = &#x27;Over the roofs and out to sea&#x27;
+<span class="ln">122</span> property = &#x27;line_number&#x27;
+<span class="ln">123</span> input.file = &#x27;kite.txt&#x27;
+<span class="ln">124</span> input.number = 2
+<span class="ln">125</span> :&lt;compiled&gt;
+<span class="ln">126</span> :(test.after)
+<span class="ln">127</span>test.10.end
+<span class="ln">128</span>test.11
+<span class="ln">129</span>*#11. line 4 of the kite poem
+<span class="ln">130</span> description = &#x27;line 4 of the kite poem&#x27;
+<span class="ln">131</span> expected = &#x27;Still it is up at supper time&#x27;
+<span class="ln">132</span> property = &#x27;line_number&#x27;
+<span class="ln">133</span> input.file = &#x27;kite.txt&#x27;
+<span class="ln">134</span> input.number = 4
+<span class="ln">135</span> :&lt;compiled&gt;
+<span class="ln">136</span> :(test.after)
+<span class="ln">137</span>test.11.end
+<span class="ln">138</span>test.12
+<span class="ln">139</span>*#12. the hidden word of the garden poem
+<span class="ln">140</span> description = &#x27;the hidden word of the garden poem&#x27;
+<span class="ln">141</span> expected = &#x27;LOOPHOLE&#x27;
+<span class="ln">142</span> property = &#x27;hidden_word&#x27;
+<span class="ln">143</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">144</span> :&lt;compiled&gt;
+<span class="ln">145</span> :(test.after)
+<span class="ln">146</span>test.12.end
+<span class="ln">147</span>test.13
+<span class="ln">148</span>*#13. the hidden word of the kite poem
+<span class="ln">149</span> description = &#x27;the hidden word of the kite poem&#x27;
+<span class="ln">150</span> expected = &#x27;HOPS&#x27;
+<span class="ln">151</span> property = &#x27;hidden_word&#x27;
+<span class="ln">152</span> input.file = &#x27;kite.txt&#x27;
+<span class="ln">153</span> :&lt;compiled&gt;
+<span class="ln">154</span> :(test.after)
+<span class="ln">155</span>test.13.end
+<span class="ln">156</span>test.14
+<span class="ln">157</span>*#14. the in the garden poem
+<span class="ln">158</span> description = &#x27;the in the garden poem&#x27;
+<span class="ln">159</span> expected = 12
+<span class="ln">160</span> property = &#x27;count_word&#x27;
+<span class="ln">161</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">162</span> input.word = &#x27;the&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.14.end
+<span class="ln">166</span>test.15
+<span class="ln">167</span>*#15. garden in the garden poem
+<span class="ln">168</span> description = &#x27;garden in the garden poem&#x27;
+<span class="ln">169</span> expected = 1
+<span class="ln">170</span> property = &#x27;count_word&#x27;
+<span class="ln">171</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">172</span> input.word = &#x27;garden&#x27;
+<span class="ln">173</span> :&lt;compiled&gt;
+<span class="ln">174</span> :(test.after)
+<span class="ln">175</span>test.15.end
+<span class="ln">176</span>test.16
+<span class="ln">177</span>*#16. one in the garden poem, with and without a capital
+<span class="ln">178</span> description = &#x27;one in the garden poem, with and without a capital&#x27;
+<span class="ln">179</span> expected = 2
+<span class="ln">180</span> property = &#x27;count_word&#x27;
+<span class="ln">181</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">182</span> input.word = &#x27;one&#x27;
+<span class="ln">183</span> :&lt;compiled&gt;
+<span class="ln">184</span> :(test.after)
+<span class="ln">185</span>test.16.end
+<span class="ln">186</span>test.17
+<span class="ln">187</span>*#17. Gate in the garden poem
+<span class="ln">188</span> description = &#x27;Gate in the garden poem&#x27;
+<span class="ln">189</span> expected = 2
+<span class="ln">190</span> property = &#x27;count_word&#x27;
+<span class="ln">191</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">192</span> input.word = &#x27;Gate&#x27;
+<span class="ln">193</span> :&lt;compiled&gt;
+<span class="ln">194</span> :(test.after)
+<span class="ln">195</span>test.17.end
+<span class="ln">196</span>test.18
+<span class="ln">197</span>*#18. the in the kite poem
+<span class="ln">198</span> description = &#x27;the in the kite poem&#x27;
+<span class="ln">199</span> expected = 4
+<span class="ln">200</span> property = &#x27;count_word&#x27;
+<span class="ln">201</span> input.file = &#x27;kite.txt&#x27;
+<span class="ln">202</span> input.word = &#x27;the&#x27;
+<span class="ln">203</span> :&lt;compiled&gt;
+<span class="ln">204</span> :(test.after)
+<span class="ln">205</span>test.18.end
+<span class="ln">206</span>test.19
+<span class="ln">207</span>*#19. it in the kite poem
+<span class="ln">208</span> description = &#x27;it in the kite poem&#x27;
+<span class="ln">209</span> expected = 2
+<span class="ln">210</span> property = &#x27;count_word&#x27;
+<span class="ln">211</span> input.file = &#x27;kite.txt&#x27;
+<span class="ln">212</span> input.word = &#x27;it&#x27;
+<span class="ln">213</span> :&lt;compiled&gt;
+<span class="ln">214</span> :(test.after)
+<span class="ln">215</span>test.19.end
+<span class="ln">216</span>test.20
+<span class="ln">217</span>*#20. sea in the kite poem, at the end of a line
+<span class="ln">218</span> description = &#x27;sea in the kite poem, at the end of a line&#x27;
+<span class="ln">219</span> expected = 1
+<span class="ln">220</span> property = &#x27;count_word&#x27;
+<span class="ln">221</span> input.file = &#x27;kite.txt&#x27;
+<span class="ln">222</span> input.word = &#x27;sea&#x27;
+<span class="ln">223</span> :&lt;compiled&gt;
+<span class="ln">224</span> :(test.after)
+<span class="ln">225</span>test.20.end
+<span class="ln">226</span>test.21
+<span class="ln">227</span>*#21. the rhymes of the garden poem
+<span class="ln">228</span> description = &#x27;the rhymes of the garden poem&#x27;
+<span class="ln">229</span> expected = &#x27;wall call play day lit sit goes close&#x27;
+<span class="ln">230</span> property = &#x27;rhymes&#x27;
+<span class="ln">231</span> input.file = &#x27;garden.txt&#x27;
+<span class="ln">232</span> :&lt;compiled&gt;
+<span class="ln">233</span> :(test.after)
+<span class="ln">234</span>test.21.end
+<span class="ln">235</span>test.22
+<span class="ln">236</span>*#22. the rhymes of the kite poem
+<span class="ln">237</span> description = &#x27;the rhymes of the kite poem&#x27;
+<span class="ln">238</span> expected = &#x27;free sea climb time&#x27;
+<span class="ln">239</span> property = &#x27;rhymes&#x27;
+<span class="ln">240</span> input.file = &#x27;kite.txt&#x27;
+<span class="ln">241</span> :&lt;compiled&gt;
+<span class="ln">242</span> :(test.after)
+<span class="ln">243</span>test.22.end
+<span class="ln">244</span>test.23
+<span class="ln">245</span>*#23. the lines of a poem that is not there
+<span class="ln">246</span> description = &#x27;the lines of a poem that is not there&#x27;
+<span class="ln">247</span> expected = &#x27;no such poem&#x27;
+<span class="ln">248</span> property = &#x27;lines&#x27;
+<span class="ln">249</span> input.file = &#x27;nowhere.txt&#x27;
+<span class="ln">250</span> :&lt;compiled&gt;
+<span class="ln">251</span> :(test.after)
+<span class="ln">252</span>test.23.end
+<span class="ln">253</span>test.24
+<span class="ln">254</span>*#24. line 3 of a poem that is not there
+<span class="ln">255</span> description = &#x27;line 3 of a poem that is not there&#x27;
+<span class="ln">256</span> expected = &#x27;no such poem&#x27;
+<span class="ln">257</span> property = &#x27;line_number&#x27;
+<span class="ln">258</span> input.file = &#x27;nowhere.txt&#x27;
+<span class="ln">259</span> input.number = 3
+<span class="ln">260</span> :&lt;compiled&gt;
+<span class="ln">261</span> :(test.after)
+<span class="ln">262</span>test.24.end
+<span class="ln">263</span>test.25
+<span class="ln">264</span>*#25. the hidden word of a poem that is not there
+<span class="ln">265</span> description = &#x27;the hidden word of a poem that is not there&#x27;
+<span class="ln">266</span> expected = &#x27;no such poem&#x27;
+<span class="ln">267</span> property = &#x27;hidden_word&#x27;
+<span class="ln">268</span> input.file = &#x27;nowhere.txt&#x27;
+<span class="ln">269</span> :&lt;compiled&gt;
+<span class="ln">270</span> :(test.after)
+<span class="ln">271</span>test.25.end
+<span class="ln">272</span>test.26
+<span class="ln">273</span>*#26. a word in a poem that is not there
+<span class="ln">274</span> description = &#x27;a word in a poem that is not there&#x27;
+<span class="ln">275</span> expected = &#x27;no such poem&#x27;
+<span class="ln">276</span> property = &#x27;count_word&#x27;
+<span class="ln">277</span> input.file = &#x27;nowhere.txt&#x27;
+<span class="ln">278</span> input.word = &#x27;the&#x27;
+<span class="ln">279</span> :&lt;compiled&gt;
+<span class="ln">280</span> :(test.after)
+<span class="ln">281</span>test.26.end
+<span class="ln">282</span>test.27
+<span class="ln">283</span>*#27. the rhymes of a poem that is not there
+<span class="ln">284</span> description = &#x27;the rhymes of a poem that is not there&#x27;
+<span class="ln">285</span> expected = &#x27;no such poem&#x27;
+<span class="ln">286</span> property = &#x27;rhymes&#x27;
+<span class="ln">287</span> input.file = &#x27;nowhere.txt&#x27;
+<span class="ln">288</span> :&lt;compiled&gt;
+<span class="ln">289</span> :(test.after)
+<span class="ln">290</span>test.27.end
+<span class="ln">291</span>test.28
+<span class="ln">292</span>*#28. the lines of the kite poem, after a poem that was not there
+<span class="ln">293</span> description = &#x27;the lines of the kite poem, after a poem that was not there&#x27;
+<span class="ln">294</span> expected = 4
+<span class="ln">295</span> property = &#x27;lines&#x27;
+<span class="ln">296</span> input.file = &#x27;kite.txt&#x27;
+<span class="ln">297</span> :&lt;compiled&gt;
+<span class="ln">298</span> :(test.after)
+<span class="ln">299</span>test.28.end
+<span class="ln">300</span>tests.done
+<span class="ln">301</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">302</span> &amp;CODE = fail.count
+<span class="ln">303</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Poetry Reading
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.file holds the name of a file with a poem in it.  Two poems are in
+<span class="ln">4</span>*  this folder, garden.txt and kite.txt.
+<span class="ln">5</span>*
+<span class="ln">6</span>*  The six statements below belong to the tests: leave them as they are.
+<span class="ln">7</span>*  The first stops a loop that does not end, with the error &#x27;Limit on
+<span class="ln">8</span>*  statement execution exceeded&#x27;.  The others look whether the run before
+<span class="ln">9</span>*  this one closed unit 20 and detached the variable line.
+<span class="ln">10</span>  &amp;STLIMIT = &amp;STCOUNT + 5000
+<span class="ln">11</span>  line = &#x27;free&#x27;
+<span class="ln">12</span>  put_away = &#x27;no&#x27;
+<span class="ln">13</span>  put_away = IDENT(line, &#x27;free&#x27;) &#x27;yes&#x27;
+<span class="ln">14</span>  put_away = INPUT(.probe, 20) &#x27;no&#x27;
+<span class="ln">15</span>  DETACH(.probe)
+<span class="ln">16</span>
+<span class="ln">17</span>*  1. Open the poem here, in front of the goto that leads to the tasks: the
+<span class="ln">18</span>*     tests run this file from the top for every test.  Open it on unit 20,
+<span class="ln">19</span>*     with the variable line to read it.
+<span class="ln">20</span>*  6. When the poem cannot be opened, the answer of every task is
+<span class="ln">21</span>*     &#x27;no such poem&#x27;.
+<span class="ln">22</span>
+<span class="ln">23</span>  &amp;TRIM = 1
+<span class="ln">24</span>  letters = &amp;UCASE &amp;LCASE
+<span class="ln">25</span>  INPUT(.line, 20, , input.file)  :F(no_poem)
+<span class="ln">26</span>  :($property)
+<span class="ln">27</span>
+<span class="ln">28</span>*  1. The number of lines of the poem, not counting the empty ones.
+<span class="ln">29</span>lines
+<span class="ln">30</span>  count = 0
+<span class="ln">31</span>lines_next  text = line  :F(lines_done)
+<span class="ln">32</span>  count = DIFFER(text) count + 1  :(lines_next)
+<span class="ln">33</span>lines_done  result = count  :(done)
+<span class="ln">34</span>
+<span class="ln">35</span>*  2. The line with the number input.number, not counting the empty ones,
+<span class="ln">36</span>*     or &#x27;no such line&#x27;.
+<span class="ln">37</span>line_number
+<span class="ln">38</span>  count = 0
+<span class="ln">39</span>  result = &#x27;no such line&#x27;
+<span class="ln">40</span>number_next  text = line  :F(done)
+<span class="ln">41</span>  IDENT(text)  :S(number_next)
+<span class="ln">42</span>  count = count + 1
+<span class="ln">43</span>  EQ(count, input.number)  :F(number_next)
+<span class="ln">44</span>  result = text  :(done)
+<span class="ln">45</span>
+<span class="ln">46</span>*  3. The first letters of the lines, as one word.
+<span class="ln">47</span>hidden_word
+<span class="ln">48</span>  word =
+<span class="ln">49</span>hidden_next  text = line  :F(hidden_done)
+<span class="ln">50</span>  text ? POS(0) ANY(letters) . letter  :F(hidden_next)
+<span class="ln">51</span>  word = word letter  :(hidden_next)
+<span class="ln">52</span>hidden_done  result = word  :(done)
+<span class="ln">53</span>
+<span class="ln">54</span>*  4. The number of times the word input.word stands in the poem, in
+<span class="ln">55</span>*     capitals or in small letters.
+<span class="ln">56</span>count_word
+<span class="ln">57</span>  count = 0
+<span class="ln">58</span>  wanted = REPLACE(input.word, &amp;UCASE, &amp;LCASE)
+<span class="ln">59</span>count_line  text = REPLACE(line, &amp;UCASE, &amp;LCASE) &#x27; &#x27;  :F(count_done)
+<span class="ln">60</span>count_next  text ? POS(0) BREAK(&#x27; &#x27;) . word &#x27; &#x27; =  :F(count_line)
+<span class="ln">61</span>  count = IDENT(word, wanted) count + 1  :(count_next)
+<span class="ln">62</span>count_done  result = count  :(done)
+<span class="ln">63</span>
+<span class="ln">64</span>*  5. The last words of the lines, with one blank between them.
+<span class="ln">65</span>rhymes
+<span class="ln">66</span>  list =
+<span class="ln">67</span>rhymes_next  text = line  :F(rhymes_done)
+<span class="ln">68</span>  text ? SPAN(letters) . last RPOS(0)  :F(rhymes_next)
+<span class="ln">69</span>  list = DIFFER(list) list &#x27; &#x27;
+<span class="ln">70</span>  list = list last  :(rhymes_next)
+<span class="ln">71</span>rhymes_done  result = list  :(done)
+<span class="ln">72</span>
+<span class="ln">73</span>*  The tests ask here whether the poem of the test before was put away.
+<span class="ln">74</span>*  Leave this section as it is.
+<span class="ln">75</span>tidy
+<span class="ln">76</span>  result = &#x27;the poem is not open&#x27;
+<span class="ln">77</span>  result = IDENT(line, input.opening) put_away  :(done)
+<span class="ln">78</span>
+<span class="ln">79</span>no_poem  result = &#x27;no such poem&#x27;
+<span class="ln">80</span>
+<span class="ln">81</span>*  Every task ends here.  Close the file and detach the variable.
+<span class="ln">82</span>done  ENDFILE(20)
+<span class="ln">83</span>  DETACH(.line)
+<span class="ln">84</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Input and Output</h2>
+<p>So far, every program in these lessons has had its text written into it.
+A program that is put to work reads its text from outside: from the keyboard, or from a file.</p>
+<h3>INPUT</h3>
+<p>You know <code>OUTPUT</code>: whatever is assigned to it is printed as a line.
+<code>INPUT</code> is its partner.
+Whenever a statement uses the value of <code>INPUT</code>, a line is read from the keyboard, and that line is the value.</p>
+<p>Each use reads the next line, and a line that has been read does not come back.
+So the first thing to do with a line is to put it in a variable of your own.</p>
+<p>When no line is left, <code>INPUT</code> fails, and the statement fails with it.
+That failure is how a program finds the end of its data, and it is the natural end of a loop.</p>
+<p>An empty line is a line like any other: <code>INPUT</code> succeeds, and its value is the null string.
+Only the end of the data is a failure, so let the goto find the end, and never the value.</p>
+<h3>Reading a file</h3>
+<p>Suppose the file <code>kite.txt</code> holds a poem of four lines.</p>
+<pre><code class="language-text">High on the hill the kite flies free
+Over the roofs and out to sea
+Pull on the string and watch it climb
+Still it is up at supper time
+</code></pre>
+<p><code>INPUT</code> is also the name of a function, written with the parenthesis directly after the name.
+It makes a variable of your own read from a file, in the way that <code>INPUT</code> reads from the keyboard.</p>
+<pre><code class="language-snobol4">  INPUT(.line, 20, , 'kite.txt')
+</code></pre>
+<p>The function has four arguments.</p>
+<ul>
+<li><code>.line</code> is the variable that will do the reading.
+The dot in front makes it the name of the variable; without the dot, the value of <code>line</code> would be handed over.</li>
+<li><code>20</code> is the unit, a number that stands for the open file from here on.
+Any number from 1 to 256 will do, except 5 to 8, which are in use: 5 is the unit of <code>INPUT</code> and 6 that of <code>OUTPUT</code>.
+These lessons take 20.</li>
+<li>The third argument is for options and is left empty here, which is why two commas stand side by side.</li>
+<li><code>'kite.txt'</code> is the name of the file.</li>
+</ul>
+<p>The function is a predicate: it fails when the file cannot be opened, so give the statement a goto for that case.
+Without the goto the program would go on, and its loop would read from an ordinary variable, which never fails, so the loop would never end.
+After it, every use of <code>line</code> reads the next line of the file, and at the end of the file it fails.</p>
+<pre><code class="language-snobol4">  INPUT(.line, 20, , 'kite.txt')  :S(next)
+  OUTPUT = 'There is no kite.txt here.'  :(over)
+next  text = line  :F(closing)
+  OUTPUT = '[' text ']'  :(next)
+closing  ENDFILE(20)
+over
+</code></pre>
+<pre><code class="language-text">[High on the hill the kite flies free]
+[Over the roofs and out to sea   ]
+[Pull on the string and watch it climb]
+[Still it is up at supper time]
+</code></pre>
+<p>The brackets show exactly what was read.
+<code>ENDFILE(20)</code> closes the file on unit 20 when the program is done with it.</p>
+<h3>Blanks at the end of a line</h3>
+<p>Look at the second line.
+Whoever typed the poem left three blanks after <code>sea</code>, and in the file nobody sees them.
+A pattern that expects the line to end with a word would not match it.</p>
+<p>The keyword <code>&amp;TRIM</code> takes care of that.
+While it is 1, the blanks at the end of every line that is read are dropped.
+This program reads two lines and prints the second.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  text = line
+  text = line
+  OUTPUT = '[' text ']'
+  ENDFILE(20)
+over
+</code></pre>
+<pre><code class="language-text">[Over the roofs and out to sea]
+</code></pre>
+<h3>One line, one use</h3>
+<p>Each use of the variable reads a line, so a statement that uses it twice reads two lines.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  OUTPUT = SIZE(line) ' characters: ' line
+  ENDFILE(20)
+over
+</code></pre>
+<pre><code class="language-text">36 characters: Over the roofs and out to sea
+</code></pre>
+<p>The number is the length of the first line, and the words are the second line.
+Put the line in a plain variable first, as the loops of this lesson do with <code>text</code>, and work with that.</p>
+<h3>A loop inside a loop</h3>
+<p>The loop that takes a string apart, piece by piece, has its place inside the loop that reads the lines.
+This program finds the longest word of the poem.</p>
+<pre><code class="language-snobol4">  &amp;TRIM = 1
+  INPUT(.line, 20, , 'kite.txt')  :F(over)
+  longest =
+next_line  text = line ' '  :F(closing)
+next_word  text ? POS(0) BREAK(' ') . word ' ' =  :F(next_line)
+  longest = GT(SIZE(word), SIZE(longest)) word  :(next_word)
+closing  ENDFILE(20)
+  OUTPUT = longest
+over
+</code></pre>
+<pre><code class="language-text">string
+</code></pre>
+<p>The statement at <code>next_line</code> reads a line and puts a blank behind it, so that the last word ends in a blank like the others.
+When a line is used up, the inner loop fails and goes back for the next line.
+When the file is used up, the read fails, and that ends the outer loop.
+<code>string</code> and <code>supper</code> have six letters each, and the first one stays, because the guard asks for a word that is longer.</p>
+<h3>Closing, and starting again</h3>
+<p>Three functions end what <code>INPUT</code> began.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENDFILE(20)</code></td>
+<td>closes the file on unit 20; a read from it fails from then on</td>
+</tr>
+<tr>
+<td><code>REWIND(20)</code></td>
+<td>goes back to the first line of the file that is open on unit 20</td>
+</tr>
+<tr>
+<td><code>DETACH(.line)</code></td>
+<td>sets the variable free: <code>line</code> is an ordinary variable again</td>
+</tr>
+</tbody>
+</table>
+<p>Closing a unit that is not open, or detaching a variable that is not attached, does nothing.
+Opening a file again, with <code>INPUT</code> and its name, also starts at the first line, whether the unit was closed or not.</p>
+<p>A variable stays attached when its unit is closed.
+It still tries to read at every use, and fails, until <code>DETACH</code> sets it free.</p>
+<h3>Files on this track</h3>
+<p>The tests run your solution once for each test, from its first line, in the folder of the exercise.
+So a file of the exercise is opened by its plain name.</p>
+<p>What one run leaves behind is still there in the next one.
+A unit stays open at the place where the reading stopped, and a variable that reads a file goes on reading it.
+Two habits keep the runs apart.</p>
+<ul>
+<li>Open the file at the top of the solution, so that every run starts at its first line.</li>
+<li>Before the solution ends, close the file and detach the variable.</li>
+</ul>
+<p>The second habit matters more than it seems.
+A variable that is still attached reads a line wherever its name is used, and that includes the statements of the tests, which have variables of their own: <code>text</code>, <code>first</code>, and <code>result</code> are three of them.
+With <code>text</code> as the variable that reads, and no <code>DETACH</code>, the tests stop after the first one with <code>Undefined or erroneous goto</code> at a line of <code>test.sno</code>: their own <code>text</code> has read a line of your file.</p>
+<p>There is no keyboard under the tests: <code>INPUT</code> fails at once.
+What a solution prints with <code>OUTPUT</code> is shown with the result of the test, which makes it the way to look at what was read.</p>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>Copy each line into a plain variable as you read it, and work with the copy.</li>
+<li>Every section needs its first values, a count of <code>0</code> or the null string: the variables keep their values from one test to the next.</li>
+<li>Give the labels of each section names of their own: a label that is used twice gives no message, and the later one wins.</li>
+<li>To see what a loop reads, print it between brackets: <code>OUTPUT = '[' text ']'</code>.</li>
+<li>When the tests stop with <code>Limit on statement execution exceeded</code>, a loop of yours does not end.
+The first statement of the stub has stopped it; without that statement the tests would never finish on your own computer.</li>
+<li>CSNOBOL4's page on <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4io.1.html">input and output</a> describes the function <code>INPUT</code> in full.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>The chairs are out, the lamp is lit, and in an hour the first poem will be read.
+In this exercise you are going to help the host of the poetry evening.</p>
+<p>The poems that will be read tonight have been typed into files, one line of a poem to a line of its file.
+Before the evening starts, the host wants to know a few things about each of them.
+Two of the poems are in the folder of this exercise, in the files <code>garden.txt</code> and <code>kite.txt</code>.
+This is the shorter one.</p>
+<pre><code class="language-text">High on the hill the kite flies free
+Over the roofs and out to sea
+Pull on the string and watch it climb
+Still it is up at supper time
+</code></pre>
+<p>A longer poem has verses, with an empty line between one verse and the next.
+The empty line is not a line of the poem.
+Whoever typed the poems was not careful: a line may have blanks behind its last word, and they are not a part of the line either.</p>
+<p>In every test, the variable <code>input.file</code> holds the name of the file with the poem.</p>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Open the poem and count its lines</summary><div class="content"><p>The tests run your solution from its first line for every test.
+So the place to open the poem is the top of the solution, behind the statements that the stub has there already, and in front of the goto that leads to the tasks.
+Open the file that <code>input.file</code> names on unit 20, with the variable <code>line</code> to read it: the tests look at both.</p>
+<p><code>INPUT</code> fails when there is no such file.
+Give the statement a goto for that case.
+For now it can lead to <code>done</code>, and task 6 gives it a better place to go.</p>
+<p>Every task ends at the label <code>done</code>.
+Close the file there and detach the variable, so that both are done on every way out of a task.
+The section <code>tidy</code> of the stub is the tests' own: after some of the tasks they ask there whether the poem was put away.</p>
+<p>Then, in the section <code>lines</code>, assign to <code>result</code> the number of lines of the poem.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.file</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kite.txt</code></td>
+<td><code>4</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>INPUT(.line, 20, , input.file)</code> opens the file whose name is in <code>input.file</code>, and fails when there is no such file.</li>
+<li>Without a goto for that failure the solution goes on without a file: its loop then reads a variable that is not attached, and such a read never fails.</li>
+<li>The label <code>done</code> can have statements of its own: <code>ENDFILE</code> with the unit, and <code>DETACH</code> with a dot and the variable.
+Both are safe when the poem was never opened: closing a unit that is not open, or detaching a variable that is not attached, does nothing.</li>
+<li>When a test says that the poem is not closed or the variable is not free, look for a way out of a section that does not pass <code>done</code>, and at the two statements there.</li>
+<li>When a test of <code>tidy</code> answers <code>the poem is not open</code>, the poem was not opened at the top of the solution, or not with the variable <code>line</code>.</li>
+<li>A read loop ends when the read fails.</li>
+<li>An empty line does not fail: its value is the null string, and <code>DIFFER(text)</code> succeeds only for a line that has something in it.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Find a line by its number</summary><div class="content"><p>The host calls for the lines of a poem by number.
+The first line is line 1, and an empty line has no number.</p>
+<p>In the section <code>line_number</code>, the variable <code>input.number</code> holds a number.
+Assign to <code>result</code> the line with that number, or <code>no such line</code> when the poem is too short.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.file</code></th>
+<th><code>input.number</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kite.txt</code></td>
+<td><code>3</code></td>
+<td><code>Pull on the string and watch it climb</code></td>
+</tr>
+<tr>
+<td><code>kite.txt</code></td>
+<td><code>7</code></td>
+<td><code>no such line</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Count the lines as in the first task, and leave the loop when the count is the number that is wanted.</li>
+<li>Assign <code>no such line</code> before the loop starts, and the right line when it is found.</li>
+<li><code>&amp;TRIM = 1</code>, set before the file is read, drops the blanks at the end of every line.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Spell the hidden word</summary><div class="content"><p>The poets of this evening all play the same game: the first letters of the lines of a poem, read from the top down, spell a word.</p>
+<p>In the section <code>hidden_word</code>, assign that word to <code>result</code>, in the capital letters with which the lines begin.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.file</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kite.txt</code></td>
+<td><code>HOPS</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Start with an empty word, and add one letter for every line.</li>
+<li>A pattern that is pinned with <code>POS(0)</code> and takes one letter with <code>ANY</code> captures the first letter of a line, and fails for an empty line.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Count a word</summary><div class="content"><p>After a reading, somebody always asks how often the poem said a certain word.</p>
+<p>In the section <code>count_word</code>, the variable <code>input.word</code> holds a word.
+Assign to <code>result</code> the number of times that the word stands in the poem.
+Capitals and small letters make no difference, but only a whole word counts: the <code>the</code> inside <code>they</code> does not.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.file</code></th>
+<th><code>input.word</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kite.txt</code></td>
+<td><code>the</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>kite.txt</code></td>
+<td><code>still</code></td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Read a line, put a blank behind it, and take the words off it one by one, as the introduction does to find the longest word.</li>
+<li>Compare each word with the one that is wanted, with <code>IDENT</code>: a pattern match would also find <code>the</code> inside <code>they</code>.</li>
+<li><code>REPLACE(text, &amp;UCASE, &amp;LCASE)</code> turns a line into small letters, and it does the same for the word that is wanted.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 5</span>List the rhymes</summary><div class="content"><p>For each poem the host prints a card with its rhymes: the last word of every line, from the first line to the last, with one blank between them.</p>
+<p>In the section <code>rhymes</code>, assign that list to <code>result</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.file</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kite.txt</code></td>
+<td><code>free sea climb time</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>The last word of a line is a run of letters that ends where the line ends.</li>
+<li><code>SPAN</code> with the letters, and <code>RPOS(0)</code> behind it, finds that run, once the blanks at the end of the line are gone.</li>
+<li>The list needs a blank in front of every word but the first: <code>DIFFER(list)</code> succeeds when the list is not empty.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 6</span>Turn away a poem that is not there</summary><div class="content"><p>Now and then the host asks for a poem that nobody has typed.
+When the file that <code>input.file</code> names cannot be opened, assign <code>no such poem</code> to <code>result</code>, whatever the task is.
+The goto of task 1 now needs a statement of its own to go to.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.file</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nowhere.txt</code></td>
+<td><code>no such poem</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Send the failure of the statement that opens the poem to a statement of your own, which assigns <code>no such poem</code> and goes to <code>done</code>.</li>
+<li>Put that statement where no section runs into it.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

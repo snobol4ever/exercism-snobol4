@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor Positions · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Cursor Positions</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Cu</span>
+<div><h1>Cursor Positions</h1><p class="lead">The scanner keeps its place with a cursor. Learn to watch it with @, and the patterns that work with the cursor itself: LEN, TAB, RTAB, REM, POS, and RPOS, which count characters and take fields out of fixed columns.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>The scanner keeps its place in the subject with the cursor.
+The cursor is a number: the count of characters to its left.
+Cursor 0 is in front of the first character, and in <code>HOPSCOTCH</code>, which has 9 characters, cursor 9 is behind the last.</p>
+<p>The patterns of this concept work with that number.
+They count characters, and pay no attention to what the characters are.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@name</code></td>
+<td>assigns the cursor to <code>name</code>, and takes no character</td>
+</tr>
+<tr>
+<td><code>LEN(n)</code></td>
+<td>takes the next <code>n</code> characters</td>
+</tr>
+<tr>
+<td><code>TAB(n)</code></td>
+<td>takes everything from the cursor up to cursor <code>n</code></td>
+</tr>
+<tr>
+<td><code>RTAB(n)</code></td>
+<td>takes everything from the cursor up to the place that leaves <code>n</code> characters</td>
+</tr>
+<tr>
+<td><code>REM</code></td>
+<td>takes everything from the cursor to the end</td>
+</tr>
+<tr>
+<td><code>POS(n)</code></td>
+<td>takes no character, and matches only when the cursor is <code>n</code></td>
+</tr>
+<tr>
+<td><code>RPOS(n)</code></td>
+<td>takes no character, and matches only when <code>n</code> characters are left</td>
+</tr>
+</tbody>
+</table>
+<h2>Watching the cursor</h2>
+<p><code>@</code> in front of a variable is a pattern that matches without taking a character, and assigns the cursor to the variable, at once.
+With <code>OUTPUT</code> as the variable, it prints the cursor each time the scanner comes by.</p>
+<pre><code class="language-snobol4">  'GRASSHOPPER' ? @OUTPUT 'HOP'
+</code></pre>
+<pre><code class="language-text">0
+1
+2
+3
+4
+5
+</code></pre>
+<p>This is the scanner at work: it tried the pattern at cursor 0, then at cursor 1, and at cursor 5 it found <code>HOP</code>.
+<code>@OUTPUT</code> shows where the scanner is, as <code>$ OUTPUT</code> shows what a pattern took, and it is as good a help with a pattern that does not behave.
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-watch" data-frames="11" data-seconds="16.1"><img class="bead" src="../img/beads/cursor-positions-watch-light.svg#s0" alt="At every start the bead @OUTPUT prints the cursor, and then 'HOP' is tried. It fails at the cursors 0 to 4 and matches at cursor 5."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-watch-light.svg#f0">open alone</a></figcaption></figure>
+<p>With a variable of your own, <code>@</code> tells you where something was found.
+People count letters from 1, so a word that starts at cursor 5 starts at the sixth letter.</p>
+<pre><code class="language-snobol4">  'GRASSHOPPER' ? @start 'HOP' @stop  :F(skip)
+  OUTPUT = 'HOP is letters ' start + 1 ' to ' stop ' of GRASSHOPPER'
+skip
+</code></pre>
+<pre><code class="language-text">HOP is letters 6 to 8 of GRASSHOPPER
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-at" data-frames="12" data-seconds="17.4"><img class="bead" src="../img/beads/cursor-positions-at-light.svg#s0" alt="At each start the bead @start notes the cursor, and at cursor 5 the bead 'HOP' matches at last; behind it, @stop notes that the cursor is 8."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 12</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-at-light.svg#f0">open alone</a></figcaption></figure>
+<p>The variable is set every time the scanner passes the <code>@</code>, also in the attempts that fail.
+What it holds after the match is the value from the attempt that succeeded.</p>
+<p>The two numbers are enough to point at what was found.
+Under the line goes a second line: as many blanks as there are characters in front of the piece, and then a mark for each character of the piece.</p>
+<pre><code class="language-snobol4">  line = 'A GRASSHOPPER IN THE GRASS'
+  line ? @start 'HOP' @stop  :F(skip)
+  OUTPUT = line
+  OUTPUT = DUPL(' ', start) DUPL('^', stop - start)
+skip
+</code></pre>
+<pre><code class="language-text">A GRASSHOPPER IN THE GRASS
+       ^^^
+</code></pre>
+<p>The two numbers are ordinary integers, and their difference is the length of what was found, whatever pattern found it.</p>
+<h2>Counting characters</h2>
+<p><code>LEN(n)</code> matches the next <code>n</code> characters, whatever they are.
+It fails when fewer than <code>n</code> are left.</p>
+<p>The function <code>SUBSTR</code> cuts a piece out of a string by numbers: <code>SUBSTR('HOPSCOTCH', 1, 3)</code> is <code>HOP</code>.
+<code>LEN(3)</code> takes the same three letters inside a pattern.</p>
+<pre><code class="language-snobol4">  'HOPSCOTCH' ? POS(0) LEN(3) . front  :F(skip)
+  OUTPUT = front
+skip
+</code></pre>
+<pre><code class="language-text">HOP
+</code></pre>
+<p>Inside a pattern, a count can stand between things that are known, and that is more than a function can do.
+A crossword asks for a word of four letters that starts with <code>H</code> and ends with <code>P</code>.</p>
+<pre><code class="language-snobol4">  clue = POS(0) 'H' LEN(2) 'P' RPOS(0)
+  'HOOP' ? clue  :F(next)
+  OUTPUT = 'HOOP fits'
+next  'HOPS' ? clue  :S(skip)
+  OUTPUT = 'HOPS does not fit'
+skip
+</code></pre>
+<pre><code class="language-text">HOOP fits
+HOPS does not fit
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-len" data-frames="7" data-seconds="11.7"><img class="bead" src="../img/beads/cursor-positions-len-light.svg#s0" alt="The bead 'H' matches, LEN(2) takes the two letters after it without looking at them, 'P' matches, and RPOS(0) finds the end of the word."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-len-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>LEN(1)</code> is any one character.
+This statement finds the letters that stand on each side of the <code>HOP</code> in <code>GRASSHOPPER</code>.</p>
+<pre><code class="language-snobol4">  'GRASSHOPPER' ? LEN(1) . before 'HOP' LEN(1) . after  :F(skip)
+  OUTPUT = before ' and ' after
+skip
+</code></pre>
+<pre><code class="language-text">S and P
+</code></pre>
+<h2>Moving to a position</h2>
+<p><code>TAB(n)</code> matches everything from the cursor up to cursor <code>n</code>.
+It moves the cursor to a place, where <code>LEN</code> moves it by a distance.
+Two of them in a row cut a string at two places, and <code>REM</code> takes what is left.</p>
+<pre><code class="language-snobol4">  'GRASSHOPPER' ? POS(0) TAB(5) . front TAB(8) . middle REM . back  :F(skip)
+  OUTPUT = front '-' middle '-' back
+skip
+</code></pre>
+<pre><code class="language-text">GRASS-HOP-PER
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-tab" data-frames="6" data-seconds="10.4"><img class="bead" src="../img/beads/cursor-positions-tab-light.svg#s0" alt="TAB(5) takes GRASS, TAB(8) takes the letters from cursor 5 to cursor 8, HOP, and REM takes the rest, PER."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-tab-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>TAB(n)</code> fails when the cursor is already beyond <code>n</code>, and when the subject has fewer than <code>n</code> characters.</p>
+<p><code>RTAB(n)</code> counts from the other end: it matches everything from the cursor up to the place that leaves <code>n</code> characters.
+So it finds the back of a word however long the word is.</p>
+<pre><code class="language-snobol4">  'LOOPS' ? POS(0) RTAB(1) . stem REM . ending  :F(skip)
+  OUTPUT = stem ' + ' ending
+skip
+</code></pre>
+<pre><code class="language-text">LOOP + S
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-rtab" data-frames="5" data-seconds="9.1"><img class="bead" src="../img/beads/cursor-positions-rtab-light.svg#s0" alt="RTAB(1) takes everything but the last character, LOOP, and REM takes that last character, S."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-rtab-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>REM</code> is the same as <code>RTAB(0)</code>.</p>
+<h2>Checking a position</h2>
+<p><code>POS(n)</code> and <code>RPOS(n)</code> take no character.
+They only check: <code>POS(n)</code> holds when the cursor is <code>n</code>, and <code>RPOS(n)</code> when <code>n</code> characters are left.
+<code>POS(0)</code> and <code>RPOS(0)</code> are the common cases, but any number will do.</p>
+<p><code>TAB(n)</code> and <code>POS(n)</code> are easy to confuse.
+<code>TAB(n)</code> moves the cursor to <code>n</code>.
+<code>POS(n)</code> moves nothing: it waits until the scanner, trying one start after another, brings the cursor to it.</p>
+<pre><code class="language-snobol4">  'HOOPS' ? @OUTPUT POS(3) REM . rest
+  OUTPUT = rest
+</code></pre>
+<pre><code class="language-text">0
+1
+2
+3
+PS
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-pos" data-frames="14" data-seconds="19.6"><img class="bead" src="../img/beads/cursor-positions-pos-light.svg#s0" alt="POS(3) fails at cursor 0, at cursor 1 and at cursor 2. At cursor 3 it holds, and REM takes the rest, PS."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 14</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-pos-light.svg#f0">open alone</a></figcaption></figure>
+<p>In the middle of a pattern, a check says where the part in front of it must have stopped.
+<code>SPAN</code> knows the kind of character and <code>LEN</code> knows the count; with a check behind it, <code>SPAN</code> knows both.
+Here the first word of a line has to be exactly four letters long.</p>
+<pre><code class="language-snobol4">  four = POS(0) SPAN(&amp;UCASE) POS(4) ' '
+  'HOOP SKIRT' ? four  :F(next)
+  OUTPUT = 'The first word of HOOP SKIRT has four letters.'
+next  'HOOPS AND STICKS' ? four  :S(skip)
+  OUTPUT = 'The first word of HOOPS AND STICKS has not.'
+skip
+</code></pre>
+<pre><code class="language-text">The first word of HOOP SKIRT has four letters.
+The first word of HOOPS AND STICKS has not.
+</code></pre>
+<h2>Fields in columns</h2>
+<p>Some text is laid out in columns: each piece starts at a fixed place, and blanks fill the room between.
+<code>TAB</code> cuts such a line where the columns begin, and a blank inside a piece does no harm.</p>
+<pre><code class="language-snobol4">  line = 'MONDAY    PEA SOUP  RYE BREAD'
+  line ? POS(0) TAB(10) . day TAB(20) . soup REM . bread  :F(skip)
+  OUTPUT = TRIM(day) ': ' TRIM(soup) ' with ' bread
+skip
+</code></pre>
+<pre><code class="language-text">MONDAY: PEA SOUP with RYE BREAD
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-columns" data-frames="6" data-seconds="10.4"><img class="bead" src="../img/beads/cursor-positions-columns-light.svg#s0" alt="TAB(10) takes MONDAY and the blanks behind it, TAB(20) takes PEA SOUP with the blank inside it and the blanks behind it, and REM takes RYE BREAD."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-columns-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>TRIM</code> removes the blanks that fill a column.</p>
+<p>This is work that the patterns of the Character Sets concept cannot do.
+<code>BREAK(' ')</code> stops at the first blank, and it cannot tell the blank inside <code>PEA SOUP</code> from the blanks between two columns.</p>
+<pre><code class="language-snobol4">  line = 'MONDAY    PEA SOUP  RYE BREAD'
+  line ? POS(0) BREAK(' ') . day SPAN(' ') BREAK(' ') . soup SPAN(' ') REM . bread  :F(skip)
+  OUTPUT = day ': ' soup ' with ' bread
+skip
+</code></pre>
+<pre><code class="language-text">MONDAY: PEA with SOUP  RYE BREAD
+</code></pre>
+<h2>Counting from the back</h2>
+<p>A pattern that ends with <code>RPOS(0)</code> can find the last characters of a subject, and so can <code>RTAB</code>.
+They get there in different ways.</p>
+<p><code>'GRASSHOPPER' ? LEN(3) . middle LEN(3) . back RPOS(0)</code> finds <code>HOP</code> and <code>PER</code>, but nothing in it counts from the back.
+The scanner tries start after start, six of them, and only the start that leaves exactly six characters lets <code>RPOS(0)</code> hold.
+<code>'GRASSHOPPER' ? RTAB(6) LEN(3) . middle LEN(3) . back</code> goes straight to the place, at the first start.</p>
+<h2>The numbers</h2>
+<p>The number in the parentheses can be a variable or a sum: <code>LEN(count - 2)</code>, <code>TAB(start + 3)</code>.
+It is looked up when the pattern is built.
+A variable that holds a string can stand in a pattern where the string could: after <code>hidden = 'HOP'</code>, the pattern <code>@start hidden</code> finds <code>HOP</code>.
+The <a href="../concepts/deferred-evaluation.html">Deferred Evaluation</a> concept shows how a pattern can use a number that the same match has just found.</p>
+<p><code>LEN(0)</code> matches without taking a character.
+A negative number is an error, not a failure: the program stops with the message <code>Negative number in illegal context</code>.</p>
+<h2>Pinning</h2>
+<p><code>TAB</code> and <code>RTAB</code> go to a place in the subject, so they stop at the same place wherever the scanner starts.
+A pattern made of them still wants its <code>POS(0)</code>.
+Without it, a match that fails is tried again from every start, to no purpose: <code>'GRASSHOPPER' ? TAB(5) 'HIP'</code> is tried at seven starts, and with <code>POS(0)</code> in front <code>TAB(5)</code> is tried once.</p>
+<h2>Counting, or following the text</h2>
+<p>Use these patterns when the layout of the text is fixed: columns, the last letters of a word, a place that an <code>@</code> has found.</p>
+<p>When a piece ends at a comma or at a blank, <code>BREAK</code> and <code>SPAN</code> describe it better, because they follow the text and not the count.</p>
+<p>For one piece cut out of one string by numbers, <code>SUBSTR</code> is shorter.
+The patterns earn their place when a count stands beside something else: a letter that must be there, a kind of character, the end of the subject, or several pieces cut in one statement.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>The scanner keeps its place in the subject with the cursor.
+The cursor is a number: the count of characters to its left.
+Cursor 0 is in front of the first character, and in <code>HOPSCOTCH</code>, which has 9 characters, cursor 9 is behind the last.</p>
+<p>The patterns of this concept work with that number.
+They count characters, and pay no attention to what the characters are.</p>
+<h2>Watching the cursor</h2>
+<p><code>@</code> in front of a variable is a pattern that matches without taking a character, and assigns the cursor to the variable, at once.
+With <code>OUTPUT</code> as the variable, it prints the cursor each time the scanner comes by.</p>
+<pre><code class="language-snobol4">  'GRASSHOPPER' ? @OUTPUT 'HOP'
+</code></pre>
+<pre><code class="language-text">0
+1
+2
+3
+4
+5
+</code></pre>
+<p>This is the scanner at work: it tried the pattern at cursor 0, then at cursor 1, and at cursor 5 it found <code>HOP</code>.</p>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-watch" data-frames="11" data-seconds="16.1"><img class="bead" src="../img/beads/cursor-positions-watch-light.svg#s0" alt="At every start the bead @OUTPUT prints the cursor, and then 'HOP' is tried. It fails at the cursors 0 to 4 and matches at cursor 5."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-watch-light.svg#f0">open alone</a></figcaption></figure>
+<p>With a variable of your own, <code>@</code> tells you where something was found.
+People count letters from 1, so a word that starts at cursor 5 starts at the sixth letter.</p>
+<pre><code class="language-snobol4">  'GRASSHOPPER' ? @start 'HOP' @stop  :F(skip)
+  OUTPUT = 'HOP is letters ' start + 1 ' to ' stop ' of GRASSHOPPER'
+skip
+</code></pre>
+<pre><code class="language-text">HOP is letters 6 to 8 of GRASSHOPPER
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-at" data-frames="12" data-seconds="17.4"><img class="bead" src="../img/beads/cursor-positions-at-light.svg#s0" alt="At each start the bead @start notes the cursor, and at cursor 5 the bead 'HOP' matches at last; behind it, @stop notes that the cursor is 8."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 12</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-at-light.svg#f0">open alone</a></figcaption></figure>
+<p>The variable is set every time the scanner passes the <code>@</code>, also in the attempts that fail.
+What it holds after the match is the value from the attempt that succeeded.</p>
+<p>The two numbers are enough to point at what was found.
+Under the line goes a second line: as many blanks as there are characters in front of the piece, and then a mark for each character of the piece.</p>
+<pre><code class="language-snobol4">  line = 'A GRASSHOPPER IN THE GRASS'
+  line ? @start 'HOP' @stop  :F(skip)
+  OUTPUT = line
+  OUTPUT = DUPL(' ', start) DUPL('^', stop - start)
+skip
+</code></pre>
+<pre><code class="language-text">A GRASSHOPPER IN THE GRASS
+       ^^^
+</code></pre>
+<h2>Counting characters</h2>
+<p><code>LEN(n)</code> matches the next <code>n</code> characters, whatever they are.
+It fails when fewer than <code>n</code> are left.</p>
+<p>The function <code>SUBSTR</code> cuts a piece out of a string by numbers: <code>SUBSTR('HOPSCOTCH', 1, 3)</code> is <code>HOP</code>.
+<code>LEN(3)</code> takes the same three letters inside a pattern.</p>
+<pre><code class="language-snobol4">  'HOPSCOTCH' ? POS(0) LEN(3) . front  :F(skip)
+  OUTPUT = front
+skip
+</code></pre>
+<pre><code class="language-text">HOP
+</code></pre>
+<p>Inside a pattern, a count can stand between things that are known, and that is more than a function can do.
+A crossword asks for a word of four letters that starts with <code>H</code> and ends with <code>P</code>.</p>
+<pre><code class="language-snobol4">  clue = POS(0) 'H' LEN(2) 'P' RPOS(0)
+  'HOOP' ? clue  :F(next)
+  OUTPUT = 'HOOP fits'
+next  'HOPS' ? clue  :S(skip)
+  OUTPUT = 'HOPS does not fit'
+skip
+</code></pre>
+<pre><code class="language-text">HOOP fits
+HOPS does not fit
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-len" data-frames="7" data-seconds="11.7"><img class="bead" src="../img/beads/cursor-positions-len-light.svg#s0" alt="The bead 'H' matches, LEN(2) takes the two letters after it without looking at them, 'P' matches, and RPOS(0) finds the end of the word."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-len-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Moving to a position</h2>
+<p><code>TAB(n)</code> matches everything from the cursor up to cursor <code>n</code>.
+It moves the cursor to a place, where <code>LEN</code> moves it by a distance.
+Two of them in a row cut a string at two places, and <code>REM</code> takes what is left.</p>
+<pre><code class="language-snobol4">  'GRASSHOPPER' ? POS(0) TAB(5) . front TAB(8) . middle REM . back  :F(skip)
+  OUTPUT = front '-' middle '-' back
+skip
+</code></pre>
+<pre><code class="language-text">GRASS-HOP-PER
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-tab" data-frames="6" data-seconds="10.4"><img class="bead" src="../img/beads/cursor-positions-tab-light.svg#s0" alt="TAB(5) takes GRASS, TAB(8) takes the letters from cursor 5 to cursor 8, HOP, and REM takes the rest, PER."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-tab-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>TAB(n)</code> fails when the cursor is already beyond <code>n</code>, and when the subject has fewer than <code>n</code> characters.</p>
+<h2>Fields in columns</h2>
+<p>Some text is laid out in columns: each piece starts at a fixed place, and blanks fill the room between.
+<code>TAB</code> cuts such a line where the columns begin, and a blank inside a piece does no harm.</p>
+<pre><code class="language-snobol4">  line = 'MONDAY    PEA SOUP  RYE BREAD'
+  line ? POS(0) TAB(10) . day TAB(20) . soup REM . bread  :F(skip)
+  OUTPUT = TRIM(day) ': ' TRIM(soup) ' with ' bread
+skip
+</code></pre>
+<pre><code class="language-text">MONDAY: PEA SOUP with RYE BREAD
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/cursor-positions-columns" data-frames="6" data-seconds="10.4"><img class="bead" src="../img/beads/cursor-positions-columns-light.svg#s0" alt="TAB(10) takes MONDAY and the blanks behind it, TAB(20) takes PEA SOUP with the blank inside it and the blanks behind it, and REM takes RYE BREAD."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/cursor-positions-columns-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>TRIM</code> removes the blanks that fill a column.
+A pattern that cuts at blanks, with <code>BREAK(' ')</code>, would take <code>PEA</code> for the soup and <code>SOUP  RYE BREAD</code> for the bread.</p>
+<h2>Numbers and strings from variables</h2>
+<p>The number in the parentheses can be a variable or a sum: <code>LEN(count - 2)</code>, <code>TAB(start + 3)</code>.
+It must not be negative: that is an error, not a failure.</p>
+<p>A variable that holds a string can stand in a pattern where the string could: after <code>hidden = 'HOP'</code>, the pattern <code>@start hidden</code> finds <code>HOP</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@name</code></td>
+<td>assigns the cursor to <code>name</code>, and takes no character</td>
+</tr>
+<tr>
+<td><code>LEN(n)</code></td>
+<td>takes the next <code>n</code> characters</td>
+</tr>
+<tr>
+<td><code>TAB(n)</code></td>
+<td>takes everything from the cursor up to cursor <code>n</code></td>
+</tr>
+<tr>
+<td><code>REM</code></td>
+<td>takes everything from the cursor to the end</td>
+</tr>
+</tbody>
+</table>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/hidden-words.html">Hidden Words</a></p><h3>Needs</h3><ul><li><a href="character-sets.html">Character Sets</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.8">A SNOBOL4 Tutorial: Unknowns</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/ch7.htm#7.2">The Vanilla SNOBOL4 Reference Manual: Primitive Pattern Functions</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/ch4.htm#4.1">The Vanilla SNOBOL4 Reference Manual: Unary Operators (the cursor operator @)</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

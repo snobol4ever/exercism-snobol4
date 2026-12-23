@@ -1,0 +1,27 @@
+{
+  "authors": [
+    "LCherryholmes"
+  ],
+  "files": {
+    "solution": [
+      "calculator-conundrum.sno"
+    ],
+    "test": [
+      "test.sno"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sno"
+    ],
+    "invalidator": [
+      "lib/cmprep.sno",
+      "lib/inhale.sno",
+      "lib/listtests.sno",
+      "lib/nextword.sno",
+      "lib/whereami.sno"
+    ]
+  },
+  "forked_from": [
+    "csharp/calculator-conundrum"
+  ],
+  "blurb": "Learn about errors by making a simple calculator safe to use."
+}

@@ -1,0 +1,40 @@
+*  Calculator Conundrum
+*
+*  input.first and input.second hold two numbers, and input.operation
+*  holds the sign of the operation.
+
+  :($property)
+
+*  Some tests of task 3 come in here.  They do a calculation like the
+*  others, and under the label done the value of &ERRLIMIT is joined to
+*  their answer.  Leave this label, and the line under done, as they are.
+limit_after
+
+*  1 to 4. The calculation as a line of text, such as '16 + 51 = 67', or
+*     the line that says why it was not done.
+calculate
+  first = input.first
+  second = input.second
+  sign = input.operation
+  result = 'Whole numbers only.'
+  (INTEGER(first) INTEGER(second))  :F(done)
+  &ERRLIMIT = 1
+  IDENT(sign, '+')  :S(calculate_add)
+  IDENT(sign, '-')  :S(calculate_subtract)
+  IDENT(sign, '*')  :S(calculate_multiply)
+  IDENT(sign, '/')  :S(calculate_divide)
+  IDENT(sign, '%')  :S(calculate_remainder)F(calculate_power)
+calculate_add  answer = first + second  :S(calculate_show)F(calculate_error)
+calculate_subtract  answer = first - second  :S(calculate_show)F(calculate_error)
+calculate_multiply  answer = first * second  :S(calculate_show)F(calculate_error)
+calculate_divide  answer = first / second  :S(calculate_show)F(calculate_error)
+calculate_remainder  answer = REMDR(first, second)  :S(calculate_show)F(calculate_error)
+calculate_power  answer = first ** second  :S(calculate_show)F(calculate_error)
+calculate_show  result = first ' ' sign ' ' second ' = ' answer  :(calculate_end)
+calculate_error  result = 'Error ' &ERRTYPE ': ' &ERRTEXT
+calculate_end  &ERRLIMIT = 0
+  :(done)
+
+done
+  result = IDENT(property, 'limit_after') result ' [limit ' &ERRLIMIT ']'
+END

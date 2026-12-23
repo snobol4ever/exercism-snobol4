@@ -1,0 +1,6 @@
+{
+  "blurb": "SNOBOL4 has no null and no nil: it has the null string. Learn where it comes from, how to ask for it, and the two short statements that give a default and add a piece only when it is there.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

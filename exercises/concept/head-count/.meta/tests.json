@@ -1,0 +1,336 @@
+{
+  "exercise": "head-count",
+  "cases": [
+    {
+      "description": "the plural of cat",
+      "task": 1,
+      "property": "plural",
+      "input": {
+        "word": "cat"
+      },
+      "expected": "cats"
+    },
+    {
+      "description": "the plural of pony",
+      "task": 1,
+      "property": "plural",
+      "input": {
+        "word": "pony"
+      },
+      "expected": "ponies"
+    },
+    {
+      "description": "the plural of fox",
+      "task": 1,
+      "property": "plural",
+      "input": {
+        "word": "fox"
+      },
+      "expected": "foxes"
+    },
+    {
+      "description": "the plural of monkey",
+      "task": 1,
+      "property": "plural",
+      "input": {
+        "word": "monkey"
+      },
+      "expected": "monkeys"
+    },
+    {
+      "description": "the plural of ostrich",
+      "task": 1,
+      "property": "plural",
+      "input": {
+        "word": "ostrich"
+      },
+      "expected": "ostriches"
+    },
+    {
+      "description": "the plural of thrush",
+      "task": 1,
+      "property": "plural",
+      "input": {
+        "word": "thrush"
+      },
+      "expected": "thrushes"
+    },
+    {
+      "description": "the plural of walrus",
+      "task": 1,
+      "property": "plural",
+      "input": {
+        "word": "walrus"
+      },
+      "expected": "walruses"
+    },
+    {
+      "description": "the plural of canary",
+      "task": 1,
+      "property": "plural",
+      "input": {
+        "word": "canary"
+      },
+      "expected": "canaries"
+    },
+    {
+      "description": "the plural of hen",
+      "task": 1,
+      "property": "plural",
+      "input": {
+        "word": "hen"
+      },
+      "expected": "hens"
+    },
+    {
+      "description": "goose has an odd plural",
+      "task": 2,
+      "property": "odd_plural",
+      "input": {
+        "word": "goose"
+      },
+      "expected": "geese"
+    },
+    {
+      "description": "ox has an odd plural",
+      "task": 2,
+      "property": "odd_plural",
+      "input": {
+        "word": "ox"
+      },
+      "expected": "oxen"
+    },
+    {
+      "description": "fox is not in the list of odd plurals",
+      "task": 2,
+      "property": "odd_plural",
+      "input": {
+        "word": "fox"
+      },
+      "expected": "not in the list"
+    },
+    {
+      "description": "mouse has an odd plural",
+      "task": 2,
+      "property": "odd_plural",
+      "input": {
+        "word": "mouse"
+      },
+      "expected": "mice"
+    },
+    {
+      "description": "dormouse has an odd plural",
+      "task": 2,
+      "property": "odd_plural",
+      "input": {
+        "word": "dormouse"
+      },
+      "expected": "dormice"
+    },
+    {
+      "description": "mice is not in the list of odd plurals",
+      "task": 2,
+      "property": "odd_plural",
+      "input": {
+        "word": "mice"
+      },
+      "expected": "not in the list"
+    },
+    {
+      "description": "calf has an odd plural",
+      "task": 2,
+      "property": "odd_plural",
+      "input": {
+        "word": "calf"
+      },
+      "expected": "calves"
+    },
+    {
+      "description": "cat is not in the list of odd plurals",
+      "task": 2,
+      "property": "odd_plural",
+      "input": {
+        "word": "cat"
+      },
+      "expected": "not in the list"
+    },
+    {
+      "description": "the plural of goose, which the list knows",
+      "task": 3,
+      "property": "plural",
+      "input": {
+        "word": "goose"
+      },
+      "expected": "geese"
+    },
+    {
+      "description": "the plural of sheep, which the list knows",
+      "task": 3,
+      "property": "plural",
+      "input": {
+        "word": "sheep"
+      },
+      "expected": "sheep"
+    },
+    {
+      "description": "the plural of mouse, which the list knows",
+      "task": 3,
+      "property": "plural",
+      "input": {
+        "word": "mouse"
+      },
+      "expected": "mice"
+    },
+    {
+      "description": "the plural of calf, which the list knows",
+      "task": 3,
+      "property": "plural",
+      "input": {
+        "word": "calf"
+      },
+      "expected": "calves"
+    },
+    {
+      "description": "the plural of lynx, which the list does not know",
+      "task": 3,
+      "property": "plural",
+      "input": {
+        "word": "lynx"
+      },
+      "expected": "lynxes"
+    },
+    {
+      "description": "the plural of ox, which the list knows",
+      "task": 3,
+      "property": "plural",
+      "input": {
+        "word": "ox"
+      },
+      "expected": "oxen"
+    },
+    {
+      "description": "3 and pony",
+      "task": 4,
+      "property": "counted",
+      "input": {
+        "number": 3,
+        "word": "pony"
+      },
+      "expected": "3 ponies"
+    },
+    {
+      "description": "1 and pony",
+      "task": 4,
+      "property": "counted",
+      "input": {
+        "number": 1,
+        "word": "pony"
+      },
+      "expected": "1 pony"
+    },
+    {
+      "description": "0 and pony",
+      "task": 4,
+      "property": "counted",
+      "input": {
+        "number": 0,
+        "word": "pony"
+      },
+      "expected": "no ponies"
+    },
+    {
+      "description": "2 and goose",
+      "task": 4,
+      "property": "counted",
+      "input": {
+        "number": 2,
+        "word": "goose"
+      },
+      "expected": "2 geese"
+    },
+    {
+      "description": "1 and goose",
+      "task": 4,
+      "property": "counted",
+      "input": {
+        "number": 1,
+        "word": "goose"
+      },
+      "expected": "1 goose"
+    },
+    {
+      "description": "0 and sheep",
+      "task": 4,
+      "property": "counted",
+      "input": {
+        "number": 0,
+        "word": "sheep"
+      },
+      "expected": "no sheep"
+    },
+    {
+      "description": "12 and fox",
+      "task": 4,
+      "property": "counted",
+      "input": {
+        "number": 12,
+        "word": "fox"
+      },
+      "expected": "12 foxes"
+    },
+    {
+      "description": "a tally of three kinds",
+      "task": 5,
+      "property": "tally",
+      "input": {
+        "animals": "goose sheep goose pony goose sheep"
+      },
+      "expected": "3 geese, 2 sheep, 1 pony"
+    },
+    {
+      "description": "a tally of one animal",
+      "task": 5,
+      "property": "tally",
+      "input": {
+        "animals": "walrus"
+      },
+      "expected": "1 walrus"
+    },
+    {
+      "description": "a tally of the same animal four times",
+      "task": 5,
+      "property": "tally",
+      "input": {
+        "animals": "monkey monkey monkey monkey"
+      },
+      "expected": "4 monkeys"
+    },
+    {
+      "description": "a tally in which an ox hides in a fox",
+      "task": 5,
+      "property": "tally",
+      "input": {
+        "animals": "ox fox ox"
+      },
+      "expected": "2 oxen, 1 fox"
+    },
+    {
+      "description": "a tally in which a mouse hides in a dormouse",
+      "task": 5,
+      "property": "tally",
+      "input": {
+        "animals": "mouse dormouse mouse dormouse mouse"
+      },
+      "expected": "3 mice, 2 dormice"
+    },
+    {
+      "description": "a tally of four kinds, one of each",
+      "task": 5,
+      "property": "tally",
+      "input": {
+        "animals": "cat calf canary lynx"
+      },
+      "expected": "1 cat, 1 calf, 1 canary, 1 lynx"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+*  Postcards
+*
+*  input.card holds the text of a postcard, such as
+*  'Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada'.
+*  Every answer goes in result.  The sections are empty: write your
+*  statements between the label of a section and its line with the goto.
+*  A section may hold as many statements as it needs.
+
+  :($property)
+
+*  1. The first '.', '!' or '?' on the card, or 'none'.
+mood
+  :(done)
+
+*  2. The first character that is not a letter, a digit, a blank,
+*     or one of the marks . , ! ? or 'none'.
+stray
+  :(done)
+
+*  3. 'long' when the first number on the card is 8 or more, 'short' when
+*     it is smaller, and 'not said' when the card has no number.
+stay
+  :(done)
+
+*  4. The first sentence, without the blanks in front of it and without
+*     the mark at its end, or 'none'.
+headline
+  :(done)
+
+*  5. The sender, ' writes to ', and the reader.  The sender is the name
+*     at the very end of the card, or 'somebody'.
+byline
+  :(done)
+
+*  6. The second sentence, without the blanks in front of it and without
+*     the mark at its end, or 'none'.
+second
+  :(done)
+
+done
+END

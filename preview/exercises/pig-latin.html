@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pig Latin · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Pig Latin</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">PL</span><h1>Pig Latin</h1>
+<span class="muted">practice exercise · <span class="diff medium">medium</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">pig-latin.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* STRING data from INPUT.PHRASE
+<span class="ln">2</span>* Output to RESULT as STRING
+<span class="ln">3</span> RESULT = &#x27;&#x27;
+<span class="ln">4</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./pig-latin.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./pig-latin.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. word beginning with a
+<span class="ln">33</span> description = &#x27;word beginning with a&#x27;
+<span class="ln">34</span> expected = &#x27;appleay&#x27;
+<span class="ln">35</span> property = &#x27;translate&#x27;
+<span class="ln">36</span> input.phrase = &#x27;apple&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. word beginning with e
+<span class="ln">42</span> description = &#x27;word beginning with e&#x27;
+<span class="ln">43</span> expected = &#x27;earay&#x27;
+<span class="ln">44</span> property = &#x27;translate&#x27;
+<span class="ln">45</span> input.phrase = &#x27;ear&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. word beginning with i
+<span class="ln">51</span> description = &#x27;word beginning with i&#x27;
+<span class="ln">52</span> expected = &#x27;iglooay&#x27;
+<span class="ln">53</span> property = &#x27;translate&#x27;
+<span class="ln">54</span> input.phrase = &#x27;igloo&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. word beginning with o
+<span class="ln">60</span> description = &#x27;word beginning with o&#x27;
+<span class="ln">61</span> expected = &#x27;objectay&#x27;
+<span class="ln">62</span> property = &#x27;translate&#x27;
+<span class="ln">63</span> input.phrase = &#x27;object&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. word beginning with u
+<span class="ln">69</span> description = &#x27;word beginning with u&#x27;
+<span class="ln">70</span> expected = &#x27;underay&#x27;
+<span class="ln">71</span> property = &#x27;translate&#x27;
+<span class="ln">72</span> input.phrase = &#x27;under&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. word beginning with a vowel and followed by a qu
+<span class="ln">78</span> description = &#x27;word beginning with a vowel and followed by a qu&#x27;
+<span class="ln">79</span> expected = &#x27;equalay&#x27;
+<span class="ln">80</span> property = &#x27;translate&#x27;
+<span class="ln">81</span> input.phrase = &#x27;equal&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. word beginning with p
+<span class="ln">87</span> description = &#x27;word beginning with p&#x27;
+<span class="ln">88</span> expected = &#x27;igpay&#x27;
+<span class="ln">89</span> property = &#x27;translate&#x27;
+<span class="ln">90</span> input.phrase = &#x27;pig&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. word beginning with k
+<span class="ln">96</span> description = &#x27;word beginning with k&#x27;
+<span class="ln">97</span> expected = &#x27;oalakay&#x27;
+<span class="ln">98</span> property = &#x27;translate&#x27;
+<span class="ln">99</span> input.phrase = &#x27;koala&#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. word beginning with x
+<span class="ln">105</span> description = &#x27;word beginning with x&#x27;
+<span class="ln">106</span> expected = &#x27;enonxay&#x27;
+<span class="ln">107</span> property = &#x27;translate&#x27;
+<span class="ln">108</span> input.phrase = &#x27;xenon&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. word beginning with q without a following u
+<span class="ln">114</span> description = &#x27;word beginning with q without a following u&#x27;
+<span class="ln">115</span> expected = &#x27;atqay&#x27;
+<span class="ln">116</span> property = &#x27;translate&#x27;
+<span class="ln">117</span> input.phrase = &#x27;qat&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. word beginning with consonant and vowel containing qu
+<span class="ln">123</span> description = &#x27;word beginning with consonant and vowel containing qu&#x27;
+<span class="ln">124</span> expected = &#x27;iquidlay&#x27;
+<span class="ln">125</span> property = &#x27;translate&#x27;
+<span class="ln">126</span> input.phrase = &#x27;liquid&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. word beginning with ch
+<span class="ln">132</span> description = &#x27;word beginning with ch&#x27;
+<span class="ln">133</span> expected = &#x27;airchay&#x27;
+<span class="ln">134</span> property = &#x27;translate&#x27;
+<span class="ln">135</span> input.phrase = &#x27;chair&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. word beginning with qu
+<span class="ln">141</span> description = &#x27;word beginning with qu&#x27;
+<span class="ln">142</span> expected = &#x27;eenquay&#x27;
+<span class="ln">143</span> property = &#x27;translate&#x27;
+<span class="ln">144</span> input.phrase = &#x27;queen&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. word beginning with qu and a preceding consonant
+<span class="ln">150</span> description = &#x27;word beginning with qu and a preceding consonant&#x27;
+<span class="ln">151</span> expected = &#x27;aresquay&#x27;
+<span class="ln">152</span> property = &#x27;translate&#x27;
+<span class="ln">153</span> input.phrase = &#x27;square&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. word beginning with th
+<span class="ln">159</span> description = &#x27;word beginning with th&#x27;
+<span class="ln">160</span> expected = &#x27;erapythay&#x27;
+<span class="ln">161</span> property = &#x27;translate&#x27;
+<span class="ln">162</span> input.phrase = &#x27;therapy&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. word beginning with thr
+<span class="ln">168</span> description = &#x27;word beginning with thr&#x27;
+<span class="ln">169</span> expected = &#x27;ushthray&#x27;
+<span class="ln">170</span> property = &#x27;translate&#x27;
+<span class="ln">171</span> input.phrase = &#x27;thrush&#x27;
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. word beginning with sch
+<span class="ln">177</span> description = &#x27;word beginning with sch&#x27;
+<span class="ln">178</span> expected = &#x27;oolschay&#x27;
+<span class="ln">179</span> property = &#x27;translate&#x27;
+<span class="ln">180</span> input.phrase = &#x27;school&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>test.18
+<span class="ln">185</span>*#18. word beginning with yt
+<span class="ln">186</span> description = &#x27;word beginning with yt&#x27;
+<span class="ln">187</span> expected = &#x27;yttriaay&#x27;
+<span class="ln">188</span> property = &#x27;translate&#x27;
+<span class="ln">189</span> input.phrase = &#x27;yttria&#x27;
+<span class="ln">190</span> :&lt;compiled&gt;
+<span class="ln">191</span> :(test.after)
+<span class="ln">192</span>test.18.end
+<span class="ln">193</span>test.19
+<span class="ln">194</span>*#19. word beginning with xr
+<span class="ln">195</span> description = &#x27;word beginning with xr&#x27;
+<span class="ln">196</span> expected = &#x27;xrayay&#x27;
+<span class="ln">197</span> property = &#x27;translate&#x27;
+<span class="ln">198</span> input.phrase = &#x27;xray&#x27;
+<span class="ln">199</span> :&lt;compiled&gt;
+<span class="ln">200</span> :(test.after)
+<span class="ln">201</span>test.19.end
+<span class="ln">202</span>test.20
+<span class="ln">203</span>*#20. y is treated like a consonant at the beginning of a word
+<span class="ln">204</span> description = &#x27;y is treated like a consonant at the beginning of a word&#x27;
+<span class="ln">205</span> expected = &#x27;ellowyay&#x27;
+<span class="ln">206</span> property = &#x27;translate&#x27;
+<span class="ln">207</span> input.phrase = &#x27;yellow&#x27;
+<span class="ln">208</span> :&lt;compiled&gt;
+<span class="ln">209</span> :(test.after)
+<span class="ln">210</span>test.20.end
+<span class="ln">211</span>test.21
+<span class="ln">212</span>*#21. y is treated like a vowel at the end of a consonant cluster
+<span class="ln">213</span> description = &#x27;y is treated like a vowel at the end of a consonant cluster&#x27;
+<span class="ln">214</span> expected = &#x27;ythmrhay&#x27;
+<span class="ln">215</span> property = &#x27;translate&#x27;
+<span class="ln">216</span> input.phrase = &#x27;rhythm&#x27;
+<span class="ln">217</span> :&lt;compiled&gt;
+<span class="ln">218</span> :(test.after)
+<span class="ln">219</span>test.21.end
+<span class="ln">220</span>test.22
+<span class="ln">221</span>*#22. y as second letter in two letter word
+<span class="ln">222</span> description = &#x27;y as second letter in two letter word&#x27;
+<span class="ln">223</span> expected = &#x27;ymay&#x27;
+<span class="ln">224</span> property = &#x27;translate&#x27;
+<span class="ln">225</span> input.phrase = &#x27;my&#x27;
+<span class="ln">226</span> :&lt;compiled&gt;
+<span class="ln">227</span> :(test.after)
+<span class="ln">228</span>test.22.end
+<span class="ln">229</span>test.23
+<span class="ln">230</span>*#23. a whole phrase
+<span class="ln">231</span> description = &#x27;a whole phrase&#x27;
+<span class="ln">232</span> expected = &#x27;ywhay oday idssquay enjoyay xraysay&#x27;
+<span class="ln">233</span> property = &#x27;translate&#x27;
+<span class="ln">234</span> input.phrase = &#x27;why do squids enjoy xrays&#x27;
+<span class="ln">235</span> :&lt;compiled&gt;
+<span class="ln">236</span> :(test.after)
+<span class="ln">237</span>test.23.end
+<span class="ln">238</span>tests.done
+<span class="ln">239</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">240</span> &amp;CODE = fail.count
+<span class="ln">241</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>  DEFINE(&#x27;clr()&#x27;)
+<span class="ln">2</span>  DEFINE(&#x27;cat(s)&#x27;)  :(start)
+<span class="ln">3</span>clr translation =               ; clr = .dummy  :(NRETURN)
+<span class="ln">4</span>cat translation = translation s ; cat = .dummy  :(NRETURN)
+<span class="ln">5</span>start
+<span class="ln">6</span>*-------------------------------------------------------------------------------
+<span class="ln">7</span>  vowel_sound_word      =   ( (ANY(&#x27;aeiou&#x27;) | &#x27;xr&#x27; | &#x27;yt&#x27;)
+<span class="ln">8</span>+                             BREAK(&#x27; &#x27;)
+<span class="ln">9</span>+                           ) . whole_word
+<span class="ln">10</span>+                             . *cat(whole_word &#x27;ay &#x27;)
+<span class="ln">11</span>
+<span class="ln">12</span>  consonant_sound_word  =   ( ARBNO(NOTANY(&#x27;aeiou &#x27;)) &#x27;qu&#x27;
+<span class="ln">13</span>+                           | LEN(1) BREAK(&#x27;aeiouy &#x27;)
+<span class="ln">14</span>+                           )          . consonant_head
+<span class="ln">15</span>+                           BREAK(&#x27; &#x27;) . rest_of_word
+<span class="ln">16</span>+                                      . *cat(rest_of_word consonant_head &#x27;ay &#x27;)
+<span class="ln">17</span>
+<span class="ln">18</span>  (INPUT.PHRASE &#x27; &#x27;)        POS(0) . *clr()
+<span class="ln">19</span>+                           ARBNO((vowel_sound_word | consonant_sound_word) &#x27; &#x27;)
+<span class="ln">20</span>+                           RPOS(0)  :F(error)
+<span class="ln">21</span>
+<span class="ln">22</span>  RESULT = TRIM(translation)  :(done)
+<span class="ln">23</span>error RESULT = &#x27;Error&#x27;
+<span class="ln">24</span>done
+<span class="ln">25</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<p>Your parents have challenged you and your sibling to a game of two-on-two basketball.
+Confident they'll win, they let you score the first couple of points, but then start taking over the game.
+Needing a little boost, you start speaking in <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Pig_latin">Pig Latin</a>, which is a made-up children's language that's difficult for non-children to understand.
+This will give you the edge to prevail over your parents!</p>
+</article>
+    
+    <article class="content"><h1>Instructions</h1><p>Your task is to translate text from English to Pig Latin.
+The translation is defined using four rules, which look at the pattern of vowels and consonants at the beginning of a word.
+These rules look at each word's use of vowels and consonants:</p>
+<ul>
+<li>vowels: the letters <code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, and <code>u</code></li>
+<li>consonants: the other 21 letters of the English alphabet</li>
+</ul>
+<h2>Rule 1</h2>
+<p>If a word begins with a vowel, or starts with <code>&quot;xr&quot;</code> or <code>&quot;yt&quot;</code>, add an <code>&quot;ay&quot;</code> sound to the end of the word.</p>
+<p>For example:</p>
+<ul>
+<li><code>&quot;apple&quot;</code> -&gt; <code>&quot;appleay&quot;</code> (starts with vowel)</li>
+<li><code>&quot;xray&quot;</code> -&gt; <code>&quot;xrayay&quot;</code> (starts with <code>&quot;xr&quot;</code>)</li>
+<li><code>&quot;yttria&quot;</code> -&gt; <code>&quot;yttriaay&quot;</code> (starts with <code>&quot;yt&quot;</code>)</li>
+</ul>
+<h2>Rule 2</h2>
+<p>If a word begins with one or more consonants, first move those consonants to the end of the word and then add an <code>&quot;ay&quot;</code> sound to the end of the word.</p>
+<p>For example:</p>
+<ul>
+<li><code>&quot;pig&quot;</code> -&gt; <code>&quot;igp&quot;</code> -&gt; <code>&quot;igpay&quot;</code> (starts with single consonant)</li>
+<li><code>&quot;chair&quot;</code> -&gt; <code>&quot;airch&quot;</code> -&gt; <code>&quot;airchay&quot;</code> (starts with multiple consonants)</li>
+<li><code>&quot;thrush&quot;</code> -&gt; <code>&quot;ushthr&quot;</code> -&gt; <code>&quot;ushthray&quot;</code> (starts with multiple consonants)</li>
+</ul>
+<h2>Rule 3</h2>
+<p>If a word starts with zero or more consonants followed by <code>&quot;qu&quot;</code>, first move those consonants (if any) and the <code>&quot;qu&quot;</code> part to the end of the word, and then add an <code>&quot;ay&quot;</code> sound to the end of the word.</p>
+<p>For example:</p>
+<ul>
+<li><code>&quot;quick&quot;</code> -&gt; <code>&quot;ickqu&quot;</code> -&gt; <code>&quot;ickquay&quot;</code> (starts with <code>&quot;qu&quot;</code>, no preceding consonants)</li>
+<li><code>&quot;square&quot;</code> -&gt; <code>&quot;aresqu&quot;</code> -&gt; <code>&quot;aresquay&quot;</code> (starts with one consonant followed by <code>&quot;qu&quot;</code>)</li>
+</ul>
+<h2>Rule 4</h2>
+<p>If a word starts with one or more consonants followed by <code>&quot;y&quot;</code>, first move the consonants preceding the <code>&quot;y&quot;</code> to the end of the word, and then add an <code>&quot;ay&quot;</code> sound to the end of the word.</p>
+<p>Some examples:</p>
+<ul>
+<li><code>&quot;my&quot;</code> -&gt; <code>&quot;ym&quot;</code> -&gt; <code>&quot;ymay&quot;</code> (starts with single consonant followed by <code>&quot;y&quot;</code>)</li>
+<li><code>&quot;rhythm&quot;</code> -&gt; <code>&quot;ythmrh&quot;</code> -&gt; <code>&quot;ythmrhay&quot;</code> (starts with multiple consonants followed by <code>&quot;y&quot;</code>)</li>
+</ul>
+<h2>SNOBOL4 specifics</h2>
+<p>Your code in <code>pig-latin.sno</code> is run once for each test.
+Before each run the test sets these variables:</p>
+<ul>
+<li><code>INPUT.PHRASE</code>, one or more lowercase words separated by single spaces</li>
+<li><code>PROPERTY</code>, the name of the property being tested</li>
+</ul>
+<p>Put in <code>RESULT</code> the translated words separated by single spaces.</p>
+</article>
+    
+    <article class="content"><h2>Source</h2><p>The Pig Latin exercise at Test First Teaching by Ultrasaurus (<a target="_blank" rel="noopener" href="https://github.com/ultrasaurus/test-first-teaching/tree/master/learn_ruby/pig_latin">source</a>)</p></article>
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

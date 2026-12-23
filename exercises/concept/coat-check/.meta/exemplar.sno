@@ -1,0 +1,68 @@
+*  Coat Check
+*
+*  The rack has eight hooks, numbered from 1 to 8.  input.rack holds what
+*  hangs on it when a test starts, such as 'scarf 5;raincoat 2;top hat 6':
+*  the thing, a blank, and the number of its hook.
+
+*  1. Make the rack here, in an array called hook, and hang the things of
+*     input.rack on their hooks.  The thing is everything in front of the
+*     digits, without the blank at its end.
+  hook = ARRAY(8)
+  items = input.rack ';'
+hang_item  items ? POS(0) BREAK(&DIGITS) . thing SPAN(&DIGITS) . number ';' =  :F(hung)
+  hook[number] = TRIM(thing)  :(hang_item)
+hung
+
+*  2. listing(rack) takes an array and returns its things as a list, in
+*     the order of the hooks.
+  DEFINE('listing(rack)n,there')  :(listing_end)
+listing  n = n + 1
+  there = rack[n]  :F(listing_made)
+  listing = DIFFER(there) listing there ' ' n ';'  :(listing)
+listing_made  listing ? ';' RPOS(0) =  :(RETURN)
+listing_end
+
+*  4. hang(rack,thing) takes an array and a thing.  It hangs the thing on
+*     the first free hook and returns the number of that hook, and it fails
+*     when no hook is free.
+  DEFINE('hang(rack,thing)n,there')  :(hang_end)
+hang  n = n + 1
+  there = rack[n]  :F(FRETURN)
+  DIFFER(there)  :S(hang)
+  rack[n] = thing
+  hang = n  :(RETURN)
+hang_end
+
+  :($property)
+
+*  1. What hangs on the hook input.ticket: the thing, 'nothing on that
+*     hook', or 'no such hook'.
+claim
+  thing = hook[input.ticket]  :F(claim_no_hook)
+  result = 'nothing on that hook'
+  result = DIFFER(thing) thing  :(done)
+claim_no_hook  result = 'no such hook'  :(done)
+
+*  2. The tests call your function listing from here.  Leave this section
+*     as it is.
+tickets
+  result = listing(hook)  :(done)
+
+*  3. Let the things on the hooks input.first and input.second change
+*     places.  A statement that names a hook that is not there fails, and
+*     nothing is changed.  The last statement shows the rack to the tests.
+trade
+  held = hook[input.first]  :F(trade_show)
+  hook[input.first] = hook[input.second]  :F(trade_show)
+  hook[input.second] = held
+trade_show  result = listing(hook)  :(done)
+
+*  4. The tests call your function hang from here.  Leave this section as
+*     it is.
+take_in
+  ticket = hang(hook, input.thing)  :F(take_in_full)
+  result = ticket ': ' listing(hook)  :(done)
+take_in_full  result = 'full'  :(done)
+
+done
+END

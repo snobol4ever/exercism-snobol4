@@ -1,0 +1,38 @@
+*  Lucian's Luscious Lasagna
+*
+*  The tests run this file once for every test.  Before each run they put
+*  the name of a task in the variable property, and the statement
+*  :($property) goes to the label with that name.  Complete the statement
+*  under each label so that it assigns the answer to result.
+
+*  Task 1 begins here: complete this statement with the oven time of the
+*  cookbook, in minutes.  It stands above :($property), so it runs for
+*  every test, and every section can use oven_minutes.
+  oven_minutes =
+
+  :($property)
+
+*  1. The expected oven time in minutes.  This section is complete: it
+*     hands oven_minutes to the tests.
+expected_minutes
+  result = oven_minutes  :(done)
+
+*  2. The remaining oven time in minutes, after input.minutes in the oven.
+remaining_minutes
+  result =  :(done)
+
+*  3. The preparation time in minutes, for input.layers layers.
+preparation_minutes
+  result =  :(done)
+
+*  4. The total working time in minutes, for input.layers layers and
+*     input.minutes in the oven.
+total_minutes
+  result =  :(done)
+
+*  5. The message for the oven's display, after input.minutes in the oven.
+display
+  result =  :(done)
+
+done
+END

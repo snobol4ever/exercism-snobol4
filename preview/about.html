@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About this preview · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="index.html">Track</a><a href="syllabus.html">Syllabus</a><a href="exercises.html">Exercises</a><a href="docs/installation.html">Docs</a><a href="beads.html">Diagrams</a><a href="about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="index.html">Track</a><span class="sep">/</span><span>About this preview</span></div>
+<main class="narrow">
+<h1>About this preview</h1>
+<p class="lead">These pages show the whole SNOBOL4 track as a student would meet it on the website: the track's page,
+the syllabus with its concept map and the lessons, every exercise (concept and practice) as the editor shows it, and the track's documentation.
+They are built from the track's own files, and they are not Exercism's pages:
+the layout and the colors are close to the website's, not the same.</p>
+<h2>Where things are on the website</h2>
+<ul class="content">
+<li><b>Track.</b> The track's page: the blurb and tags from <code>config.json</code>, its key features, and <code>docs/ABOUT.md</code>.</li>
+<li><b>Exercises.</b> All exercises: the learning (concept) exercises, hidden on the website while they are <code>wip</code>, and the practice exercises from easy to hard. The website shows each exercise's icon; here its first letters stand in for it.</li>
+<li><b>Docs.</b> <code>docs/INSTALLATION.md</code>, <code>TESTS.md</code>, <code>LEARNING.md</code> and <code>RESOURCES.md</code>, which the website shows under exercism.org/docs/tracks/snobol4.</li>
+<li><b>Concept map.</b> The website draws the map from <code>config.json</code>: a concept opens when the concepts it needs are learned.</li>
+<li><b>A concept's page.</b> A student reads the <i>Introduction</i> (<code>concepts/&lt;slug&gt;/introduction.md</code>) before the exercise,
+and the <i>About</i> page (<code>about.md</code>) once the exercise is done.</li>
+<li><b>An exercise.</b> The editor shows the stub on one side and the instructions on the other, with the lesson's introduction above
+the tasks. Hints open one task at a time. A practice exercise's instructions also take in <code>.docs/introduction.append.md</code> and <code>instructions.append.md</code>, and end with its source.
+The tab <i>exemplar.sno</i> or <i>example.sno</i> is the model solution, which students never see.
+<i>Get help</i> holds the track's shared <code>exercises/shared/.docs/</code> files, <code>tests.md</code> and <code>help.md</code>, which the command-line client puts into each exercise's files.</li>
+</ul>
+<h2>The diagrams</h2>
+<p class="content">The pictures of the pattern lessons are bead diagrams, generated from a trace of the real CSNOBOL4 scanner.
+The pictures of the other lessons are flow diagrams, generated from a trace of a small program as CSNOBOL4 ran it.
+Each one is an SVG file in a light and a dark version. On a lesson page of the website a picture is an image: it plays by itself
+and takes no clicks. A click on it opens the file alone, where two arrows drawn in the picture step through it.
+Here a picture also has buttons under it and answers to the arrow keys, so that it can be studied step by step.</p>
+<h2>What is not shown</h2>
+<ul class="content">
+<li>Learning Mode is switched off in <code>config.json</code>: every concept exercise has the status <code>wip</code>.
+The steps that switch it on are in the track's README.</li>
+<li>Running the tests: do that on your own computer from the exercise's folder (<code>snobol4 test.sno</code>), or on the website.</li>
+</ul>
+</main>
+<script src="preview.js"></script>
+</body>
+</html>

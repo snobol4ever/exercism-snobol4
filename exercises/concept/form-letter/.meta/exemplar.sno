@@ -1,0 +1,38 @@
+*  Form Letter
+*
+*  The facts about the family that the letter goes to.  They are set
+*  again at the start of every test.
+  guest = 'Mrs. Ashby'
+  adults = 2
+  children = 3
+  day = 'Sunday'
+
+  :($property)
+
+*  1. The value of the piece input.piece, or 'nothing' when it fails.
+piece
+  result = 'nothing'
+  result = EVAL(input.piece)  :(done)
+
+*  2. input.letter with every piece worked out.  A piece that fails
+*     leaves nothing behind.  The piece is found first and worked out in
+*     a statement of its own, so that a failure of EVAL does not end the
+*     loop.
+letter
+  page = input.letter
+letter_next  page ? '{' BREAK('}') . inside '}'  :F(letter_made)
+  value =
+  value = EVAL(inside)
+  page ? '{' BREAK('}') '}' = value  :(letter_next)
+letter_made  result = page  :(done)
+
+*  3. Run the statements of input.card, and then fill input.letter as in
+*     task 2.  When the card cannot be compiled, the answer is 'no card'.
+*     The compiled card ends with a goto to the section of task 2.
+card
+  result = 'no card'
+  facts = CODE(' ' input.card '; :(letter)')  :F(done)
+  :<facts>
+
+done
+END

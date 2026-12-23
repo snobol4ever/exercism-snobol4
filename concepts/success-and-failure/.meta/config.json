@@ -1,0 +1,6 @@
+{
+  "blurb": "SNOBOL4 has no true and false. Every statement succeeds or fails, and a failure stops the statement before it assigns anything. Learn to test with predicates and to guard a value with them.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

@@ -1,0 +1,125 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./lasagna.sno') :s(file.exists)
+ output = 'file ./lasagna.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. the expected oven time is 40 minutes
+ description = 'the expected oven time is 40 minutes'
+ expected = 40
+ property = 'expected_minutes'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. the remaining oven time after 30 minutes
+ description = 'the remaining oven time after 30 minutes'
+ expected = 10
+ property = 'remaining_minutes'
+ input.minutes = 30
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. the remaining oven time of a lasagna that has just gone in
+ description = 'the remaining oven time of a lasagna that has just gone in'
+ expected = 40
+ property = 'remaining_minutes'
+ input.minutes = 0
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. the remaining oven time after 39 minutes
+ description = 'the remaining oven time after 39 minutes'
+ expected = 1
+ property = 'remaining_minutes'
+ input.minutes = 39
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. the preparation time of one layer
+ description = 'the preparation time of one layer'
+ expected = 2
+ property = 'preparation_minutes'
+ input.layers = 1
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. the preparation time of four layers
+ description = 'the preparation time of four layers'
+ expected = 8
+ property = 'preparation_minutes'
+ input.layers = 4
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. the total time for one layer and 30 minutes in the oven
+ description = 'the total time for one layer and 30 minutes in the oven'
+ expected = 32
+ property = 'total_minutes'
+ input.layers = 1
+ input.minutes = 30
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. the total time for four layers and 8 minutes in the oven
+ description = 'the total time for four layers and 8 minutes in the oven'
+ expected = 16
+ property = 'total_minutes'
+ input.layers = 4
+ input.minutes = 8
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. the display after 30 minutes
+ description = 'the display after 30 minutes'
+ expected = "Dinner's ready in 10 minutes"
+ property = 'display'
+ input.minutes = 30
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. the display after 12 minutes
+ description = 'the display after 12 minutes'
+ expected = "Dinner's ready in 28 minutes"
+ property = 'display'
+ input.minutes = 12
+ :<compiled>
+ :(test.after)
+test.10.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

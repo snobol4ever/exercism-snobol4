@@ -1,0 +1,52 @@
+*  Proofreader
+*
+*  input.line holds a line of a story.  Every answer goes in result.  The
+*  sections are empty: write your statements between the label of a section
+*  and its line with the goto.  A loop needs a label, and a label can stand
+*  in the file once: give every loop a label of its own, and leave done to
+*  the last line.
+
+  :($property)
+
+*  1. The line with every & replaced by and.
+ampersands
+  line = input.line
+spell  line ? '&' = 'and'  :S(spell)
+  result = line
+  :(done)
+
+*  2. The line with one blank in every place where it has several.
+blanks
+  line = input.line
+squeeze  line ? ' ' SPAN(' ') = ' '  :S(squeeze)
+  result = line
+  :(done)
+
+*  3. The line without the blanks in front of a period or a comma.
+marks
+  line = input.line
+close  line ? SPAN(' ') ANY('.,') . mark = mark  :S(close)
+  result = line
+  :(done)
+
+*  4. The line with a capital letter at its front and behind every
+*     period that is followed by a blank.
+capitals
+  line = input.line
+  line ? POS(0) ANY(&LCASE) . letter = REPLACE(letter, &LCASE, &UCASE)
+raise  line ? '. ' ANY(&LCASE) . letter = '. ' REPLACE(letter, &LCASE, &UCASE)  :S(raise)
+  result = line
+  :(done)
+
+*  5. The first word that is followed by the same word again, or 'none'.
+doubled
+  line = input.line ' '
+  last =
+  result = 'none'
+next_word  line ? POS(0) BREAK(' ') . word ' ' =  :F(done)
+  result = IDENT(word, last) word  :S(done)
+  last = word  :(next_word)
+  :(done)
+
+done
+END

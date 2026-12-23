@@ -1,0 +1,6 @@
+{
+  "blurb": "Define your own functions with DEFINE. Learn the prototype string, how a function gives back a value, how it fails when a match fails, and how it keeps variables of its own.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

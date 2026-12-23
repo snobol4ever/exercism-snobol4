@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Matching · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Pattern Matching</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Pa</span>
+<div><h1>Pattern Matching</h1><p class="lead">A pattern describes a piece of text, and a pattern match looks for it in a string. Learn the match statement, how the scanner moves along the subject, alternatives, concatenation, patterns in variables, and how to pin a match to the start and the end.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>Pattern matching is what SNOBOL4 was made for.
+A pattern describes a piece of text, and a pattern match looks for that piece in a string.
+Patterns can do everything that regular expressions do and a good deal more, and they are written in the language itself, not in a notation inside a string.</p>
+<h2>The pattern match statement</h2>
+<p>A pattern match is a statement of its own: the string to look in, which is called the subject, then a <code>?</code> with a blank on each side, then the pattern.
+The statement succeeds when the pattern is found in the subject, and fails when it is not.</p>
+<pre><code class="language-snobol4">  'GRASSHOPPER' ? 'HOP'  :F(none)
+  OUTPUT = 'There is a HOP in GRASSHOPPER.'
+none
+</code></pre>
+<pre><code class="language-text">There is a HOP in GRASSHOPPER.
+</code></pre>
+<p>The simplest pattern is a string, and it matches itself.
+A pattern knows nothing of words.
+It looks at characters, so it finds the <code>HOP</code> that sits in the middle of a longer word.
+Capital and small letters are different characters, so <code>'hop'</code> is not found in <code>'GRASSHOPPER'</code>.</p>
+<p>A match is a test, and a goto acts on it, as in the example.
+It cannot stand in parentheses as a guard in front of a value: there it gives the piece that it matched, so <code>('GRASSHOPPER' ? 'HOP') 'yes'</code> is <code>HOPyes</code>.</p>
+<p>Both blanks around the <code>?</code> are needed.
+With a blank in front of it only, as in <code>'GRASSHOPPER' ?'HOP'</code>, the statement means something else: it succeeds for every subject, without a message.</p>
+<p>Older programs and most books leave the <code>?</code> out and write <code>'GRASSHOPPER' 'HOP'</code>.
+CSNOBOL4 accepts that form, and these lessons always write the <code>?</code>.</p>
+<p>To find a word whatever its case, turn the subject into capitals first, with the function <code>REPLACE</code> of the <a href="../concepts/strings.html">Strings</a> concept.
+A number as a subject or as a pattern is turned into a string first, so <code>1066 ? 66</code> succeeds.</p>
+<h2>The subject is one thing</h2>
+<p>The subject is the one thing in front of the <code>?</code>: a string, a variable, a function call, or an expression in parentheses.
+Two strings side by side are not joined there: only the first of them is the subject, and the statement does something that was not meant, without a message.
+So a subject that is made of several pieces stands in parentheses, as in <code>(first ' ' second) ? 'A H'</code>.</p>
+<pre><code class="language-snobol4">  first = 'HULA'
+  second = 'HOOPS'
+  first ' ' second ? 'A H'  :S(found)
+  OUTPUT = 'Without parentheses: not found.'
+found  (first ' ' second) ? 'A H'  :F(none)
+  OUTPUT = 'With parentheses: found.'
+none
+</code></pre>
+<pre><code class="language-text">Without parentheses: not found.
+With parentheses: found.
+</code></pre>
+<h2>The scanner</h2>
+<p>The part of SNOBOL4 that does the matching is called the scanner.
+It keeps a cursor, a place between two characters of the subject: cursor 0 is in front of the first character, and in a subject of 10 characters cursor 10 is behind the last.</p>
+<p>The scanner first tries the pattern with the cursor at 0.
+When the pattern does not match there, it starts again one character further on, and so it goes on until the pattern matches or the subject runs out.
+The match it finds is therefore the leftmost one.</p>
+<p>This picture shows the scanner at work on the statement <code>'HULA HOOPS' ? 'HOOP'</code>.</p>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-scan" data-frames="6" data-seconds="10"><img class="bead" src="../img/beads/pattern-matching-scan-light.svg#s0" alt="The scanner tries the pattern 'HOOP' at cursor 0, where only the H fits, then at cursor 1, and so on, until it matches at cursor 5."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-scan-light.svg#f0">open alone</a></figcaption></figure>
+<p>The pictures in these lessons are called bead diagrams, a way of drawing a match that goes back to the designers of SNOBOL4.
+The row of boxes is the subject, with the cursor positions numbered under it, and each part of the pattern is a bead on a thread.
+Every diagram is drawn from a record of what the scanner of CSNOBOL4 did, step by step, with its shortcuts switched off so that every step shows.
+A diagram plays by itself; click it to open it alone, where the two arrows at its top right take you through it one step at a time.</p>
+<h2>Alternatives</h2>
+<p>Two patterns with a <code>|</code> between them make a pattern that matches either one.
+The <code>|</code> needs a blank on each side.
+In a diagram, alternatives are drawn one below the other.</p>
+<pre><code class="language-snobol4">  'LOOP THE HOOP' ? 'HOOP' | 'LOOP'  :F(neither)
+  OUTPUT = 'A HOOP or a LOOP.'
+neither
+</code></pre>
+<pre><code class="language-text">A HOOP or a LOOP.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-alternation" data-frames="4" data-seconds="7.6"><img class="bead" src="../img/beads/pattern-matching-alternation-light.svg#s0" alt="At cursor 0 the scanner tries 'HOOP', which fails, and then 'LOOP', which matches. The match is over, and the HOOP further on is never looked at."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-alternation-light.svg#f0">open alone</a></figcaption></figure>
+<p>At each start the scanner tries the alternatives in the order in which they are written, and only when all of them have failed there does it move one character on.
+Here <code>'HOOP'</code> is written first, and there is a <code>HOOP</code> in the subject, but the scanner never gets to it.
+At cursor 0 <code>'HOOP'</code> fails, <code>'LOOP'</code> matches, and the match is over.
+Where a match starts counts for more than the order of the alternatives.</p>
+<p>There can be more than two alternatives: <code>'HOP' | 'SKIP' | 'JUMP'</code> matches any of the three.</p>
+<h2>One pattern after another</h2>
+<p>Two patterns side by side, with a blank between them, make a pattern that matches the first and then, where the first stopped, the second.
+This is concatenation, as for strings.
+In a diagram, the pattern that follows is drawn to the right.</p>
+<p><code>HOOP</code> and <code>LOOP</code> differ in their first letter only, so the choice can be made there, and the rest written once.</p>
+<pre><code class="language-snobol4">  'LOOP THE HOOP' ? ('H' | 'L') 'OOP'  :F(neither)
+  OUTPUT = 'A HOOP or a LOOP.'
+neither
+</code></pre>
+<pre><code class="language-text">A HOOP or a LOOP.
+</code></pre>
+<p>Concatenation is done before <code>|</code>, so alternatives inside a longer pattern need parentheses.
+Without them, <code>'H' | 'L' 'OOP'</code> would match either a bare <code>H</code> or <code>LOOP</code>.</p>
+<p>Mind the blanks.
+A blank between two patterns joins them, and a blank inside the quotes is a character that has to be in the subject.</p>
+<h2>Eight words from six beads</h2>
+<p>Now give every part of the word a choice.
+A pattern is a value, so it can be assigned to a variable, and the variable can stand wherever a pattern can.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+</code></pre>
+<p>Two choices in each of three places make eight strings, and all eight are English words: <code>HOP</code>, <code>HOPS</code>, <code>HOOP</code>, <code>HOOPS</code>, <code>LOP</code>, <code>LOPS</code>, <code>LOOP</code>, and <code>LOOPS</code>.
+The list has them in the order in which the scanner comes to them.
+This one pattern comes back in every lesson about patterns, because a great deal can be seen in it.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'LOOPS' ? word  :F(none)
+  OUTPUT = 'There is one of the eight words in LOOPS.'
+none
+</code></pre>
+<pre><code class="language-text">There is one of the eight words in LOOPS.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-sequence" data-frames="10" data-seconds="14.8"><img class="bead" src="../img/beads/pattern-matching-sequence-light.svg#s0" alt="In 'LOOPS', the bead 'L' matches and then 'O', but neither 'P' nor 'PS' fits the second O. The scanner goes back, takes 'OO' in place of 'O', and 'P' matches: it has found LOOP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-sequence-light.svg#f0">open alone</a></figcaption></figure>
+<p>Follow the diagram, because it shows how the scanner works.
+A bead that matches moves the cursor on, and the scanner goes to the first bead of the next part.
+A bead that does not match sends the scanner to the alternative below it.
+When no alternative is left, the scanner goes back to the bead that matched last, takes that match back, and tries the alternative below that one.
+When the first bead has no alternative left either, the scanner starts again one character further on.</p>
+<p>So <code>'O'</code> matched, then both <code>'P'</code> and <code>'PS'</code> failed on the second <code>O</code>, and the scanner went back and took <code>'OO'</code> in place of <code>'O'</code>.</p>
+<p>Notice also what was found: <code>LOOP</code>, and not <code>LOOPS</code>, though <code>LOOPS</code> is one of the eight words.
+The scanner stops at the first way through the pattern that works, and <code>'P'</code> is written before <code>'PS'</code>.
+From any one position of the cursor, the pattern behaves like the eight words written out as alternatives in the order of the list above, and <code>LOOP</code> stands in front of <code>LOOPS</code> there.
+The order of the alternatives is yours to choose, and it decides what is found.</p>
+<p>The subject of the first diagram, matched against the whole pattern in <code>'HULA HOOPS' ? word</code>, shows every one of these moves.</p>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-false-starts" data-frames="25" data-seconds="31.7"><img class="bead" src="../img/beads/pattern-matching-false-starts-light.svg#s0" alt="The H of HULA matches, but no O follows it, and the scanner gives it up. The same happens to the L at cursor 2. At cursor 5 the scanner finds HOOP, after one step back from 'O' to 'OO'."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 25</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-false-starts-light.svg#f0">open alone</a></figcaption></figure>
+<p>The <code>H</code> of <code>HULA</code> matches, but no <code>O</code> follows it: a false start, which the scanner has to give up.
+The <code>L</code> at cursor 2 is another.
+Only at cursor 5 does the thread go through all three parts.</p>
+<h2>Patterns are values</h2>
+<p>A variable that holds a pattern can be a part of other patterns, so a large pattern can be built from small ones with names that say what they are.</p>
+<pre><code class="language-snobol4">  first = 'H' | 'L'
+  middle = 'O' | 'OO'
+  last = 'P' | 'PS'
+  word = first middle last
+  'WHOOPS' ? word  :F(none)
+  OUTPUT = 'There is a word inside WHOOPS.'
+none
+</code></pre>
+<pre><code class="language-text">There is a word inside WHOOPS.
+</code></pre>
+<p>The same variable can stand in a pattern more than once: <code>word ' ' word</code> matches two of the eight words with a blank between them.
+A variable that holds a string is a pattern too: after <code>move = 'HOP'</code>, the statement <code>'GRASSHOPPER' ? move</code> looks for <code>HOP</code>.</p>
+<p>Take care with the names.
+A variable that was never assigned holds the null string, and the null string matches at once, wherever the cursor is.
+So a pattern name with a typing mistake in it does not stop the program: <code>'HICCUP' ? wrod</code> succeeds, as it would for any subject.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'HICCUP' ? wrod  :F(none)
+  OUTPUT = 'A name that was never assigned matches anything.'
+none
+</code></pre>
+<pre><code class="language-text">A name that was never assigned matches anything.
+</code></pre>
+<p>A subject with a mistake in its name is the null string too, and nothing but the null string is found in it.</p>
+<p>A pattern has a data type of its own: <code>DATATYPE(word)</code> is <code>PATTERN</code>, and <code>DATATYPE('HOP')</code> is <code>STRING</code>.
+It is built once, by the assignment, and not each time it is used.
+So it does not follow later changes to the variables it was built from: after <code>last = 'D'</code>, the pattern <code>word</code> above still ends in <code>P</code> or <code>PS</code>, until <code>word = first middle last</code> builds it again.
+The <a href="../concepts/deferred-evaluation.html">Deferred Evaluation</a> concept has a way to make a pattern look at a variable at the moment of the match.</p>
+<h2>The start and the end of the subject</h2>
+<p>Because the scanner tries every start, a pattern matches wherever it is found: the <code>HOOP</code> in <code>WHOOPS</code>, the <code>LOP</code> in <code>GALLOPS</code>, the <code>HOP</code> in <code>GRASSHOPPER</code>.
+Two patterns pin a match to the ends of the subject.
+Neither of them takes any characters: each is a test of where the cursor is.</p>
+<p><code>POS(0)</code> matches only when the cursor is at 0.
+At the front of a pattern it means &quot;the subject starts with&quot;.</p>
+<pre><code class="language-snobol4">  'WHOOPS' ? POS(0) 'HOOP'  :S(starts)
+  OUTPUT = 'WHOOPS does not start with HOOP.'
+starts
+</code></pre>
+<pre><code class="language-text">WHOOPS does not start with HOOP.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-pos" data-frames="8" data-seconds="12.2"><img class="bead" src="../img/beads/pattern-matching-pos-light.svg#s0" alt="POS(0) holds only at cursor 0, where 'HOOP' does not match, so the whole match fails."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-pos-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>RPOS(0)</code> matches only when the cursor is at the end, with 0 characters to its right.
+At the back of a pattern it means &quot;the subject ends with&quot;.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'LOOPS' ? word RPOS(0)  :F(none)
+  OUTPUT = 'LOOPS ends with one of the eight words.'
+none
+</code></pre>
+<pre><code class="language-text">LOOPS ends with one of the eight words.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-rpos" data-frames="14" data-seconds="19.6"><img class="bead" src="../img/beads/pattern-matching-rpos-light.svg#s0" alt="The scanner finds LOOP as before, but RPOS(0) fails there, because the S is still to come. It goes back once more, takes 'PS' in place of 'P', and now RPOS(0) holds."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 14</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-rpos-light.svg#f0">open alone</a></figcaption></figure>
+<p>This time the scanner could not stop at <code>LOOP</code>: <code>RPOS(0)</code> sent it back, and it found <code>LOOPS</code>.</p>
+<p>With both, the pattern has to match the whole subject: <code>POS(0) word RPOS(0)</code> matches the eight words and nothing else.</p>
+<p>The bead diagram comes from the book in which the designers of SNOBOL4 described their language, <em>The SNOBOL4 Programming Language</em> by Griswold, Poage, and Polonsky.
+The book explains the scanner with a pattern of the same build as the word pattern, and with the word <code>READS</code>.
+With both ends pinned, the scanner has to go back twice before it has the whole word.</p>
+<pre><code class="language-snobol4">  'READS' ? POS(0) ('B' | 'R') ('E' | 'EA') ('D' | 'DS') RPOS(0)  :F(none)
+  OUTPUT = 'READS is one of the eight words of this pattern.'
+none
+</code></pre>
+<pre><code class="language-text">READS is one of the eight words of this pattern.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/slides-reads" data-frames="15" data-seconds="20.9"><img class="bead" src="../img/beads/slides-reads-light.svg#s0" alt="In 'READS' the scanner takes 'R' and 'E', but neither 'D' nor 'DS' fits the A. It goes back, takes 'EA' in place of 'E', and 'D' matches; RPOS(0) fails there, so it goes back once more, takes 'DS', and RPOS(0) holds."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 15</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/slides-reads-light.svg#f0">open alone</a></figcaption></figure>
+<p>The book goes on to a pattern that is built from four smaller ones, each with a name: <code>p</code> and then <code>r</code>, or <code>q</code> and then <code>s</code>.
+It matches twelve words, from <code>BED</code> and <code>BEARDS</code> to <code>ROOT</code> and <code>ROOSTS</code>, and in a diagram each named pattern is a box.</p>
+<pre><code class="language-snobol4">  p = 'BE' | 'BEA' | 'BEAR'
+  q = 'RO' | 'ROO' | 'ROOS'
+  r = 'DS' | 'D'
+  s = 'TS' | 'T'
+  'ROOSTS' ? POS(0) (p r | q s) RPOS(0)  :F(none)
+  OUTPUT = 'ROOSTS is one of the twelve words.'
+none
+</code></pre>
+<pre><code class="language-text">ROOSTS is one of the twelve words.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/slides-roosts" data-frames="17" data-seconds="22.9"><img class="bead" src="../img/beads/slides-roosts-light.svg#s0" alt="The pattern is p and then r, or q and then s. No bead of p fits 'ROOSTS', so the scanner turns to q. After 'RO' and after 'ROO' no bead of s matches, and each time the scanner goes back into q; after 'ROOS' the bead 'TS' matches, and RPOS(0) holds."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 17</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/slides-roosts-light.svg#f0">open alone</a></figcaption></figure>
+<p>Nothing in <code>p</code> fits, so the scanner turns to the second alternative, and there it goes back into <code>q</code> twice, for a longer piece each time, until what is left is one of the endings in <code>s</code>.</p>
+<p>Leaving them out is the commonest mistake with patterns.
+A test for &quot;is this one of the eight words&quot; that forgets <code>POS(0)</code> and <code>RPOS(0)</code> is a test for &quot;is one of the eight words somewhere in this string&quot;, and <code>WHOOPS</code> passes it.</p>
+<h2>A part that may be missing</h2>
+<p>The null string is a pattern too: it matches without taking a character.
+As the last of a row of alternatives it says &quot;or nothing&quot;, which makes the part in front of it one that may be missing.
+The last part of the word pattern, <code>('P' | 'PS')</code>, can be written as a <code>P</code> and then an <code>S</code> or nothing.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') 'P' ('S' | '')
+  'HOOPS' ? POS(0) word RPOS(0)  :F(next)
+  OUTPUT = 'HOOPS, with the S.'
+next  'HOOP' ? POS(0) word RPOS(0)  :F(none)
+  OUTPUT = 'HOOP, without it.'
+none
+</code></pre>
+<pre><code class="language-text">HOOPS, with the S.
+HOOP, without it.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-optional" data-frames="12" data-seconds="17.6"><img class="bead" src="../img/beads/pattern-matching-optional-light.svg#s0" alt="Behind 'P' the scanner tries 'S', which fails, because HOOP has ended. The null string below it matches without taking a character, and RPOS(0) holds."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 12</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-optional-light.svg#f0">open alone</a></figcaption></figure>
+<p>Write the null alternative last.
+The scanner tries the alternatives in order, and the null string always matches, so an alternative behind it gets its turn only when the scanner has to go back.</p>
+<h2>What a match does not tell</h2>
+<p>A match that succeeds says that the pattern is somewhere in the subject.
+It does not say which of the eight words was found, or where.
+The <a href="../concepts/capturing.html">Capturing</a> concept shows how to get the piece that was matched, and the <a href="../concepts/cursor-positions.html">Cursor Positions</a> concept how to find its place.</p>
+<div class="admonition advanced"><div class="admonition-title">Advanced</div><p>The keyword <code>&amp;ANCHOR</code>, one of the settings of SNOBOL4 whose names start with <code>&amp;</code>, changes the scanner for the whole program.
+When it is not zero, the scanner tries cursor 0 only, as if every pattern started with <code>POS(0)</code>.
+This track leaves <code>&amp;ANCHOR</code> at zero and writes <code>POS(0)</code> where it is meant, so that each pattern says for itself what it matches.</p>
+<p>The scanner has shortcuts, which are called quick scan mode: for one, it does not try a part of a pattern when too little of the subject is left for that part and everything behind it.
+The diagrams are recorded with the shortcuts switched off, and the <a href="../concepts/capturing.html">Capturing</a> and <a href="../concepts/backtracking.html">Backtracking</a> concepts say more about them.</p>
+</div>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>Pattern matching is what SNOBOL4 was made for.
+A pattern describes a piece of text, and a pattern match looks for that piece in a string.</p>
+<h2>The pattern match statement</h2>
+<p>A pattern match is a statement of its own: the string to look in, which is called the subject, then a <code>?</code> with a blank on each side, then the pattern.
+The statement succeeds when the pattern is found in the subject, and fails when it is not.</p>
+<pre><code class="language-snobol4">  'GRASSHOPPER' ? 'HOP'  :F(none)
+  OUTPUT = 'There is a HOP in GRASSHOPPER.'
+none
+</code></pre>
+<pre><code class="language-text">There is a HOP in GRASSHOPPER.
+</code></pre>
+<p>The simplest pattern is a string, and it matches itself.
+A pattern knows nothing of words.
+It looks at characters, so it finds the <code>HOP</code> that sits in the middle of a longer word.
+Capital and small letters are different characters, so <code>'hop'</code> is not found in <code>'GRASSHOPPER'</code>.</p>
+<p>A match is a test, and a goto acts on it, as in the example.
+It cannot stand in parentheses as a guard in front of a value: there it gives the piece that it matched, so <code>('GRASSHOPPER' ? 'HOP') 'yes'</code> is <code>HOPyes</code>.</p>
+<p>Both blanks around the <code>?</code> are needed.
+With a blank in front of it only, as in <code>'GRASSHOPPER' ?'HOP'</code>, the statement means something else: it succeeds for every subject, without a message.</p>
+<p>Older programs and most books leave the <code>?</code> out and write <code>'GRASSHOPPER' 'HOP'</code>.
+CSNOBOL4 accepts that form, and these lessons always write the <code>?</code>.</p>
+<h2>The subject is one thing</h2>
+<p>The subject is the one thing in front of the <code>?</code>: a string, a variable, a function call, or an expression in parentheses.
+Two strings side by side are not joined there: only the first of them is the subject, and the statement does something that was not meant, without a message.
+So a subject that is made of several pieces stands in parentheses, as in <code>(first ' ' second) ? 'A H'</code>.</p>
+<h2>The scanner</h2>
+<p>The part of SNOBOL4 that does the matching is called the scanner.
+It keeps a cursor, a place between two characters of the subject: cursor 0 is in front of the first character, and in a subject of 10 characters cursor 10 is behind the last.</p>
+<p>The scanner first tries the pattern with the cursor at 0.
+When the pattern does not match there, it starts again one character further on, and so it goes on until the pattern matches or the subject runs out.
+The match it finds is therefore the leftmost one.</p>
+<p>This picture shows the scanner at work on the statement <code>'HULA HOOPS' ? 'HOOP'</code>.</p>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-scan" data-frames="6" data-seconds="10"><img class="bead" src="../img/beads/pattern-matching-scan-light.svg#s0" alt="The scanner tries the pattern 'HOOP' at cursor 0, where only the H fits, then at cursor 1, and so on, until it matches at cursor 5."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-scan-light.svg#f0">open alone</a></figcaption></figure>
+<p>The pictures in these lessons are called bead diagrams, a way of drawing a match that goes back to the designers of SNOBOL4.
+The row of boxes is the subject, with the cursor positions numbered under it, and each part of the pattern is a bead on a thread.
+Every diagram is drawn from a record of what the scanner of CSNOBOL4 did, step by step, with its shortcuts switched off so that every step shows.
+A diagram plays by itself; click it to open it alone, where the two arrows at its top right take you through it one step at a time.</p>
+<h2>Alternatives</h2>
+<p>Two patterns with a <code>|</code> between them make a pattern that matches either one.
+The <code>|</code> needs a blank on each side.
+In a diagram, alternatives are drawn one below the other.</p>
+<pre><code class="language-snobol4">  'LOOP THE HOOP' ? 'HOOP' | 'LOOP'  :F(neither)
+  OUTPUT = 'A HOOP or a LOOP.'
+neither
+</code></pre>
+<pre><code class="language-text">A HOOP or a LOOP.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-alternation" data-frames="4" data-seconds="7.6"><img class="bead" src="../img/beads/pattern-matching-alternation-light.svg#s0" alt="At cursor 0 the scanner tries 'HOOP', which fails, and then 'LOOP', which matches. The match is over, and the HOOP further on is never looked at."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-alternation-light.svg#f0">open alone</a></figcaption></figure>
+<p>At each start the scanner tries the alternatives in the order in which they are written, and only when all of them have failed there does it move one character on.
+Here <code>'HOOP'</code> is written first, and there is a <code>HOOP</code> in the subject, but the scanner never gets to it.
+At cursor 0 <code>'HOOP'</code> fails, <code>'LOOP'</code> matches, and the match is over.
+Where a match starts counts for more than the order of the alternatives.</p>
+<p>There can be more than two alternatives: <code>'HOP' | 'SKIP' | 'JUMP'</code> matches any of the three.</p>
+<h2>One pattern after another</h2>
+<p>Two patterns side by side, with a blank between them, make a pattern that matches the first and then, where the first stopped, the second.
+This is concatenation, as for strings.
+In a diagram, the pattern that follows is drawn to the right.</p>
+<p><code>HOOP</code> and <code>LOOP</code> differ in their first letter only, so the choice can be made there, and the rest written once.</p>
+<pre><code class="language-snobol4">  'LOOP THE HOOP' ? ('H' | 'L') 'OOP'  :F(neither)
+  OUTPUT = 'A HOOP or a LOOP.'
+neither
+</code></pre>
+<pre><code class="language-text">A HOOP or a LOOP.
+</code></pre>
+<p>Concatenation is done before <code>|</code>, so alternatives inside a longer pattern need parentheses.
+Without them, <code>'H' | 'L' 'OOP'</code> would match either a bare <code>H</code> or <code>LOOP</code>.</p>
+<p>Mind the blanks.
+A blank between two patterns joins them, and a blank inside the quotes is a character that has to be in the subject.</p>
+<h2>Eight words from six beads</h2>
+<p>Now give every part of the word a choice.
+A pattern is a value, so it can be assigned to a variable, and the variable can stand wherever a pattern can.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+</code></pre>
+<p>Two choices in each of three places make eight strings, and all eight are English words: <code>HOP</code>, <code>HOPS</code>, <code>HOOP</code>, <code>HOOPS</code>, <code>LOP</code>, <code>LOPS</code>, <code>LOOP</code>, and <code>LOOPS</code>.
+The list has them in the order in which the scanner comes to them.
+This one pattern comes back in every lesson about patterns, because a great deal can be seen in it.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'LOOPS' ? word  :F(none)
+  OUTPUT = 'There is one of the eight words in LOOPS.'
+none
+</code></pre>
+<pre><code class="language-text">There is one of the eight words in LOOPS.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-sequence" data-frames="10" data-seconds="14.8"><img class="bead" src="../img/beads/pattern-matching-sequence-light.svg#s0" alt="In 'LOOPS', the bead 'L' matches and then 'O', but neither 'P' nor 'PS' fits the second O. The scanner goes back, takes 'OO' in place of 'O', and 'P' matches: it has found LOOP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-sequence-light.svg#f0">open alone</a></figcaption></figure>
+<p>Follow the diagram, because it shows how the scanner works.
+A bead that matches moves the cursor on, and the scanner goes to the first bead of the next part.
+A bead that does not match sends the scanner to the alternative below it.
+When no alternative is left, the scanner goes back to the bead that matched last, takes that match back, and tries the alternative below that one.
+When the first bead has no alternative left either, the scanner starts again one character further on.</p>
+<p>So <code>'O'</code> matched, then both <code>'P'</code> and <code>'PS'</code> failed on the second <code>O</code>, and the scanner went back and took <code>'OO'</code> in place of <code>'O'</code>.</p>
+<p>Notice also what was found: <code>LOOP</code>, and not <code>LOOPS</code>, though <code>LOOPS</code> is one of the eight words.
+The scanner stops at the first way through the pattern that works, and <code>'P'</code> is written before <code>'PS'</code>.
+From any one position of the cursor, the pattern behaves like the eight words written out as alternatives in the order of the list above, and <code>LOOP</code> stands in front of <code>LOOPS</code> there.
+The order of the alternatives is yours to choose, and it decides what is found.</p>
+<p>The subject of the first diagram, matched against the whole pattern in <code>'HULA HOOPS' ? word</code>, shows every one of these moves.</p>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-false-starts" data-frames="25" data-seconds="31.7"><img class="bead" src="../img/beads/pattern-matching-false-starts-light.svg#s0" alt="The H of HULA matches, but no O follows it, and the scanner gives it up. The same happens to the L at cursor 2. At cursor 5 the scanner finds HOOP, after one step back from 'O' to 'OO'."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 25</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-false-starts-light.svg#f0">open alone</a></figcaption></figure>
+<p>The <code>H</code> of <code>HULA</code> matches, but no <code>O</code> follows it: a false start, which the scanner has to give up.
+The <code>L</code> at cursor 2 is another.
+Only at cursor 5 does the thread go through all three parts.</p>
+<h2>Patterns are values</h2>
+<p>A variable that holds a pattern can be a part of other patterns, so a large pattern can be built from small ones with names that say what they are.</p>
+<pre><code class="language-snobol4">  first = 'H' | 'L'
+  middle = 'O' | 'OO'
+  last = 'P' | 'PS'
+  word = first middle last
+  'WHOOPS' ? word  :F(none)
+  OUTPUT = 'There is a word inside WHOOPS.'
+none
+</code></pre>
+<pre><code class="language-text">There is a word inside WHOOPS.
+</code></pre>
+<p>The same variable can stand in a pattern more than once: <code>word ' ' word</code> matches two of the eight words with a blank between them.
+A variable that holds a string is a pattern too: after <code>move = 'HOP'</code>, the statement <code>'GRASSHOPPER' ? move</code> looks for <code>HOP</code>.</p>
+<p>Take care with the names.
+A variable that was never assigned holds the null string, and the null string matches at once, wherever the cursor is.
+So a pattern name with a typing mistake in it does not stop the program: <code>'HICCUP' ? wrod</code> succeeds, as it would for any subject.</p>
+<h2>The start and the end of the subject</h2>
+<p>Because the scanner tries every start, a pattern matches wherever it is found: the <code>HOOP</code> in <code>WHOOPS</code>, the <code>LOP</code> in <code>GALLOPS</code>, the <code>HOP</code> in <code>GRASSHOPPER</code>.
+Two patterns pin a match to the ends of the subject.
+Neither of them takes any characters: each is a test of where the cursor is.</p>
+<p><code>POS(0)</code> matches only when the cursor is at 0.
+At the front of a pattern it means &quot;the subject starts with&quot;.</p>
+<pre><code class="language-snobol4">  'WHOOPS' ? POS(0) 'HOOP'  :S(starts)
+  OUTPUT = 'WHOOPS does not start with HOOP.'
+starts
+</code></pre>
+<pre><code class="language-text">WHOOPS does not start with HOOP.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-pos" data-frames="8" data-seconds="12.2"><img class="bead" src="../img/beads/pattern-matching-pos-light.svg#s0" alt="POS(0) holds only at cursor 0, where 'HOOP' does not match, so the whole match fails."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-pos-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>RPOS(0)</code> matches only when the cursor is at the end, with 0 characters to its right.
+At the back of a pattern it means &quot;the subject ends with&quot;.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'LOOPS' ? word RPOS(0)  :F(none)
+  OUTPUT = 'LOOPS ends with one of the eight words.'
+none
+</code></pre>
+<pre><code class="language-text">LOOPS ends with one of the eight words.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-rpos" data-frames="14" data-seconds="19.6"><img class="bead" src="../img/beads/pattern-matching-rpos-light.svg#s0" alt="The scanner finds LOOP as before, but RPOS(0) fails there, because the S is still to come. It goes back once more, takes 'PS' in place of 'P', and now RPOS(0) holds."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 14</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-rpos-light.svg#f0">open alone</a></figcaption></figure>
+<p>This time the scanner could not stop at <code>LOOP</code>: <code>RPOS(0)</code> sent it back, and it found <code>LOOPS</code>.</p>
+<p>With both, the pattern has to match the whole subject: <code>POS(0) word RPOS(0)</code> matches the eight words and nothing else.</p>
+<p>The bead diagram comes from the book in which the designers of SNOBOL4 described their language, <em>The SNOBOL4 Programming Language</em> by Griswold, Poage, and Polonsky.
+The book explains the scanner with a pattern of the same build as the word pattern, and with the word <code>READS</code>.
+With both ends pinned, the scanner has to go back twice before it has the whole word.</p>
+<pre><code class="language-snobol4">  'READS' ? POS(0) ('B' | 'R') ('E' | 'EA') ('D' | 'DS') RPOS(0)  :F(none)
+  OUTPUT = 'READS is one of the eight words of this pattern.'
+none
+</code></pre>
+<pre><code class="language-text">READS is one of the eight words of this pattern.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/slides-reads" data-frames="15" data-seconds="20.9"><img class="bead" src="../img/beads/slides-reads-light.svg#s0" alt="In 'READS' the scanner takes 'R' and 'E', but neither 'D' nor 'DS' fits the A. It goes back, takes 'EA' in place of 'E', and 'D' matches; RPOS(0) fails there, so it goes back once more, takes 'DS', and RPOS(0) holds."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 15</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/slides-reads-light.svg#f0">open alone</a></figcaption></figure>
+<h2>A part that may be missing</h2>
+<p>The null string is a pattern too: it matches without taking a character.
+As the last of a row of alternatives it says &quot;or nothing&quot;, which makes the part in front of it one that may be missing.
+The last part of the word pattern, <code>('P' | 'PS')</code>, can be written as a <code>P</code> and then an <code>S</code> or nothing.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') 'P' ('S' | '')
+  'HOOPS' ? POS(0) word RPOS(0)  :F(next)
+  OUTPUT = 'HOOPS, with the S.'
+next  'HOOP' ? POS(0) word RPOS(0)  :F(none)
+  OUTPUT = 'HOOP, without it.'
+none
+</code></pre>
+<pre><code class="language-text">HOOPS, with the S.
+HOOP, without it.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/pattern-matching-optional" data-frames="12" data-seconds="17.6"><img class="bead" src="../img/beads/pattern-matching-optional-light.svg#s0" alt="Behind 'P' the scanner tries 'S', which fails, because HOOP has ended. The null string below it matches without taking a character, and RPOS(0) holds."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 12</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/pattern-matching-optional-light.svg#f0">open alone</a></figcaption></figure>
+<p>Write the null alternative last.
+The scanner tries the alternatives in order, and the null string always matches, so an alternative behind it gets its turn only when the scanner has to go back.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/telegram-office.html">Telegram Office</a></p><h3>Needs</h3><ul><li><a href="gotos.html">Gotos</a></li></ul><h3>Opens</h3><ul><li><a href="capturing.html">Capturing</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm">A SNOBOL4 Tutorial: Pattern Matching (it writes a match without the question mark)</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.11">A SNOBOL4 Tutorial: Anchored and Unanchored Matching</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/ch7.htm">The Vanilla SNOBOL4 Reference Manual: Patterns and Pattern Functions</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

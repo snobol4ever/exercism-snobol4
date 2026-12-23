@@ -1,0 +1,25 @@
+{
+  "authors": [
+    "LCherryholmes"
+  ],
+  "files": {
+    "solution": [
+      "way-home.sno"
+    ],
+    "test": [
+      "test.sno"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sno"
+    ],
+    "invalidator": [
+      "lib/cmprep.sno",
+      "lib/inhale.sno",
+      "lib/listtests.sno",
+      "lib/nextword.sno",
+      "lib/whereami.sno"
+    ]
+  },
+  "icon": "robot-simulator",
+  "blurb": "Learn about labels and gotos by finding the way home from school."
+}

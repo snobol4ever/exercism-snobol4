@@ -1,0 +1,95 @@
+{
+  "exercise": "lasagna",
+  "cases": [
+    {
+      "description": "the expected oven time is 40 minutes",
+      "task": 1,
+      "property": "expected_minutes",
+      "input": {},
+      "expected": 40
+    },
+    {
+      "description": "the remaining oven time after 30 minutes",
+      "task": 2,
+      "property": "remaining_minutes",
+      "input": {
+        "minutes": 30
+      },
+      "expected": 10
+    },
+    {
+      "description": "the remaining oven time of a lasagna that has just gone in",
+      "task": 2,
+      "property": "remaining_minutes",
+      "input": {
+        "minutes": 0
+      },
+      "expected": 40
+    },
+    {
+      "description": "the remaining oven time after 39 minutes",
+      "task": 2,
+      "property": "remaining_minutes",
+      "input": {
+        "minutes": 39
+      },
+      "expected": 1
+    },
+    {
+      "description": "the preparation time of one layer",
+      "task": 3,
+      "property": "preparation_minutes",
+      "input": {
+        "layers": 1
+      },
+      "expected": 2
+    },
+    {
+      "description": "the preparation time of four layers",
+      "task": 3,
+      "property": "preparation_minutes",
+      "input": {
+        "layers": 4
+      },
+      "expected": 8
+    },
+    {
+      "description": "the total time for one layer and 30 minutes in the oven",
+      "task": 4,
+      "property": "total_minutes",
+      "input": {
+        "layers": 1,
+        "minutes": 30
+      },
+      "expected": 32
+    },
+    {
+      "description": "the total time for four layers and 8 minutes in the oven",
+      "task": 4,
+      "property": "total_minutes",
+      "input": {
+        "layers": 4,
+        "minutes": 8
+      },
+      "expected": 16
+    },
+    {
+      "description": "the display after 30 minutes",
+      "task": 5,
+      "property": "display",
+      "input": {
+        "minutes": 30
+      },
+      "expected": "Dinner's ready in 10 minutes"
+    },
+    {
+      "description": "the display after 12 minutes",
+      "task": 5,
+      "property": "display",
+      "input": {
+        "minutes": 12
+      },
+      "expected": "Dinner's ready in 28 minutes"
+    }
+  ]
+}

@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Way Home · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>The Way Home</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">TW</span><h1>The Way Home</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/gotos.html">Gotos</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">way-home.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  The Way Home
+<span class="ln">2</span>*
+<span class="ln">3</span>*  Every section walks one part of the way home.  It starts with the
+<span class="ln">4</span>*  minutes walked so far, in input.minutes.  The statements of the ways
+<span class="ln">5</span>*  are here, one under the other, so at the moment a walk goes along
+<span class="ln">6</span>*  every way at once.  Add tests, labels of your own, and gotos, so
+<span class="ln">7</span>*  that each walk takes one way only.  The last section leaves two
+<span class="ln">8</span>*  ways for you to write.
+<span class="ln">9</span>
+<span class="ln">10</span>  :($property)
+<span class="ln">11</span>
+<span class="ln">12</span>*  1. From the school to the church.  When input.river is &#x27;high&#x27;, go
+<span class="ln">13</span>*     round by the mill and the bridge.  Otherwise cross by the stones.
+<span class="ln">14</span>cross_river
+<span class="ln">15</span>  way = &#x27;school&#x27;
+<span class="ln">16</span>  minutes = input.minutes
+<span class="ln">17</span>  way = way &#x27;, stones&#x27;
+<span class="ln">18</span>  minutes = minutes + 4
+<span class="ln">19</span>  way = way &#x27;, mill&#x27;
+<span class="ln">20</span>  minutes = minutes + 9
+<span class="ln">21</span>  way = way &#x27;, bridge&#x27;
+<span class="ln">22</span>  minutes = minutes + 3
+<span class="ln">23</span>  way = way &#x27;, church&#x27;
+<span class="ln">24</span>  minutes = minutes + 5
+<span class="ln">25</span>  result = way &#x27;: &#x27; minutes &#x27; minutes&#x27;  :(done)
+<span class="ln">26</span>
+<span class="ln">27</span>*  2. From the church to the gate.  When input.weather is &#x27;sun&#x27;, go by
+<span class="ln">28</span>*     the meadow and the wood.  When it is &#x27;snow&#x27;, go over the hill.
+<span class="ln">29</span>*     In any other weather keep to the road, past the shop.
+<span class="ln">30</span>by_weather
+<span class="ln">31</span>  way = &#x27;church&#x27;
+<span class="ln">32</span>  minutes = input.minutes
+<span class="ln">33</span>  way = way &#x27;, meadow&#x27;
+<span class="ln">34</span>  minutes = minutes + 6
+<span class="ln">35</span>  way = way &#x27;, wood&#x27;
+<span class="ln">36</span>  minutes = minutes + 8
+<span class="ln">37</span>  way = way &#x27;, hill&#x27;
+<span class="ln">38</span>  minutes = minutes + 12
+<span class="ln">39</span>  way = way &#x27;, road&#x27;
+<span class="ln">40</span>  minutes = minutes + 7
+<span class="ln">41</span>  way = way &#x27;, shop&#x27;
+<span class="ln">42</span>  minutes = minutes + 2
+<span class="ln">43</span>  way = way &#x27;, gate&#x27;
+<span class="ln">44</span>  minutes = minutes + 1
+<span class="ln">45</span>  result = way &#x27;: &#x27; minutes &#x27; minutes&#x27;  :(done)
+<span class="ln">46</span>
+<span class="ln">47</span>*  3. From the gate to the jetty.  The ferry costs 2 coins, and it does
+<span class="ln">48</span>*     not sail when input.weather is &#x27;storm&#x27;.  When you cannot take it,
+<span class="ln">49</span>*     walk along the shore, by the reeds and the boathouse.
+<span class="ln">50</span>take_ferry
+<span class="ln">51</span>  way = &#x27;gate&#x27;
+<span class="ln">52</span>  minutes = input.minutes
+<span class="ln">53</span>  coins = input.coins
+<span class="ln">54</span>  coins = coins - 2
+<span class="ln">55</span>  way = way &#x27;, ferry&#x27;
+<span class="ln">56</span>  minutes = minutes + 5
+<span class="ln">57</span>  way = way &#x27;, reeds&#x27;
+<span class="ln">58</span>  minutes = minutes + 10
+<span class="ln">59</span>  way = way &#x27;, boathouse&#x27;
+<span class="ln">60</span>  minutes = minutes + 9
+<span class="ln">61</span>  way = way &#x27;, jetty&#x27;
+<span class="ln">62</span>  minutes = minutes + 1
+<span class="ln">63</span>  result = way &#x27;: &#x27; minutes &#x27; minutes, coins left: &#x27; coins  :(done)
+<span class="ln">64</span>
+<span class="ln">65</span>*  4. From the jetty to the farm, and home.  The two ways from the
+<span class="ln">66</span>*     jetty to the farm are not written yet: the lane, and the footpath
+<span class="ln">67</span>*     over the stile and across the field.
+<span class="ln">68</span>last_stretch
+<span class="ln">69</span>  way = &#x27;jetty&#x27;
+<span class="ln">70</span>  minutes = input.minutes
+<span class="ln">71</span>  way = way &#x27;, farm&#x27;
+<span class="ln">72</span>  minutes = minutes + 4
+<span class="ln">73</span>  way = way &#x27;, home&#x27;
+<span class="ln">74</span>  minutes = minutes + 3
+<span class="ln">75</span>  result = way &#x27;: &#x27; minutes &#x27; minutes&#x27;  :(done)
+<span class="ln">76</span>
+<span class="ln">77</span>done
+<span class="ln">78</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./way-home.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./way-home.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. the river is low
+<span class="ln">33</span> description = &#x27;the river is low&#x27;
+<span class="ln">34</span> expected = &#x27;school, stones, church: 9 minutes&#x27;
+<span class="ln">35</span> property = &#x27;cross_river&#x27;
+<span class="ln">36</span> input.minutes = 0
+<span class="ln">37</span> input.river = &#x27;low&#x27;
+<span class="ln">38</span> :&lt;compiled&gt;
+<span class="ln">39</span> :(test.after)
+<span class="ln">40</span>test.1.end
+<span class="ln">41</span>test.2
+<span class="ln">42</span>*#2. the river is high
+<span class="ln">43</span> description = &#x27;the river is high&#x27;
+<span class="ln">44</span> expected = &#x27;school, mill, bridge, church: 17 minutes&#x27;
+<span class="ln">45</span> property = &#x27;cross_river&#x27;
+<span class="ln">46</span> input.minutes = 0
+<span class="ln">47</span> input.river = &#x27;high&#x27;
+<span class="ln">48</span> :&lt;compiled&gt;
+<span class="ln">49</span> :(test.after)
+<span class="ln">50</span>test.2.end
+<span class="ln">51</span>test.3
+<span class="ln">52</span>*#3. the river is falling, and you left 6 minutes late
+<span class="ln">53</span> description = &#x27;the river is falling, and you left 6 minutes late&#x27;
+<span class="ln">54</span> expected = &#x27;school, stones, church: 15 minutes&#x27;
+<span class="ln">55</span> property = &#x27;cross_river&#x27;
+<span class="ln">56</span> input.minutes = 6
+<span class="ln">57</span> input.river = &#x27;falling&#x27;
+<span class="ln">58</span> :&lt;compiled&gt;
+<span class="ln">59</span> :(test.after)
+<span class="ln">60</span>test.3.end
+<span class="ln">61</span>test.4
+<span class="ln">62</span>*#4. the river is high again, and you left 2 minutes late
+<span class="ln">63</span> description = &#x27;the river is high again, and you left 2 minutes late&#x27;
+<span class="ln">64</span> expected = &#x27;school, mill, bridge, church: 19 minutes&#x27;
+<span class="ln">65</span> property = &#x27;cross_river&#x27;
+<span class="ln">66</span> input.minutes = 2
+<span class="ln">67</span> input.river = &#x27;high&#x27;
+<span class="ln">68</span> :&lt;compiled&gt;
+<span class="ln">69</span> :(test.after)
+<span class="ln">70</span>test.4.end
+<span class="ln">71</span>test.5
+<span class="ln">72</span>*#5. a day of sun
+<span class="ln">73</span> description = &#x27;a day of sun&#x27;
+<span class="ln">74</span> expected = &#x27;church, meadow, wood, gate: 24 minutes&#x27;
+<span class="ln">75</span> property = &#x27;by_weather&#x27;
+<span class="ln">76</span> input.minutes = 9
+<span class="ln">77</span> input.weather = &#x27;sun&#x27;
+<span class="ln">78</span> :&lt;compiled&gt;
+<span class="ln">79</span> :(test.after)
+<span class="ln">80</span>test.5.end
+<span class="ln">81</span>test.6
+<span class="ln">82</span>*#6. a day of snow
+<span class="ln">83</span> description = &#x27;a day of snow&#x27;
+<span class="ln">84</span> expected = &#x27;church, hill, gate: 22 minutes&#x27;
+<span class="ln">85</span> property = &#x27;by_weather&#x27;
+<span class="ln">86</span> input.minutes = 9
+<span class="ln">87</span> input.weather = &#x27;snow&#x27;
+<span class="ln">88</span> :&lt;compiled&gt;
+<span class="ln">89</span> :(test.after)
+<span class="ln">90</span>test.6.end
+<span class="ln">91</span>test.7
+<span class="ln">92</span>*#7. a day of rain
+<span class="ln">93</span> description = &#x27;a day of rain&#x27;
+<span class="ln">94</span> expected = &#x27;church, road, shop, gate: 27 minutes&#x27;
+<span class="ln">95</span> property = &#x27;by_weather&#x27;
+<span class="ln">96</span> input.minutes = 17
+<span class="ln">97</span> input.weather = &#x27;rain&#x27;
+<span class="ln">98</span> :&lt;compiled&gt;
+<span class="ln">99</span> :(test.after)
+<span class="ln">100</span>test.7.end
+<span class="ln">101</span>test.8
+<span class="ln">102</span>*#8. a day of fog
+<span class="ln">103</span> description = &#x27;a day of fog&#x27;
+<span class="ln">104</span> expected = &#x27;church, road, shop, gate: 25 minutes&#x27;
+<span class="ln">105</span> property = &#x27;by_weather&#x27;
+<span class="ln">106</span> input.minutes = 15
+<span class="ln">107</span> input.weather = &#x27;fog&#x27;
+<span class="ln">108</span> :&lt;compiled&gt;
+<span class="ln">109</span> :(test.after)
+<span class="ln">110</span>test.8.end
+<span class="ln">111</span>test.9
+<span class="ln">112</span>*#9. the sun is out again
+<span class="ln">113</span> description = &#x27;the sun is out again&#x27;
+<span class="ln">114</span> expected = &#x27;church, meadow, wood, gate: 34 minutes&#x27;
+<span class="ln">115</span> property = &#x27;by_weather&#x27;
+<span class="ln">116</span> input.minutes = 19
+<span class="ln">117</span> input.weather = &#x27;sun&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.9.end
+<span class="ln">121</span>test.10
+<span class="ln">122</span>*#10. five coins on a fine day
+<span class="ln">123</span> description = &#x27;five coins on a fine day&#x27;
+<span class="ln">124</span> expected = &#x27;gate, ferry, jetty: 30 minutes, coins left: 3&#x27;
+<span class="ln">125</span> property = &#x27;take_ferry&#x27;
+<span class="ln">126</span> input.minutes = 24
+<span class="ln">127</span> input.weather = &#x27;sun&#x27;
+<span class="ln">128</span> input.coins = 5
+<span class="ln">129</span> :&lt;compiled&gt;
+<span class="ln">130</span> :(test.after)
+<span class="ln">131</span>test.10.end
+<span class="ln">132</span>test.11
+<span class="ln">133</span>*#11. two coins are enough, and none is left
+<span class="ln">134</span> description = &#x27;two coins are enough, and none is left&#x27;
+<span class="ln">135</span> expected = &#x27;gate, ferry, jetty: 33 minutes, coins left: 0&#x27;
+<span class="ln">136</span> property = &#x27;take_ferry&#x27;
+<span class="ln">137</span> input.minutes = 27
+<span class="ln">138</span> input.weather = &#x27;rain&#x27;
+<span class="ln">139</span> input.coins = 2
+<span class="ln">140</span> :&lt;compiled&gt;
+<span class="ln">141</span> :(test.after)
+<span class="ln">142</span>test.11.end
+<span class="ln">143</span>test.12
+<span class="ln">144</span>*#12. one coin is not enough
+<span class="ln">145</span> description = &#x27;one coin is not enough&#x27;
+<span class="ln">146</span> expected = &#x27;gate, reeds, boathouse, jetty: 44 minutes, coins left: 1&#x27;
+<span class="ln">147</span> property = &#x27;take_ferry&#x27;
+<span class="ln">148</span> input.minutes = 24
+<span class="ln">149</span> input.weather = &#x27;sun&#x27;
+<span class="ln">150</span> input.coins = 1
+<span class="ln">151</span> :&lt;compiled&gt;
+<span class="ln">152</span> :(test.after)
+<span class="ln">153</span>test.12.end
+<span class="ln">154</span>test.13
+<span class="ln">155</span>*#13. no coins at all
+<span class="ln">156</span> description = &#x27;no coins at all&#x27;
+<span class="ln">157</span> expected = &#x27;gate, reeds, boathouse, jetty: 45 minutes, coins left: 0&#x27;
+<span class="ln">158</span> property = &#x27;take_ferry&#x27;
+<span class="ln">159</span> input.minutes = 25
+<span class="ln">160</span> input.weather = &#x27;fog&#x27;
+<span class="ln">161</span> input.coins = 0
+<span class="ln">162</span> :&lt;compiled&gt;
+<span class="ln">163</span> :(test.after)
+<span class="ln">164</span>test.13.end
+<span class="ln">165</span>test.14
+<span class="ln">166</span>*#14. five coins in a storm
+<span class="ln">167</span> description = &#x27;five coins in a storm&#x27;
+<span class="ln">168</span> expected = &#x27;gate, reeds, boathouse, jetty: 47 minutes, coins left: 5&#x27;
+<span class="ln">169</span> property = &#x27;take_ferry&#x27;
+<span class="ln">170</span> input.minutes = 27
+<span class="ln">171</span> input.weather = &#x27;storm&#x27;
+<span class="ln">172</span> input.coins = 5
+<span class="ln">173</span> :&lt;compiled&gt;
+<span class="ln">174</span> :(test.after)
+<span class="ln">175</span>test.14.end
+<span class="ln">176</span>test.15
+<span class="ln">177</span>*#15. four coins after the storm
+<span class="ln">178</span> description = &#x27;four coins after the storm&#x27;
+<span class="ln">179</span> expected = &#x27;gate, ferry, jetty: 28 minutes, coins left: 2&#x27;
+<span class="ln">180</span> property = &#x27;take_ferry&#x27;
+<span class="ln">181</span> input.minutes = 22
+<span class="ln">182</span> input.weather = &#x27;sun&#x27;
+<span class="ln">183</span> input.coins = 4
+<span class="ln">184</span> :&lt;compiled&gt;
+<span class="ln">185</span> :(test.after)
+<span class="ln">186</span>test.15.end
+<span class="ln">187</span>test.16
+<span class="ln">188</span>*#16. by day, and the bull is away
+<span class="ln">189</span> description = &#x27;by day, and the bull is away&#x27;
+<span class="ln">190</span> expected = &#x27;jetty, stile, field, farm, home: 44 minutes&#x27;
+<span class="ln">191</span> property = &#x27;last_stretch&#x27;
+<span class="ln">192</span> input.minutes = 30
+<span class="ln">193</span> input.light = &#x27;day&#x27;
+<span class="ln">194</span> input.bull = &#x27;no&#x27;
+<span class="ln">195</span> :&lt;compiled&gt;
+<span class="ln">196</span> :(test.after)
+<span class="ln">197</span>test.16.end
+<span class="ln">198</span>test.17
+<span class="ln">199</span>*#17. by day, and the bull is in the field
+<span class="ln">200</span> description = &#x27;by day, and the bull is in the field&#x27;
+<span class="ln">201</span> expected = &#x27;jetty, lane, farm, home: 45 minutes&#x27;
+<span class="ln">202</span> property = &#x27;last_stretch&#x27;
+<span class="ln">203</span> input.minutes = 30
+<span class="ln">204</span> input.light = &#x27;day&#x27;
+<span class="ln">205</span> input.bull = &#x27;yes&#x27;
+<span class="ln">206</span> :&lt;compiled&gt;
+<span class="ln">207</span> :(test.after)
+<span class="ln">208</span>test.17.end
+<span class="ln">209</span>test.18
+<span class="ln">210</span>*#18. by night, and the bull is away
+<span class="ln">211</span> description = &#x27;by night, and the bull is away&#x27;
+<span class="ln">212</span> expected = &#x27;jetty, lane, farm, home: 62 minutes&#x27;
+<span class="ln">213</span> property = &#x27;last_stretch&#x27;
+<span class="ln">214</span> input.minutes = 47
+<span class="ln">215</span> input.light = &#x27;night&#x27;
+<span class="ln">216</span> input.bull = &#x27;no&#x27;
+<span class="ln">217</span> :&lt;compiled&gt;
+<span class="ln">218</span> :(test.after)
+<span class="ln">219</span>test.18.end
+<span class="ln">220</span>test.19
+<span class="ln">221</span>*#19. by night, and the bull is in the field
+<span class="ln">222</span> description = &#x27;by night, and the bull is in the field&#x27;
+<span class="ln">223</span> expected = &#x27;jetty, lane, farm, home: 59 minutes&#x27;
+<span class="ln">224</span> property = &#x27;last_stretch&#x27;
+<span class="ln">225</span> input.minutes = 44
+<span class="ln">226</span> input.light = &#x27;night&#x27;
+<span class="ln">227</span> input.bull = &#x27;yes&#x27;
+<span class="ln">228</span> :&lt;compiled&gt;
+<span class="ln">229</span> :(test.after)
+<span class="ln">230</span>test.19.end
+<span class="ln">231</span>test.20
+<span class="ln">232</span>*#20. by day again, and the bull is away
+<span class="ln">233</span> description = &#x27;by day again, and the bull is away&#x27;
+<span class="ln">234</span> expected = &#x27;jetty, stile, field, farm, home: 47 minutes&#x27;
+<span class="ln">235</span> property = &#x27;last_stretch&#x27;
+<span class="ln">236</span> input.minutes = 33
+<span class="ln">237</span> input.light = &#x27;day&#x27;
+<span class="ln">238</span> input.bull = &#x27;no&#x27;
+<span class="ln">239</span> :&lt;compiled&gt;
+<span class="ln">240</span> :(test.after)
+<span class="ln">241</span>test.20.end
+<span class="ln">242</span>tests.done
+<span class="ln">243</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">244</span> &amp;CODE = fail.count
+<span class="ln">245</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  The Way Home
+<span class="ln">2</span>*
+<span class="ln">3</span>*  Every section walks one part of the way home.  It starts with the
+<span class="ln">4</span>*  minutes walked so far, in input.minutes.  The statements of the ways
+<span class="ln">5</span>*  are here, one under the other, so at the moment a walk goes along
+<span class="ln">6</span>*  every way at once.  Add tests, labels of your own, and gotos, so
+<span class="ln">7</span>*  that each walk takes one way only.  The last section leaves two
+<span class="ln">8</span>*  ways for you to write.
+<span class="ln">9</span>
+<span class="ln">10</span>  :($property)
+<span class="ln">11</span>
+<span class="ln">12</span>*  1. From the school to the church.  When input.river is &#x27;high&#x27;, go
+<span class="ln">13</span>*     round by the mill and the bridge.  Otherwise cross by the stones.
+<span class="ln">14</span>cross_river
+<span class="ln">15</span>  way = &#x27;school&#x27;
+<span class="ln">16</span>  minutes = input.minutes
+<span class="ln">17</span>  IDENT(input.river, &#x27;high&#x27;)  :S(mill)
+<span class="ln">18</span>  way = way &#x27;, stones&#x27;
+<span class="ln">19</span>  minutes = minutes + 4  :(church)
+<span class="ln">20</span>mill  way = way &#x27;, mill&#x27;
+<span class="ln">21</span>  minutes = minutes + 9
+<span class="ln">22</span>  way = way &#x27;, bridge&#x27;
+<span class="ln">23</span>  minutes = minutes + 3
+<span class="ln">24</span>church  way = way &#x27;, church&#x27;
+<span class="ln">25</span>  minutes = minutes + 5
+<span class="ln">26</span>  result = way &#x27;: &#x27; minutes &#x27; minutes&#x27;  :(done)
+<span class="ln">27</span>
+<span class="ln">28</span>*  2. From the church to the gate.  When input.weather is &#x27;sun&#x27;, go by
+<span class="ln">29</span>*     the meadow and the wood.  When it is &#x27;snow&#x27;, go over the hill.
+<span class="ln">30</span>*     In any other weather keep to the road, past the shop.
+<span class="ln">31</span>by_weather
+<span class="ln">32</span>  way = &#x27;church&#x27;
+<span class="ln">33</span>  minutes = input.minutes
+<span class="ln">34</span>  IDENT(input.weather, &#x27;sun&#x27;)  :S(meadow)
+<span class="ln">35</span>  IDENT(input.weather, &#x27;snow&#x27;)  :S(hill)F(road)
+<span class="ln">36</span>meadow  way = way &#x27;, meadow&#x27;
+<span class="ln">37</span>  minutes = minutes + 6
+<span class="ln">38</span>  way = way &#x27;, wood&#x27;
+<span class="ln">39</span>  minutes = minutes + 8  :(gate)
+<span class="ln">40</span>hill  way = way &#x27;, hill&#x27;
+<span class="ln">41</span>  minutes = minutes + 12  :(gate)
+<span class="ln">42</span>road  way = way &#x27;, road&#x27;
+<span class="ln">43</span>  minutes = minutes + 7
+<span class="ln">44</span>  way = way &#x27;, shop&#x27;
+<span class="ln">45</span>  minutes = minutes + 2
+<span class="ln">46</span>gate  way = way &#x27;, gate&#x27;
+<span class="ln">47</span>  minutes = minutes + 1
+<span class="ln">48</span>  result = way &#x27;: &#x27; minutes &#x27; minutes&#x27;  :(done)
+<span class="ln">49</span>
+<span class="ln">50</span>*  3. From the gate to the jetty.  The ferry costs 2 coins, and it does
+<span class="ln">51</span>*     not sail when input.weather is &#x27;storm&#x27;.  When you cannot take it,
+<span class="ln">52</span>*     walk along the shore, by the reeds and the boathouse.
+<span class="ln">53</span>take_ferry
+<span class="ln">54</span>  way = &#x27;gate&#x27;
+<span class="ln">55</span>  minutes = input.minutes
+<span class="ln">56</span>  coins = input.coins
+<span class="ln">57</span>  IDENT(input.weather, &#x27;storm&#x27;)  :S(shore)
+<span class="ln">58</span>  coins = GE(coins, 2) coins - 2  :F(shore)
+<span class="ln">59</span>  way = way &#x27;, ferry&#x27;
+<span class="ln">60</span>  minutes = minutes + 5  :(jetty)
+<span class="ln">61</span>shore  way = way &#x27;, reeds&#x27;
+<span class="ln">62</span>  minutes = minutes + 10
+<span class="ln">63</span>  way = way &#x27;, boathouse&#x27;
+<span class="ln">64</span>  minutes = minutes + 9
+<span class="ln">65</span>jetty  way = way &#x27;, jetty&#x27;
+<span class="ln">66</span>  minutes = minutes + 1
+<span class="ln">67</span>  result = way &#x27;: &#x27; minutes &#x27; minutes, coins left: &#x27; coins  :(done)
+<span class="ln">68</span>
+<span class="ln">69</span>*  4. From the jetty to the farm, and home.  The two ways from the
+<span class="ln">70</span>*     jetty to the farm are not written yet: the lane, and the footpath
+<span class="ln">71</span>*     over the stile and across the field.
+<span class="ln">72</span>last_stretch
+<span class="ln">73</span>  way = &#x27;jetty&#x27;
+<span class="ln">74</span>  minutes = input.minutes
+<span class="ln">75</span>  (IDENT(input.light, &#x27;day&#x27;) IDENT(input.bull, &#x27;no&#x27;))  :S(stile)
+<span class="ln">76</span>  way = way &#x27;, lane&#x27;
+<span class="ln">77</span>  minutes = minutes + 8  :(farm)
+<span class="ln">78</span>stile  way = way &#x27;, stile&#x27;
+<span class="ln">79</span>  minutes = minutes + 2
+<span class="ln">80</span>  way = way &#x27;, field&#x27;
+<span class="ln">81</span>  minutes = minutes + 5
+<span class="ln">82</span>farm  way = way &#x27;, farm&#x27;
+<span class="ln">83</span>  minutes = minutes + 4
+<span class="ln">84</span>  way = way &#x27;, home&#x27;
+<span class="ln">85</span>  minutes = minutes + 3
+<span class="ln">86</span>  result = way &#x27;: &#x27; minutes &#x27; minutes&#x27;  :(done)
+<span class="ln">87</span>
+<span class="ln">88</span>done
+<span class="ln">89</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Gotos</h2>
+<p>SNOBOL4 has no <code>if</code>, no <code>else</code>, and no <code>while</code>.
+The program runs from one statement to the next, unless a statement says where to go instead.
+It says so with a goto.</p>
+<h3>Labels</h3>
+<p>A label is a name for a line.
+It starts in the first column, and the statement follows after at least one blank.
+A line may hold a label and nothing else.
+Spell a label like a variable: a letter first, and then letters, digits, <code>_</code>, and <code>.</code>.
+Give each label to one line only.</p>
+<h3>Gotos</h3>
+<p>A goto comes at the end of a statement, after a blank and a colon.
+It names the label to go to, and it can depend on whether the statement succeeded.</p>
+<table>
+<thead>
+<tr>
+<th>Goto</th>
+<th>The program goes to the label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:(label)</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>:S(label)</code></td>
+<td>when the statement succeeds</td>
+</tr>
+<tr>
+<td><code>:F(label)</code></td>
+<td>when the statement fails</td>
+</tr>
+<tr>
+<td><code>:S(here)F(there)</code></td>
+<td><code>here</code> on success and <code>there</code> on failure</td>
+</tr>
+</tbody>
+</table>
+<p>When a statement has no goto, or its goto does not apply, the program goes on with the next line.
+A goto can also stand on a line with nothing in front of it but the blanks, as <code>:($property)</code> does at the top of every stub.</p>
+<h3>Choosing between two paths</h3>
+<p>A predicate on a line of its own makes a test, and its goto makes the choice.
+Several predicates side by side, in parentheses, make one test, and all of them must succeed.
+In this game of hopscotch the court has the squares 1 to 10, and a stone has been thrown at square 12.</p>
+<pre><code class="language-snobol4">  square = 12
+  (GE(square, 1) LE(square, 10))  :S(hop)
+  OUTPUT = 'The stone flew past the court.'
+  OUTPUT = 'Ada loses her turn.'  :(over)
+hop  OUTPUT = 'Ada hops to square ' square '.'
+over  OUTPUT = 'Ben is next.'
+</code></pre>
+<pre><code class="language-text">The stone flew past the court.
+Ada loses her turn.
+Ben is next.
+</code></pre>
+<p>The test fails, so the program goes on with the next line, and runs the two statements for a throw that missed.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/gotos-miss" data-frames="7" data-seconds="12.7"><img class="bead" src="../img/flow/gotos-miss-light.svg#s0" alt="With the stone at square 12 the test fails, its goto does not apply, and the two statements for a throw that missed are run. The goto at the end of them leads over the statement at hop, to over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/gotos-miss-light.svg#f0">open alone</a></figcaption></figure>
+<p>With <code>square = 7</code> the test succeeds: the program jumps over those two statements to <code>hop</code>, and prints <code>Ada hops to square 7.</code></p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/gotos-hit" data-frames="6" data-seconds="11.2"><img class="bead" src="../img/flow/gotos-hit-light.svg#s0" alt="With the stone at square 7 the test succeeds, and its goto leads to hop, over the two statements for a throw that missed. From hop the program runs on into over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/gotos-hit-light.svg#f0">open alone</a></figcaption></figure>
+<p>Either way it arrives at <code>over</code>.</p>
+<p>A label does not stop the program.
+After the statement at <code>hop</code>, the program runs on into <code>over</code>.
+That is why the path of the miss ends with <code>:(over)</code>: without it, the program would run on into <code>hop</code>, and Ada would lose her turn and hop all the same.</p>
+<h3>A guard or a goto</h3>
+<p>A guard chooses a value.
+A goto chooses what the program does next.</p>
+<p>The last concept called a stone <code>in</code> or <code>out</code> with a guard.
+One value was all that differed there, and for that the guard is the shorter way.
+When the choice decides which statements run, use a goto.
+The test is made once, and each path is written out in full, however long it is.</p>
+<h3>Any statement can steer</h3>
+<p>The goto looks at the whole statement, whatever the statement does.
+An assignment with a guard both changes a variable and reports whether it did.</p>
+<pre><code class="language-snobol4">  stones = 1
+  stones = GT(stones, 0) stones - 1  :F(empty)
+  OUTPUT = 'Cleo throws. Stones left: ' stones  :(thrown)
+empty  OUTPUT = 'Cleo has no stone to throw.'
+thrown
+</code></pre>
+<pre><code class="language-text">Cleo throws. Stones left: 0
+</code></pre>
+<p>Run it a second time with <code>stones = 0</code>: the guard fails, nothing is taken away, and the program goes to <code>empty</code>.</p>
+<h3>Choosing among several paths</h3>
+<p>A row of tests, each with a goto, picks one path out of many.
+What comes after the last test is the path for everything else.</p>
+<pre><code class="language-snobol4">  square = 3
+  move = 'skip'
+  IDENT(move, 'hop')  :S(do_hop)
+  IDENT(move, 'skip')  :S(do_skip)
+  OUTPUT = 'Nobody knows the move ' move '.'  :(lost)
+do_hop  square = square + 1
+  OUTPUT = 'One foot down.'  :(landed)
+do_skip  square = square + 2
+  OUTPUT = 'Over a square without touching it.'
+landed  OUTPUT = 'Now on square ' square '.'
+lost
+</code></pre>
+<pre><code class="language-text">Over a square without touching it.
+Now on square 5.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/gotos-several-paths" data-frames="9" data-seconds="15.7"><img class="bead" src="../img/flow/gotos-several-paths-light.svg#s0" alt="The first test fails and the program goes on to the second, which succeeds and leads to do_skip. The path of the skip needs no goto at its end: it runs on into landed."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 9</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/gotos-several-paths-light.svg#f0">open alone</a></figcaption></figure>
+<p>The paths for a hop and a skip meet at <code>landed</code>, and the third path goes past it to <code>lost</code>.
+Paths can part and meet wherever there is a label.
+The path at <code>do_skip</code> needs no goto at its end, because <code>landed</code> is the next line.</p>
+<h3>Labels on this track</h3>
+<p>A goto to a label that does not exist stops the program with the error <code>Undefined or erroneous goto</code>.
+The message does not name the label: look for one that is spelled in two ways, or that does not start in the first column.</p>
+<p>Every label in a file must differ from every other.
+A program that is run by itself is refused when a label is used twice.
+A solution on this track is not: the later label takes the place of the earlier one without a word, and a goto in one section lands in another.
+So give the labels of each section names that no other section uses, and change the labels of an example that you copy.</p>
+<p>A solution must never go to <code>END</code>.
+Your statements run as a part of the test program, and a goto to <code>END</code> ends the tests as well, with no word about your answer.
+Go to <code>done</code>, the last label of every stub.</p>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>A predicate on a line of its own is a test, and <code>:S(label)</code> after it goes to the label when the test succeeds.</li>
+<li>Put a label on the first statement of a way, and a label on the place where the ways meet.</li>
+<li>A label does not stop the program: the last statement of a way needs a goto to the place where the ways meet, or the walk runs on into the way below it.</li>
+<li>A goto is added at the end of a statement that is already there, after two blanks and a colon.</li>
+<li>The tutorial explains <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch2.htm#2.2">the parts of a statement</a>, the goto among them.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>School is out, and supper is waiting at home.
+In this exercise you are going to walk there.
+There is more than one way, and which one is right depends on the river, the weather, the coins in your pocket, and a bull.</p>
+<p>The walk has four parts, and each part is a section of the stub.
+A section keeps the places it passes in <code>way</code>, and it counts the minutes in <code>minutes</code>.
+It starts the count with the minutes you have walked so far, which the tests give in <code>input.minutes</code>, and at its end it puts <code>way</code> and <code>minutes</code> together in <code>result</code>.</p>
+<p>In the first three sections, the statements for all the ways are already there, one under the other.
+A program runs from one statement to the next, so as it stands every walk goes along all the ways at once.
+Your work is to add tests, labels of your own, and gotos, so that each walk takes the one way it should.
+Keep the statements of the stub: add to them, and take none away.</p>
+<p>On this track a label that is used twice is not reported: the later one takes the place of the earlier one.
+Name each label after its place, and make sure that no name is used twice in the file.</p>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Cross the river</summary><div class="content"><p>The first part goes from the school to the church.
+When the river is low, you cross it by the stepping stones.
+When it is high, the stones are under water, and you go round by the mill and the bridge.
+The two ways meet again at the church.</p>
+<p>In the section <code>cross_river</code>, <code>input.river</code> holds <code>high</code> when the river is high.
+With any other word in it, the stones can be used.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.minutes</code></th>
+<th><code>input.river</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td><code>low</code></td>
+<td><code>school, stones, church: 9 minutes</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>high</code></td>
+<td><code>school, mill, bridge, church: 17 minutes</code></td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td><code>low</code></td>
+<td><code>school, stones, church: 15 minutes</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>IDENT(input.river, 'high')</code> succeeds when the river is high.</li>
+<li>The way by the stones must jump over the mill and the bridge.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Choose a way by the weather</summary><div class="content"><p>From the church to the gate there are three ways.
+On a day of sun you go across the meadow and through the wood.
+In snow you go over the hill.
+In any other weather you keep to the road, past the shop.</p>
+<p>In the section <code>by_weather</code>, <code>input.weather</code> holds the weather.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.minutes</code></th>
+<th><code>input.weather</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>9</code></td>
+<td><code>sun</code></td>
+<td><code>church, meadow, wood, gate: 24 minutes</code></td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td><code>snow</code></td>
+<td><code>church, hill, gate: 22 minutes</code></td>
+</tr>
+<tr>
+<td><code>17</code></td>
+<td><code>rain</code></td>
+<td><code>church, road, shop, gate: 27 minutes</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Two tests in a row, each with a goto, pick out the sun and the snow.</li>
+<li>After the tests the program goes on with the next line, and that is the way across the meadow.
+The last test can have a goto for failure as well as one for success.</li>
+<li>Three ways meet at the gate, so two of them end with a goto.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Take the ferry if you can</summary><div class="content"><p>The gate is on the shore of a lake, and the quick way to the jetty on the other side is the ferry.
+The ferry costs 2 coins, and it does not sail in a storm.
+When you cannot take it, you walk along the shore, by the reeds and the boathouse, and you keep your coins.</p>
+<p>In the section <code>take_ferry</code>, <code>input.coins</code> holds the coins in your pocket, and <code>input.weather</code> holds <code>storm</code> when there is a storm.
+As it stands, the section takes 2 coins from everybody.
+Take them only from a walker who goes on board.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.minutes</code></th>
+<th><code>input.weather</code></th>
+<th><code>input.coins</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>24</code></td>
+<td><code>sun</code></td>
+<td><code>5</code></td>
+<td><code>gate, ferry, jetty: 30 minutes, coins left: 3</code></td>
+</tr>
+<tr>
+<td><code>24</code></td>
+<td><code>sun</code></td>
+<td><code>1</code></td>
+<td><code>gate, reeds, boathouse, jetty: 44 minutes, coins left: 1</code></td>
+</tr>
+<tr>
+<td><code>27</code></td>
+<td><code>storm</code></td>
+<td><code>5</code></td>
+<td><code>gate, reeds, boathouse, jetty: 47 minutes, coins left: 5</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>The storm and the pocket without coins lead to the same label.</li>
+<li>A guard in front of <code>coins - 2</code> makes that statement fail when the coins are too few, and its goto can depend on that.</li>
+<li>Test for the storm before anybody pays.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Write the last stretch</summary><div class="content"><p>The last part goes from the jetty to the farm, and from the farm home.
+The stub knows the way from the farm home, but nothing of the two ways that lead from the jetty to the farm.
+Write them both.</p>
+<ul>
+<li>The lane: the place is <code>lane</code>, and it takes 8 minutes.</li>
+<li>The footpath: over the stile (<code>stile</code>, 2 minutes), and then across the field (<code>field</code>, 5 minutes).</li>
+</ul>
+<p>The footpath is for a walk by day when the bull is not in the field.
+In the section <code>last_stretch</code>, <code>input.light</code> holds <code>day</code> or <code>night</code>, and <code>input.bull</code> holds <code>yes</code> when the bull is in the field and <code>no</code> when it is not.
+By night, or with the bull in the field, take the lane.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.minutes</code></th>
+<th><code>input.light</code></th>
+<th><code>input.bull</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>30</code></td>
+<td><code>day</code></td>
+<td><code>no</code></td>
+<td><code>jetty, stile, field, farm, home: 44 minutes</code></td>
+</tr>
+<tr>
+<td><code>30</code></td>
+<td><code>day</code></td>
+<td><code>yes</code></td>
+<td><code>jetty, lane, farm, home: 45 minutes</code></td>
+</tr>
+<tr>
+<td><code>47</code></td>
+<td><code>night</code></td>
+<td><code>no</code></td>
+<td><code>jetty, lane, farm, home: 62 minutes</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Each place takes two statements, as in the other sections: one for <code>way</code> and one for <code>minutes</code>.</li>
+<li>Two predicates side by side, in parentheses, make one test, and both must succeed.</li>
+<li>The way that stands first in the file must jump over the other one, and both run on into the statements for the farm.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

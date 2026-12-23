@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coat Check · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Coat Check</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">CC</span><h1>Coat Check</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/arrays.html">Arrays</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">coat-check.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Coat Check
+<span class="ln">2</span>*
+<span class="ln">3</span>*  The rack has eight hooks, numbered from 1 to 8.  input.rack holds what
+<span class="ln">4</span>*  hangs on it when a test starts, such as &#x27;scarf 5;raincoat 2;top hat 6&#x27;:
+<span class="ln">5</span>*  the thing, a blank, and the number of its hook.
+<span class="ln">6</span>
+<span class="ln">7</span>*  1. Make the rack here, in an array called hook, and hang the things of
+<span class="ln">8</span>*     input.rack on their hooks.
+<span class="ln">9</span>
+<span class="ln">10</span>*  2. listing(rack) takes an array and returns its things as a list, in
+<span class="ln">11</span>*     the order of the hooks.  Complete its body, and add the local
+<span class="ln">12</span>*     variables that it needs to the prototype.
+<span class="ln">13</span>  DEFINE(&#x27;listing(rack)&#x27;)  :(listing_end)
+<span class="ln">14</span>listing
+<span class="ln">15</span>  :(RETURN)
+<span class="ln">16</span>listing_end
+<span class="ln">17</span>
+<span class="ln">18</span>*  4. hang(rack,thing) takes an array and a thing.  Complete its body, and
+<span class="ln">19</span>*     add the local variables that it needs to the prototype.
+<span class="ln">20</span>  DEFINE(&#x27;hang(rack,thing)&#x27;)  :(hang_end)
+<span class="ln">21</span>hang
+<span class="ln">22</span>  :(RETURN)
+<span class="ln">23</span>hang_end
+<span class="ln">24</span>
+<span class="ln">25</span>  :($property)
+<span class="ln">26</span>
+<span class="ln">27</span>*  1. What hangs on the hook input.ticket: the thing, &#x27;nothing on that
+<span class="ln">28</span>*     hook&#x27;, or &#x27;no such hook&#x27;.
+<span class="ln">29</span>claim
+<span class="ln">30</span>  result =  :(done)
+<span class="ln">31</span>
+<span class="ln">32</span>*  2. The tests call your function listing from here.  Leave this section
+<span class="ln">33</span>*     as it is.
+<span class="ln">34</span>tickets
+<span class="ln">35</span>  result = listing(hook)  :(done)
+<span class="ln">36</span>
+<span class="ln">37</span>*  3. Let the things on the hooks input.first and input.second change
+<span class="ln">38</span>*     places.  The last statement shows the rack to the tests.
+<span class="ln">39</span>trade
+<span class="ln">40</span>  result = listing(hook)  :(done)
+<span class="ln">41</span>
+<span class="ln">42</span>*  4. The tests call your function hang from here.  Leave this section as
+<span class="ln">43</span>*     it is.
+<span class="ln">44</span>take_in
+<span class="ln">45</span>  ticket = hang(hook, input.thing)  :F(take_in_full)
+<span class="ln">46</span>  result = ticket &#x27;: &#x27; listing(hook)  :(done)
+<span class="ln">47</span>take_in_full  result = &#x27;full&#x27;  :(done)
+<span class="ln">48</span>
+<span class="ln">49</span>done
+<span class="ln">50</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./coat-check.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./coat-check.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. the scarf is claimed
+<span class="ln">33</span> description = &#x27;the scarf is claimed&#x27;
+<span class="ln">34</span> expected = &#x27;scarf&#x27;
+<span class="ln">35</span> property = &#x27;claim&#x27;
+<span class="ln">36</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">37</span> input.ticket = 5
+<span class="ln">38</span> :&lt;compiled&gt;
+<span class="ln">39</span> :(test.after)
+<span class="ln">40</span>test.1.end
+<span class="ln">41</span>test.2
+<span class="ln">42</span>*#2. the top hat is claimed
+<span class="ln">43</span> description = &#x27;the top hat is claimed&#x27;
+<span class="ln">44</span> expected = &#x27;top hat&#x27;
+<span class="ln">45</span> property = &#x27;claim&#x27;
+<span class="ln">46</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">47</span> input.ticket = 6
+<span class="ln">48</span> :&lt;compiled&gt;
+<span class="ln">49</span> :(test.after)
+<span class="ln">50</span>test.2.end
+<span class="ln">51</span>test.3
+<span class="ln">52</span>*#3. a ticket for an empty hook
+<span class="ln">53</span> description = &#x27;a ticket for an empty hook&#x27;
+<span class="ln">54</span> expected = &#x27;nothing on that hook&#x27;
+<span class="ln">55</span> property = &#x27;claim&#x27;
+<span class="ln">56</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">57</span> input.ticket = 4
+<span class="ln">58</span> :&lt;compiled&gt;
+<span class="ln">59</span> :(test.after)
+<span class="ln">60</span>test.3.end
+<span class="ln">61</span>test.4
+<span class="ln">62</span>*#4. a ticket with a number that is too high
+<span class="ln">63</span> description = &#x27;a ticket with a number that is too high&#x27;
+<span class="ln">64</span> expected = &#x27;no such hook&#x27;
+<span class="ln">65</span> property = &#x27;claim&#x27;
+<span class="ln">66</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">67</span> input.ticket = 9
+<span class="ln">68</span> :&lt;compiled&gt;
+<span class="ln">69</span> :(test.after)
+<span class="ln">70</span>test.4.end
+<span class="ln">71</span>test.5
+<span class="ln">72</span>*#5. a ticket with the number 0
+<span class="ln">73</span> description = &#x27;a ticket with the number 0&#x27;
+<span class="ln">74</span> expected = &#x27;no such hook&#x27;
+<span class="ln">75</span> property = &#x27;claim&#x27;
+<span class="ln">76</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">77</span> input.ticket = 0
+<span class="ln">78</span> :&lt;compiled&gt;
+<span class="ln">79</span> :(test.after)
+<span class="ln">80</span>test.5.end
+<span class="ln">81</span>test.6
+<span class="ln">82</span>*#6. the fur coat is claimed from a crowded rack
+<span class="ln">83</span> description = &#x27;the fur coat is claimed from a crowded rack&#x27;
+<span class="ln">84</span> expected = &#x27;fur coat&#x27;
+<span class="ln">85</span> property = &#x27;claim&#x27;
+<span class="ln">86</span> input.rack = &#x27;shawl 3;cape 1;raincoat 2;fur coat 4&#x27;
+<span class="ln">87</span> input.ticket = 4
+<span class="ln">88</span> :&lt;compiled&gt;
+<span class="ln">89</span> :(test.after)
+<span class="ln">90</span>test.6.end
+<span class="ln">91</span>test.7
+<span class="ln">92</span>*#7. the cane is claimed from the last hook
+<span class="ln">93</span> description = &#x27;the cane is claimed from the last hook&#x27;
+<span class="ln">94</span> expected = &#x27;cane&#x27;
+<span class="ln">95</span> property = &#x27;claim&#x27;
+<span class="ln">96</span> input.rack = &#x27;cane 8;gloves 7;top hat 6;scarf 5;fur coat 4;shawl 3;raincoat 2;cape 1&#x27;
+<span class="ln">97</span> input.ticket = 8
+<span class="ln">98</span> :&lt;compiled&gt;
+<span class="ln">99</span> :(test.after)
+<span class="ln">100</span>test.7.end
+<span class="ln">101</span>test.8
+<span class="ln">102</span>*#8. a parasol that was handed in for a hook that is not there
+<span class="ln">103</span> description = &#x27;a parasol that was handed in for a hook that is not there&#x27;
+<span class="ln">104</span> expected = &#x27;no such hook&#x27;
+<span class="ln">105</span> property = &#x27;claim&#x27;
+<span class="ln">106</span> input.rack = &#x27;raincoat 2;parasol 9;scarf 5&#x27;
+<span class="ln">107</span> input.ticket = 9
+<span class="ln">108</span> :&lt;compiled&gt;
+<span class="ln">109</span> :(test.after)
+<span class="ln">110</span>test.8.end
+<span class="ln">111</span>test.9
+<span class="ln">112</span>*#9. the scarf beside a parasol that found no hook
+<span class="ln">113</span> description = &#x27;the scarf beside a parasol that found no hook&#x27;
+<span class="ln">114</span> expected = &#x27;scarf&#x27;
+<span class="ln">115</span> property = &#x27;claim&#x27;
+<span class="ln">116</span> input.rack = &#x27;raincoat 2;parasol 9;scarf 5&#x27;
+<span class="ln">117</span> input.ticket = 5
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.9.end
+<span class="ln">121</span>test.10
+<span class="ln">122</span>*#10. the list of the evening
+<span class="ln">123</span> description = &#x27;the list of the evening&#x27;
+<span class="ln">124</span> expected = &#x27;raincoat 2;scarf 5;top hat 6&#x27;
+<span class="ln">125</span> property = &#x27;tickets&#x27;
+<span class="ln">126</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.10.end
+<span class="ln">130</span>test.11
+<span class="ln">131</span>*#11. the list of a crowded rack
+<span class="ln">132</span> description = &#x27;the list of a crowded rack&#x27;
+<span class="ln">133</span> expected = &#x27;cape 1;raincoat 2;shawl 3;fur coat 4&#x27;
+<span class="ln">134</span> property = &#x27;tickets&#x27;
+<span class="ln">135</span> input.rack = &#x27;shawl 3;cape 1;raincoat 2;fur coat 4&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.11.end
+<span class="ln">139</span>test.12
+<span class="ln">140</span>*#12. the list of a full rack
+<span class="ln">141</span> description = &#x27;the list of a full rack&#x27;
+<span class="ln">142</span> expected = &#x27;cape 1;raincoat 2;shawl 3;fur coat 4;scarf 5;top hat 6;gloves 7;cane 8&#x27;
+<span class="ln">143</span> property = &#x27;tickets&#x27;
+<span class="ln">144</span> input.rack = &#x27;cane 8;gloves 7;top hat 6;scarf 5;fur coat 4;shawl 3;raincoat 2;cape 1&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.12.end
+<span class="ln">148</span>test.13
+<span class="ln">149</span>*#13. the list of a rack with one thing
+<span class="ln">150</span> description = &#x27;the list of a rack with one thing&#x27;
+<span class="ln">151</span> expected = &#x27;gloves 7&#x27;
+<span class="ln">152</span> property = &#x27;tickets&#x27;
+<span class="ln">153</span> input.rack = &#x27;gloves 7&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.13.end
+<span class="ln">157</span>test.14
+<span class="ln">158</span>*#14. the list when a parasol found no hook
+<span class="ln">159</span> description = &#x27;the list when a parasol found no hook&#x27;
+<span class="ln">160</span> expected = &#x27;raincoat 2;scarf 5&#x27;
+<span class="ln">161</span> property = &#x27;tickets&#x27;
+<span class="ln">162</span> input.rack = &#x27;raincoat 2;parasol 9;scarf 5&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.14.end
+<span class="ln">166</span>test.15
+<span class="ln">167</span>*#15. the scarf and the raincoat change places
+<span class="ln">168</span> description = &#x27;the scarf and the raincoat change places&#x27;
+<span class="ln">169</span> expected = &#x27;scarf 2;raincoat 5;top hat 6&#x27;
+<span class="ln">170</span> property = &#x27;trade&#x27;
+<span class="ln">171</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">172</span> input.first = 5
+<span class="ln">173</span> input.second = 2
+<span class="ln">174</span> :&lt;compiled&gt;
+<span class="ln">175</span> :(test.after)
+<span class="ln">176</span>test.15.end
+<span class="ln">177</span>test.16
+<span class="ln">178</span>*#16. the top hat moves to an empty hook
+<span class="ln">179</span> description = &#x27;the top hat moves to an empty hook&#x27;
+<span class="ln">180</span> expected = &#x27;top hat 1;raincoat 2;scarf 5&#x27;
+<span class="ln">181</span> property = &#x27;trade&#x27;
+<span class="ln">182</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">183</span> input.first = 6
+<span class="ln">184</span> input.second = 1
+<span class="ln">185</span> :&lt;compiled&gt;
+<span class="ln">186</span> :(test.after)
+<span class="ln">187</span>test.16.end
+<span class="ln">188</span>test.17
+<span class="ln">189</span>*#17. an empty hook trades with the raincoat
+<span class="ln">190</span> description = &#x27;an empty hook trades with the raincoat&#x27;
+<span class="ln">191</span> expected = &#x27;scarf 5;top hat 6;raincoat 8&#x27;
+<span class="ln">192</span> property = &#x27;trade&#x27;
+<span class="ln">193</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">194</span> input.first = 8
+<span class="ln">195</span> input.second = 2
+<span class="ln">196</span> :&lt;compiled&gt;
+<span class="ln">197</span> :(test.after)
+<span class="ln">198</span>test.17.end
+<span class="ln">199</span>test.18
+<span class="ln">200</span>*#18. a trade with a hook that is not there changes nothing
+<span class="ln">201</span> description = &#x27;a trade with a hook that is not there changes nothing&#x27;
+<span class="ln">202</span> expected = &#x27;raincoat 2;scarf 5;top hat 6&#x27;
+<span class="ln">203</span> property = &#x27;trade&#x27;
+<span class="ln">204</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">205</span> input.first = 5
+<span class="ln">206</span> input.second = 9
+<span class="ln">207</span> :&lt;compiled&gt;
+<span class="ln">208</span> :(test.after)
+<span class="ln">209</span>test.18.end
+<span class="ln">210</span>test.19
+<span class="ln">211</span>*#19. a trade that starts at a hook that is not there changes nothing
+<span class="ln">212</span> description = &#x27;a trade that starts at a hook that is not there changes nothing&#x27;
+<span class="ln">213</span> expected = &#x27;raincoat 2;scarf 5;top hat 6&#x27;
+<span class="ln">214</span> property = &#x27;trade&#x27;
+<span class="ln">215</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">216</span> input.first = 0
+<span class="ln">217</span> input.second = 6
+<span class="ln">218</span> :&lt;compiled&gt;
+<span class="ln">219</span> :(test.after)
+<span class="ln">220</span>test.19.end
+<span class="ln">221</span>test.20
+<span class="ln">222</span>*#20. the first and the last hook of a full rack trade
+<span class="ln">223</span> description = &#x27;the first and the last hook of a full rack trade&#x27;
+<span class="ln">224</span> expected = &#x27;cane 1;raincoat 2;shawl 3;fur coat 4;scarf 5;top hat 6;gloves 7;cape 8&#x27;
+<span class="ln">225</span> property = &#x27;trade&#x27;
+<span class="ln">226</span> input.rack = &#x27;cane 8;gloves 7;top hat 6;scarf 5;fur coat 4;shawl 3;raincoat 2;cape 1&#x27;
+<span class="ln">227</span> input.first = 1
+<span class="ln">228</span> input.second = 8
+<span class="ln">229</span> :&lt;compiled&gt;
+<span class="ln">230</span> :(test.after)
+<span class="ln">231</span>test.20.end
+<span class="ln">232</span>test.21
+<span class="ln">233</span>*#21. an umbrella is taken in
+<span class="ln">234</span> description = &#x27;an umbrella is taken in&#x27;
+<span class="ln">235</span> expected = &#x27;1: umbrella 1;raincoat 2;scarf 5;top hat 6&#x27;
+<span class="ln">236</span> property = &#x27;take_in&#x27;
+<span class="ln">237</span> input.rack = &#x27;scarf 5;raincoat 2;top hat 6&#x27;
+<span class="ln">238</span> input.thing = &#x27;umbrella&#x27;
+<span class="ln">239</span> :&lt;compiled&gt;
+<span class="ln">240</span> :(test.after)
+<span class="ln">241</span>test.21.end
+<span class="ln">242</span>test.22
+<span class="ln">243</span>*#22. a bowler hat is taken in on a crowded evening
+<span class="ln">244</span> description = &#x27;a bowler hat is taken in on a crowded evening&#x27;
+<span class="ln">245</span> expected = &#x27;5: cape 1;raincoat 2;shawl 3;fur coat 4;bowler hat 5&#x27;
+<span class="ln">246</span> property = &#x27;take_in&#x27;
+<span class="ln">247</span> input.rack = &#x27;shawl 3;cape 1;raincoat 2;fur coat 4&#x27;
+<span class="ln">248</span> input.thing = &#x27;bowler hat&#x27;
+<span class="ln">249</span> :&lt;compiled&gt;
+<span class="ln">250</span> :(test.after)
+<span class="ln">251</span>test.22.end
+<span class="ln">252</span>test.23
+<span class="ln">253</span>*#23. a full rack takes nothing in
+<span class="ln">254</span> description = &#x27;a full rack takes nothing in&#x27;
+<span class="ln">255</span> expected = &#x27;full&#x27;
+<span class="ln">256</span> property = &#x27;take_in&#x27;
+<span class="ln">257</span> input.rack = &#x27;cane 8;gloves 7;top hat 6;scarf 5;fur coat 4;shawl 3;raincoat 2;cape 1&#x27;
+<span class="ln">258</span> input.thing = &#x27;umbrella&#x27;
+<span class="ln">259</span> :&lt;compiled&gt;
+<span class="ln">260</span> :(test.after)
+<span class="ln">261</span>test.23.end
+<span class="ln">262</span>test.24
+<span class="ln">263</span>*#24. a cane takes the last hook
+<span class="ln">264</span> description = &#x27;a cane takes the last hook&#x27;
+<span class="ln">265</span> expected = &#x27;8: cape 1;raincoat 2;shawl 3;fur coat 4;scarf 5;top hat 6;gloves 7;cane 8&#x27;
+<span class="ln">266</span> property = &#x27;take_in&#x27;
+<span class="ln">267</span> input.rack = &#x27;cape 1;raincoat 2;shawl 3;fur coat 4;scarf 5;top hat 6;gloves 7&#x27;
+<span class="ln">268</span> input.thing = &#x27;cane&#x27;
+<span class="ln">269</span> :&lt;compiled&gt;
+<span class="ln">270</span> :(test.after)
+<span class="ln">271</span>test.24.end
+<span class="ln">272</span>test.25
+<span class="ln">273</span>*#25. a parasol goes between two things
+<span class="ln">274</span> description = &#x27;a parasol goes between two things&#x27;
+<span class="ln">275</span> expected = &#x27;2: cape 1;parasol 2;shawl 3&#x27;
+<span class="ln">276</span> property = &#x27;take_in&#x27;
+<span class="ln">277</span> input.rack = &#x27;cape 1;shawl 3&#x27;
+<span class="ln">278</span> input.thing = &#x27;parasol&#x27;
+<span class="ln">279</span> :&lt;compiled&gt;
+<span class="ln">280</span> :(test.after)
+<span class="ln">281</span>test.25.end
+<span class="ln">282</span>tests.done
+<span class="ln">283</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">284</span> &amp;CODE = fail.count
+<span class="ln">285</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Coat Check
+<span class="ln">2</span>*
+<span class="ln">3</span>*  The rack has eight hooks, numbered from 1 to 8.  input.rack holds what
+<span class="ln">4</span>*  hangs on it when a test starts, such as &#x27;scarf 5;raincoat 2;top hat 6&#x27;:
+<span class="ln">5</span>*  the thing, a blank, and the number of its hook.
+<span class="ln">6</span>
+<span class="ln">7</span>*  1. Make the rack here, in an array called hook, and hang the things of
+<span class="ln">8</span>*     input.rack on their hooks.  The thing is everything in front of the
+<span class="ln">9</span>*     digits, without the blank at its end.
+<span class="ln">10</span>  hook = ARRAY(8)
+<span class="ln">11</span>  items = input.rack &#x27;;&#x27;
+<span class="ln">12</span>hang_item  items ? POS(0) BREAK(&amp;DIGITS) . thing SPAN(&amp;DIGITS) . number &#x27;;&#x27; =  :F(hung)
+<span class="ln">13</span>  hook[number] = TRIM(thing)  :(hang_item)
+<span class="ln">14</span>hung
+<span class="ln">15</span>
+<span class="ln">16</span>*  2. listing(rack) takes an array and returns its things as a list, in
+<span class="ln">17</span>*     the order of the hooks.
+<span class="ln">18</span>  DEFINE(&#x27;listing(rack)n,there&#x27;)  :(listing_end)
+<span class="ln">19</span>listing  n = n + 1
+<span class="ln">20</span>  there = rack[n]  :F(listing_made)
+<span class="ln">21</span>  listing = DIFFER(there) listing there &#x27; &#x27; n &#x27;;&#x27;  :(listing)
+<span class="ln">22</span>listing_made  listing ? &#x27;;&#x27; RPOS(0) =  :(RETURN)
+<span class="ln">23</span>listing_end
+<span class="ln">24</span>
+<span class="ln">25</span>*  4. hang(rack,thing) takes an array and a thing.  It hangs the thing on
+<span class="ln">26</span>*     the first free hook and returns the number of that hook, and it fails
+<span class="ln">27</span>*     when no hook is free.
+<span class="ln">28</span>  DEFINE(&#x27;hang(rack,thing)n,there&#x27;)  :(hang_end)
+<span class="ln">29</span>hang  n = n + 1
+<span class="ln">30</span>  there = rack[n]  :F(FRETURN)
+<span class="ln">31</span>  DIFFER(there)  :S(hang)
+<span class="ln">32</span>  rack[n] = thing
+<span class="ln">33</span>  hang = n  :(RETURN)
+<span class="ln">34</span>hang_end
+<span class="ln">35</span>
+<span class="ln">36</span>  :($property)
+<span class="ln">37</span>
+<span class="ln">38</span>*  1. What hangs on the hook input.ticket: the thing, &#x27;nothing on that
+<span class="ln">39</span>*     hook&#x27;, or &#x27;no such hook&#x27;.
+<span class="ln">40</span>claim
+<span class="ln">41</span>  thing = hook[input.ticket]  :F(claim_no_hook)
+<span class="ln">42</span>  result = &#x27;nothing on that hook&#x27;
+<span class="ln">43</span>  result = DIFFER(thing) thing  :(done)
+<span class="ln">44</span>claim_no_hook  result = &#x27;no such hook&#x27;  :(done)
+<span class="ln">45</span>
+<span class="ln">46</span>*  2. The tests call your function listing from here.  Leave this section
+<span class="ln">47</span>*     as it is.
+<span class="ln">48</span>tickets
+<span class="ln">49</span>  result = listing(hook)  :(done)
+<span class="ln">50</span>
+<span class="ln">51</span>*  3. Let the things on the hooks input.first and input.second change
+<span class="ln">52</span>*     places.  A statement that names a hook that is not there fails, and
+<span class="ln">53</span>*     nothing is changed.  The last statement shows the rack to the tests.
+<span class="ln">54</span>trade
+<span class="ln">55</span>  held = hook[input.first]  :F(trade_show)
+<span class="ln">56</span>  hook[input.first] = hook[input.second]  :F(trade_show)
+<span class="ln">57</span>  hook[input.second] = held
+<span class="ln">58</span>trade_show  result = listing(hook)  :(done)
+<span class="ln">59</span>
+<span class="ln">60</span>*  4. The tests call your function hang from here.  Leave this section as
+<span class="ln">61</span>*     it is.
+<span class="ln">62</span>take_in
+<span class="ln">63</span>  ticket = hang(hook, input.thing)  :F(take_in_full)
+<span class="ln">64</span>  result = ticket &#x27;: &#x27; listing(hook)  :(done)
+<span class="ln">65</span>take_in_full  result = &#x27;full&#x27;  :(done)
+<span class="ln">66</span>
+<span class="ln">67</span>done
+<span class="ln">68</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Arrays</h2>
+<p>An array is a row of boxes, each of which holds a value.
+The boxes are numbered, and a program reaches one by its number.</p>
+<h3>Making an array</h3>
+<p>The function <code>ARRAY</code> makes an array with as many elements as its argument says.
+The elements are numbered from 1, and each one starts out holding the null string.
+A hopscotch court has ten squares.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+</code></pre>
+<h3>The elements</h3>
+<p>An element is written as the array followed by the number of the element in square brackets.
+It is used like a variable: it can be assigned to, and it can stand in an expression.
+The number in the brackets can be any expression.</p>
+<p>Each player throws a stone on the court, and the square where it lands holds the name of the player.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  court[3] = 'Ada'
+  court[7] = 'Ben'
+  square = 3
+  OUTPUT = court[square] ' is on square ' square ', and ' court[square + 4] ' is four squares ahead.'
+</code></pre>
+<pre><code class="language-text">Ada is on square 3, and Ben is four squares ahead.
+</code></pre>
+<h3>Beyond the ends</h3>
+<p>Asking for an element that the array does not have is not an error.
+It is a failure, like the failure of a predicate: the statement is given up, and a variable on its left keeps the value that it had.
+An assignment to such an element fails in the same way.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  OUTPUT = court[11]
+  court[11] = 'Cleo'  :S(skip)
+  OUTPUT = 'The stone flew past the last square, and nothing was stored.'
+skip
+</code></pre>
+<pre><code class="language-text">The stone flew past the last square, and nothing was stored.
+</code></pre>
+<p>Neither of the two statements printed a complaint.
+So a wrong number in the brackets does not announce itself: put a goto on the statement when it matters.</p>
+<h3>A loop that ends by itself</h3>
+<p>That failure is the natural end of a loop over an array.
+The loop needs no count of the elements: it runs until one is missing.
+This one draws the court.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  court[3] = 'Ada'
+  court[7] = 'Ben'
+  court[8] = 'Cleo'
+  row =
+  square = 0
+next  square = square + 1
+  row = row '[' court[square] ']'  :S(next)
+  OUTPUT = row
+</code></pre>
+<pre><code class="language-text">[][][Ada][][][][Ben][Cleo][][]
+</code></pre>
+<p>When <code>square</code> reaches 11, <code>court[square]</code> fails, nothing is added to the row, and the loop ends.</p>
+<p>The picture shows the same loop at work on a court of four squares.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/arrays-loop" data-frames="17" data-seconds="27.7"><img class="bead" src="../img/flow/arrays-loop-light.svg#s0" alt="The loop adds a pair of brackets to row for every square of the court. When square is 5 the court has no such element: the statement fails, nothing is added, and the loop is over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 17</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/arrays-loop-light.svg#f0">open alone</a></figcaption></figure>
+<p>The goto of such a loop cannot tell why the statement failed.
+So keep everything else that can fail out of the statement that ends the loop: fetch the element in a statement of its own, and test it in the next one.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  court[3] = 'Ada'
+  court[7] = 'Ben'
+  court[8] = 'Cleo'
+  square = 0
+  stones = 0
+next  square = square + 1
+  player = court[square]  :F(counted)
+  stones = DIFFER(player) stones + 1  :(next)
+counted  OUTPUT = stones ' stones lie on the court.'
+</code></pre>
+<pre><code class="language-text">3 stones lie on the court.
+</code></pre>
+<p>With the test and the element in one statement, <code>stones = DIFFER(court[square]) stones + 1  :S(next)</code>, the loop would stop at square 1, which is empty, and count no stone at all.</p>
+<h3>Filling an array from a text</h3>
+<p>The loop that takes a string apart can put each piece into its element.
+Here every throw is the number of a square, a blank, and the name of a player.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  throws = '3 ADA;8 CLEO;7 BEN;'
+next  throws ? POS(0) SPAN(&amp;DIGITS) . square ' ' BREAK(';') . player ';' =  :F(filled)
+  court[square] = player  :(next)
+filled  OUTPUT = 'Square 7: ' court[7] ', square 8: ' court[8]
+</code></pre>
+<pre><code class="language-text">Square 7: BEN, square 8: CLEO
+</code></pre>
+<p><code>square</code> is a string of digits here, because it came out of a match, and the brackets take it as a number all the same.</p>
+<h3>One array, several names</h3>
+<p>An assignment does not copy an array.
+After <code>other = court</code>, both variables name the same array, and a change made through one is seen through the other.
+A function that is given an array works on the caller's array in the same way.</p>
+<pre><code class="language-snobol4">  DEFINE('sweep(squares)n')  :(sweep_end)
+sweep  n = n + 1
+  squares[n] =  :S(sweep)F(RETURN)
+sweep_end
+  court = ARRAY(10)
+  court[3] = 'Ada'
+  sweep(court)
+  OUTPUT = 'Square 3 holds (' court[3] ') now.'
+</code></pre>
+<pre><code class="language-text">Square 3 holds () now.
+</code></pre>
+<p>The function does not know how long the court is.
+It empties square after square, and returns when an assignment fails.</p>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>An element is written with square brackets: <code>hook[7]</code>.</li>
+<li>The number in the brackets can be a variable, also one that holds digits from a match.</li>
+<li>A statement that asks for an element beyond the end of the array fails, and so does one that assigns to it.</li>
+<li>Give your counters and lists their first values in each section: variables keep their values from one test to the next.</li>
+<li>Every label in the file must be different, so give the labels of each section and each function names of their own.</li>
+<li>The tutorial has a section on <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.4">arrays</a>.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>The curtain goes up at eight, and by half past seven the foyer is full of people with wet coats.
+In this exercise you are going to mind the coats of the theater.</p>
+<p>A guest hands over a coat, a hat, or an umbrella.
+You hang it on a hook, and the guest gets a ticket with the number of that hook.
+The rack has eight hooks, numbered from 1 to 8.</p>
+<p>The tests hand you what hangs on the rack when the evening starts, as one string in the variable <code>input.rack</code>.
+Each thing is given as what it is, a blank, and the number of its hook, and a semicolon stands between two things.
+The things come in no particular order.</p>
+<pre><code class="language-text">scarf 5;raincoat 2;top hat 6
+</code></pre>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Hang up what is there, and answer a ticket</summary><div class="content"><p>Every task needs the rack, so make it first.
+In the upper part of the stub, above the goto that leads to the tasks, make an array of eight elements in the variable <code>hook</code>, and put each thing of <code>input.rack</code> in the element of its hook.
+A thing whose number is not the number of a hook has been handed in by mistake: leave it out.</p>
+<p>Then, in the section <code>claim</code>, the variable <code>input.ticket</code> holds the number on a ticket.
+Assign to <code>result</code> what hangs on that hook.
+When the hook is empty, assign <code>nothing on that hook</code>, and when the rack has no hook of that number, assign <code>no such hook</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.rack</code></th>
+<th><code>input.ticket</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scarf 5;raincoat 2;top hat 6</code></td>
+<td><code>6</code></td>
+<td><code>top hat</code></td>
+</tr>
+<tr>
+<td><code>scarf 5;raincoat 2;top hat 6</code></td>
+<td><code>4</code></td>
+<td><code>nothing on that hook</code></td>
+</tr>
+<tr>
+<td><code>scarf 5;raincoat 2;top hat 6</code></td>
+<td><code>9</code></td>
+<td><code>no such hook</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>ARRAY(8)</code> makes the rack.</li>
+<li>Join a semicolon to the end of <code>input.rack</code>, and take one thing off its front at a time.</li>
+<li>A thing may be two words, so a blank does not end it: the digits do.</li>
+<li>What stands in front of the digits ends with a blank, which does not belong to the thing.</li>
+<li>What happens when a statement assigns to a hook that the rack does not have?</li>
+<li>In <code>claim</code>, fetch the element in a statement of its own.</li>
+<li>When that statement fails, there is no such hook; when it succeeds, the hook may still be empty.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>List the rack</summary><div class="content"><p>At the end of the evening you want a list of what is still there, hook by hook.
+Complete the function <code>listing</code> in the upper part of the stub.
+It takes a rack, and returns its things in the order of the hooks, written as they are in <code>input.rack</code>: the thing, a blank, the number, with a semicolon between two things.
+An empty hook is not on the list.</p>
+<pre><code class="language-snobol4">  OUTPUT = listing(hook)
+</code></pre>
+<pre><code class="language-text">raincoat 2;scarf 5;top hat 6
+</code></pre>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Inside the function, the parameter is the caller's array.</li>
+<li>Name the counter after the closing parenthesis of the prototype, so that it starts as the null string at every call.</li>
+<li>Fetch the element in a statement of its own, and leave the loop when that statement fails.</li>
+<li>A guarded assignment adds a hook to the list only when something hangs on it.</li>
+<li>Put a semicolon behind every thing, and take the last one off at the end.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Let two things change places</summary><div class="content"><p>A long coat sweeps the floor, and you move it to a hook that is higher on the wall.
+In the section <code>trade</code>, the variables <code>input.first</code> and <code>input.second</code> hold the numbers of two hooks.
+Let what hangs on the two hooks change places.
+Either hook may be empty, and when one of the numbers is not the number of a hook, nothing changes.
+The last statement of the section is given: it shows the rack to the tests.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.rack</code></th>
+<th><code>input.first</code></th>
+<th><code>input.second</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scarf 5;raincoat 2;top hat 6</code></td>
+<td><code>5</code></td>
+<td><code>2</code></td>
+<td><code>scarf 2;raincoat 5;top hat 6</code></td>
+</tr>
+<tr>
+<td><code>scarf 5;raincoat 2;top hat 6</code></td>
+<td><code>6</code></td>
+<td><code>1</code></td>
+<td><code>top hat 1;raincoat 2;scarf 5</code></td>
+</tr>
+<tr>
+<td><code>scarf 5;raincoat 2;top hat 6</code></td>
+<td><code>5</code></td>
+<td><code>9</code></td>
+<td><code>raincoat 2;scarf 5;top hat 6</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Keep what hangs on one hook in a variable of your own while you move the other.</li>
+<li>Each of the three statements names an element, and a statement that names an element that is not there fails.</li>
+<li>A goto on the statements that can fail takes care of a number that is not the number of a hook.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Take a thing in</summary><div class="content"><p>Complete the function <code>hang</code> in the upper part of the stub.
+It takes a rack and a thing, hangs the thing on the first hook that is free, and returns the number of that hook, which goes on the ticket.
+When no hook is free, the function fails.</p>
+<pre><code class="language-snobol4">  OUTPUT = hang(hook, 'umbrella')
+  OUTPUT = listing(hook)
+</code></pre>
+<pre><code class="language-text">1
+umbrella 1;raincoat 2;scarf 5;top hat 6
+</code></pre>
+<p>The section <code>take_in</code> calls both functions for the tests: it shows the ticket, a colon, and the list, or the word <code>full</code> when your function fails.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.rack</code></th>
+<th><code>input.thing</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scarf 5;raincoat 2;top hat 6</code></td>
+<td><code>umbrella</code></td>
+<td><code>1: umbrella 1;raincoat 2;scarf 5;top hat 6</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Walk along the hooks until you fetch an empty one.</li>
+<li>When the fetch fails, every hook has been tried: leave through <code>FRETURN</code>.</li>
+<li>An element can stand on the left of an assignment, and the caller sees the change.</li>
+<li>The value of the function is the number of the hook.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

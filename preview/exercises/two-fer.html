@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Fer · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Two-Fer</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">T</span><h1>Two-Fer</h1>
+<span class="muted">practice exercise · <span class="diff easy">easy</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">two-fer.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* STRING data from INPUT.NAME
+<span class="ln">2</span>* Output to RESULT as STRING
+<span class="ln">3</span> RESULT = &#x27;&#x27;
+<span class="ln">4</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./two-fer.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./two-fer.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. no name given
+<span class="ln">33</span> description = &#x27;no name given&#x27;
+<span class="ln">34</span> expected = &#x27;One for you, one for me.&#x27;
+<span class="ln">35</span> property = &#x27;twoFer&#x27;
+<span class="ln">36</span> input.name = &#x27;&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. a name given
+<span class="ln">42</span> description = &#x27;a name given&#x27;
+<span class="ln">43</span> expected = &#x27;One for Alice, one for me.&#x27;
+<span class="ln">44</span> property = &#x27;twoFer&#x27;
+<span class="ln">45</span> input.name = &#x27;Alice&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. another name given
+<span class="ln">51</span> description = &#x27;another name given&#x27;
+<span class="ln">52</span> expected = &#x27;One for Bob, one for me.&#x27;
+<span class="ln">53</span> property = &#x27;twoFer&#x27;
+<span class="ln">54</span> input.name = &#x27;Bob&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>tests.done
+<span class="ln">59</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">60</span> &amp;CODE = fail.count
+<span class="ln">61</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>  RESULT = &#x27;One for &#x27; (DIFFER(INPUT.NAME) INPUT.NAME, &#x27;you&#x27;) &#x27;, one for me.&#x27;
+<span class="ln">2</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<p>In some English accents, when you say &quot;two for&quot; quickly, it sounds like &quot;two fer&quot;.
+Two-for-one is a way of saying that if you buy one, you also get one for free.
+So the phrase &quot;two-fer&quot; often implies a two-for-one offer.</p>
+<p>Imagine a bakery that has a holiday offer where you can buy two cookies for the price of one (&quot;two-fer one!&quot;).
+You take the offer and (very generously) decide to give the extra cookie to someone else in the queue.</p>
+</article>
+    
+    <article class="content"><h1>Instructions</h1><p>Your task is to determine what you will say as you give away the extra cookie.</p>
+<p>If you know the person's name (e.g. if they're named Do-yun), then you will say:</p>
+<pre><code class="language-text">One for Do-yun, one for me.
+</code></pre>
+<p>If you don't know the person's name, you will say <em>you</em> instead.</p>
+<pre><code class="language-text">One for you, one for me.
+</code></pre>
+<p>Here are some examples:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Name</th>
+<th style="text-align:left">Dialogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Alice</td>
+<td style="text-align:left">One for Alice, one for me.</td>
+</tr>
+<tr>
+<td style="text-align:left">Bohdan</td>
+<td style="text-align:left">One for Bohdan, one for me.</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left">One for you, one for me.</td>
+</tr>
+<tr>
+<td style="text-align:left">Zaphod</td>
+<td style="text-align:left">One for Zaphod, one for me.</td>
+</tr>
+</tbody>
+</table>
+<h2>SNOBOL4 specifics</h2>
+<p>Your code in <code>two-fer.sno</code> is run once for each test.
+Before each run the test sets these variables:</p>
+<ul>
+<li><code>INPUT.NAME</code>, the name, or the null string when no name is given</li>
+</ul>
+<p>Put the sentence in <code>RESULT</code>.</p>
+</article>
+    
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

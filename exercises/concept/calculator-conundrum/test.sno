@@ -1,0 +1,342 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./calculator-conundrum.sno') :s(file.exists)
+ output = 'file ./calculator-conundrum.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. an addition
+ description = 'an addition'
+ expected = '16 + 51 = 67'
+ property = 'calculate'
+ input.first = 16
+ input.operation = '+'
+ input.second = 51
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. a multiplication
+ description = 'a multiplication'
+ expected = '32 * 6 = 192'
+ property = 'calculate'
+ input.first = 32
+ input.operation = '*'
+ input.second = 6
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. a division
+ description = 'a division'
+ expected = '512 / 4 = 128'
+ property = 'calculate'
+ input.first = 512
+ input.operation = '/'
+ input.second = 4
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. a division that leaves a remainder
+ description = 'a division that leaves a remainder'
+ expected = '7 / 2 = 3'
+ property = 'calculate'
+ input.first = 7
+ input.operation = '/'
+ input.second = 2
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. a subtraction that goes below zero
+ description = 'a subtraction that goes below zero'
+ expected = '9 - 12 = -3'
+ property = 'calculate'
+ input.first = 9
+ input.operation = '-'
+ input.second = 12
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. a word as the first number
+ description = 'a word as the first number'
+ expected = 'Whole numbers only.'
+ property = 'calculate'
+ input.first = 'twelve'
+ input.operation = '+'
+ input.second = 3
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. a word as the second number
+ description = 'a word as the second number'
+ expected = 'Whole numbers only.'
+ property = 'calculate'
+ input.first = 4
+ input.operation = '*'
+ input.second = 'three'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. a number with a fraction
+ description = 'a number with a fraction'
+ expected = 'Whole numbers only.'
+ property = 'calculate'
+ input.first = '2.5'
+ input.operation = '+'
+ input.second = 1
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. a fraction as the second number
+ description = 'a fraction as the second number'
+ expected = 'Whole numbers only.'
+ property = 'calculate'
+ input.first = 10
+ input.operation = '-'
+ input.second = '0.5'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. a calculation after a refusal is done as usual
+ description = 'a calculation after a refusal is done as usual'
+ expected = '512 / 4 = 128'
+ property = 'calculate'
+ input.first = 512
+ input.operation = '/'
+ input.second = 4
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. a division by zero
+ description = 'a division by zero'
+ expected = 'Error 2: Error in arithmetic operation'
+ property = 'calculate'
+ input.first = 512
+ input.operation = '/'
+ input.second = 0
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. a multiplication after an error is done as usual
+ description = 'a multiplication after an error is done as usual'
+ expected = '6 * 7 = 42'
+ property = 'calculate'
+ input.first = 6
+ input.operation = '*'
+ input.second = 7
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. zero divided by zero
+ description = 'zero divided by zero'
+ expected = 'Error 2: Error in arithmetic operation'
+ property = 'calculate'
+ input.first = 0
+ input.operation = '/'
+ input.second = 0
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. a word is refused after an error as before
+ description = 'a word is refused after an error as before'
+ expected = 'Whole numbers only.'
+ property = 'calculate'
+ input.first = 'ten'
+ input.operation = '/'
+ input.second = 0
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. an addition after an error is done as usual
+ description = 'an addition after an error is done as usual'
+ expected = '8 + 1 = 9'
+ property = 'calculate'
+ input.first = 8
+ input.operation = '+'
+ input.second = 1
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. the limit after a calculation that was done
+ description = 'the limit after a calculation that was done'
+ expected = '20 / 4 = 5 [limit 0]'
+ property = 'limit_after'
+ input.first = 20
+ input.operation = '/'
+ input.second = 4
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. the limit after a calculation that ended in an error
+ description = 'the limit after a calculation that ended in an error'
+ expected = 'Error 2: Error in arithmetic operation [limit 0]'
+ property = 'limit_after'
+ input.first = 20
+ input.operation = '/'
+ input.second = 0
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. the limit after a refusal
+ description = 'the limit after a refusal'
+ expected = 'Whole numbers only. [limit 0]'
+ property = 'limit_after'
+ input.first = 'one'
+ input.operation = '+'
+ input.second = 1
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. a remainder
+ description = 'a remainder'
+ expected = '17 % 5 = 2'
+ property = 'calculate'
+ input.first = 17
+ input.operation = '%'
+ input.second = 5
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. a power
+ description = 'a power'
+ expected = '2 ^ 10 = 1024'
+ property = 'calculate'
+ input.first = 2
+ input.operation = '^'
+ input.second = 10
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. a remainder after a division by zero
+ description = 'a remainder after a division by zero'
+ expected = 'Error 2: Error in arithmetic operation'
+ property = 'calculate'
+ input.first = 17
+ input.operation = '%'
+ input.second = 0
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. a division after an error is done as usual
+ description = 'a division after an error is done as usual'
+ expected = '9 / 3 = 3'
+ property = 'calculate'
+ input.first = 9
+ input.operation = '/'
+ input.second = 3
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. zero to a power below zero
+ description = 'zero to a power below zero'
+ expected = 'Error 2: Error in arithmetic operation'
+ property = 'calculate'
+ input.first = 0
+ input.operation = '^'
+ input.second = -1
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. a power that the machine can still hold
+ description = 'a power that the machine can still hold'
+ expected = '2 ^ 62 = 4611686018427387904'
+ property = 'calculate'
+ input.first = 2
+ input.operation = '^'
+ input.second = 62
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. a power that is too large
+ description = 'a power that is too large'
+ expected = 'Error 2: Error in arithmetic operation'
+ property = 'calculate'
+ input.first = 2
+ input.operation = '^'
+ input.second = 63
+ :<compiled>
+ :(test.after)
+test.25.end
+test.26
+*#26. another power that is too large
+ description = 'another power that is too large'
+ expected = 'Error 2: Error in arithmetic operation'
+ property = 'calculate'
+ input.first = 10
+ input.operation = '^'
+ input.second = 19
+ :<compiled>
+ :(test.after)
+test.26.end
+test.27
+*#27. a power after an error is done as usual
+ description = 'a power after an error is done as usual'
+ expected = '3 ^ 2 = 9'
+ property = 'calculate'
+ input.first = 3
+ input.operation = '^'
+ input.second = 2
+ :<compiled>
+ :(test.after)
+test.27.end
+test.28
+*#28. the limit after a power that was too large
+ description = 'the limit after a power that was too large'
+ expected = 'Error 2: Error in arithmetic operation [limit 0]'
+ property = 'limit_after'
+ input.first = 3
+ input.operation = '^'
+ input.second = 40
+ :<compiled>
+ :(test.after)
+test.28.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

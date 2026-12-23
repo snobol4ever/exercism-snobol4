@@ -1,0 +1,247 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./form-letter.sno') :s(file.exists)
+ output = 'file ./form-letter.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. a sum of two facts
+ description = 'a sum of two facts'
+ expected = 5
+ property = 'piece'
+ input.piece = 'adults + children'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. a fact by itself
+ description = 'a fact by itself'
+ expected = 'Mrs. Ashby'
+ property = 'piece'
+ input.piece = 'guest'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. two balloons for each child
+ description = 'two balloons for each child'
+ expected = 6
+ property = 'piece'
+ input.piece = '2 * children'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. a sum without blanks
+ description = 'a sum without blanks'
+ expected = 'nothing'
+ property = 'piece'
+ input.piece = '2*children'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. a sum that stops in the middle
+ description = 'a sum that stops in the middle'
+ expected = 'nothing'
+ property = 'piece'
+ input.piece = 'adults +'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. a fact with words joined to it
+ description = 'a fact with words joined to it'
+ expected = 'Sunday at noon'
+ property = 'piece'
+ input.piece = "day ' at noon'"
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. words behind a test that holds
+ description = 'words behind a test that holds'
+ expected = 'Bring a ball.'
+ property = 'piece'
+ input.piece = "GT(children, 2) 'Bring a ball.'"
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. words behind a test that does not hold
+ description = 'words behind a test that does not hold'
+ expected = 'nothing'
+ property = 'piece'
+ input.piece = "GT(children, 5) 'Bring a second car.'"
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. a name that is spelled wrong counts as nothing
+ description = 'a name that is spelled wrong counts as nothing'
+ expected = 2
+ property = 'piece'
+ input.piece = 'adults + chilren'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. a division behind a test of its own
+ description = 'a division behind a test of its own'
+ expected = 4
+ property = 'piece'
+ input.piece = 'GT(children, 0) 12 / children'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. a letter with one piece
+ description = 'a letter with one piece'
+ expected = 'Please bring 6 balloons.'
+ property = 'letter'
+ input.letter = 'Please bring {2 * children} balloons.'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. a letter with three pieces
+ description = 'a letter with three pieces'
+ expected = 'Dear Mrs. Ashby, we meet on Sunday. Please bring 5 chairs.'
+ property = 'letter'
+ input.letter = 'Dear {guest}, we meet on {day}. Please bring {adults + children} chairs.'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. a piece that fails does not stop the pieces behind it
+ description = 'a piece that fails does not stop the pieces behind it'
+ expected = 'Bring  balloons and 2 chairs on Sunday.'
+ property = 'letter'
+ input.letter = 'Bring {2*children} balloons and {adults} chairs on {day}.'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. a last line that the family gets
+ description = 'a last line that the family gets'
+ expected = 'See you on Sunday. Bring a ball.'
+ property = 'letter'
+ input.letter = "See you on {day}.{GT(children, 2) ' Bring a ball.'}"
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. a last line that the family does not get
+ description = 'a last line that the family does not get'
+ expected = 'See you on Sunday.'
+ property = 'letter'
+ input.letter = "See you on {day}.{GT(children, 5) ' Bring a second car.'}"
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. a name that is spelled wrong leaves a gap
+ description = 'a name that is spelled wrong leaves a gap'
+ expected = 'Dear , we meet on Sunday.'
+ property = 'letter'
+ input.letter = 'Dear {gest}, we meet on {day}.'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. a letter without pieces
+ description = 'a letter without pieces'
+ expected = 'The picnic is off.'
+ property = 'letter'
+ input.letter = 'The picnic is off.'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. the card of a family without children
+ description = 'the card of a family without children'
+ expected = 'Dear Mr. Brook, we count 1 of you.'
+ property = 'card'
+ input.card = "guest = 'Mr. Brook'; adults = 1; children = 0"
+ input.letter = "Dear {guest}, we count {adults + children} of you.{GT(children, 0) ' Bring a ball.'}"
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. a card that works something out
+ description = 'a card that works something out'
+ expected = 'Dear Ms. Cole, please bring 7 chairs.'
+ property = 'card'
+ input.card = "guest = 'Ms. Cole'; children = 5; chairs = adults + children"
+ input.letter = 'Dear {guest}, please bring {chairs} chairs.'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. a card with one statement
+ description = 'a card with one statement'
+ expected = 'Dear Mrs. Ashby, we meet on Saturday.'
+ property = 'card'
+ input.card = "day = 'Saturday'"
+ input.letter = 'Dear {guest}, we meet on {day}.'
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. a card that cannot be compiled
+ description = 'a card that cannot be compiled'
+ expected = 'no card'
+ property = 'card'
+ input.card = "guest = 'Mr. Dale; adults = 1"
+ input.letter = 'Dear {guest}, we meet on {day}.'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. a piece that guards its own division
+ description = 'a piece that guards its own division'
+ expected = 'We have 12 sweets.'
+ property = 'card'
+ input.card = 'children = 0'
+ input.letter = "We have 12 sweets.{GT(children, 0) ' That makes ' 12 / children ' for each child.'}"
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. the same piece for a family with children
+ description = 'the same piece for a family with children'
+ expected = 'We have 12 sweets. That makes 3 for each child.'
+ property = 'card'
+ input.card = 'children = 4'
+ input.letter = "We have 12 sweets.{GT(children, 0) ' That makes ' 12 / children ' for each child.'}"
+ :<compiled>
+ :(test.after)
+test.23.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

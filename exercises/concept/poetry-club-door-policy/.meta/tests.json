@@ -1,0 +1,158 @@
+{
+  "exercise": "poetry-club-door-policy",
+  "cases": [
+    {
+      "description": "the first letter of line 1 of the front door poem",
+      "task": 1,
+      "property": "front_door_response",
+      "input": {
+        "line": "Soft on the roof"
+      },
+      "expected": "S"
+    },
+    {
+      "description": "the first letter of line 2 of the front door poem",
+      "task": 1,
+      "property": "front_door_response",
+      "input": {
+        "line": "Nothing to hear"
+      },
+      "expected": "N"
+    },
+    {
+      "description": "the first letter of line 3 of the front door poem",
+      "task": 1,
+      "property": "front_door_response",
+      "input": {
+        "line": "Over the hedge"
+      },
+      "expected": "O"
+    },
+    {
+      "description": "the first letter of line 4 of the front door poem",
+      "task": 1,
+      "property": "front_door_response",
+      "input": {
+        "line": "White by the door"
+      },
+      "expected": "W"
+    },
+    {
+      "description": "the front door password from SNOW",
+      "task": 2,
+      "property": "front_door_password",
+      "input": {
+        "word": "SNOW"
+      },
+      "expected": "Snow"
+    },
+    {
+      "description": "the front door password from snow",
+      "task": 2,
+      "property": "front_door_password",
+      "input": {
+        "word": "snow"
+      },
+      "expected": "Snow"
+    },
+    {
+      "description": "the front door password from sNoW",
+      "task": 2,
+      "property": "front_door_password",
+      "input": {
+        "word": "sNoW"
+      },
+      "expected": "Snow"
+    },
+    {
+      "description": "the front door password from WINTER",
+      "task": 2,
+      "property": "front_door_password",
+      "input": {
+        "word": "WINTER"
+      },
+      "expected": "Winter"
+    },
+    {
+      "description": "the front door password from a word of one letter",
+      "task": 2,
+      "property": "front_door_password",
+      "input": {
+        "word": "o"
+      },
+      "expected": "O"
+    },
+    {
+      "description": "the last letter of line 1 of the back door poem",
+      "task": 3,
+      "property": "back_door_response",
+      "input": {
+        "line": "Quiet in the room"
+      },
+      "expected": "m"
+    },
+    {
+      "description": "the last letter of line 2 of the back door poem (with blanks after it)",
+      "task": 3,
+      "property": "back_door_response",
+      "input": {
+        "line": "Nobody says hello   "
+      },
+      "expected": "o"
+    },
+    {
+      "description": "the last letter of line 3 of the back door poem (with blanks after it)",
+      "task": 3,
+      "property": "back_door_response",
+      "input": {
+        "line": "The kettle sings too "
+      },
+      "expected": "o"
+    },
+    {
+      "description": "the last letter of line 4 of the back door poem",
+      "task": 3,
+      "property": "back_door_response",
+      "input": {
+        "line": "And then the rain"
+      },
+      "expected": "n"
+    },
+    {
+      "description": "four knocks for Snow",
+      "task": 4,
+      "property": "knocks",
+      "input": {
+        "word": "Snow"
+      },
+      "expected": "knock knock knock knock"
+    },
+    {
+      "description": "six knocks for Winter",
+      "task": 4,
+      "property": "knocks",
+      "input": {
+        "word": "Winter"
+      },
+      "expected": "knock knock knock knock knock knock"
+    },
+    {
+      "description": "three knocks for Sun",
+      "task": 4,
+      "property": "knocks",
+      "input": {
+        "word": "Sun"
+      },
+      "expected": "knock knock knock"
+    },
+    {
+      "description": "one knock for a password of one letter",
+      "task": 4,
+      "property": "knocks",
+      "input": {
+        "word": "O"
+      },
+      "expected": "knock"
+    }
+  ]
+}

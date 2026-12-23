@@ -1,0 +1,37 @@
+*  Bake Sale
+*
+*  input.sales holds the sales of the day as a string, such as
+*  'bun;scone;bun;pie;bun;scone'.
+
+*  1. Count the sales here: make a table called tally that holds, for each
+*     kind of cake on the list, the number sold.
+
+  :($property)
+
+*  1. The kind input.cake, a colon, a blank, and the number sold, such as
+*     'bun: 3'.
+sold
+  result =  :(done)
+
+*  2. The kind that sold the most and the kind that sold the least, each
+*     with its number, such as 'bun 3;pie 1'.
+best_and_worst
+  result =  :(done)
+
+*  3. The kinds in alphabetical order, each with the number sold, such as
+*     'bun 3;pie 1;scone 2'.
+summary
+  result =  :(done)
+
+*  4. The money that the day brought in, by the prices of input.prices,
+*     such as 'bun 2;scone 3;pie 5'.
+takings
+  result =  :(done)
+
+*  5. The kinds of input.prices that nobody bought, in alphabetical order,
+*     such as 'flan;tart', or 'none'.
+unsold
+  result =  :(done)
+
+done
+END

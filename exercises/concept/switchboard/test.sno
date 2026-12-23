@@ -1,0 +1,263 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./switchboard.sno') :s(file.exists)
+ output = 'file ./switchboard.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. the doctor is talking to the mill
+ description = 'the doctor is talking to the mill'
+ expected = 'mill'
+ property = 'talking_to'
+ input.party = 'doctor'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. the station is talking to the inn
+ description = 'the station is talking to the inn'
+ expected = 'inn'
+ property = 'talking_to'
+ input.party = 'station'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. the bakery is talking to nobody
+ description = 'the bakery is talking to nobody'
+ expected = 'nobody'
+ property = 'talking_to'
+ input.party = 'bakery'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. the mill is talking to the doctor
+ description = 'the mill is talking to the doctor'
+ expected = 'doctor'
+ property = 'talking_to'
+ input.party = 'mill'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. the school is talking to nobody
+ description = 'the school is talking to nobody'
+ expected = 'nobody'
+ property = 'talking_to'
+ input.party = 'school'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. the bakery asks for the school
+ description = 'the bakery asks for the school'
+ expected = 'bakery: school, doctor: mill, inn: station, mill: doctor, school: bakery, station: inn'
+ property = 'connect'
+ input.caller = 'bakery'
+ input.wanted = 'school'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. the school asks for the bakery
+ description = 'the school asks for the bakery'
+ expected = 'bakery: school, doctor: mill, inn: station, mill: doctor, school: bakery, station: inn'
+ property = 'connect'
+ input.caller = 'school'
+ input.wanted = 'bakery'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. the bakery asks for the doctor, who is talking
+ description = 'the bakery asks for the doctor, who is talking'
+ expected = 'busy; bakery: -, doctor: mill, inn: station, mill: doctor, school: -, station: inn'
+ property = 'connect'
+ input.caller = 'bakery'
+ input.wanted = 'doctor'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. the school asks for the station, which is talking
+ description = 'the school asks for the station, which is talking'
+ expected = 'busy; bakery: -, doctor: mill, inn: station, mill: doctor, school: -, station: inn'
+ property = 'connect'
+ input.caller = 'school'
+ input.wanted = 'station'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. a night call for the doctor
+ description = 'a night call for the doctor'
+ expected = 'nurse'
+ property = 'night'
+ input.party = 'doctor'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. a night call for the inn
+ description = 'a night call for the inn'
+ expected = 'porter'
+ property = 'night'
+ input.party = 'inn'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. a night call for the station
+ description = 'a night call for the station'
+ expected = 'signalman'
+ property = 'night'
+ input.party = 'station'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. a night call for the school
+ description = 'a night call for the school'
+ expected = 'caretaker'
+ property = 'night'
+ input.party = 'school'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. the doctor hangs up
+ description = 'the doctor hangs up'
+ expected = 'bakery: -, doctor: -, inn: station, mill: -, school: -, station: inn'
+ property = 'receiver_down'
+ input.party = 'doctor'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. the station hangs up
+ description = 'the station hangs up'
+ expected = 'bakery: -, doctor: mill, inn: -, mill: doctor, school: -, station: -'
+ property = 'receiver_down'
+ input.party = 'station'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. the mill hangs up
+ description = 'the mill hangs up'
+ expected = 'bakery: -, doctor: -, inn: station, mill: -, school: -, station: inn'
+ property = 'receiver_down'
+ input.party = 'mill'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. the inn hangs up
+ description = 'the inn hangs up'
+ expected = 'bakery: -, doctor: mill, inn: -, mill: doctor, school: -, station: -'
+ property = 'receiver_down'
+ input.party = 'inn'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. closing time for the doctor and the inn
+ description = 'closing time for the doctor and the inn'
+ expected = 'bakery: -, doctor: -, inn: -, mill: -, school: -, station: -'
+ property = 'closing'
+ input.parties = 'doctor inn'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. closing time for the bakery and the station
+ description = 'closing time for the bakery and the station'
+ expected = 'bakery: -, doctor: mill, inn: -, mill: doctor, school: -, station: -'
+ property = 'closing'
+ input.parties = 'bakery station'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. closing time for both ends of one call
+ description = 'closing time for both ends of one call'
+ expected = 'bakery: -, doctor: -, inn: station, mill: -, school: -, station: inn'
+ property = 'closing'
+ input.parties = 'mill doctor'
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. closing time for everybody
+ description = 'closing time for everybody'
+ expected = 'bakery: -, doctor: -, inn: -, mill: -, school: -, station: -'
+ property = 'closing'
+ input.parties = 'bakery doctor inn mill school station'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. a local call
+ description = 'a local call'
+ expected = 'Connecting you now.'
+ property = 'ring'
+ input.kind = 'local'
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. a trunk call
+ description = 'a trunk call'
+ expected = 'Please hold for the trunk line.'
+ property = 'ring'
+ input.kind = 'trunk'
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. a call for the fire brigade
+ description = 'a call for the fire brigade'
+ expected = 'The fire brigade is on its way.'
+ property = 'ring'
+ input.kind = 'fire'
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. a telegram
+ description = 'a telegram'
+ expected = 'Please spell it slowly.'
+ property = 'ring'
+ input.kind = 'telegram'
+ :<compiled>
+ :(test.after)
+test.25.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

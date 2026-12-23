@@ -1,0 +1,227 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./bake-sale.sno') :s(file.exists)
+ output = 'file ./bake-sale.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. the buns of a day with three kinds
+ description = 'the buns of a day with three kinds'
+ expected = 'bun: 3'
+ property = 'sold'
+ input.sales = 'bun;scone;bun;pie;bun;scone'
+ input.cake = 'bun'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. the pies of a day with three kinds
+ description = 'the pies of a day with three kinds'
+ expected = 'pie: 1'
+ property = 'sold'
+ input.sales = 'bun;scone;bun;pie;bun;scone'
+ input.cake = 'pie'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. the only sale of a quiet day
+ description = 'the only sale of a quiet day'
+ expected = 'tart: 1'
+ property = 'sold'
+ input.sales = 'tart'
+ input.cake = 'tart'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. the pies of a busy day
+ description = 'the pies of a busy day'
+ expected = 'pie: 4'
+ property = 'sold'
+ input.sales = 'pie;bun;pie;flan;pie;bun;tart;flan;pie'
+ input.cake = 'pie'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. a kind that was not sold
+ description = 'a kind that was not sold'
+ expected = 'tart: 0'
+ property = 'sold'
+ input.sales = 'bun;scone;bun;pie;bun;scone'
+ input.cake = 'tart'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. the best and the worst of a day with three kinds
+ description = 'the best and the worst of a day with three kinds'
+ expected = 'bun 3;pie 1'
+ property = 'best_and_worst'
+ input.sales = 'bun;scone;bun;pie;bun;scone'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. the best and the worst of a busy day
+ description = 'the best and the worst of a busy day'
+ expected = 'pie 4;tart 1'
+ property = 'best_and_worst'
+ input.sales = 'pie;bun;pie;flan;pie;bun;tart;flan;pie'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. the best and the worst of a day of scones
+ description = 'the best and the worst of a day of scones'
+ expected = 'scone 2;bun 1'
+ property = 'best_and_worst'
+ input.sales = 'scone;scone;bun'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. the best and the worst of a day with one kind
+ description = 'the best and the worst of a day with one kind'
+ expected = 'tart 1;tart 1'
+ property = 'best_and_worst'
+ input.sales = 'tart'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. the summary of a day with three kinds
+ description = 'the summary of a day with three kinds'
+ expected = 'bun 3;pie 1;scone 2'
+ property = 'summary'
+ input.sales = 'bun;scone;bun;pie;bun;scone'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. the summary of a quiet day
+ description = 'the summary of a quiet day'
+ expected = 'tart 1'
+ property = 'summary'
+ input.sales = 'tart'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. the summary of a busy day
+ description = 'the summary of a busy day'
+ expected = 'bun 2;flan 2;pie 4;tart 1'
+ property = 'summary'
+ input.sales = 'pie;bun;pie;flan;pie;bun;tart;flan;pie'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. the takings of a day with three kinds
+ description = 'the takings of a day with three kinds'
+ expected = 17
+ property = 'takings'
+ input.sales = 'bun;scone;bun;pie;bun;scone'
+ input.prices = 'bun 2;scone 3;pie 5;tart 4;flan 6'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. the takings of a quiet day
+ description = 'the takings of a quiet day'
+ expected = 4
+ property = 'takings'
+ input.sales = 'tart'
+ input.prices = 'bun 2;scone 3;pie 5;tart 4;flan 6'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. the takings of a busy day
+ description = 'the takings of a busy day'
+ expected = 40
+ property = 'takings'
+ input.sales = 'pie;bun;pie;flan;pie;bun;tart;flan;pie'
+ input.prices = 'bun 2;scone 3;pie 5;tart 4;flan 6'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. the takings of a day of scones at other prices
+ description = 'the takings of a day of scones at other prices'
+ expected = 9
+ property = 'takings'
+ input.sales = 'scone;scone;bun'
+ input.prices = 'scone 3;bun 3'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. what nobody bought on a day with three kinds
+ description = 'what nobody bought on a day with three kinds'
+ expected = 'flan;tart'
+ property = 'unsold'
+ input.sales = 'bun;scone;bun;pie;bun;scone'
+ input.prices = 'bun 2;scone 3;pie 5;tart 4;flan 6'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. what nobody bought on a quiet day
+ description = 'what nobody bought on a quiet day'
+ expected = 'bun;flan;pie;scone'
+ property = 'unsold'
+ input.sales = 'tart'
+ input.prices = 'bun 2;scone 3;pie 5;tart 4;flan 6'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. what nobody bought on a busy day
+ description = 'what nobody bought on a busy day'
+ expected = 'scone'
+ property = 'unsold'
+ input.sales = 'pie;bun;pie;flan;pie;bun;tart;flan;pie'
+ input.prices = 'bun 2;scone 3;pie 5;tart 4;flan 6'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. a day on which every kind was bought
+ description = 'a day on which every kind was bought'
+ expected = 'none'
+ property = 'unsold'
+ input.sales = 'scone;scone;bun'
+ input.prices = 'scone 3;bun 3'
+ :<compiled>
+ :(test.after)
+test.20.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

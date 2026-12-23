@@ -1,0 +1,25 @@
+{
+  "authors": [
+    "LCherryholmes"
+  ],
+  "files": {
+    "solution": [
+      "nesting-dolls.sno"
+    ],
+    "test": [
+      "test.sno"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sno"
+    ],
+    "invalidator": [
+      "lib/cmprep.sno",
+      "lib/inhale.sno",
+      "lib/listtests.sno",
+      "lib/nextword.sno",
+      "lib/whereami.sno"
+    ]
+  },
+  "icon": "role-playing-game",
+  "blurb": "Learn about deferred evaluation by keeping the records of a maker of nesting dolls."
+}

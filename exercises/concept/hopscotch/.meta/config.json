@@ -1,0 +1,25 @@
+{
+  "authors": [
+    "LCherryholmes"
+  ],
+  "files": {
+    "solution": [
+      "hopscotch.sno"
+    ],
+    "test": [
+      "test.sno"
+    ],
+    "exemplar": [
+      ".meta/exemplar.sno"
+    ],
+    "invalidator": [
+      "lib/cmprep.sno",
+      "lib/inhale.sno",
+      "lib/listtests.sno",
+      "lib/nextword.sno",
+      "lib/whereami.sno"
+    ]
+  },
+  "icon": "boardwalk-games",
+  "blurb": "Learn about backtracking by keeping the score sheet of a hopscotch game."
+}

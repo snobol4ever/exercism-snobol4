@@ -1,0 +1,302 @@
+{
+  "exercise": "hopscotch",
+  "cases": [
+    {
+      "description": "a round of three moves",
+      "task": 1,
+      "property": "is_round",
+      "input": {
+        "round": "go hop skip jump home"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "a round with no moves",
+      "task": 1,
+      "property": "is_round",
+      "input": {
+        "round": "go home"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "a round must end at home",
+      "task": 1,
+      "property": "is_round",
+      "input": {
+        "round": "go hop skip"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "a round of hops",
+      "task": 1,
+      "property": "is_round",
+      "input": {
+        "round": "go hop hop hop hop home"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "a round must start with go",
+      "task": 1,
+      "property": "is_round",
+      "input": {
+        "round": "hop skip home"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "a long round",
+      "task": 1,
+      "property": "is_round",
+      "input": {
+        "round": "go jump skip jump skip hop home"
+      },
+      "expected": "yes"
+    },
+    {
+      "description": "a twirl is not a move",
+      "task": 1,
+      "property": "is_round",
+      "input": {
+        "round": "go hop twirl home"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "home comes once",
+      "task": 1,
+      "property": "is_round",
+      "input": {
+        "round": "go hop home home"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "a blank comes between two moves",
+      "task": 1,
+      "property": "is_round",
+      "input": {
+        "round": "go hophop home"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "nothing comes after home",
+      "task": 1,
+      "property": "is_round",
+      "input": {
+        "round": "go hop skip home again"
+      },
+      "expected": "no"
+    },
+    {
+      "description": "the moves of a round of three",
+      "task": 2,
+      "property": "moves",
+      "input": {
+        "round": "go hop skip jump home"
+      },
+      "expected": "hop skip jump"
+    },
+    {
+      "description": "the one move of a short round",
+      "task": 2,
+      "property": "moves",
+      "input": {
+        "round": "go jump home"
+      },
+      "expected": "jump"
+    },
+    {
+      "description": "no moves in a round without a move",
+      "task": 2,
+      "property": "moves",
+      "input": {
+        "round": "go home"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "the moves of a long round",
+      "task": 2,
+      "property": "moves",
+      "input": {
+        "round": "go skip skip hop jump hop home"
+      },
+      "expected": "skip skip hop jump hop"
+    },
+    {
+      "description": "a skip, a hop, and a double jump",
+      "task": 3,
+      "property": "skip_to_double",
+      "input": {
+        "round": "go skip hop jump jump home"
+      },
+      "expected": "skip hop jump jump"
+    },
+    {
+      "description": "a single jump on the way to the double jump",
+      "task": 3,
+      "property": "skip_to_double",
+      "input": {
+        "round": "go skip jump hop jump jump home"
+      },
+      "expected": "skip jump hop jump jump"
+    },
+    {
+      "description": "the double jump comes first",
+      "task": 3,
+      "property": "skip_to_double",
+      "input": {
+        "round": "go jump jump hop skip home"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "from the first skip",
+      "task": 3,
+      "property": "skip_to_double",
+      "input": {
+        "round": "go hop skip skip jump jump home"
+      },
+      "expected": "skip skip jump jump"
+    },
+    {
+      "description": "no jump is double",
+      "task": 3,
+      "property": "skip_to_double",
+      "input": {
+        "round": "go skip jump hop jump home"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "three jumps in a row",
+      "task": 3,
+      "property": "skip_to_double",
+      "input": {
+        "round": "go skip jump jump jump home"
+      },
+      "expected": "skip jump jump"
+    },
+    {
+      "description": "a round without a skip",
+      "task": 3,
+      "property": "skip_to_double",
+      "input": {
+        "round": "go hop jump jump hop home"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "a double jump in front of the skip, and one behind it",
+      "task": 3,
+      "property": "skip_to_double",
+      "input": {
+        "round": "go jump jump skip hop jump jump home"
+      },
+      "expected": "skip hop jump jump"
+    },
+    {
+      "description": "two jumps, and a hop after the last",
+      "task": 4,
+      "property": "before_last_jump",
+      "input": {
+        "round": "go skip jump hop jump hop home"
+      },
+      "expected": "skip jump hop"
+    },
+    {
+      "description": "one jump, and two skips after it",
+      "task": 4,
+      "property": "before_last_jump",
+      "input": {
+        "round": "go hop jump skip skip home"
+      },
+      "expected": "hop"
+    },
+    {
+      "description": "three jumps in a row",
+      "task": 4,
+      "property": "before_last_jump",
+      "input": {
+        "round": "go jump jump jump home"
+      },
+      "expected": "jump jump"
+    },
+    {
+      "description": "the last jump ends the round",
+      "task": 4,
+      "property": "before_last_jump",
+      "input": {
+        "round": "go hop skip jump home"
+      },
+      "expected": "hop skip"
+    },
+    {
+      "description": "jumps with skips between them",
+      "task": 4,
+      "property": "before_last_jump",
+      "input": {
+        "round": "go hop jump skip jump skip home"
+      },
+      "expected": "hop jump skip"
+    },
+    {
+      "description": "a note with a note inside, behind a note on a hop",
+      "task": 5,
+      "property": "jump_note",
+      "input": {
+        "round": "go hop (left foot) jump (both feet (well done)) home"
+      },
+      "expected": "both feet (well done)"
+    },
+    {
+      "description": "a plain note",
+      "task": 5,
+      "property": "jump_note",
+      "input": {
+        "round": "go jump (high) hop home"
+      },
+      "expected": "high"
+    },
+    {
+      "description": "a note on a hop only",
+      "task": 5,
+      "property": "jump_note",
+      "input": {
+        "round": "go hop (left foot) skip jump home"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "the first jump has no note",
+      "task": 5,
+      "property": "jump_note",
+      "input": {
+        "round": "go jump hop (slowly) jump (at last) home"
+      },
+      "expected": "at last"
+    },
+    {
+      "description": "a note with two notes inside",
+      "task": 5,
+      "property": "jump_note",
+      "input": {
+        "round": "go skip jump ((a) and (b)) home"
+      },
+      "expected": "(a) and (b)"
+    },
+    {
+      "description": "a note that is never closed",
+      "task": 5,
+      "property": "jump_note",
+      "input": {
+        "round": "go jump (both feet (well done) home"
+      },
+      "expected": "none"
+    }
+  ]
+}

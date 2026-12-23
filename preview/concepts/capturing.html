@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capturing · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Capturing</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Ca</span>
+<div><h1>Capturing</h1><p class="lead">A match can hand you the pieces it matched. Learn conditional assignment, which captures a piece when the whole match succeeds, immediate assignment, which shows what the scanner tries on the way, and the pattern that takes the rest of the subject.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>A match that succeeds says that the pattern is somewhere in the subject, and no more.
+With the word pattern of the last concept, <code>('H' | 'L') ('O' | 'OO') ('P' | 'PS')</code>, it does not say which of the eight words was found.
+But a pattern match can do more than succeed or fail: it can hand you the pieces of the subject that it matched.
+A match leaves three questions open, and there is an operator for each: which piece was matched (<code>.</code>), how far the scanner got (<code>$</code>), and where in the subject it was (<code>@</code>).</p>
+<h2>Conditional assignment</h2>
+<p>A <code>.</code> after a pattern, with a blank on each side and a variable after it, captures what that pattern matched.
+When the whole match has succeeded, the variable is given the piece of the subject that the pattern took.
+The pattern is on the left and the variable on the right, the other way round from <code>=</code>.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'WHOOPS' ? word . found  :F(skip)
+  OUTPUT = found
+skip
+</code></pre>
+<pre><code class="language-text">HOOP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-found" data-frames="11" data-seconds="15.9"><img class="bead" src="../img/beads/capturing-found-light.svg#s0" alt="Nothing fits at W. At cursor 1 the beads 'H' and 'O' match, 'P' and 'PS' fail, the scanner goes back for 'OO', and 'P' matches. When the match has succeeded, found gets HOOP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-found-light.svg#f0">open alone</a></figcaption></figure>
+<p>The capture is the piece that the pattern matched, not the whole subject: in <code>GALLOPS</code> the same statement finds <code>LOP</code>, and in <code>GRASSHOPPER</code> it finds <code>HOP</code>.</p>
+<p>This is called conditional assignment, because it happens only on the condition that the whole match succeeds.</p>
+<h2>Which alternative was found</h2>
+<p>A capture behind alternatives in parentheses tells which of them matched.
+Where a match starts counts for more than the order of the alternatives, and now that can be seen.</p>
+<pre><code class="language-snobol4">  'LOOP THE HOOP' ? ('HOOP' | 'LOOP') . found  :F(skip)
+  OUTPUT = found
+skip
+</code></pre>
+<pre><code class="language-text">LOOP
+</code></pre>
+<p>When two alternatives match at the same start, the one that is written first is found.
+The word pattern has its shorter alternatives first, and the pattern <code>longest</code> below has the longer ones first.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  longest = ('H' | 'L') ('OO' | 'O') ('PS' | 'P')
+  'HULA HOOPS' ? word . found
+  OUTPUT = found
+  'HULA HOOPS' ? longest . found
+  OUTPUT = found
+</code></pre>
+<pre><code class="language-text">HOOP
+HOOPS
+</code></pre>
+<p>When one alternative is the beginning of another and the longer one is wanted, write the longer one first.</p>
+<h2>A capture for each part</h2>
+<p>The <code>.</code> belongs to the one pattern in front of it: it is done before concatenation and before <code>|</code>.
+So each part of a pattern can have a capture of its own, and parentheses give one capture to several parts together.</p>
+<pre><code class="language-snobol4">  'WHOOPS' ? (('H' | 'L') . first ('O' | 'OO') . middle ('P' | 'PS') . last) . whole  :F(skip)
+  OUTPUT = whole ' = ' first ' + ' middle ' + ' last
+skip
+</code></pre>
+<pre><code class="language-text">HOOP = H + OO + P
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-parts" data-frames="11" data-seconds="15.9"><img class="bead" src="../img/beads/capturing-parts-light.svg#s0" alt="Each part of the pattern has a capture of its own, and one more capture goes around all three: first gets H, middle gets OO, last gets P, and whole gets HOOP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-parts-light.svg#f0">open alone</a></figcaption></figure>
+<p>The parentheses matter.
+Without them, in <code>'H' | 'L' . first</code>, the capture would belong to the <code>'L'</code> alone.</p>
+<h2>The rest of the subject</h2>
+<p><code>REM</code> is a pattern that matches the rest of the subject, from the cursor to the end, whatever it is.
+With a capture, it takes what comes behind the part of a line that is known.</p>
+<pre><code class="language-snobol4">  sign = 'CLOSED UNTIL MONDAY'
+  sign ? ('OPEN' | 'CLOSED') . state ' UNTIL ' REM . day  :F(skip)
+  OUTPUT = 'The shop is ' state '.'
+  OUTPUT = 'That will change on ' day '.'
+skip
+</code></pre>
+<pre><code class="language-text">The shop is CLOSED.
+That will change on MONDAY.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-rest" data-frames="6" data-seconds="10.2"><img class="bead" src="../img/beads/capturing-rest-light.svg#s0" alt="The bead 'OPEN' fails and 'CLOSED' matches, ' UNTIL ' matches, and REM takes all that is left. When the match has succeeded, state gets CLOSED and day gets MONDAY."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-rest-light.svg#f0">open alone</a></figcaption></figure>
+<p>When nothing is left, <code>REM</code> matches without taking a character, and its capture assigns the null string: for the sign <code>'CLOSED UNTIL '</code>, the match succeeds and <code>day</code> is the null string.</p>
+<h2>What a capture leaves alone</h2>
+<p>When the match fails, nothing is assigned, and the variable keeps whatever it held before.
+So a value for &quot;not found&quot; can be assigned first.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  found = 'none of the eight'
+  'HIP' ? word . found
+  OUTPUT = found
+</code></pre>
+<pre><code class="language-text">none of the eight
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-failure" data-frames="13" data-seconds="17.5"><img class="bead" src="../img/beads/capturing-failure-light.svg#s0" alt="The bead 'H' matches, but no O follows it, and no other start fits either. The match fails, and found is not assigned."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 13</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-failure-light.svg#f0">open alone</a></figcaption></figure>
+<p>A variable can keep an old value after a match that succeeded, too, when its capture stands in an alternative that the match did not go through.
+A capture never clears its variable.
+When a variable should not keep what an earlier statement left in it, give it a value before the match.</p>
+<pre><code class="language-snobol4">  day = 'FRIDAY'
+  'SEE YOU ON SUNDAY' ? 'SATURDAY' . day | 'SUNDAY'  :F(skip)
+  OUTPUT = 'The match succeeded, and day is still ' day
+skip
+</code></pre>
+<pre><code class="language-text">The match succeeded, and day is still FRIDAY
+</code></pre>
+<h2>Watching a match</h2>
+<p><code>OUTPUT</code> is a variable, so a capture can go straight to it.
+<code>. OUTPUT</code> prints the piece when the match has succeeded, which is the quickest way to see what a pattern took.
+This statement looks for one of the eight words with an <code>S</code> behind it.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'HOP IN LOOPS' ? word . OUTPUT 'S'
+</code></pre>
+<pre><code class="language-text">LOOP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-watch" data-frames="26" data-seconds="33.4"><img class="bead" src="../img/beads/capturing-watch-light.svg#s0" alt="The scanner finds HOP at the front, but no S follows it, and that attempt is given up. At cursor 7 it finds LOOP with an S behind it. Only then, when the match has succeeded, is LOOP printed."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 26</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-watch-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Immediate assignment</h2>
+<p>A <code>$</code> in place of the <code>.</code> assigns at once, each time its pattern matches, also in an attempt that the scanner gives up afterwards.
+It belongs to the one pattern in front of it, as the <code>.</code> does.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'HOP IN LOOPS' ? word $ OUTPUT 'S'
+</code></pre>
+<pre><code class="language-text">HOP
+LOOP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-immediate" data-frames="26" data-seconds="33.4"><img class="bead" src="../img/beads/capturing-immediate-light.svg#s0" alt="With $ the piece is printed at the moment the word pattern matches: HOP at the front, in an attempt that the scanner gives up because no S follows, and LOOP at cursor 7."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 26</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-immediate-light.svg#f0">open alone</a></figcaption></figure>
+<p>The scanner matched <code>HOP</code> at the front, found no <code>S</code> behind it, gave it up, and went on.
+With <code>$</code>, the <code>HOP</code> was printed at the moment it matched.
+So <code>$ OUTPUT</code> shows what the scanner tries, which is a great help with a pattern that does not do what you expect.</p>
+<p>One thing has to be known about the scanner here.
+It does not try a part of a pattern when too little of the subject is left for that part and for everything behind it.
+The statement <code>'HOP' ? 'HOP' $ OUTPUT 'S'</code> prints nothing: three characters cannot hold a <code>HOP</code> and an <code>S</code>, so the <code>'HOP'</code> is not even tried.
+A pattern that takes no characters, such as <code>RPOS(0)</code>, asks for nothing, so what stands in front of it is always tried.</p>
+<p>A value that was assigned at once stays, also when the match fails in the end, and each new match of the pattern assigns again.
+That tells how far a match got.
+A round of hopscotch is a hop, a skip, and a jump.</p>
+<pre><code class="language-snobol4">  last = 'the start'
+  'HOP SKIP HOP JUMP' ? POS(0) 'HOP' $ last ' ' 'SKIP' $ last ' ' 'JUMP' $ last RPOS(0)  :S(skip)
+  OUTPUT = 'The round went wrong after ' last '.'
+skip
+</code></pre>
+<pre><code class="language-text">The round went wrong after SKIP.
+</code></pre>
+<p><code>last</code> was assigned twice, first <code>HOP</code> and then <code>SKIP</code>, and it keeps the value that it was given last.</p>
+<p>Use the <code>.</code> for the pieces of a match that succeeded, and the <code>$</code> for what happened on the way.</p>
+<p>A value that was assigned at once can also be used further on in the same match, as the <a href="../concepts/deferred-evaluation.html">Deferred Evaluation</a> concept shows.</p>
+<p>With the round <code>'HOP SKIP HOP'</code>, which is a letter too short for the whole pattern, nothing would be tried, and <code>last</code> would still be <code>the start</code>.
+This looking ahead of the scanner is called quick scan mode, and the <a href="../concepts/backtracking.html">Backtracking</a> concept says more about it.</p>
+<h2>What is captured</h2>
+<p>A captured piece is a string, also when it is made of digits.
+It works as a number in arithmetic, but it is not identical to the number.</p>
+<pre><code class="language-snobol4">  'ROUTE 66' ? 'ROUTE ' REM . road  :F(skip)
+  OUTPUT = road + 1
+  OUTPUT = DATATYPE(road)
+  IDENT(road, 66)  :S(skip)
+  OUTPUT = 'The string 66 is not identical to the number 66.'
+skip
+</code></pre>
+<pre><code class="language-text">67
+STRING
+The string 66 is not identical to the number 66.
+</code></pre>
+<p>Compare a captured number with <code>EQ</code>, or add 0 to it first: <code>road + 0</code> is an integer.</p>
+<p>The blank after the <code>.</code> is not a matter of style.
+Without it, <code>.found</code> means something else, the name of the variable, and the statement goes wrong without a message.</p>
+<pre><code class="language-snobol4">  'WHOOPS' ? 'HOOP' .found  :S(skip)
+  OUTPUT = 'No match, and no error message.'
+skip
+</code></pre>
+<pre><code class="language-text">No match, and no error message.
+</code></pre>
+<p>All the operators of a pattern have their order: <code>.</code> and <code>$</code> are done first, then the blank of concatenation, then <code>|</code>.</p>
+<h2>The cursor</h2>
+<p><code>@</code> in front of a variable is a pattern that takes no characters and assigns the cursor to the variable, at once.
+It tells where in the subject something was found, and the <a href="../concepts/cursor-positions.html">Cursor Positions</a> concept has more about it.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'GRASSHOPPER' ? @place word . found  :F(skip)
+  OUTPUT = found ' starts at cursor ' place
+skip
+</code></pre>
+<pre><code class="language-text">HOP starts at cursor 5
+</code></pre>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>A match that succeeds says that the pattern is somewhere in the subject, and no more.
+With the word pattern of the last concept, <code>('H' | 'L') ('O' | 'OO') ('P' | 'PS')</code>, it does not say which of the eight words was found.
+But a pattern match can do more than succeed or fail: it can hand you the pieces of the subject that it matched.</p>
+<h2>Conditional assignment</h2>
+<p>A <code>.</code> after a pattern, with a blank on each side and a variable after it, captures what that pattern matched.
+When the whole match has succeeded, the variable is given the piece of the subject that the pattern took.
+The pattern is on the left and the variable on the right, the other way round from <code>=</code>.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'WHOOPS' ? word . found  :F(skip)
+  OUTPUT = found
+skip
+</code></pre>
+<pre><code class="language-text">HOOP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-found" data-frames="11" data-seconds="15.9"><img class="bead" src="../img/beads/capturing-found-light.svg#s0" alt="Nothing fits at W. At cursor 1 the beads 'H' and 'O' match, 'P' and 'PS' fail, the scanner goes back for 'OO', and 'P' matches. When the match has succeeded, found gets HOOP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-found-light.svg#f0">open alone</a></figcaption></figure>
+<p>The capture is the piece that the pattern matched, not the whole subject: in <code>GALLOPS</code> the same statement finds <code>LOP</code>, and in <code>GRASSHOPPER</code> it finds <code>HOP</code>.</p>
+<p>This is called conditional assignment, because it happens only on the condition that the whole match succeeds.</p>
+<h2>Which alternative was found</h2>
+<p>A capture behind alternatives in parentheses tells which of them matched.
+Where a match starts counts for more than the order of the alternatives, and now that can be seen.</p>
+<pre><code class="language-snobol4">  'LOOP THE HOOP' ? ('HOOP' | 'LOOP') . found  :F(skip)
+  OUTPUT = found
+skip
+</code></pre>
+<pre><code class="language-text">LOOP
+</code></pre>
+<p>When two alternatives match at the same start, the one that is written first is found.
+The word pattern has its shorter alternatives first, and the pattern <code>longest</code> below has the longer ones first.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  longest = ('H' | 'L') ('OO' | 'O') ('PS' | 'P')
+  'HULA HOOPS' ? word . found
+  OUTPUT = found
+  'HULA HOOPS' ? longest . found
+  OUTPUT = found
+</code></pre>
+<pre><code class="language-text">HOOP
+HOOPS
+</code></pre>
+<p>When one alternative is the beginning of another and the longer one is wanted, write the longer one first.</p>
+<h2>A capture for each part</h2>
+<p>The <code>.</code> belongs to the one pattern in front of it: it is done before concatenation and before <code>|</code>.
+So each part of a pattern can have a capture of its own, and parentheses give one capture to several parts together.</p>
+<pre><code class="language-snobol4">  'WHOOPS' ? (('H' | 'L') . first ('O' | 'OO') . middle ('P' | 'PS') . last) . whole  :F(skip)
+  OUTPUT = whole ' = ' first ' + ' middle ' + ' last
+skip
+</code></pre>
+<pre><code class="language-text">HOOP = H + OO + P
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-parts" data-frames="11" data-seconds="15.9"><img class="bead" src="../img/beads/capturing-parts-light.svg#s0" alt="Each part of the pattern has a capture of its own, and one more capture goes around all three: first gets H, middle gets OO, last gets P, and whole gets HOOP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-parts-light.svg#f0">open alone</a></figcaption></figure>
+<p>The parentheses matter.
+Without them, in <code>'H' | 'L' . first</code>, the capture would belong to the <code>'L'</code> alone.</p>
+<h2>The rest of the subject</h2>
+<p><code>REM</code> is a pattern that matches the rest of the subject, from the cursor to the end, whatever it is.
+With a capture, it takes what comes behind the part of a line that is known.</p>
+<pre><code class="language-snobol4">  sign = 'CLOSED UNTIL MONDAY'
+  sign ? ('OPEN' | 'CLOSED') . state ' UNTIL ' REM . day  :F(skip)
+  OUTPUT = 'The shop is ' state '.'
+  OUTPUT = 'That will change on ' day '.'
+skip
+</code></pre>
+<pre><code class="language-text">The shop is CLOSED.
+That will change on MONDAY.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-rest" data-frames="6" data-seconds="10.2"><img class="bead" src="../img/beads/capturing-rest-light.svg#s0" alt="The bead 'OPEN' fails and 'CLOSED' matches, ' UNTIL ' matches, and REM takes all that is left. When the match has succeeded, state gets CLOSED and day gets MONDAY."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-rest-light.svg#f0">open alone</a></figcaption></figure>
+<h2>What a capture leaves alone</h2>
+<p>When the match fails, nothing is assigned, and the variable keeps whatever it held before.
+So a value for &quot;not found&quot; can be assigned first.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  found = 'none of the eight'
+  'HIP' ? word . found
+  OUTPUT = found
+</code></pre>
+<pre><code class="language-text">none of the eight
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-failure" data-frames="13" data-seconds="17.5"><img class="bead" src="../img/beads/capturing-failure-light.svg#s0" alt="The bead 'H' matches, but no O follows it, and no other start fits either. The match fails, and found is not assigned."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 13</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-failure-light.svg#f0">open alone</a></figcaption></figure>
+<p>A variable can keep an old value after a match that succeeded, too, when its capture stands in an alternative that the match did not go through.
+A capture never clears its variable.
+When a variable should not keep what an earlier statement left in it, give it a value before the match.</p>
+<h2>Watching a match</h2>
+<p><code>OUTPUT</code> is a variable, so a capture can go straight to it.
+<code>. OUTPUT</code> prints the piece when the match has succeeded, which is the quickest way to see what a pattern took.
+This statement looks for one of the eight words with an <code>S</code> behind it.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'HOP IN LOOPS' ? word . OUTPUT 'S'
+</code></pre>
+<pre><code class="language-text">LOOP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-watch" data-frames="26" data-seconds="33.4"><img class="bead" src="../img/beads/capturing-watch-light.svg#s0" alt="The scanner finds HOP at the front, but no S follows it, and that attempt is given up. At cursor 7 it finds LOOP with an S behind it. Only then, when the match has succeeded, is LOOP printed."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 26</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-watch-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Immediate assignment</h2>
+<p>A <code>$</code> in place of the <code>.</code> assigns at once, each time its pattern matches, also in an attempt that the scanner gives up afterwards.
+It belongs to the one pattern in front of it, as the <code>.</code> does.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  'HOP IN LOOPS' ? word $ OUTPUT 'S'
+</code></pre>
+<pre><code class="language-text">HOP
+LOOP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/capturing-immediate" data-frames="26" data-seconds="33.4"><img class="bead" src="../img/beads/capturing-immediate-light.svg#s0" alt="With $ the piece is printed at the moment the word pattern matches: HOP at the front, in an attempt that the scanner gives up because no S follows, and LOOP at cursor 7."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 26</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/capturing-immediate-light.svg#f0">open alone</a></figcaption></figure>
+<p>The scanner matched <code>HOP</code> at the front, found no <code>S</code> behind it, gave it up, and went on.
+With <code>$</code>, the <code>HOP</code> was printed at the moment it matched.
+So <code>$ OUTPUT</code> shows what the scanner tries, which is a great help with a pattern that does not do what you expect.</p>
+<p>One thing has to be known about the scanner here.
+It does not try a part of a pattern when too little of the subject is left for that part and for everything behind it.
+The statement <code>'HOP' ? 'HOP' $ OUTPUT 'S'</code> prints nothing: three characters cannot hold a <code>HOP</code> and an <code>S</code>, so the <code>'HOP'</code> is not even tried.
+A pattern that takes no characters, such as <code>RPOS(0)</code>, asks for nothing, so what stands in front of it is always tried.</p>
+<p>A value that was assigned at once stays, also when the match fails in the end, and each new match of the pattern assigns again.
+That tells how far a match got.
+A round of hopscotch is a hop, a skip, and a jump.</p>
+<pre><code class="language-snobol4">  last = 'the start'
+  'HOP SKIP HOP JUMP' ? POS(0) 'HOP' $ last ' ' 'SKIP' $ last ' ' 'JUMP' $ last RPOS(0)  :S(skip)
+  OUTPUT = 'The round went wrong after ' last '.'
+skip
+</code></pre>
+<pre><code class="language-text">The round went wrong after SKIP.
+</code></pre>
+<p><code>last</code> was assigned twice, first <code>HOP</code> and then <code>SKIP</code>, and it keeps the value that it was given last.</p>
+<p>Use the <code>.</code> for the pieces of a match that succeeded, and the <code>$</code> for what happened on the way.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/weather-desk.html">Weather Desk</a></p><h3>Needs</h3><ul><li><a href="pattern-matching.html">Pattern Matching</a></li></ul><h3>Opens</h3><ul><li><a href="character-sets.html">Character Sets</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.7">A SNOBOL4 Tutorial: Capturing Match Results</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.3">A SNOBOL4 Tutorial: Immediate Assignment</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

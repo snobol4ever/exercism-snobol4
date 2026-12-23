@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGF Parsing · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>SGF Parsing</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">SP</span><h1>SGF Parsing</h1>
+<span class="muted">practice exercise · <span class="diff hard">hard</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">sgf-parsing.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* STRING data from INPUT.ENCODED
+<span class="ln">2</span>* Output to RESULT as STRING
+<span class="ln">3</span> RESULT = &#x27;&#x27;
+<span class="ln">4</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./sgf-parsing.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./sgf-parsing.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem[1]
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem[2]) :s(tests.done)
+<span class="ln">29</span> testlist = testitem[2]
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. empty input
+<span class="ln">33</span> description = &#x27;empty input&#x27;
+<span class="ln">34</span> expected = &#x27;tree missing&#x27;
+<span class="ln">35</span> property = &#x27;parse&#x27;
+<span class="ln">36</span> input.encoded = &#x27;&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. tree with no nodes
+<span class="ln">42</span> description = &#x27;tree with no nodes&#x27;
+<span class="ln">43</span> expected = &#x27;tree with no nodes&#x27;
+<span class="ln">44</span> property = &#x27;parse&#x27;
+<span class="ln">45</span> input.encoded = &#x27;()&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. node without tree
+<span class="ln">51</span> description = &#x27;node without tree&#x27;
+<span class="ln">52</span> expected = &#x27;tree missing&#x27;
+<span class="ln">53</span> property = &#x27;parse&#x27;
+<span class="ln">54</span> input.encoded = &#x27;;&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. node without properties
+<span class="ln">60</span> description = &#x27;node without properties&#x27;
+<span class="ln">61</span> expected = &#x27;()&#x27;
+<span class="ln">62</span> property = &#x27;parse&#x27;
+<span class="ln">63</span> input.encoded = &#x27;(;)&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. single node tree
+<span class="ln">69</span> description = &#x27;single node tree&#x27;
+<span class="ln">70</span> expected = &#x27;(A[B])&#x27;
+<span class="ln">71</span> property = &#x27;parse&#x27;
+<span class="ln">72</span> input.encoded = &#x27;(;A[B])&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. multiple properties
+<span class="ln">78</span> description = &#x27;multiple properties&#x27;
+<span class="ln">79</span> expected = &#x27;(A[b]C[d])&#x27;
+<span class="ln">80</span> property = &#x27;parse&#x27;
+<span class="ln">81</span> input.encoded = &#x27;(;A[b]C[d])&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. properties without delimiter
+<span class="ln">87</span> description = &#x27;properties without delimiter&#x27;
+<span class="ln">88</span> expected = &#x27;properties without delimiter&#x27;
+<span class="ln">89</span> property = &#x27;parse&#x27;
+<span class="ln">90</span> input.encoded = &#x27;(;A)&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. all lowercase property
+<span class="ln">96</span> description = &#x27;all lowercase property&#x27;
+<span class="ln">97</span> expected = &#x27;property must be in uppercase&#x27;
+<span class="ln">98</span> property = &#x27;parse&#x27;
+<span class="ln">99</span> input.encoded = &#x27;(;a[b])&#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. upper and lowercase property
+<span class="ln">105</span> description = &#x27;upper and lowercase property&#x27;
+<span class="ln">106</span> expected = &#x27;property must be in uppercase&#x27;
+<span class="ln">107</span> property = &#x27;parse&#x27;
+<span class="ln">108</span> input.encoded = &#x27;(;Aa[b])&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. two nodes
+<span class="ln">114</span> description = &#x27;two nodes&#x27;
+<span class="ln">115</span> expected = &#x27;(A[B](B[C]))&#x27;
+<span class="ln">116</span> property = &#x27;parse&#x27;
+<span class="ln">117</span> input.encoded = &#x27;(;A[B];B[C])&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. two child trees
+<span class="ln">123</span> description = &#x27;two child trees&#x27;
+<span class="ln">124</span> expected = &#x27;(A[B](B[C])(C[D]))&#x27;
+<span class="ln">125</span> property = &#x27;parse&#x27;
+<span class="ln">126</span> input.encoded = &#x27;(;A[B](;B[C])(;C[D]))&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. multiple property values
+<span class="ln">132</span> description = &#x27;multiple property values&#x27;
+<span class="ln">133</span> expected = &#x27;(A[b][c][d])&#x27;
+<span class="ln">134</span> property = &#x27;parse&#x27;
+<span class="ln">135</span> input.encoded = &#x27;(;A[b][c][d])&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. within property values, whitespace characters such as tab are converted to spaces
+<span class="ln">141</span> description = &#x27;within property values, whitespace characters such as tab are converted to spaces&#x27;
+<span class="ln">142</span> expected = &#x27;(A[hello  world])&#x27;
+<span class="ln">143</span> property = &#x27;parse&#x27;
+<span class="ln">144</span> input.encoded = &#x27;(;A[hello&#x27; char(9) &#x27;&#x27; char(9) &#x27;world])&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. within property values, newlines remain as newlines
+<span class="ln">150</span> description = &#x27;within property values, newlines remain as newlines&#x27;
+<span class="ln">151</span> expected = &#x27;(A[hello&#x27; char(10) &#x27;&#x27; char(10) &#x27;world])&#x27;
+<span class="ln">152</span> property = &#x27;parse&#x27;
+<span class="ln">153</span> input.encoded = &#x27;(;A[hello&#x27; char(10) &#x27;&#x27; char(10) &#x27;world])&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. escaped closing bracket within property value becomes just a closing bracket
+<span class="ln">159</span> description = &#x27;escaped closing bracket within property value becomes just a closing bracket&#x27;
+<span class="ln">160</span> expected = &#x27;(A[]])&#x27;
+<span class="ln">161</span> property = &#x27;parse&#x27;
+<span class="ln">162</span> input.encoded = &#x27;(;A[\]])&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. escaped backslash in property value becomes just a backslash
+<span class="ln">168</span> description = &#x27;escaped backslash in property value becomes just a backslash&#x27;
+<span class="ln">169</span> expected = &#x27;(A[\])&#x27;
+<span class="ln">170</span> property = &#x27;parse&#x27;
+<span class="ln">171</span> input.encoded = &#x27;(;A[\\])&#x27;
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. opening bracket within property value doesn&#x27;t need to be escaped
+<span class="ln">177</span> description = &quot;opening bracket within property value doesn&#x27;t need to be escaped&quot;
+<span class="ln">178</span> expected = &#x27;(A[x[y]z][foo]B[bar](C[baz]))&#x27;
+<span class="ln">179</span> property = &#x27;parse&#x27;
+<span class="ln">180</span> input.encoded = &#x27;(;A[x[y\]z][foo]B[bar];C[baz])&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>test.18
+<span class="ln">185</span>*#18. semicolon in property value doesn&#x27;t need to be escaped
+<span class="ln">186</span> description = &quot;semicolon in property value doesn&#x27;t need to be escaped&quot;
+<span class="ln">187</span> expected = &#x27;(A[a;b][foo]B[bar](C[baz]))&#x27;
+<span class="ln">188</span> property = &#x27;parse&#x27;
+<span class="ln">189</span> input.encoded = &#x27;(;A[a;b][foo]B[bar];C[baz])&#x27;
+<span class="ln">190</span> :&lt;compiled&gt;
+<span class="ln">191</span> :(test.after)
+<span class="ln">192</span>test.18.end
+<span class="ln">193</span>test.19
+<span class="ln">194</span>*#19. parentheses in property value don&#x27;t need to be escaped
+<span class="ln">195</span> description = &quot;parentheses in property value don&#x27;t need to be escaped&quot;
+<span class="ln">196</span> expected = &#x27;(A[x(y)z][foo]B[bar](C[baz]))&#x27;
+<span class="ln">197</span> property = &#x27;parse&#x27;
+<span class="ln">198</span> input.encoded = &#x27;(;A[x(y)z][foo]B[bar];C[baz])&#x27;
+<span class="ln">199</span> :&lt;compiled&gt;
+<span class="ln">200</span> :(test.after)
+<span class="ln">201</span>test.19.end
+<span class="ln">202</span>test.20
+<span class="ln">203</span>*#20. escaped tab in property value is converted to space
+<span class="ln">204</span> description = &#x27;escaped tab in property value is converted to space&#x27;
+<span class="ln">205</span> expected = &#x27;(A[hello world])&#x27;
+<span class="ln">206</span> property = &#x27;parse&#x27;
+<span class="ln">207</span> input.encoded = &#x27;(;A[hello\&#x27; char(9) &#x27;world])&#x27;
+<span class="ln">208</span> :&lt;compiled&gt;
+<span class="ln">209</span> :(test.after)
+<span class="ln">210</span>test.20.end
+<span class="ln">211</span>test.21
+<span class="ln">212</span>*#21. escaped newline in property value is converted to nothing at all
+<span class="ln">213</span> description = &#x27;escaped newline in property value is converted to nothing at all&#x27;
+<span class="ln">214</span> expected = &#x27;(A[helloworld])&#x27;
+<span class="ln">215</span> property = &#x27;parse&#x27;
+<span class="ln">216</span> input.encoded = &#x27;(;A[hello\&#x27; char(10) &#x27;world])&#x27;
+<span class="ln">217</span> :&lt;compiled&gt;
+<span class="ln">218</span> :(test.after)
+<span class="ln">219</span>test.21.end
+<span class="ln">220</span>test.22
+<span class="ln">221</span>*#22. escaped t and n in property value are just letters, not whitespace
+<span class="ln">222</span> description = &#x27;escaped t and n in property value are just letters, not whitespace&#x27;
+<span class="ln">223</span> expected = &#x27;(A[t = t and n = n])&#x27;
+<span class="ln">224</span> property = &#x27;parse&#x27;
+<span class="ln">225</span> input.encoded = &#x27;(;A[\t = t and \n = n])&#x27;
+<span class="ln">226</span> :&lt;compiled&gt;
+<span class="ln">227</span> :(test.after)
+<span class="ln">228</span>test.22.end
+<span class="ln">229</span>test.23
+<span class="ln">230</span>*#23. mixing various kinds of whitespace and escaped characters in property value
+<span class="ln">231</span> description = &#x27;mixing various kinds of whitespace and escaped characters in property value&#x27;
+<span class="ln">232</span> expected = &#x27;(A[]b&#x27; char(10) &#x27;cd  e\ ]])&#x27;
+<span class="ln">233</span> property = &#x27;parse&#x27;
+<span class="ln">234</span> input.encoded = &#x27;(;A[\]b&#x27; char(10) &#x27;c\&#x27; char(10) &#x27;d&#x27; char(9) &#x27;&#x27; char(9) &#x27;e\\ \&#x27; char(10) &#x27;\]])&#x27;
+<span class="ln">235</span> :&lt;compiled&gt;
+<span class="ln">236</span> :(test.after)
+<span class="ln">237</span>test.23.end
+<span class="ln">238</span>tests.done
+<span class="ln">239</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">240</span> &amp;CODE = fail.count
+<span class="ln">241</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>  DEFINE(&#x27;clr()&#x27;)
+<span class="ln">2</span>  DEFINE(&#x27;cat(s)&#x27;)  :(start)
+<span class="ln">3</span>clr tree_text =             ; clr = .dummy  :(NRETURN)
+<span class="ln">4</span>cat tree_text = tree_text s ; cat = .dummy  :(NRETURN)
+<span class="ln">5</span>start
+<span class="ln">6</span>*-------------------------------------------------------------------------------
+<span class="ln">7</span>  tab = CHAR(9)
+<span class="ln">8</span>  newline = CHAR(10)
+<span class="ln">9</span>*-------------------------------------------------------------------------------
+<span class="ln">10</span>  value_character   =   &#x27;\&#x27; newline
+<span class="ln">11</span>+                   |   ( &#x27;\&#x27; LEN(1) . character
+<span class="ln">12</span>+                       | NOTANY(&#x27;\]&#x27;) . character
+<span class="ln">13</span>+                       ) . *cat(REPLACE(character, tab, &#x27; &#x27;))
+<span class="ln">14</span>*-------------------------------------------------------------------------------
+<span class="ln">15</span>  property_value    =   &#x27;[&#x27; . *cat(&#x27;[&#x27;)
+<span class="ln">16</span>+                       ARBNO(value_character)
+<span class="ln">17</span>+                       &#x27;]&#x27; . *cat(&#x27;]&#x27;)
+<span class="ln">18</span>*-------------------------------------------------------------------------------
+<span class="ln">19</span>  properties        =   ARBNO(
+<span class="ln">20</span>+                         SPAN(&amp;UCASE) . property_name . *cat(property_name)
+<span class="ln">21</span>+                         property_value
+<span class="ln">22</span>+                         ARBNO(property_value)
+<span class="ln">23</span>+                       )
+<span class="ln">24</span>*-------------------------------------------------------------------------------
+<span class="ln">25</span>  node_sequence     =   &#x27;;&#x27; . *cat(&#x27;(&#x27;)
+<span class="ln">26</span>+                       properties
+<span class="ln">27</span>+                       (*node_sequence | ARBNO(*game_tree))
+<span class="ln">28</span>+                       epsilon . *cat(&#x27;)&#x27;)
+<span class="ln">29</span>*-------------------------------------------------------------------------------
+<span class="ln">30</span>  game_tree         =   &#x27;(&#x27; node_sequence &#x27;)&#x27;
+<span class="ln">31</span>*-------------------------------------------------------------------------------
+<span class="ln">32</span>  RESULT = &#x27;tree missing&#x27;
+<span class="ln">33</span>  INPUT.ENCODED     POS(0) &#x27;(&#x27;  :F(done)
+<span class="ln">34</span>  RESULT = &#x27;tree with no nodes&#x27;
+<span class="ln">35</span>  INPUT.ENCODED     POS(0) &#x27;()&#x27;  :S(done)
+<span class="ln">36</span>  INPUT.ENCODED     POS(0) . *clr()
+<span class="ln">37</span>+                   game_tree
+<span class="ln">38</span>+                   RPOS(0)  :F(not_a_tree)
+<span class="ln">39</span>  RESULT = tree_text  :(done)
+<span class="ln">40</span>*-------------------------------------------------------------------------------
+<span class="ln">41</span>not_a_tree
+<span class="ln">42</span>  RESULT = &#x27;property must be in uppercase&#x27;
+<span class="ln">43</span>  INPUT.ENCODED     (&#x27;;&#x27; | &#x27;]&#x27;) (SPAN(&amp;UCASE) | &#x27;&#x27;) ANY(&amp;LCASE)  :S(done)
+<span class="ln">44</span>  RESULT = &#x27;properties without delimiter&#x27;
+<span class="ln">45</span>done
+<span class="ln">46</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    
+    
+    <article class="content"><h1>Instructions</h1><p>Parsing a Smart Game Format string.</p>
+<p><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Smart_Game_Format">SGF</a> is a standard format for storing board game files, in particular go.</p>
+<p>SGF is a fairly simple format. An SGF file usually contains a single
+tree of nodes where each node is a property list. The property list
+contains key value pairs, each key can only occur once but may have
+multiple values.</p>
+<p>The exercise will have you parse an SGF string and return a tree structure of properties.</p>
+<p>An SGF file may look like this:</p>
+<pre><code class="language-text">(;FF[4]C[root]SZ[19];B[aa];W[ab])
+</code></pre>
+<p>This is a tree with three nodes:</p>
+<ul>
+<li>The top level node has three properties: FF[4] (key = &quot;FF&quot;, value
+= &quot;4&quot;), C[root] (key = &quot;C&quot;, value = &quot;root&quot;) and SZ[19] (key =
+&quot;SZ&quot;, value = &quot;19&quot;). (FF indicates the version of SGF, C is a
+comment and SZ is the size of the board.)
+<ul>
+<li>The top level node has a single child which has a single property:
+B[aa]. (Black plays on the point encoded as &quot;aa&quot;, which is the
+1-1 point).
+<ul>
+<li>The B[aa] node has a single child which has a single property:
+W[ab].</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>As you can imagine an SGF file contains a lot of nodes with a single
+child, which is why there's a shorthand for it.</p>
+<p>SGF can encode variations of play. Go players do a lot of backtracking
+in their reviews (let's try this, doesn't work, let's try that) and SGF
+supports variations of play sequences. For example:</p>
+<pre><code class="language-text">(;FF[4](;B[aa];W[ab])(;B[dd];W[ee]))
+</code></pre>
+<p>Here the root node has two variations. The first (which by convention
+indicates what's actually played) is where black plays on 1-1. Black was
+sent this file by his teacher who pointed out a more sensible play in
+the second child of the root node: <code>B[dd]</code> (4-4 point, a very standard
+opening to take the corner).</p>
+<p>A key can have multiple values associated with it. For example:</p>
+<pre><code class="language-text">(;FF[4];AB[aa][ab][ba])
+</code></pre>
+<p>Here <code>AB</code> (add black) is used to add three black stones to the board.</p>
+<p>All property values will be the <a target="_blank" rel="noopener" href="https://www.red-bean.com/sgf/sgf4.html#text">SGF Text type</a>.
+You don't need to implement any other value type.
+Although you can read the <a target="_blank" rel="noopener" href="https://www.red-bean.com/sgf/sgf4.html#text">full documentation of the Text type</a>, a summary of the important points is below:</p>
+<ul>
+<li>Newlines are removed if they come immediately after a <code>\</code>, otherwise they remain as newlines.</li>
+<li>All whitespace characters other than newline are converted to spaces.</li>
+<li><code>\</code> is the escape character.
+Any non-whitespace character after <code>\</code> is inserted as-is.
+Any whitespace character after <code>\</code> follows the above rules.
+Note that SGF does <strong>not</strong> have escape sequences for whitespace characters such as <code>\t</code> or <code>\n</code>.</li>
+</ul>
+<p>Be careful not to get confused between:</p>
+<ul>
+<li>The string as it is represented in a string literal in the tests</li>
+<li>The string that is passed to the SGF parser</li>
+</ul>
+<p>Escape sequences in the string literals may have already been processed by the programming language's parser before they are passed to the SGF parser.</p>
+<p>There are a few more complexities to SGF (and parsing in general), which
+you can mostly ignore. You should assume that the input is encoded in
+UTF-8, the tests won't contain a charset property, so don't worry about
+that. Furthermore you may assume that all newlines are unix style (<code>\n</code>,
+no <code>\r</code> or <code>\r\n</code> will be in the tests) and that no optional whitespace
+between properties, nodes, etc will be in the tests.</p>
+<h2>SNOBOL4 specifics</h2>
+<p>Your code in <code>sgf-parsing.sno</code> is run once for each test.
+Before each run the test sets these variables:</p>
+<ul>
+<li><code>INPUT.ENCODED</code>, the SGF text</li>
+<li><code>PROPERTY</code>, the name of the property being tested</li>
+</ul>
+<p>Put in <code>RESULT</code> the tree written as a string:</p>
+<ul>
+<li>each node is <code>(</code>, then its properties, then its children, then <code>)</code></li>
+<li>each property is its name followed by each of its values in <code>[</code> and <code>]</code>, in the order they appear</li>
+<li>values are written after escapes and whitespace are resolved, with nothing escaped</li>
+</ul>
+<p>So <code>(;A[B](;B[C])(;C[D]))</code> gives <code>(A[B](B[C])(C[D]))</code>, and <code>(;A[x][y];B[\]])</code> gives <code>(A[x][y](B[]]))</code>.</p>
+<p>If the input is invalid, put one of these error messages in <code>RESULT</code> instead:</p>
+<ul>
+<li><code>tree missing</code></li>
+<li><code>tree with no nodes</code></li>
+<li><code>properties without delimiter</code></li>
+<li><code>property must be in uppercase</code></li>
+</ul>
+</article>
+    
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

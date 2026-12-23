@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circular Buffer · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Circular Buffer</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">CB</span><h1>Circular Buffer</h1>
+<span class="muted">practice exercise · <span class="diff medium">medium</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">circular-buffer.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* INTEGER data from INPUT.CAPACITY
+<span class="ln">2</span>* STRING data from INPUT.OPERATIONS
+<span class="ln">3</span>* Output to RESULT as STRING
+<span class="ln">4</span> RESULT = &#x27;&#x27;
+<span class="ln">5</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./circular-buffer.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./circular-buffer.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. reading empty buffer should fail
+<span class="ln">33</span> description = &#x27;reading empty buffer should fail&#x27;
+<span class="ln">34</span> expected = &#x27;R-&#x27;
+<span class="ln">35</span> property = &#x27;run&#x27;
+<span class="ln">36</span> input.capacity = 1
+<span class="ln">37</span> input.operations = &#x27;R&#x27;
+<span class="ln">38</span> :&lt;compiled&gt;
+<span class="ln">39</span> :(test.after)
+<span class="ln">40</span>test.1.end
+<span class="ln">41</span>test.2
+<span class="ln">42</span>*#2. can read an item just written
+<span class="ln">43</span> description = &#x27;can read an item just written&#x27;
+<span class="ln">44</span> expected = &#x27;W+R1&#x27;
+<span class="ln">45</span> property = &#x27;run&#x27;
+<span class="ln">46</span> input.capacity = 1
+<span class="ln">47</span> input.operations = &#x27;W1 R&#x27;
+<span class="ln">48</span> :&lt;compiled&gt;
+<span class="ln">49</span> :(test.after)
+<span class="ln">50</span>test.2.end
+<span class="ln">51</span>test.3
+<span class="ln">52</span>*#3. each item may only be read once
+<span class="ln">53</span> description = &#x27;each item may only be read once&#x27;
+<span class="ln">54</span> expected = &#x27;W+R1R-&#x27;
+<span class="ln">55</span> property = &#x27;run&#x27;
+<span class="ln">56</span> input.capacity = 1
+<span class="ln">57</span> input.operations = &#x27;W1 R R&#x27;
+<span class="ln">58</span> :&lt;compiled&gt;
+<span class="ln">59</span> :(test.after)
+<span class="ln">60</span>test.3.end
+<span class="ln">61</span>test.4
+<span class="ln">62</span>*#4. items are read in the order they are written
+<span class="ln">63</span> description = &#x27;items are read in the order they are written&#x27;
+<span class="ln">64</span> expected = &#x27;W+W+R1R2&#x27;
+<span class="ln">65</span> property = &#x27;run&#x27;
+<span class="ln">66</span> input.capacity = 2
+<span class="ln">67</span> input.operations = &#x27;W1 W2 R R&#x27;
+<span class="ln">68</span> :&lt;compiled&gt;
+<span class="ln">69</span> :(test.after)
+<span class="ln">70</span>test.4.end
+<span class="ln">71</span>test.5
+<span class="ln">72</span>*#5. full buffer can&#x27;t be written to
+<span class="ln">73</span> description = &quot;full buffer can&#x27;t be written to&quot;
+<span class="ln">74</span> expected = &#x27;W+W-&#x27;
+<span class="ln">75</span> property = &#x27;run&#x27;
+<span class="ln">76</span> input.capacity = 1
+<span class="ln">77</span> input.operations = &#x27;W1 W2&#x27;
+<span class="ln">78</span> :&lt;compiled&gt;
+<span class="ln">79</span> :(test.after)
+<span class="ln">80</span>test.5.end
+<span class="ln">81</span>test.6
+<span class="ln">82</span>*#6. a read frees up capacity for another write
+<span class="ln">83</span> description = &#x27;a read frees up capacity for another write&#x27;
+<span class="ln">84</span> expected = &#x27;W+R1W+R2&#x27;
+<span class="ln">85</span> property = &#x27;run&#x27;
+<span class="ln">86</span> input.capacity = 1
+<span class="ln">87</span> input.operations = &#x27;W1 R W2 R&#x27;
+<span class="ln">88</span> :&lt;compiled&gt;
+<span class="ln">89</span> :(test.after)
+<span class="ln">90</span>test.6.end
+<span class="ln">91</span>test.7
+<span class="ln">92</span>*#7. read position is maintained even across multiple writes
+<span class="ln">93</span> description = &#x27;read position is maintained even across multiple writes&#x27;
+<span class="ln">94</span> expected = &#x27;W+W+R1W+R2R3&#x27;
+<span class="ln">95</span> property = &#x27;run&#x27;
+<span class="ln">96</span> input.capacity = 3
+<span class="ln">97</span> input.operations = &#x27;W1 W2 R W3 R R&#x27;
+<span class="ln">98</span> :&lt;compiled&gt;
+<span class="ln">99</span> :(test.after)
+<span class="ln">100</span>test.7.end
+<span class="ln">101</span>test.8
+<span class="ln">102</span>*#8. items cleared out of buffer can&#x27;t be read
+<span class="ln">103</span> description = &quot;items cleared out of buffer can&#x27;t be read&quot;
+<span class="ln">104</span> expected = &#x27;W+CR-&#x27;
+<span class="ln">105</span> property = &#x27;run&#x27;
+<span class="ln">106</span> input.capacity = 1
+<span class="ln">107</span> input.operations = &#x27;W1 C R&#x27;
+<span class="ln">108</span> :&lt;compiled&gt;
+<span class="ln">109</span> :(test.after)
+<span class="ln">110</span>test.8.end
+<span class="ln">111</span>test.9
+<span class="ln">112</span>*#9. clear frees up capacity for another write
+<span class="ln">113</span> description = &#x27;clear frees up capacity for another write&#x27;
+<span class="ln">114</span> expected = &#x27;W+CW+R2&#x27;
+<span class="ln">115</span> property = &#x27;run&#x27;
+<span class="ln">116</span> input.capacity = 1
+<span class="ln">117</span> input.operations = &#x27;W1 C W2 R&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.9.end
+<span class="ln">121</span>test.10
+<span class="ln">122</span>*#10. clear does nothing on empty buffer
+<span class="ln">123</span> description = &#x27;clear does nothing on empty buffer&#x27;
+<span class="ln">124</span> expected = &#x27;CW+R1&#x27;
+<span class="ln">125</span> property = &#x27;run&#x27;
+<span class="ln">126</span> input.capacity = 1
+<span class="ln">127</span> input.operations = &#x27;C W1 R&#x27;
+<span class="ln">128</span> :&lt;compiled&gt;
+<span class="ln">129</span> :(test.after)
+<span class="ln">130</span>test.10.end
+<span class="ln">131</span>test.11
+<span class="ln">132</span>*#11. overwrite acts like write on non-full buffer
+<span class="ln">133</span> description = &#x27;overwrite acts like write on non-full buffer&#x27;
+<span class="ln">134</span> expected = &#x27;W+OR1R2&#x27;
+<span class="ln">135</span> property = &#x27;run&#x27;
+<span class="ln">136</span> input.capacity = 2
+<span class="ln">137</span> input.operations = &#x27;W1 O2 R R&#x27;
+<span class="ln">138</span> :&lt;compiled&gt;
+<span class="ln">139</span> :(test.after)
+<span class="ln">140</span>test.11.end
+<span class="ln">141</span>test.12
+<span class="ln">142</span>*#12. overwrite replaces the oldest item on full buffer
+<span class="ln">143</span> description = &#x27;overwrite replaces the oldest item on full buffer&#x27;
+<span class="ln">144</span> expected = &#x27;W+W+OR2R3&#x27;
+<span class="ln">145</span> property = &#x27;run&#x27;
+<span class="ln">146</span> input.capacity = 2
+<span class="ln">147</span> input.operations = &#x27;W1 W2 O3 R R&#x27;
+<span class="ln">148</span> :&lt;compiled&gt;
+<span class="ln">149</span> :(test.after)
+<span class="ln">150</span>test.12.end
+<span class="ln">151</span>test.13
+<span class="ln">152</span>*#13. overwrite replaces the oldest item remaining in buffer following a read
+<span class="ln">153</span> description = &#x27;overwrite replaces the oldest item remaining in buffer following a read&#x27;
+<span class="ln">154</span> expected = &#x27;W+W+W+R1W+OR3R4R5&#x27;
+<span class="ln">155</span> property = &#x27;run&#x27;
+<span class="ln">156</span> input.capacity = 3
+<span class="ln">157</span> input.operations = &#x27;W1 W2 W3 R W4 O5 R R R&#x27;
+<span class="ln">158</span> :&lt;compiled&gt;
+<span class="ln">159</span> :(test.after)
+<span class="ln">160</span>test.13.end
+<span class="ln">161</span>test.14
+<span class="ln">162</span>*#14. initial clear does not affect wrapping around
+<span class="ln">163</span> description = &#x27;initial clear does not affect wrapping around&#x27;
+<span class="ln">164</span> expected = &#x27;CW+W+OOR3R4R-&#x27;
+<span class="ln">165</span> property = &#x27;run&#x27;
+<span class="ln">166</span> input.capacity = 2
+<span class="ln">167</span> input.operations = &#x27;C W1 W2 O3 O4 R R R&#x27;
+<span class="ln">168</span> :&lt;compiled&gt;
+<span class="ln">169</span> :(test.after)
+<span class="ln">170</span>test.14.end
+<span class="ln">171</span>tests.done
+<span class="ln">172</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">173</span> &amp;CODE = fail.count
+<span class="ln">174</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span> RESULT = &#x27;&#x27;
+<span class="ln">2</span> BUFFER.HEAD = 1
+<span class="ln">3</span> BUFFER.TAIL = 1
+<span class="ln">4</span> BUFFER.COUNT = 0
+<span class="ln">5</span> BUFFER.DATA = TABLE()
+<span class="ln">6</span> BUFFER.OPERATIONS = INPUT.OPERATIONS
+<span class="ln">7</span>CIRCULAR.BUFFER.LOOP
+<span class="ln">8</span> BUFFER.TOKEN = &#x27;&#x27;
+<span class="ln">9</span>CIRCULAR.BUFFER.TOKEN.START
+<span class="ln">10</span> BUFFER.OPERATIONS LEN(1) . BUFFER.CHAR = &#x27;&#x27; :F(CIRCULAR.BUFFER.DONE)
+<span class="ln">11</span> BUFFER.CHAR SPAN(&#x27; &#x27; char(9) char(10) char(13)) :S(CIRCULAR.BUFFER.TOKEN.START)
+<span class="ln">12</span> BUFFER.TOKEN = BUFFER.CHAR
+<span class="ln">13</span>CIRCULAR.BUFFER.TOKEN.CONTINUE
+<span class="ln">14</span> BUFFER.OPERATIONS LEN(1) . BUFFER.CHAR = &#x27;&#x27; :F(CIRCULAR.BUFFER.OPERATION.READY)
+<span class="ln">15</span> BUFFER.CHAR SPAN(&#x27; &#x27; char(9) char(10) char(13)) :S(CIRCULAR.BUFFER.OPERATION.READY)
+<span class="ln">16</span> BUFFER.TOKEN = BUFFER.TOKEN BUFFER.CHAR
+<span class="ln">17</span> :(CIRCULAR.BUFFER.TOKEN.CONTINUE)
+<span class="ln">18</span>CIRCULAR.BUFFER.OPERATION.READY
+<span class="ln">19</span> BUFFER.OP = SUBSTR(BUFFER.TOKEN, 1, 1)
+<span class="ln">20</span> IDENT(BUFFER.OP, &#x27;W&#x27;) :S(CIRCULAR.BUFFER.WRITE)
+<span class="ln">21</span> IDENT(BUFFER.OP, &#x27;R&#x27;) :S(CIRCULAR.BUFFER.READ)
+<span class="ln">22</span> IDENT(BUFFER.OP, &#x27;O&#x27;) :S(CIRCULAR.BUFFER.OVERWRITE)
+<span class="ln">23</span> IDENT(BUFFER.OP, &#x27;C&#x27;) :S(CIRCULAR.BUFFER.CLEAR)
+<span class="ln">24</span> RESULT = &#x27;Invalid operation&#x27;
+<span class="ln">25</span> :(CIRCULAR.BUFFER.DONE)
+<span class="ln">26</span>CIRCULAR.BUFFER.WRITE
+<span class="ln">27</span> BUFFER.ITEM = 0 + SUBSTR(BUFFER.TOKEN, 2, SIZE(BUFFER.TOKEN) - 1)
+<span class="ln">28</span> LT(BUFFER.COUNT, INPUT.CAPACITY) :S(CIRCULAR.BUFFER.WRITE.ITEM)
+<span class="ln">29</span> BUFFER.RESPONSE = &#x27;W-&#x27;
+<span class="ln">30</span> :(CIRCULAR.BUFFER.RECORD)
+<span class="ln">31</span>CIRCULAR.BUFFER.WRITE.ITEM
+<span class="ln">32</span> BUFFER.DATA[BUFFER.TAIL] = BUFFER.ITEM
+<span class="ln">33</span> BUFFER.TAIL = BUFFER.TAIL + 1
+<span class="ln">34</span> GT(BUFFER.TAIL, INPUT.CAPACITY) :S(CIRCULAR.BUFFER.WRITE.WRAP)
+<span class="ln">35</span> :(CIRCULAR.BUFFER.WRITE.COUNT)
+<span class="ln">36</span>CIRCULAR.BUFFER.WRITE.WRAP
+<span class="ln">37</span> BUFFER.TAIL = 1
+<span class="ln">38</span>CIRCULAR.BUFFER.WRITE.COUNT
+<span class="ln">39</span> BUFFER.COUNT = BUFFER.COUNT + 1
+<span class="ln">40</span> BUFFER.RESPONSE = &#x27;W+&#x27;
+<span class="ln">41</span> :(CIRCULAR.BUFFER.RECORD)
+<span class="ln">42</span>CIRCULAR.BUFFER.READ
+<span class="ln">43</span> EQ(BUFFER.COUNT, 0) :S(CIRCULAR.BUFFER.READ.EMPTY)
+<span class="ln">44</span> BUFFER.ITEM = BUFFER.DATA[BUFFER.HEAD]
+<span class="ln">45</span> BUFFER.DATA[BUFFER.HEAD] = NULL
+<span class="ln">46</span> BUFFER.HEAD = BUFFER.HEAD + 1
+<span class="ln">47</span> GT(BUFFER.HEAD, INPUT.CAPACITY) :S(CIRCULAR.BUFFER.READ.WRAP)
+<span class="ln">48</span> :(CIRCULAR.BUFFER.READ.COUNT)
+<span class="ln">49</span>CIRCULAR.BUFFER.READ.WRAP
+<span class="ln">50</span> BUFFER.HEAD = 1
+<span class="ln">51</span>CIRCULAR.BUFFER.READ.COUNT
+<span class="ln">52</span> BUFFER.COUNT = BUFFER.COUNT - 1
+<span class="ln">53</span> BUFFER.RESPONSE = &#x27;R&#x27; BUFFER.ITEM
+<span class="ln">54</span> :(CIRCULAR.BUFFER.RECORD)
+<span class="ln">55</span>CIRCULAR.BUFFER.READ.EMPTY
+<span class="ln">56</span> BUFFER.RESPONSE = &#x27;R-&#x27;
+<span class="ln">57</span> :(CIRCULAR.BUFFER.RECORD)
+<span class="ln">58</span>CIRCULAR.BUFFER.OVERWRITE
+<span class="ln">59</span> BUFFER.ITEM = 0 + SUBSTR(BUFFER.TOKEN, 2, SIZE(BUFFER.TOKEN) - 1)
+<span class="ln">60</span> EQ(BUFFER.COUNT, INPUT.CAPACITY) :S(CIRCULAR.BUFFER.OVERWRITE.DROP)
+<span class="ln">61</span> :(CIRCULAR.BUFFER.OVERWRITE.WRITE)
+<span class="ln">62</span>CIRCULAR.BUFFER.OVERWRITE.DROP
+<span class="ln">63</span> BUFFER.DATA[BUFFER.HEAD] = NULL
+<span class="ln">64</span> BUFFER.HEAD = BUFFER.HEAD + 1
+<span class="ln">65</span> GT(BUFFER.HEAD, INPUT.CAPACITY) :S(CIRCULAR.BUFFER.OVERWRITE.WRAP.HEAD)
+<span class="ln">66</span> :(CIRCULAR.BUFFER.OVERWRITE.DECREMENT)
+<span class="ln">67</span>CIRCULAR.BUFFER.OVERWRITE.WRAP.HEAD
+<span class="ln">68</span> BUFFER.HEAD = 1
+<span class="ln">69</span>CIRCULAR.BUFFER.OVERWRITE.DECREMENT
+<span class="ln">70</span> BUFFER.COUNT = BUFFER.COUNT - 1
+<span class="ln">71</span>CIRCULAR.BUFFER.OVERWRITE.WRITE
+<span class="ln">72</span> BUFFER.DATA[BUFFER.TAIL] = BUFFER.ITEM
+<span class="ln">73</span> BUFFER.TAIL = BUFFER.TAIL + 1
+<span class="ln">74</span> GT(BUFFER.TAIL, INPUT.CAPACITY) :S(CIRCULAR.BUFFER.OVERWRITE.WRAP.TAIL)
+<span class="ln">75</span> :(CIRCULAR.BUFFER.OVERWRITE.COUNT)
+<span class="ln">76</span>CIRCULAR.BUFFER.OVERWRITE.WRAP.TAIL
+<span class="ln">77</span> BUFFER.TAIL = 1
+<span class="ln">78</span>CIRCULAR.BUFFER.OVERWRITE.COUNT
+<span class="ln">79</span> BUFFER.COUNT = BUFFER.COUNT + 1
+<span class="ln">80</span> BUFFER.RESPONSE = &#x27;O&#x27;
+<span class="ln">81</span> :(CIRCULAR.BUFFER.RECORD)
+<span class="ln">82</span>CIRCULAR.BUFFER.CLEAR
+<span class="ln">83</span> BUFFER.HEAD = 1
+<span class="ln">84</span> BUFFER.TAIL = 1
+<span class="ln">85</span> BUFFER.COUNT = 0
+<span class="ln">86</span> BUFFER.DATA = TABLE()
+<span class="ln">87</span> BUFFER.RESPONSE = &#x27;C&#x27;
+<span class="ln">88</span>CIRCULAR.BUFFER.RECORD
+<span class="ln">89</span> RESULT = RESULT BUFFER.RESPONSE
+<span class="ln">90</span> :(CIRCULAR.BUFFER.LOOP)
+<span class="ln">91</span>CIRCULAR.BUFFER.DONE
+<span class="ln">92</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<p>A circular buffer stores a queue in a fixed-size area and wraps its read and
+write positions back to the beginning when they reach the end. It preserves
+first-in, first-out order while reusing storage as items are read.</p>
+<p>When full, a normal write must fail. An overwrite instead discards the oldest
+item and appends the new one. Clearing removes all items and resets the buffer
+to its empty state.</p>
+</article>
+    
+    <article class="content"><h1>Instructions</h1><p>Implement a fixed-capacity circular buffer that stores integers in
+first-in, first-out order.</p>
+<p>The input contains:</p>
+<ul>
+<li><code>INPUT.CAPACITY</code>: the positive number of items the buffer can hold.</li>
+<li><code>INPUT.OPERATIONS</code>: space-separated operation tokens:
+<ul>
+<li><code>W&lt;number&gt;</code> writes an item if there is room.</li>
+<li><code>R</code> reads and removes the oldest item.</li>
+<li><code>O&lt;number&gt;</code> writes an item, replacing the oldest item if the buffer is full.</li>
+<li><code>C</code> clears the buffer.</li>
+</ul>
+</li>
+</ul>
+<p>The result is a concatenated operation trace. A write contributes <code>W+</code> on
+success or <code>W-</code> when the buffer is full. A read contributes <code>R&lt;number&gt;</code> for
+the item read or <code>R-</code> when the buffer is empty. An overwrite contributes <code>O</code>,
+and a clear contributes <code>C</code>.</p>
+<p>For example, with capacity <code>2</code> and operations <code>W4 W7 R O9 R</code>, the result is
+<code>W+W+R4OR7</code>.</p>
+</article>
+    
+    <article class="content"><h2>Source</h2><p>Wikipedia (<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Circular_buffer">source</a>)</p></article>
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

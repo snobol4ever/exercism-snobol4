@@ -1,0 +1,6 @@
+{
+  "blurb": "A pattern describes a piece of text, and a pattern match looks for it in a string. Learn the match statement, how the scanner moves along the subject, alternatives, concatenation, patterns in variables, and how to pin a match to the start and the end.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

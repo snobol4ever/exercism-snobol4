@@ -1,0 +1,338 @@
+{
+  "exercise": "postcards",
+  "cases": [
+    {
+      "description": "an exclamation mark first",
+      "task": 1,
+      "property": "mood",
+      "input": {
+        "card": "Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada"
+      },
+      "expected": "!"
+    },
+    {
+      "description": "a card without a mark",
+      "task": 1,
+      "property": "mood",
+      "input": {
+        "card": "Dear Ben, back soon"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "a period first",
+      "task": 1,
+      "property": "mood",
+      "input": {
+        "card": "Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben"
+      },
+      "expected": "."
+    },
+    {
+      "description": "a question mark first",
+      "task": 1,
+      "property": "mood",
+      "input": {
+        "card": "Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo"
+      },
+      "expected": "?"
+    },
+    {
+      "description": "one sentence",
+      "task": 1,
+      "property": "mood",
+      "input": {
+        "card": "Dear Cleo, wish you were here."
+      },
+      "expected": "."
+    },
+    {
+      "description": "an ampersand",
+      "task": 2,
+      "property": "stray",
+      "input": {
+        "card": "Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben"
+      },
+      "expected": "&"
+    },
+    {
+      "description": "nothing that the press does not have",
+      "task": 2,
+      "property": "stray",
+      "input": {
+        "card": "Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "a colon",
+      "task": 2,
+      "property": "stray",
+      "input": {
+        "card": "Dear Ben, the plan: swim, eat, sleep. Ada"
+      },
+      "expected": ":"
+    },
+    {
+      "description": "commas and a question mark are on the press",
+      "task": 2,
+      "property": "stray",
+      "input": {
+        "card": "Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "a plus sign",
+      "task": 2,
+      "property": "stray",
+      "input": {
+        "card": "Dear Ada, 2 + 2 days to go! Ben"
+      },
+      "expected": "+"
+    },
+    {
+      "description": "a number of two digits",
+      "task": 3,
+      "property": "stay",
+      "input": {
+        "card": "Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada"
+      },
+      "expected": "long"
+    },
+    {
+      "description": "no number",
+      "task": 3,
+      "property": "stay",
+      "input": {
+        "card": "Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben"
+      },
+      "expected": "not said"
+    },
+    {
+      "description": "a small number",
+      "task": 3,
+      "property": "stay",
+      "input": {
+        "card": "Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo"
+      },
+      "expected": "short"
+    },
+    {
+      "description": "the first of two numbers counts",
+      "task": 3,
+      "property": "stay",
+      "input": {
+        "card": "Dear Ben, the tent is up, and the fire is lit. We sleep at 9 and wake at 5! Cleo"
+      },
+      "expected": "long"
+    },
+    {
+      "description": "a number of three digits",
+      "task": 3,
+      "property": "stay",
+      "input": {
+        "card": "Dear Ada, we walked for 120 days. Ben"
+      },
+      "expected": "long"
+    },
+    {
+      "description": "seven days",
+      "task": 3,
+      "property": "stay",
+      "input": {
+        "card": "Dear Ben, 7 days to go! Cleo"
+      },
+      "expected": "short"
+    },
+    {
+      "description": "eight days",
+      "task": 3,
+      "property": "stay",
+      "input": {
+        "card": "Dear Ben, 8 days to go! Cleo"
+      },
+      "expected": "long"
+    },
+    {
+      "description": "one blank behind the comma",
+      "task": 4,
+      "property": "headline",
+      "input": {
+        "card": "Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada"
+      },
+      "expected": "the sea is cold"
+    },
+    {
+      "description": "a card without a greeting",
+      "task": 4,
+      "property": "headline",
+      "input": {
+        "card": "Greetings from the coast! Ada"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "three blanks behind the comma",
+      "task": 4,
+      "property": "headline",
+      "input": {
+        "card": "Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben"
+      },
+      "expected": "we arrived on Monday"
+    },
+    {
+      "description": "a question",
+      "task": 4,
+      "property": "headline",
+      "input": {
+        "card": "Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo"
+      },
+      "expected": "is it warm at home"
+    },
+    {
+      "description": "a comma inside the sentence",
+      "task": 4,
+      "property": "headline",
+      "input": {
+        "card": "Dear Ben, the tent is up, and the fire is lit. We sleep at 9 and wake at 5! Cleo"
+      },
+      "expected": "the tent is up, and the fire is lit"
+    },
+    {
+      "description": "one sentence",
+      "task": 4,
+      "property": "headline",
+      "input": {
+        "card": "Dear Cleo, wish you were here."
+      },
+      "expected": "wish you were here"
+    },
+    {
+      "description": "a signed card",
+      "task": 5,
+      "property": "byline",
+      "input": {
+        "card": "Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada"
+      },
+      "expected": "Ada writes to Ben"
+    },
+    {
+      "description": "a period at the end",
+      "task": 5,
+      "property": "byline",
+      "input": {
+        "card": "Dear Cleo, wish you were here."
+      },
+      "expected": "somebody writes to Cleo"
+    },
+    {
+      "description": "a reader of two words",
+      "task": 5,
+      "property": "byline",
+      "input": {
+        "card": "Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben"
+      },
+      "expected": "Ben writes to Aunt Cleo"
+    },
+    {
+      "description": "a small letter at the end",
+      "task": 5,
+      "property": "byline",
+      "input": {
+        "card": "Dear Ben, back on monday"
+      },
+      "expected": "somebody writes to Ben"
+    },
+    {
+      "description": "the last of two names",
+      "task": 5,
+      "property": "byline",
+      "input": {
+        "card": "Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo"
+      },
+      "expected": "Cleo writes to Ada"
+    },
+    {
+      "description": "a last word with a capital in the middle",
+      "task": 5,
+      "property": "byline",
+      "input": {
+        "card": "Dear Ada, we watched it all on YouTube"
+      },
+      "expected": "somebody writes to Ada"
+    },
+    {
+      "description": "a name behind a comma",
+      "task": 5,
+      "property": "byline",
+      "input": {
+        "card": "Dear Cleo, home soon. Love, Ada"
+      },
+      "expected": "Ada writes to Cleo"
+    },
+    {
+      "description": "a sentence with a period",
+      "task": 6,
+      "property": "second",
+      "input": {
+        "card": "Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada"
+      },
+      "expected": "We swim every day"
+    },
+    {
+      "description": "one sentence",
+      "task": 6,
+      "property": "second",
+      "input": {
+        "card": "Dear Cleo, wish you were here."
+      },
+      "expected": "none"
+    },
+    {
+      "description": "a sentence with an exclamation mark",
+      "task": 6,
+      "property": "second",
+      "input": {
+        "card": "Dear Aunt Cleo,   we arrived on Monday. It rains & rains! Ben"
+      },
+      "expected": "It rains & rains"
+    },
+    {
+      "description": "a sentence with a number",
+      "task": 6,
+      "property": "second",
+      "input": {
+        "card": "Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo"
+      },
+      "expected": "Here it snowed for 3 days"
+    },
+    {
+      "description": "one sentence and a name",
+      "task": 6,
+      "property": "second",
+      "input": {
+        "card": "Greetings from the coast! Ada"
+      },
+      "expected": "none"
+    },
+    {
+      "description": "three blanks behind the first mark",
+      "task": 6,
+      "property": "second",
+      "input": {
+        "card": "Dear Ben, the bus was late.   We missed the boat! Ada"
+      },
+      "expected": "We missed the boat"
+    },
+    {
+      "description": "a long sentence",
+      "task": 6,
+      "property": "second",
+      "input": {
+        "card": "Dear Ben, the tent is up, and the fire is lit. We sleep at 9 and wake at 5! Cleo"
+      },
+      "expected": "We sleep at 9 and wake at 5"
+    }
+  ]
+}

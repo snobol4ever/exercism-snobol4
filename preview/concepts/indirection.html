@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indirection · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Indirection</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">In</span>
+<div><h1>Indirection</h1><p class="lead">The $ operator reaches a variable or a label through a string that holds its name. Learn how to read, assign, and jump by names that a program makes while it runs, and how to hand a variable to a function.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>Every variable has a name, and a name is a string.
+The operator <code>$</code>, written in front of a string, gives the variable that has that string as its name.
+This is called indirect reference, or indirection: the program reaches a variable through a value, where until now it had to write the name down.
+Labels and functions have names as well, and a program can reach them through a string in the same way.</p>
+<p>This is not the <code>$</code> of the <a href="../concepts/capturing.html">Capturing</a> concept.
+That one stands between a pattern and a variable, with a blank on each side; this one stands directly in front of its string.</p>
+<h2>A variable by its name</h2>
+<p>In a game of hopscotch a hop is worth 1 point, a skip 2, and a jump 3.</p>
+<pre><code class="language-snobol4">  hop = 1
+  skip = 2
+  jump = 3
+  move = 'skip'
+  OUTPUT = 'A ' move ' is worth ' $move '.'
+  move = 'jump'
+  OUTPUT = 'A ' move ' is worth ' $move '.'
+</code></pre>
+<pre><code class="language-text">A skip is worth 2.
+A jump is worth 3.
+</code></pre>
+<p><code>move</code> holds the string <code>skip</code>, so <code>$move</code> is the variable <code>skip</code>.
+When <code>move</code> holds another string, the same <code>$move</code> is another variable.</p>
+<p>The words of a text can be names too.
+This loop takes a round apart, move by move, and adds up what the moves are worth.</p>
+<pre><code class="language-snobol4">  hop = 1
+  skip = 2
+  jump = 3
+  round = 'hop skip hop jump hop '
+  score = 0
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(show)
+  score = score + $move  :(next)
+show  OUTPUT = score
+</code></pre>
+<pre><code class="language-text">8
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/indirection-score" data-frames="19" data-seconds="30.7"><img class="bead" src="../img/flow/indirection-score-light.svg#s0" alt="Each time round, move holds the next word of the round, and $move is the variable that has that word as its name: hop, skip or jump. Its value is added to score."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 19</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/indirection-score-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Assigning through a name</h2>
+<p><code>$</code> can stand on the left of an assignment too, and then the value goes into the variable that is named.
+The points of each player are in a variable with the player's name, and the youngest player of the day gets two points on top.</p>
+<pre><code class="language-snobol4">  ada = 12
+  ben = 9
+  youngest = 'ben'
+  $youngest = $youngest + 2
+  OUTPUT = 'Ada ' ada ', Ben ' ben
+</code></pre>
+<pre><code class="language-text">Ada 12, Ben 11
+</code></pre>
+<h2>Names that are made on the way</h2>
+<p>What follows the <code>$</code> can be an expression in parentheses, so a program can put a name together from parts.
+That keeps two kinds of facts about the same words apart: the worth of a move is in the variable with its name, and how the move is made is in a variable with <code>feet_</code> in front of that name.</p>
+<pre><code class="language-snobol4">  hop = 1
+  jump = 3
+  feet_hop = 'one foot'
+  feet_jump = 'both feet'
+  move = 'jump'
+  OUTPUT = 'A ' move ' is made on ' $('feet_' move) ' and is worth ' $move '.'
+</code></pre>
+<pre><code class="language-text">A jump is made on both feet and is worth 3.
+</code></pre>
+<h2>Two steps</h2>
+<p>The value that is found through a name can be a name again, and a second <code>$</code> follows it.</p>
+<pre><code class="language-snobol4">  cook = 'Marta'
+  today = 'cook'
+  duty = 'today'
+  OUTPUT = $duty
+  OUTPUT = $$duty
+</code></pre>
+<pre><code class="language-text">cook
+Marta
+</code></pre>
+<p><code>$duty</code> is the variable <code>today</code>, which holds <code>cook</code>, and <code>$$duty</code> is the variable <code>cook</code>.</p>
+<h2>Which strings are names</h2>
+<p>Any string can be a name but one: the null string.
+<code>$</code> of the null string stops the program with the error <code>Null string in illegal context</code>.
+A variable that was never set holds the null string, so a name that may be missing is tested first.</p>
+<pre><code class="language-snobol4">  move =
+  OUTPUT = DIFFER(move) $move
+  OUTPUT = 'No move, and no error.'
+</code></pre>
+<pre><code class="language-text">No move, and no error.
+</code></pre>
+<p>The second statement fails at <code>DIFFER</code>, before it comes to the <code>$</code>.</p>
+<p>A name that is reached with <code>$</code> does not have to follow the rules for names in a program, so it can hold blanks or start with a digit.</p>
+<pre><code class="language-snobol4">  $'two words' = 'Any string is a name.'
+  OUTPUT = $'two words'
+  $7 = 'seven'
+  OUTPUT = $'7'
+</code></pre>
+<pre><code class="language-text">Any string is a name.
+seven
+</code></pre>
+<p>A number after <code>$</code> is turned into a string first, so <code>$7</code> and <code>$'7'</code> are the same variable.</p>
+<p>Spell a name in a string exactly as the program spells the variable.
+CSNOBOL4 normally treats capital and small letters as the same in a name, also in one that <code>$</code> looks up, but that can be switched off, and then <code>$'HOP'</code> and the variable <code>hop</code> are two different things.</p>
+<h2>Variables come into being</h2>
+<p>Like any other variable, one that is reached with <code>$</code> exists from the moment it is used, and holds the null string until something is assigned to it.
+So <code>$</code> gives a program as many variables as it likes, under names that it learns while it runs.</p>
+<p>That is also its danger.
+A name that comes out of the data may be the name of one of the program's own variables.
+The round below holds a word that is not a move, and the score should be 4.</p>
+<pre><code class="language-snobol4">  hop = 1
+  jump = 3
+  round = 'hop score jump '
+  score = 0
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(show)
+  score = score + $move  :(next)
+show  OUTPUT = score
+</code></pre>
+<pre><code class="language-text">5
+</code></pre>
+<p>The word <code>score</code> reached the variable <code>score</code>, and the program added the score to itself.
+When names are made from data, put a prefix of your own in front, so that no word of the data can be one of the program's names.
+With the worth of the moves in <code>worth_hop</code> and <code>worth_jump</code>, and <code>score = score + $('worth_' move)</code> in the loop, the same round gives 4: the variable <code>worth_score</code> was never set, so it counts as 0.</p>
+<p>SNOBOL4 programs kept the facts about words in variables like these before the language had tables.
+A <a href="../concepts/tables.html">table</a> is the better place for them: it holds values under keys of any kind, apart from the variables of the program.
+What stays the work of <code>$</code> is the program's own things: a variable that is handed to a function, a label, a function.</p>
+<h2>A name for a function</h2>
+<p>A function is given the values of its arguments.
+It cannot tell which variable a value came from, so it cannot put a new value there.
+Hand it the name, as a string, and it can: inside the function, <code>$</code> reaches the variable.</p>
+<pre><code class="language-snobol4">  DEFINE('add_to(basket,thing)')  :(add_to_end)
+add_to  $basket = DIFFER($basket) $basket ', '
+  $basket = $basket thing  :(RETURN)
+add_to_end
+  bag = 'bread'
+  add_to('bag', 'milk')
+  add_to('box', 'nails')
+  add_to('bag', 'eggs')
+  OUTPUT = 'bag: ' bag
+  OUTPUT = 'box: ' box
+</code></pre>
+<pre><code class="language-text">bag: bread, milk, eggs
+box: nails
+</code></pre>
+<p>One function serves every list, also one that did not exist before: <code>box</code> came into being when the function assigned to it.</p>
+<p>There is one name that such a function cannot be handed: the name of one of its own parameters or local variables.
+While the function runs, that name stands for the function's variable, and the caller's variable of the same name is put aside.
+After <code>basket = 'bread'</code>, the call <code>add_to('basket', 'milk')</code> leaves the caller's <code>basket</code> as it was: the milk went into the parameter, and was gone when the function returned.
+Give the parameters of such a function names that no caller is likely to use.</p>
+<h2>The name operator</h2>
+<p>The operator <code>.</code> in front of a variable gives its name, as a value that <code>$</code> accepts.
+<code>add_to(.bag, 'milk')</code> does what <code>add_to('bag', 'milk')</code> does, and the <code>.</code> shows the reader that a name is meant and not a word.</p>
+<p>Some variables have no name that can be written in quotes.
+An array is a row of numbered variables, which the <a href="../concepts/arrays.html">Arrays</a> concept describes, and its second element is written <code>shelf[2]</code>.
+The string <code>'shelf[2]'</code> is not the name of that element: any string is a name, so it is only an ordinary variable with an odd name.
+The <code>.</code> gives the element's real name.</p>
+<pre><code class="language-snobol4">  DEFINE('add_to(basket,thing)')  :(add_to_end)
+add_to  $basket = DIFFER($basket) $basket ', '
+  $basket = $basket thing  :(RETURN)
+add_to_end
+  shelf = ARRAY(3)
+  add_to('shelf[2]', 'jam')
+  OUTPUT = 'By its text: (' shelf[2] ')'
+  add_to(.shelf[2], 'jam')
+  add_to(.shelf[2], 'honey')
+  OUTPUT = 'By its name: (' shelf[2] ')'
+</code></pre>
+<pre><code class="language-text">By its text: ()
+By its name: (jam, honey)
+</code></pre>
+<p>The <code>.</code> works in the same way on an element of a table and on a field of a record.
+The name that it gives for those is not a string, but <code>$</code> takes it all the same.</p>
+<p>For a plain variable the name is a string.
+It is the name as CSNOBOL4 keeps it, which is in capitals unless capital and small letters are kept apart: <code>.bag</code> is the string <code>BAG</code>.
+Under a <code>$</code> that makes no difference, but printed, compared, or used as the key of a table, <code>.bag</code> and <code>'bag'</code> are not the same.</p>
+<h2>A function that gives back a variable</h2>
+<p>A function can give back a variable instead of a value.
+It assigns a name to its own name, and leaves through <code>NRETURN</code> where another function leaves through <code>RETURN</code>.
+The call then is that variable, and it can stand on the left of an assignment.</p>
+<pre><code class="language-snobol4">  DEFINE('pile(word)')  :(pile_end)
+pile  pile = .short
+  pile = GT(SIZE(word), 4) .long  :(NRETURN)
+pile_end
+  words = 'HOP HOOPS LOP LOOPS LOOP '
+more  words ? POS(0) BREAK(' ') . word ' ' =  :F(show)
+  pile(word) = pile(word) ' ' word  :(more)
+show  OUTPUT = 'short:' short
+  OUTPUT = 'long:' long
+</code></pre>
+<pre><code class="language-text">short: HOP LOP LOOP
+long: HOOPS LOOPS
+</code></pre>
+<p>The function decides which of two variables a word belongs to, and the statement that calls it only assigns.
+On the right of the assignment the same call gives the value of that variable.</p>
+<h2>A function by its name</h2>
+<p><code>APPLY</code> calls the function whose name is in a string, with the arguments that follow the name.
+It does for functions what <code>$</code> does for variables, and it takes the built-in functions as well as your own: after <code>action = 'SIZE'</code>, the call <code>APPLY(action, 'hop')</code> gives 3.</p>
+<h2>A goto by name</h2>
+<p>A goto takes a <code>$</code> as well: <code>:($name)</code> goes to the label whose name is the string.
+The string can be made on the way here too.</p>
+<pre><code class="language-snobol4">  move = 'skip'  :($('do_' move))
+do_hop  OUTPUT = 'One foot, one square.'  :(over)
+do_skip  OUTPUT = 'One foot, and one square is left out.'  :(over)
+do_jump  OUTPUT = 'Both feet.'  :(over)
+over
+</code></pre>
+<pre><code class="language-text">One foot, and one square is left out.
+</code></pre>
+<p>A stub on this track starts with <code>:($property)</code>, which goes to the section that has the name of the property under test.</p>
+<p>A goto to a label that does not exist stops the program with the error <code>Undefined or erroneous goto</code>.
+A failure goto cannot catch that, because it is an error and not a failure.
+When the name comes out of the data, ask first: the predicate <code>LABEL</code> succeeds when the program has a label of that name.</p>
+<pre><code class="language-snobol4">  DEFINE('describe(move)')  :(describe_end)
+describe  LABEL('do_' move)  :F(do_what)
+  :($('do_' move))
+do_hop  describe = 'One foot, one square.'  :(RETURN)
+do_jump  describe = 'Both feet.'  :(RETURN)
+do_what  describe = 'That is not a move.'  :(RETURN)
+describe_end
+  OUTPUT = describe('jump')
+  OUTPUT = describe('twirl')
+</code></pre>
+<pre><code class="language-text">Both feet.
+That is not a move.
+</code></pre>
+<p><code>LABEL</code> is an addition of CSNOBOL4 and SPITBOL.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>Every variable has a name, and a name is a string.
+The operator <code>$</code>, written in front of a string, gives the variable that has that string as its name.
+This is called indirect reference, or indirection: the program reaches a variable through a value, where until now it had to write the name down.</p>
+<p>This is not the <code>$</code> of the Capturing concept.
+That one stands between a pattern and a variable, with a blank on each side; this one stands directly in front of its string.</p>
+<h2>A variable by its name</h2>
+<p>In a game of hopscotch a hop is worth 1 point, a skip 2, and a jump 3.</p>
+<pre><code class="language-snobol4">  hop = 1
+  skip = 2
+  jump = 3
+  move = 'skip'
+  OUTPUT = 'A ' move ' is worth ' $move '.'
+  move = 'jump'
+  OUTPUT = 'A ' move ' is worth ' $move '.'
+</code></pre>
+<pre><code class="language-text">A skip is worth 2.
+A jump is worth 3.
+</code></pre>
+<p><code>move</code> holds the string <code>skip</code>, so <code>$move</code> is the variable <code>skip</code>.
+When <code>move</code> holds another string, the same <code>$move</code> is another variable.
+Spell the name in the string exactly as the program spells the variable.</p>
+<p>The words of a text can be names too.
+This loop takes a round apart, move by move, and adds up what the moves are worth.</p>
+<pre><code class="language-snobol4">  hop = 1
+  skip = 2
+  jump = 3
+  round = 'hop skip hop jump hop '
+  score = 0
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(show)
+  score = score + $move  :(next)
+show  OUTPUT = score
+</code></pre>
+<pre><code class="language-text">8
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/indirection-score" data-frames="19" data-seconds="30.7"><img class="bead" src="../img/flow/indirection-score-light.svg#s0" alt="Each time round, move holds the next word of the round, and $move is the variable that has that word as its name: hop, skip or jump. Its value is added to score."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 19</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/indirection-score-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Assigning through a name</h2>
+<p><code>$</code> can stand on the left of an assignment too, and then the value goes into the variable that is named.
+The points of each player are in a variable with the player's name, and the youngest player of the day gets two points on top.</p>
+<pre><code class="language-snobol4">  ada = 12
+  ben = 9
+  youngest = 'ben'
+  $youngest = $youngest + 2
+  OUTPUT = 'Ada ' ada ', Ben ' ben
+</code></pre>
+<pre><code class="language-text">Ada 12, Ben 11
+</code></pre>
+<h2>Names that are made on the way</h2>
+<p>What follows the <code>$</code> can be an expression in parentheses, so a program can put a name together from parts.
+That keeps two kinds of facts about the same words apart: the worth of a move is in the variable with its name, and how the move is made is in a variable with <code>feet_</code> in front of that name.</p>
+<pre><code class="language-snobol4">  hop = 1
+  jump = 3
+  feet_hop = 'one foot'
+  feet_jump = 'both feet'
+  move = 'jump'
+  OUTPUT = 'A ' move ' is made on ' $('feet_' move) ' and is worth ' $move '.'
+</code></pre>
+<pre><code class="language-text">A jump is made on both feet and is worth 3.
+</code></pre>
+<h2>Two steps</h2>
+<p>The value that is found through a name can be a name again, and a second <code>$</code> follows it.</p>
+<pre><code class="language-snobol4">  cook = 'Marta'
+  today = 'cook'
+  duty = 'today'
+  OUTPUT = $duty
+  OUTPUT = $$duty
+</code></pre>
+<pre><code class="language-text">cook
+Marta
+</code></pre>
+<p><code>$duty</code> is the variable <code>today</code>, which holds <code>cook</code>, and <code>$$duty</code> is the variable <code>cook</code>.</p>
+<h2>The null string is not a name</h2>
+<p>Any string can be a name but one: the null string.
+<code>$</code> of the null string stops the program with the error <code>Null string in illegal context</code>.
+A variable that was never set holds the null string, so a name that may be missing is tested first: <code>DIFFER(move) $move</code> fails at <code>DIFFER</code>, before it comes to the <code>$</code>.</p>
+<h2>A name for a function</h2>
+<p>A function is given the values of its arguments.
+It cannot tell which variable a value came from, so it cannot put a new value there.
+Hand it the name, as a string, and it can: inside the function, <code>$</code> reaches the variable.</p>
+<pre><code class="language-snobol4">  DEFINE('add_to(basket,thing)')  :(add_to_end)
+add_to  $basket = DIFFER($basket) $basket ', '
+  $basket = $basket thing  :(RETURN)
+add_to_end
+  bag = 'bread'
+  add_to('bag', 'milk')
+  add_to('box', 'nails')
+  add_to('bag', 'eggs')
+  OUTPUT = 'bag: ' bag
+  OUTPUT = 'box: ' box
+</code></pre>
+<pre><code class="language-text">bag: bread, milk, eggs
+box: nails
+</code></pre>
+<p>One function serves every list, also one that did not exist before: <code>box</code> came into being when the function assigned to it.</p>
+<h2>A goto by name</h2>
+<p>A goto takes a <code>$</code> as well: <code>:($name)</code> goes to the label whose name is the string.
+The string can be made on the way here too.</p>
+<pre><code class="language-snobol4">  move = 'skip'  :($('do_' move))
+do_hop  OUTPUT = 'One foot, one square.'  :(over)
+do_skip  OUTPUT = 'One foot, and one square is left out.'  :(over)
+do_jump  OUTPUT = 'Both feet.'  :(over)
+over
+</code></pre>
+<pre><code class="language-text">One foot, and one square is left out.
+</code></pre>
+<p>You have seen such a goto in every exercise so far: a stub starts with <code>:($property)</code>, which goes to the section that has the name of the property under test.
+A goto to a label that does not exist stops the program with the error <code>Undefined or erroneous goto</code>, so every name that the program can make needs its label.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/switchboard.html">Switchboard</a></p><h3>Needs</h3><ul><li><a href="functions.html">Functions</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.1">A SNOBOL4 Tutorial: Indirect Reference</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.6">A SNOBOL4 Tutorial: The Name Operator</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch6.htm#6.1.8">A SNOBOL4 Tutorial: Call by Value and Call by Name</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4&#x27;s built-in functions (see APPLY and LABEL)</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

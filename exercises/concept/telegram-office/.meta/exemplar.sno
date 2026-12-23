@@ -1,0 +1,61 @@
+*  Telegram Office
+*
+*  input.telegram holds the text of a telegram.  Every answer is a word, and
+*  it goes in result.  The sections are empty: write your statements between
+*  the label of a section and its line with the goto.  A question that is
+*  answered with yes or no takes three statements, like these:
+*
+*      result = 'no'
+*      input.telegram ? 'TELEGRAM'  :F(done)
+*      result = 'yes'
+
+  :($property)
+
+*  1. Does the telegram have BIRTHDAY, WEDDING, or ANNIVERSARY in it?
+is_celebration
+  result = 'no'
+  input.telegram ? 'BIRTHDAY' | 'WEDDING' | 'ANNIVERSARY'  :F(done)
+  result = 'yes'
+  :(done)
+
+*  2. Does the telegram have ARRIVING SATURDAY or ARRIVING SUNDAY in it?
+is_weekend_visit
+  result = 'no'
+  input.telegram ? 'ARRIVING ' ('SATURDAY' | 'SUNDAY')  :F(done)
+  result = 'yes'
+  :(done)
+
+*  3. Does the telegram have a day, TO, and a day in it?
+books_a_stay
+  result = 'no'
+  day = ('MON' | 'TUES' | 'WEDNES' | 'THURS' | 'FRI' | 'SATUR' | 'SUN') 'DAY'
+  input.telegram ? day ' TO ' day  :F(done)
+  result = 'yes'
+  :(done)
+
+*  4. The tray: rush for a telegram that starts with URGENT, post for any
+*     other that ends with STOP, and back for the rest.
+tray
+  result = 'rush'
+  input.telegram ? POS(0) 'URGENT'  :S(done)
+  result = 'post'
+  input.telegram ? 'STOP' RPOS(0)  :S(done)
+  result = 'back'
+  :(done)
+
+*  5. Is the telegram SOS, MAYDAY, or HELP, and nothing else?
+is_distress_call
+  result = 'no'
+  input.telegram ? POS(0) ('SOS' | 'MAYDAY' | 'HELP') RPOS(0)  :F(done)
+  result = 'yes'
+  :(done)
+
+*  6. Does the telegram have ILL in it as a word of its own?
+is_sick_call
+  result = 'no'
+  input.telegram ? (POS(0) | ' ') 'ILL' (' ' | RPOS(0))  :F(done)
+  result = 'yes'
+  :(done)
+
+done
+END

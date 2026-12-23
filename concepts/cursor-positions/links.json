@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.8",
+    "description": "A SNOBOL4 Tutorial: Unknowns"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/manual/ch7.htm#7.2",
+    "description": "The Vanilla SNOBOL4 Reference Manual: Primitive Pattern Functions"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/manual/ch4.htm#4.1",
+    "description": "The Vanilla SNOBOL4 Reference Manual: Unary Operators (the cursor operator @)"
+  }
+]

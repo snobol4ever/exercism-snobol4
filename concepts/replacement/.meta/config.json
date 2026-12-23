@@ -1,0 +1,6 @@
+{
+  "blurb": "A pattern match can change its subject. Learn the replacement statement, how to delete a piece of a string, how to replace every match with a loop, how to use what was matched in the new piece, and the loop that takes a string apart piece by piece.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

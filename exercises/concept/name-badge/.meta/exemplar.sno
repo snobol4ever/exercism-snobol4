@@ -1,0 +1,23 @@
+*  Name Badge
+*
+*  input.id, input.name, and input.department hold the pieces of a badge.
+*  A piece that somebody does not have is the null string.
+*
+*  All the tasks are done in this one section.  Write your statements
+*  between the label and the line with the goto, and leave the badge in
+*  result.
+
+  :($property)
+
+*  1 to 4. The badge: the number in brackets, the name, and the
+*     department in capitals, with ' - ' between them.
+badge
+  department = TRIM(input.department)
+  department = IDENT(department) 'owner'
+  text =
+  text = DIFFER(input.id) '[' input.id '] - '
+  result = text input.name ' - ' REPLACE(department, &LCASE, &UCASE)
+  :(done)
+
+done
+END

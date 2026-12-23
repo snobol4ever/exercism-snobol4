@@ -1,0 +1,203 @@
+{
+  "exercise": "block-stairs",
+  "cases": [
+    {
+      "description": "a picture of stairs of 1 step",
+      "task": 1,
+      "property": "picture",
+      "input": {
+        "steps": 1
+      },
+      "expected": "#"
+    },
+    {
+      "description": "a picture of stairs of 2 steps",
+      "task": 1,
+      "property": "picture",
+      "input": {
+        "steps": 2
+      },
+      "expected": "# ##"
+    },
+    {
+      "description": "a picture of stairs of 4 steps",
+      "task": 1,
+      "property": "picture",
+      "input": {
+        "steps": 4
+      },
+      "expected": "# ## ### ####"
+    },
+    {
+      "description": "a picture of stairs of 7 steps",
+      "task": 1,
+      "property": "picture",
+      "input": {
+        "steps": 7
+      },
+      "expected": "# ## ### #### ##### ###### #######"
+    },
+    {
+      "description": "a picture of stairs of 3 steps",
+      "task": 1,
+      "property": "picture",
+      "input": {
+        "steps": 3
+      },
+      "expected": "# ## ###"
+    },
+    {
+      "description": "the tallest stairs from 1 block",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 1
+      },
+      "expected": "steps: 1, left over: 0"
+    },
+    {
+      "description": "the tallest stairs from 2 blocks",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 2
+      },
+      "expected": "steps: 1, left over: 1"
+    },
+    {
+      "description": "the tallest stairs from 3 blocks",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 3
+      },
+      "expected": "steps: 2, left over: 0"
+    },
+    {
+      "description": "the tallest stairs from 5 blocks",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 5
+      },
+      "expected": "steps: 2, left over: 2"
+    },
+    {
+      "description": "the tallest stairs from 20 blocks",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 20
+      },
+      "expected": "steps: 5, left over: 5"
+    },
+    {
+      "description": "the tallest stairs from 54 blocks",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 54
+      },
+      "expected": "steps: 9, left over: 9"
+    },
+    {
+      "description": "the tallest stairs from 55 blocks",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 55
+      },
+      "expected": "steps: 10, left over: 0"
+    },
+    {
+      "description": "the tallest stairs from an empty pile",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 0
+      },
+      "expected": "steps: 0, left over: 0"
+    },
+    {
+      "description": "the tallest stairs from 5050 blocks",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 5050
+      },
+      "expected": "steps: 100, left over: 0"
+    },
+    {
+      "description": "the tallest stairs from 6 blocks",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 6
+      },
+      "expected": "steps: 3, left over: 0"
+    },
+    {
+      "description": "the tallest stairs from 9 blocks",
+      "task": 2,
+      "property": "tallest_stairs",
+      "input": {
+        "blocks": 9
+      },
+      "expected": "steps: 3, left over: 3"
+    },
+    {
+      "description": "the blocks in a picture of 3 steps",
+      "task": 3,
+      "property": "count_blocks",
+      "input": {
+        "picture": "# ## ###"
+      },
+      "expected": 6
+    },
+    {
+      "description": "the blocks in a picture of 7 steps",
+      "task": 3,
+      "property": "count_blocks",
+      "input": {
+        "picture": "# ## ### #### ##### ###### #######"
+      },
+      "expected": 28
+    },
+    {
+      "description": "the blocks in a picture of 1 step",
+      "task": 3,
+      "property": "count_blocks",
+      "input": {
+        "picture": "#"
+      },
+      "expected": 1
+    },
+    {
+      "description": "the blocks in three towers of the same height",
+      "task": 3,
+      "property": "count_blocks",
+      "input": {
+        "picture": "### ### ###"
+      },
+      "expected": 9
+    },
+    {
+      "description": "the blocks in stairs that go down",
+      "task": 3,
+      "property": "count_blocks",
+      "input": {
+        "picture": "#### ### ## #"
+      },
+      "expected": 10
+    },
+    {
+      "description": "the blocks in a picture of 2 steps",
+      "task": 3,
+      "property": "count_blocks",
+      "input": {
+        "picture": "# ##"
+      },
+      "expected": 3
+    }
+  ]
+}

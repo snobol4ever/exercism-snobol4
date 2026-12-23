@@ -1,0 +1,148 @@
+{
+  "exercise": "name-badge",
+  "cases": [
+    {
+      "description": "a badge with all three pieces",
+      "task": 1,
+      "property": "badge",
+      "input": {
+        "id": 67,
+        "name": "Katherine Williams",
+        "department": "Strategic Communication"
+      },
+      "expected": "[67] - Katherine Williams - STRATEGIC COMMUNICATION"
+    },
+    {
+      "description": "a badge with a short department",
+      "task": 1,
+      "property": "badge",
+      "input": {
+        "id": 734,
+        "name": "Ernest Johnny Payne",
+        "department": "Fire"
+      },
+      "expected": "[734] - Ernest Johnny Payne - FIRE"
+    },
+    {
+      "description": "a department that is in capitals already",
+      "task": 1,
+      "property": "badge",
+      "input": {
+        "id": 12,
+        "name": "Mia Lopez",
+        "department": "IT"
+      },
+      "expected": "[12] - Mia Lopez - IT"
+    },
+    {
+      "description": "somebody new has no number",
+      "task": 2,
+      "property": "badge",
+      "input": {
+        "id": "",
+        "name": "Robert Johnson",
+        "department": "Procurement"
+      },
+      "expected": "Robert Johnson - PROCUREMENT"
+    },
+    {
+      "description": "another new face",
+      "task": 2,
+      "property": "badge",
+      "input": {
+        "id": "",
+        "name": "Ada Kim",
+        "department": "Night Shift"
+      },
+      "expected": "Ada Kim - NIGHT SHIFT"
+    },
+    {
+      "description": "the number 0 is a number",
+      "task": 2,
+      "property": "badge",
+      "input": {
+        "id": 0,
+        "name": "Olive Stone",
+        "department": "Board"
+      },
+      "expected": "[0] - Olive Stone - BOARD"
+    },
+    {
+      "description": "a number after a badge without one",
+      "task": 2,
+      "property": "badge",
+      "input": {
+        "id": 59,
+        "name": "Julie Sokato",
+        "department": "Marketing"
+      },
+      "expected": "[59] - Julie Sokato - MARKETING"
+    },
+    {
+      "description": "the owner has no department",
+      "task": 3,
+      "property": "badge",
+      "input": {
+        "id": 204,
+        "name": "Rachel Miller",
+        "department": ""
+      },
+      "expected": "[204] - Rachel Miller - OWNER"
+    },
+    {
+      "description": "a new owner has neither",
+      "task": 3,
+      "property": "badge",
+      "input": {
+        "id": "",
+        "name": "Rachel Miller",
+        "department": ""
+      },
+      "expected": "Rachel Miller - OWNER"
+    },
+    {
+      "description": "a department after an owner",
+      "task": 3,
+      "property": "badge",
+      "input": {
+        "id": 17,
+        "name": "Tom Baker",
+        "department": "Bakery"
+      },
+      "expected": "[17] - Tom Baker - BAKERY"
+    },
+    {
+      "description": "a department of three blanks is no department",
+      "task": 4,
+      "property": "badge",
+      "input": {
+        "id": 31,
+        "name": "Nora Quinn",
+        "department": "   "
+      },
+      "expected": "[31] - Nora Quinn - OWNER"
+    },
+    {
+      "description": "blanks after a department do not belong to it",
+      "task": 4,
+      "property": "badge",
+      "input": {
+        "id": 8,
+        "name": "Lee Wong",
+        "department": "Paint  "
+      },
+      "expected": "[8] - Lee Wong - PAINT"
+    },
+    {
+      "description": "a new owner on a careless form",
+      "task": 4,
+      "property": "badge",
+      "input": {
+        "id": "",
+        "name": "Sam Field",
+        "department": " "
+      },
+      "expected": "Sam Field - OWNER"
+    }
+  ]
+}

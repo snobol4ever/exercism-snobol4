@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affine Cipher · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Affine Cipher</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">AC</span><h1>Affine Cipher</h1>
+<span class="muted">practice exercise · <span class="diff hard">hard</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">affine-cipher.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* STRING data from INPUT.PHRASE
+<span class="ln">2</span>* INTEGER data from INPUT.KEY.A
+<span class="ln">3</span>* INTEGER data from INPUT.KEY.B
+<span class="ln">4</span>* Output to RESULT as STRING
+<span class="ln">5</span> RESULT = &#x27;&#x27;
+<span class="ln">6</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./affine-cipher.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./affine-cipher.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. encode yes
+<span class="ln">33</span> description = &#x27;encode yes&#x27;
+<span class="ln">34</span> expected = &#x27;xbt&#x27;
+<span class="ln">35</span> property = &#x27;encode&#x27;
+<span class="ln">36</span> input.phrase = &#x27;yes&#x27;
+<span class="ln">37</span> input.key.a = 5
+<span class="ln">38</span> input.key.b = 7
+<span class="ln">39</span> :&lt;compiled&gt;
+<span class="ln">40</span> :(test.after)
+<span class="ln">41</span>test.1.end
+<span class="ln">42</span>test.2
+<span class="ln">43</span>*#2. encode no
+<span class="ln">44</span> description = &#x27;encode no&#x27;
+<span class="ln">45</span> expected = &#x27;fu&#x27;
+<span class="ln">46</span> property = &#x27;encode&#x27;
+<span class="ln">47</span> input.phrase = &#x27;no&#x27;
+<span class="ln">48</span> input.key.a = 15
+<span class="ln">49</span> input.key.b = 18
+<span class="ln">50</span> :&lt;compiled&gt;
+<span class="ln">51</span> :(test.after)
+<span class="ln">52</span>test.2.end
+<span class="ln">53</span>test.3
+<span class="ln">54</span>*#3. encode OMG
+<span class="ln">55</span> description = &#x27;encode OMG&#x27;
+<span class="ln">56</span> expected = &#x27;lvz&#x27;
+<span class="ln">57</span> property = &#x27;encode&#x27;
+<span class="ln">58</span> input.phrase = &#x27;OMG&#x27;
+<span class="ln">59</span> input.key.a = 21
+<span class="ln">60</span> input.key.b = 3
+<span class="ln">61</span> :&lt;compiled&gt;
+<span class="ln">62</span> :(test.after)
+<span class="ln">63</span>test.3.end
+<span class="ln">64</span>test.4
+<span class="ln">65</span>*#4. encode O M G
+<span class="ln">66</span> description = &#x27;encode O M G&#x27;
+<span class="ln">67</span> expected = &#x27;hjp&#x27;
+<span class="ln">68</span> property = &#x27;encode&#x27;
+<span class="ln">69</span> input.phrase = &#x27;O M G&#x27;
+<span class="ln">70</span> input.key.a = 25
+<span class="ln">71</span> input.key.b = 47
+<span class="ln">72</span> :&lt;compiled&gt;
+<span class="ln">73</span> :(test.after)
+<span class="ln">74</span>test.4.end
+<span class="ln">75</span>test.5
+<span class="ln">76</span>*#5. encode mindblowingly
+<span class="ln">77</span> description = &#x27;encode mindblowingly&#x27;
+<span class="ln">78</span> expected = &#x27;rzcwa gnxzc dgt&#x27;
+<span class="ln">79</span> property = &#x27;encode&#x27;
+<span class="ln">80</span> input.phrase = &#x27;mindblowingly&#x27;
+<span class="ln">81</span> input.key.a = 11
+<span class="ln">82</span> input.key.b = 15
+<span class="ln">83</span> :&lt;compiled&gt;
+<span class="ln">84</span> :(test.after)
+<span class="ln">85</span>test.5.end
+<span class="ln">86</span>test.6
+<span class="ln">87</span>*#6. encode numbers
+<span class="ln">88</span> description = &#x27;encode numbers&#x27;
+<span class="ln">89</span> expected = &#x27;jqgjc rw123 jqgjc rw&#x27;
+<span class="ln">90</span> property = &#x27;encode&#x27;
+<span class="ln">91</span> input.phrase = &#x27;Testing,1 2 3, testing.&#x27;
+<span class="ln">92</span> input.key.a = 3
+<span class="ln">93</span> input.key.b = 4
+<span class="ln">94</span> :&lt;compiled&gt;
+<span class="ln">95</span> :(test.after)
+<span class="ln">96</span>test.6.end
+<span class="ln">97</span>test.7
+<span class="ln">98</span>*#7. encode deep thought
+<span class="ln">99</span> description = &#x27;encode deep thought&#x27;
+<span class="ln">100</span> expected = &#x27;iynia fdqfb ifje&#x27;
+<span class="ln">101</span> property = &#x27;encode&#x27;
+<span class="ln">102</span> input.phrase = &#x27;Truth is fiction.&#x27;
+<span class="ln">103</span> input.key.a = 5
+<span class="ln">104</span> input.key.b = 17
+<span class="ln">105</span> :&lt;compiled&gt;
+<span class="ln">106</span> :(test.after)
+<span class="ln">107</span>test.7.end
+<span class="ln">108</span>test.8
+<span class="ln">109</span>*#8. encode all the letters
+<span class="ln">110</span> description = &#x27;encode all the letters&#x27;
+<span class="ln">111</span> expected = &#x27;swxtj npvyk lruol iejdc blaxk swxmh qzglf&#x27;
+<span class="ln">112</span> property = &#x27;encode&#x27;
+<span class="ln">113</span> input.phrase = &#x27;The quick brown fox jumps over the lazy dog.&#x27;
+<span class="ln">114</span> input.key.a = 17
+<span class="ln">115</span> input.key.b = 33
+<span class="ln">116</span> :&lt;compiled&gt;
+<span class="ln">117</span> :(test.after)
+<span class="ln">118</span>test.8.end
+<span class="ln">119</span>test.9
+<span class="ln">120</span>*#9. encode with a not coprime to m
+<span class="ln">121</span> description = &#x27;encode with a not coprime to m&#x27;
+<span class="ln">122</span> expected = &#x27;a and m must be coprime.&#x27;
+<span class="ln">123</span> property = &#x27;encode&#x27;
+<span class="ln">124</span> input.phrase = &#x27;This is a test.&#x27;
+<span class="ln">125</span> input.key.a = 6
+<span class="ln">126</span> input.key.b = 17
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.9.end
+<span class="ln">130</span>test.10
+<span class="ln">131</span>*#10. decode exercism
+<span class="ln">132</span> description = &#x27;decode exercism&#x27;
+<span class="ln">133</span> expected = &#x27;exercism&#x27;
+<span class="ln">134</span> property = &#x27;decode&#x27;
+<span class="ln">135</span> input.phrase = &#x27;tytgn fjr&#x27;
+<span class="ln">136</span> input.key.a = 3
+<span class="ln">137</span> input.key.b = 7
+<span class="ln">138</span> :&lt;compiled&gt;
+<span class="ln">139</span> :(test.after)
+<span class="ln">140</span>test.10.end
+<span class="ln">141</span>test.11
+<span class="ln">142</span>*#11. decode a sentence
+<span class="ln">143</span> description = &#x27;decode a sentence&#x27;
+<span class="ln">144</span> expected = &#x27;anobstacleisoftenasteppingstone&#x27;
+<span class="ln">145</span> property = &#x27;decode&#x27;
+<span class="ln">146</span> input.phrase = &#x27;qdwju nqcro muwhn odqun oppmd aunwd o&#x27;
+<span class="ln">147</span> input.key.a = 19
+<span class="ln">148</span> input.key.b = 16
+<span class="ln">149</span> :&lt;compiled&gt;
+<span class="ln">150</span> :(test.after)
+<span class="ln">151</span>test.11.end
+<span class="ln">152</span>test.12
+<span class="ln">153</span>*#12. decode numbers
+<span class="ln">154</span> description = &#x27;decode numbers&#x27;
+<span class="ln">155</span> expected = &#x27;testing123testing&#x27;
+<span class="ln">156</span> property = &#x27;decode&#x27;
+<span class="ln">157</span> input.phrase = &#x27;odpoz ub123 odpoz ub&#x27;
+<span class="ln">158</span> input.key.a = 25
+<span class="ln">159</span> input.key.b = 7
+<span class="ln">160</span> :&lt;compiled&gt;
+<span class="ln">161</span> :(test.after)
+<span class="ln">162</span>test.12.end
+<span class="ln">163</span>test.13
+<span class="ln">164</span>*#13. decode all the letters
+<span class="ln">165</span> description = &#x27;decode all the letters&#x27;
+<span class="ln">166</span> expected = &#x27;thequickbrownfoxjumpsoverthelazydog&#x27;
+<span class="ln">167</span> property = &#x27;decode&#x27;
+<span class="ln">168</span> input.phrase = &#x27;swxtj npvyk lruol iejdc blaxk swxmh qzglf&#x27;
+<span class="ln">169</span> input.key.a = 17
+<span class="ln">170</span> input.key.b = 33
+<span class="ln">171</span> :&lt;compiled&gt;
+<span class="ln">172</span> :(test.after)
+<span class="ln">173</span>test.13.end
+<span class="ln">174</span>test.14
+<span class="ln">175</span>*#14. decode with no spaces in input
+<span class="ln">176</span> description = &#x27;decode with no spaces in input&#x27;
+<span class="ln">177</span> expected = &#x27;thequickbrownfoxjumpsoverthelazydog&#x27;
+<span class="ln">178</span> property = &#x27;decode&#x27;
+<span class="ln">179</span> input.phrase = &#x27;swxtjnpvyklruoliejdcblaxkswxmhqzglf&#x27;
+<span class="ln">180</span> input.key.a = 17
+<span class="ln">181</span> input.key.b = 33
+<span class="ln">182</span> :&lt;compiled&gt;
+<span class="ln">183</span> :(test.after)
+<span class="ln">184</span>test.14.end
+<span class="ln">185</span>test.15
+<span class="ln">186</span>*#15. decode with too many spaces
+<span class="ln">187</span> description = &#x27;decode with too many spaces&#x27;
+<span class="ln">188</span> expected = &#x27;jollygreengiant&#x27;
+<span class="ln">189</span> property = &#x27;decode&#x27;
+<span class="ln">190</span> input.phrase = &#x27;vszzm    cly   yd cg    qdp&#x27;
+<span class="ln">191</span> input.key.a = 15
+<span class="ln">192</span> input.key.b = 16
+<span class="ln">193</span> :&lt;compiled&gt;
+<span class="ln">194</span> :(test.after)
+<span class="ln">195</span>test.15.end
+<span class="ln">196</span>test.16
+<span class="ln">197</span>*#16. decode with a not coprime to m
+<span class="ln">198</span> description = &#x27;decode with a not coprime to m&#x27;
+<span class="ln">199</span> expected = &#x27;a and m must be coprime.&#x27;
+<span class="ln">200</span> property = &#x27;decode&#x27;
+<span class="ln">201</span> input.phrase = &#x27;Test&#x27;
+<span class="ln">202</span> input.key.a = 13
+<span class="ln">203</span> input.key.b = 5
+<span class="ln">204</span> :&lt;compiled&gt;
+<span class="ln">205</span> :(test.after)
+<span class="ln">206</span>test.16.end
+<span class="ln">207</span>tests.done
+<span class="ln">208</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">209</span> &amp;CODE = fail.count
+<span class="ln">210</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>  DEFINE(&#x27;clear_text()&#x27;)  :(clear_text_end)
+<span class="ln">2</span>clear_text  RESULT =
+<span class="ln">3</span>  kept_count = 0
+<span class="ln">4</span>  clear_text = .dummy  :(NRETURN)
+<span class="ln">5</span>clear_text_end
+<span class="ln">6</span>*-------------------------------------------------------------------------------
+<span class="ln">7</span>  DEFINE(&#x27;keep(character)&#x27;)  :(keep_end)
+<span class="ln">8</span>keep  RESULT = IDENT(PROPERTY, &#x27;encode&#x27;)
+<span class="ln">9</span>+              GT(kept_count, 0)
+<span class="ln">10</span>+              EQ(REMDR(kept_count, 5), 0)
+<span class="ln">11</span>+              RESULT &#x27; &#x27;
+<span class="ln">12</span>  RESULT = RESULT REPLACE(character, from_letters, to_letters)
+<span class="ln">13</span>  kept_count = kept_count + 1
+<span class="ln">14</span>  keep = .dummy  :(NRETURN)
+<span class="ln">15</span>keep_end
+<span class="ln">16</span>*-------------------------------------------------------------------------------
+<span class="ln">17</span>  RESULT = &#x27;a and m must be coprime.&#x27;
+<span class="ln">18</span>  EQ(REMDR(INPUT.KEY.A, 2), 0)  :S(done)
+<span class="ln">19</span>  EQ(REMDR(INPUT.KEY.A, 13), 0) :S(done)
+<span class="ln">20</span>  cipher_letters    =
+<span class="ln">21</span>  letter_number     = 0
+<span class="ln">22</span>next_letter
+<span class="ln">23</span>  cipher_letters    = cipher_letters
+<span class="ln">24</span>+                     SUBSTR(
+<span class="ln">25</span>+                       &amp;LCASE
+<span class="ln">26</span>+                     , REMDR(INPUT.KEY.A * letter_number + INPUT.KEY.B, 26) + 1
+<span class="ln">27</span>+                     , 1
+<span class="ln">28</span>+                     )
+<span class="ln">29</span>  letter_number     = LT(letter_number, 25) letter_number + 1  :S(next_letter)
+<span class="ln">30</span>
+<span class="ln">31</span>  from_letters      = IDENT(PROPERTY, &#x27;encode&#x27;) &amp;LCASE
+<span class="ln">32</span>  to_letters        = IDENT(PROPERTY, &#x27;encode&#x27;) cipher_letters
+<span class="ln">33</span>  from_letters      = IDENT(PROPERTY, &#x27;decode&#x27;) cipher_letters
+<span class="ln">34</span>  to_letters        = IDENT(PROPERTY, &#x27;decode&#x27;) &amp;LCASE
+<span class="ln">35</span>
+<span class="ln">36</span>  letter_or_digit   = &amp;LCASE &#x27;0123456789&#x27;
+<span class="ln">37</span>  input_phrase      = REPLACE(INPUT.PHRASE, &amp;UCASE, &amp;LCASE)
+<span class="ln">38</span>  input_phrase      ? POS(0) . *clear_text()
+<span class="ln">39</span>+                     ARBNO(
+<span class="ln">40</span>+                       ANY(letter_or_digit) . character . *keep(character)
+<span class="ln">41</span>+                     | NOTANY(letter_or_digit)
+<span class="ln">42</span>+                     )
+<span class="ln">43</span>+                     RPOS(0)
+<span class="ln">44</span>done
+<span class="ln">45</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    
+    
+    <article class="content"><h1>Instructions</h1><p>Create an implementation of the affine cipher, an ancient encryption system created in the Middle East.</p>
+<p>The affine cipher is a type of monoalphabetic substitution cipher.
+Each character is mapped to its numeric equivalent, encrypted with a mathematical function and then converted to the letter relating to its new numeric value.</p>
+<h2>Encryption</h2>
+<p>The encryption function is:</p>
+<pre><code class="language-text">E(x) = (ax + b) mod m
+</code></pre>
+<p>Where:</p>
+<ul>
+<li><code>x</code> is the letter's index from <code>0</code> to the length of the alphabet - 1.</li>
+<li><code>m</code> is the length of the alphabet.
+For the Latin alphabet <code>m</code> is <code>26</code>.</li>
+<li><code>a</code> and <code>b</code> are integers which make up the encryption key.</li>
+</ul>
+<p>Values <code>a</code> and <code>m</code> must be <em>coprime</em> (or, <em>relatively prime</em>) for automatic decryption to succeed, i.e., they have number <code>1</code> as their only common factor (more information can be found in the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Coprime_integers">Wikipedia article about coprime integers</a>).
+In case <code>a</code> is not coprime to <code>m</code>, your program should indicate that this is an error.
+Otherwise it should encrypt or decrypt with the provided key.</p>
+<p>For the purpose of this exercise, digits are valid input but they are not encrypted.
+Spaces and punctuation characters are excluded.
+Ciphertext is written out in groups of fixed length separated by space, the traditional group size being <code>5</code> letters.
+This is to make it harder to guess encrypted text based on word boundaries.</p>
+<h2>Decryption</h2>
+<p>The decryption function is:</p>
+<pre><code class="language-text">D(y) = (a^-1)(y - b) mod m
+</code></pre>
+<p>Where:</p>
+<ul>
+<li><code>y</code> is the numeric value of an encrypted letter, i.e., <code>y = E(x)</code></li>
+<li>it is important to note that <code>a^-1</code> is the modular multiplicative inverse (MMI) of <code>a mod m</code></li>
+<li>the modular multiplicative inverse only exists if <code>a</code> and <code>m</code> are coprime.</li>
+</ul>
+<p>The MMI of <code>a</code> is <code>x</code> such that the remainder after dividing <code>ax</code> by <code>m</code> is <code>1</code>:</p>
+<pre><code class="language-text">ax mod m = 1
+</code></pre>
+<p>More information regarding how to find a Modular Multiplicative Inverse and what it means can be found in the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Modular_multiplicative_inverse">related Wikipedia article</a>.</p>
+<h2>General Examples</h2>
+<ul>
+<li>Encrypting <code>&quot;test&quot;</code> gives <code>&quot;ybty&quot;</code> with the key <code>a = 5</code>, <code>b = 7</code></li>
+<li>Decrypting <code>&quot;ybty&quot;</code> gives <code>&quot;test&quot;</code> with the key <code>a = 5</code>, <code>b = 7</code></li>
+<li>Decrypting <code>&quot;ybty&quot;</code> gives <code>&quot;lqul&quot;</code> with the wrong key <code>a = 11</code>, <code>b = 7</code></li>
+<li>Decrypting <code>&quot;kqlfd jzvgy tpaet icdhm rtwly kqlon ubstx&quot;</code> gives <code>&quot;thequickbrownfoxjumpsoverthelazydog&quot;</code> with the key <code>a = 19</code>, <code>b = 13</code></li>
+<li>Encrypting <code>&quot;test&quot;</code> with the key <code>a = 18</code>, <code>b = 13</code> is an error because <code>18</code> and <code>26</code> are not coprime</li>
+</ul>
+<h2>Example of finding a Modular Multiplicative Inverse (MMI)</h2>
+<p>Finding MMI for <code>a = 15</code>:</p>
+<ul>
+<li><code>(15 * x) mod 26 = 1</code></li>
+<li><code>(15 * 7) mod 26 = 1</code>, i.e. <code>105 mod 26 = 1</code></li>
+<li><code>7</code> is the MMI of <code>15 mod 26</code></li>
+</ul>
+<h2>SNOBOL4 specifics</h2>
+<p>Your code in <code>affine-cipher.sno</code> is run once for each test.
+Before each run the test sets these variables:</p>
+<ul>
+<li><code>INPUT.PHRASE</code>, the text to encode or decode</li>
+<li><code>INPUT.KEY.A</code> and <code>INPUT.KEY.B</code>, the two parts of the key, integers</li>
+<li><code>PROPERTY</code>, either <code>encode</code> or <code>decode</code></li>
+</ul>
+<p>Put the encoded or decoded text in <code>RESULT</code>.</p>
+<p>If <code>a</code> and <code>m</code> are not coprime, put the error message <code>a and m must be coprime.</code> in <code>RESULT</code> instead.</p>
+</article>
+    
+    <article class="content"><h2>Source</h2><p>Wikipedia (<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Affine_cipher">source</a>)</p></article>
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+*  Poetry Club Door Policy
+*
+*  Complete each section so that it assigns the answer to result.  A
+*  section may hold more than one statement: add lines above the one with
+*  the goto.
+
+  :($property)
+
+*  1. The first letter of input.line.
+front_door_response
+  result =  :(done)
+
+*  2. input.word with its first letter as a capital and the rest in small
+*     letters.
+front_door_password
+  result =  :(done)
+
+*  3. The last letter of input.line, which may end in blanks.
+back_door_response
+  result =  :(done)
+
+*  4. The word knock, once for every letter of input.word, with one blank
+*     between two knocks.
+knocks
+  result =  :(done)
+
+done
+END

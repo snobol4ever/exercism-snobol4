@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replacement · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Replacement</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Re</span>
+<div><h1>Replacement</h1><p class="lead">A pattern match can change its subject. Learn the replacement statement, how to delete a piece of a string, how to replace every match with a loop, how to use what was matched in the new piece, and the loop that takes a string apart piece by piece.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>A pattern match can change its subject.
+Put an <code>=</code> and a value behind the pattern, and the piece of the subject that the pattern matched is replaced by that value.</p>
+<h2>The replacement statement</h2>
+<pre><code class="language-snobol4">  word = 'LOOPHOLE'
+  word ? 'LOOP' = 'PEEP'
+  OUTPUT = word
+</code></pre>
+<pre><code class="language-text">PEEPHOLE
+</code></pre>
+<p>Everything between the <code>?</code> and the <code>=</code> is the pattern, and what stands behind the <code>=</code> is the new piece.
+The subject has to be a variable, because the statement gives it a new value.
+When the pattern is not found, the statement fails and the variable is left as it was.</p>
+<p>Only the first match is replaced: the scanner stops at the first place where the pattern matches.</p>
+<pre><code class="language-snobol4">  chant = 'HOP HOP HOP'
+  chant ? 'HOP' = 'SKIP'
+  OUTPUT = chant
+</code></pre>
+<pre><code class="language-text">SKIP HOP HOP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-first" data-frames="3" data-seconds="6.5"><img class="bead" src="../img/beads/replacement-first-light.svg#s0" alt="The scanner finds the first HOP at cursor 0 and stops there, and the statement replaces that one with SKIP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-first-light.svg#f0">open alone</a></figcaption></figure>
+<p>A subject that is not a variable stops the program when the statement is reached.</p>
+<pre><code class="language-snobol4">  chant = 'HOP HOP HOP'
+  TRIM(chant) ? 'HOP' = 'SKIP'
+</code></pre>
+<pre><code class="language-text">prog.sno:2: Error 8 in statement 2 at level 0
+Variable not present where required
+</code></pre>
+<h2>Deleting</h2>
+<p>With nothing behind the <code>=</code>, the matched piece is replaced by the null string, which removes it.
+Pinned with <code>POS(0)</code> or <code>RPOS(0)</code>, such a statement trims the front or the back of a string.</p>
+<pre><code class="language-snobol4">  title = '  TEA TIME  '
+  title ? POS(0) SPAN(' ') =
+  title ? SPAN(' ') RPOS(0) =
+  OUTPUT = '[' title ']'
+</code></pre>
+<pre><code class="language-text">[TEA TIME]
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-strip" data-frames="4" data-seconds="7.8"><img class="bead" src="../img/beads/replacement-strip-light.svg#s0" alt="POS(0) and SPAN(' ') match the blanks at the front, and the statement, which has nothing behind its equals sign, removes them."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-strip-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Inserting</h2>
+<p>A pattern that takes no characters replaces no characters, so its statement puts something in.
+<code>POS(0)</code> and <code>RPOS(0)</code> take no characters, and here they turn a <code>HOOP</code> into <code>WHOOPS</code>.</p>
+<pre><code class="language-snobol4">  word = 'HOOP'
+  word ? POS(0) = 'W'
+  word ? RPOS(0) = 'S'
+  OUTPUT = word
+</code></pre>
+<pre><code class="language-text">WHOOPS
+</code></pre>
+<h2>Replacing every match</h2>
+<p>To replace every match, repeat the statement until it fails.
+It is a loop of one statement: a goto on success leads back to the statement itself.</p>
+<pre><code class="language-snobol4">  chant = 'HOP HOP HOP'
+swap  chant ? 'HOP' = 'SKIP'  :S(swap)
+  OUTPUT = chant
+</code></pre>
+<pre><code class="language-text">SKIP SKIP SKIP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/replacement-every" data-frames="8" data-seconds="14.2"><img class="bead" src="../img/flow/replacement-every-light.svg#s0" alt="The replacement at swap changes the first HOP it finds and goes back to itself. After three rounds no HOP is left, the match fails, and the loop is over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/replacement-every-light.svg#f0">open alone</a></figcaption></figure>
+<p>Two loops of this kind never end.
+The first has a new piece that holds the pattern again.
+Three rounds by hand show what the loop would do.</p>
+<pre><code class="language-snobol4">  chant = 'HOP'
+  chant ? 'HOP' = 'HIP HOP'
+  chant ? 'HOP' = 'HIP HOP'
+  chant ? 'HOP' = 'HIP HOP'
+  OUTPUT = chant
+</code></pre>
+<pre><code class="language-text">HIP HIP HIP HOP
+</code></pre>
+<p>Every round brings a new <code>HOP</code> with it, so the statement never fails.</p>
+<p>The second has a pattern that can match without taking a character, here because its last alternative is the null string.
+Such a pattern matches every string, at cursor 0, as often as it is asked.</p>
+<pre><code class="language-snobol4">  name = 'ABC'
+  name ? (SPAN(' ') | '') = '_'
+  name ? (SPAN(' ') | '') = '_'
+  OUTPUT = name
+</code></pre>
+<pre><code class="language-text">__ABC
+</code></pre>
+<p>Before you send a replacement back to itself, make sure that the new piece cannot match the pattern, and that the pattern cannot match without taking a character.
+When a loop of yours does not stop, <code>&amp;STLIMIT</code> finds it, as the <a href="../concepts/loops.html">Loops</a> concept showed.</p>
+<p>When the new piece has to hold the pattern, go by way of a character that is not in the text: mark every match first, and then replace the marks.</p>
+<pre><code class="language-snobol4">  chant = 'HOP HOP HOP'
+mark  chant ? 'HOP' = '*'  :S(mark)
+fill  chant ? '*' = 'HIP HOP'  :S(fill)
+  OUTPUT = chant
+</code></pre>
+<pre><code class="language-text">HIP HOP HIP HOP HIP HOP
+</code></pre>
+<h2>Using what was matched</h2>
+<p>The new piece is worked out after the match has succeeded, so it can use what the pattern captured.
+The matched piece can be a part of the new piece, which is how something is put around it.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  line = 'JUMP THROUGH THE HOOPS'
+  line ? word . found = '[' found ']'
+  OUTPUT = line
+</code></pre>
+<pre><code class="language-text">JUMP THROUGH THE [HOOP]S
+</code></pre>
+<p>What is replaced is what the scanner found, and the word pattern finds <code>HOOP</code> in <code>HOOPS</code>, as the <a href="../concepts/capturing.html">Capturing</a> concept showed.</p>
+<p>The new piece can also be the captured pieces in another order.
+Ada, Ben, and Cleo take turns, and whoever has had a turn goes to the end of the row.</p>
+<pre><code class="language-snobol4">  row = 'ADA BEN CLEO'
+  row ? POS(0) BREAK(' ') . player ' ' REM . others = others ' ' player
+  OUTPUT = player ' has had a turn. The row is now: ' row
+</code></pre>
+<pre><code class="language-text">ADA has had a turn. The row is now: BEN CLEO ADA
+</code></pre>
+<p>The pattern takes the whole row apart, into the first name and all the others, and the new piece puts the two together the other way round.</p>
+<p>Everything that the pattern matched is replaced, captured or not.
+A pattern often matches a neighbor only to find the right place, and then the new piece has to put the neighbor back.
+This loop gives every word behind a blank a capital letter.</p>
+<pre><code class="language-snobol4">  title = 'tea for two'
+capital  title ? ' ' ANY(&amp;LCASE) . letter = ' ' REPLACE(letter, &amp;LCASE, &amp;UCASE)  :S(capital)
+  OUTPUT = title
+</code></pre>
+<pre><code class="language-text">tea For Two
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-capital" data-frames="7" data-seconds="11.1"><img class="bead" src="../img/beads/replacement-capital-light.svg#s0" alt="The blank matches at cursor 3 and ANY takes the f, which is captured. Both characters are replaced: the blank is put back, and the f comes back as a capital."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-capital-light.svg#f0">open alone</a></figcaption></figure>
+<p>The blank is matched to find the place, and the new piece starts with a blank to put it back.
+The loop ends, because behind every blank there is now a capital, which <code>ANY(&amp;LCASE)</code> does not match.</p>
+<h2>Taking a string apart</h2>
+<p>A replacement that removes the piece it has captured takes that piece off the front of a string.
+Repeated until it fails, it goes through a string piece by piece.
+Most SNOBOL4 programs that work on text have this loop in them.</p>
+<pre><code class="language-snobol4">  line = 'HOP SKIP JUMP'
+  line = line ' '
+take  line ? POS(0) BREAK(' ') . word ' ' =  :F(shown)
+  OUTPUT = word  :(take)
+shown
+</code></pre>
+<pre><code class="language-text">HOP
+SKIP
+JUMP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-apart" data-frames="5" data-seconds="9.1"><img class="bead" src="../img/beads/replacement-apart-light.svg#s0" alt="BREAK takes the first word, HOP, which is captured, and the blank behind it matches. The word and its blank are replaced by nothing, so the subject now starts with SKIP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-apart-light.svg#f0">open alone</a></figcaption></figure>
+<figure class="stepper" tabindex="0" data-base="../img/flow/replacement-apart-loop" data-frames="11" data-seconds="18.7"><img class="bead" src="../img/flow/replacement-apart-loop-light.svg#s0" alt="Each time round, the statement at take captures the first word of line and removes it with its blank, so line gets shorter. When line is the null string the match fails, and the loop is over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/replacement-apart-loop-light.svg#f0">open alone</a></figcaption></figure>
+<p>The first picture shows one match of the statement at <code>take</code>, and the second shows the whole loop: watch <code>line</code> get shorter.</p>
+<p>Each time round, <code>BREAK(' ')</code> captures the next word, and the word and its blank are replaced by nothing.
+When the string is used up, <code>BREAK</code> finds no blank, the statement fails, and the loop ends.
+<code>POS(0)</code> keeps the match at the front of the string.</p>
+<p>The second statement joins a blank to the end of the line, so that the last word is found like the others.</p>
+<p>The loop uses its string up.
+When the string is still needed afterwards, take a copy apart.</p>
+<p>Between the match and the goto back, the loop can do anything with the piece.
+This one counts the hops of a round.</p>
+<pre><code class="language-snobol4">  round = 'HOP SKIP HOP JUMP HOP' ' '
+  hops = 0
+next_move  round ? POS(0) BREAK(' ') . move ' ' =  :F(counted)
+  hops = IDENT(move, 'HOP') hops + 1  :(next_move)
+counted  OUTPUT = hops ' hops'
+</code></pre>
+<pre><code class="language-text">3 hops
+</code></pre>
+<p>A label can stand in a program once.
+In a solution with several sections, every loop needs a label that no other section uses, and <code>done</code> is the label at the end of the stub.</p>
+<p>With <code>SPAN(' ')</code> in place of the <code>' '</code>, the loop takes any number of blanks between two words.</p>
+<p>In a sentence the words are not parted by blanks alone.
+A <code>BREAK</code> and a <code>SPAN</code> with the same set, the letters, go from word to word whatever lies between them, and the line needs no blank at its end.</p>
+<pre><code class="language-snobol4">  letters = &amp;UCASE
+  line = 'HOP, SKIP AND JUMP!'
+each  line ? BREAK(letters) SPAN(letters) . word =  :F(listed)
+  OUTPUT = word  :(each)
+listed
+</code></pre>
+<pre><code class="language-text">HOP
+SKIP
+AND
+JUMP
+</code></pre>
+<h2>A replacement that fails</h2>
+<p>The statement fails when the pattern does not match, and also when the new piece cannot be worked out.
+A guard in front of the new piece makes a replacement that happens only when a test holds.</p>
+<pre><code class="language-snobol4">  chant = 'HOP HOP HOP'
+  limit = 0
+  chant ? 'HOP' . found = GT(limit, 0) 'SKIP'  :S(skip)
+  OUTPUT = 'Nothing was replaced: ' chant
+  OUTPUT = 'But the capture was made: ' found
+skip
+</code></pre>
+<pre><code class="language-text">Nothing was replaced: HOP HOP HOP
+But the capture was made: HOP
+</code></pre>
+<p>The captures are assigned as soon as the match has succeeded, before the new piece is worked out.</p>
+<h2>The statement in full</h2>
+<p>The replacement statement is the full form of the SNOBOL4 statement, and the other statements are that form with parts left out.</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Parts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>subject ? pattern = value</code></td>
+<td>replacement: everything</td>
+</tr>
+<tr>
+<td><code>subject ? pattern</code></td>
+<td>pattern match: no new piece</td>
+</tr>
+<tr>
+<td><code>variable = value</code></td>
+<td>assignment: no pattern</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>a test or a call on a line of its own: no pattern and no new piece</td>
+</tr>
+<tr>
+<td>nothing at all</td>
+<td>a line that holds only a label, or only a goto</td>
+</tr>
+</tbody>
+</table>
+<p>Each of them may have a label in front and a goto behind.</p>
+<p><code>REPLACE</code>, the function, swaps single characters throughout a string, and it cannot make a string longer or shorter.
+A replacement statement swaps one piece of any length for another, once.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>A pattern match can change its subject.
+Put an <code>=</code> and a value behind the pattern, and the piece of the subject that the pattern matched is replaced by that value.</p>
+<h2>The replacement statement</h2>
+<pre><code class="language-snobol4">  word = 'LOOPHOLE'
+  word ? 'LOOP' = 'PEEP'
+  OUTPUT = word
+</code></pre>
+<pre><code class="language-text">PEEPHOLE
+</code></pre>
+<p>Everything between the <code>?</code> and the <code>=</code> is the pattern, and what stands behind the <code>=</code> is the new piece.
+The subject has to be a variable, because the statement gives it a new value.
+When the pattern is not found, the statement fails and the variable is left as it was.</p>
+<p>Only the first match is replaced: the scanner stops at the first place where the pattern matches.</p>
+<pre><code class="language-snobol4">  chant = 'HOP HOP HOP'
+  chant ? 'HOP' = 'SKIP'
+  OUTPUT = chant
+</code></pre>
+<pre><code class="language-text">SKIP HOP HOP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-first" data-frames="3" data-seconds="6.5"><img class="bead" src="../img/beads/replacement-first-light.svg#s0" alt="The scanner finds the first HOP at cursor 0 and stops there, and the statement replaces that one with SKIP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-first-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Deleting</h2>
+<p>With nothing behind the <code>=</code>, the matched piece is replaced by the null string, which removes it.
+Pinned with <code>POS(0)</code> or <code>RPOS(0)</code>, such a statement trims the front or the back of a string.</p>
+<pre><code class="language-snobol4">  title = '  TEA TIME  '
+  title ? POS(0) SPAN(' ') =
+  title ? SPAN(' ') RPOS(0) =
+  OUTPUT = '[' title ']'
+</code></pre>
+<pre><code class="language-text">[TEA TIME]
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-strip" data-frames="4" data-seconds="7.8"><img class="bead" src="../img/beads/replacement-strip-light.svg#s0" alt="POS(0) and SPAN(' ') match the blanks at the front, and the statement, which has nothing behind its equals sign, removes them."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-strip-light.svg#f0">open alone</a></figcaption></figure>
+<h2>Replacing every match</h2>
+<p>To replace every match, repeat the statement until it fails.
+It is a loop of one statement: a goto on success leads back to the statement itself.</p>
+<pre><code class="language-snobol4">  chant = 'HOP HOP HOP'
+swap  chant ? 'HOP' = 'SKIP'  :S(swap)
+  OUTPUT = chant
+</code></pre>
+<pre><code class="language-text">SKIP SKIP SKIP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/replacement-every" data-frames="8" data-seconds="14.2"><img class="bead" src="../img/flow/replacement-every-light.svg#s0" alt="The replacement at swap changes the first HOP it finds and goes back to itself. After three rounds no HOP is left, the match fails, and the loop is over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/replacement-every-light.svg#f0">open alone</a></figcaption></figure>
+<p>Two loops of this kind never end.
+The first has a new piece that holds the pattern again.
+Three rounds by hand show what the loop would do.</p>
+<pre><code class="language-snobol4">  chant = 'HOP'
+  chant ? 'HOP' = 'HIP HOP'
+  chant ? 'HOP' = 'HIP HOP'
+  chant ? 'HOP' = 'HIP HOP'
+  OUTPUT = chant
+</code></pre>
+<pre><code class="language-text">HIP HIP HIP HOP
+</code></pre>
+<p>Every round brings a new <code>HOP</code> with it, so the statement never fails.</p>
+<p>The second has a pattern that can match without taking a character, here because its last alternative is the null string.
+Such a pattern matches every string, at cursor 0, as often as it is asked.</p>
+<pre><code class="language-snobol4">  name = 'ABC'
+  name ? (SPAN(' ') | '') = '_'
+  name ? (SPAN(' ') | '') = '_'
+  OUTPUT = name
+</code></pre>
+<pre><code class="language-text">__ABC
+</code></pre>
+<p>Before you send a replacement back to itself, make sure that the new piece cannot match the pattern, and that the pattern cannot match without taking a character.
+When a loop of yours does not stop, <code>&amp;STLIMIT</code> finds it, as the <a href="../concepts/loops.html">Loops</a> concept showed.</p>
+<h2>Using what was matched</h2>
+<p>The new piece is worked out after the match has succeeded, so it can use what the pattern captured.
+The matched piece can be a part of the new piece, which is how something is put around it.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  line = 'JUMP THROUGH THE HOOPS'
+  line ? word . found = '[' found ']'
+  OUTPUT = line
+</code></pre>
+<pre><code class="language-text">JUMP THROUGH THE [HOOP]S
+</code></pre>
+<p>What is replaced is what the scanner found, and the word pattern finds <code>HOOP</code> in <code>HOOPS</code>, as the <a href="../concepts/capturing.html">Capturing</a> concept showed.</p>
+<p>The new piece can also be the captured pieces in another order.
+Ada, Ben, and Cleo take turns, and whoever has had a turn goes to the end of the row.</p>
+<pre><code class="language-snobol4">  row = 'ADA BEN CLEO'
+  row ? POS(0) BREAK(' ') . player ' ' REM . others = others ' ' player
+  OUTPUT = player ' has had a turn. The row is now: ' row
+</code></pre>
+<pre><code class="language-text">ADA has had a turn. The row is now: BEN CLEO ADA
+</code></pre>
+<p>The pattern takes the whole row apart, into the first name and all the others, and the new piece puts the two together the other way round.</p>
+<p>Everything that the pattern matched is replaced, captured or not.
+A pattern often matches a neighbor only to find the right place, and then the new piece has to put the neighbor back.
+This loop gives every word behind a blank a capital letter.</p>
+<pre><code class="language-snobol4">  title = 'tea for two'
+capital  title ? ' ' ANY(&amp;LCASE) . letter = ' ' REPLACE(letter, &amp;LCASE, &amp;UCASE)  :S(capital)
+  OUTPUT = title
+</code></pre>
+<pre><code class="language-text">tea For Two
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-capital" data-frames="7" data-seconds="11.1"><img class="bead" src="../img/beads/replacement-capital-light.svg#s0" alt="The blank matches at cursor 3 and ANY takes the f, which is captured. Both characters are replaced: the blank is put back, and the f comes back as a capital."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-capital-light.svg#f0">open alone</a></figcaption></figure>
+<p>The blank is matched to find the place, and the new piece starts with a blank to put it back.
+The loop ends, because behind every blank there is now a capital, which <code>ANY(&amp;LCASE)</code> does not match.</p>
+<h2>Taking a string apart</h2>
+<p>A replacement that removes the piece it has captured takes that piece off the front of a string.
+Repeated until it fails, it goes through a string piece by piece.
+Most SNOBOL4 programs that work on text have this loop in them.</p>
+<pre><code class="language-snobol4">  line = 'HOP SKIP JUMP'
+  line = line ' '
+take  line ? POS(0) BREAK(' ') . word ' ' =  :F(shown)
+  OUTPUT = word  :(take)
+shown
+</code></pre>
+<pre><code class="language-text">HOP
+SKIP
+JUMP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-apart" data-frames="5" data-seconds="9.1"><img class="bead" src="../img/beads/replacement-apart-light.svg#s0" alt="BREAK takes the first word, HOP, which is captured, and the blank behind it matches. The word and its blank are replaced by nothing, so the subject now starts with SKIP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-apart-light.svg#f0">open alone</a></figcaption></figure>
+<figure class="stepper" tabindex="0" data-base="../img/flow/replacement-apart-loop" data-frames="11" data-seconds="18.7"><img class="bead" src="../img/flow/replacement-apart-loop-light.svg#s0" alt="Each time round, the statement at take captures the first word of line and removes it with its blank, so line gets shorter. When line is the null string the match fails, and the loop is over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/replacement-apart-loop-light.svg#f0">open alone</a></figcaption></figure>
+<p>The first picture shows one match of the statement at <code>take</code>, and the second shows the whole loop: watch <code>line</code> get shorter.</p>
+<p>Each time round, <code>BREAK(' ')</code> captures the next word, and the word and its blank are replaced by nothing.
+When the string is used up, <code>BREAK</code> finds no blank, the statement fails, and the loop ends.
+<code>POS(0)</code> keeps the match at the front of the string.</p>
+<p>The second statement joins a blank to the end of the line, so that the last word is found like the others.</p>
+<p>The loop uses its string up.
+When the string is still needed afterwards, take a copy apart.</p>
+<p>Between the match and the goto back, the loop can do anything with the piece.
+This one counts the hops of a round.</p>
+<pre><code class="language-snobol4">  round = 'HOP SKIP HOP JUMP HOP' ' '
+  hops = 0
+next_move  round ? POS(0) BREAK(' ') . move ' ' =  :F(counted)
+  hops = IDENT(move, 'HOP') hops + 1  :(next_move)
+counted  OUTPUT = hops ' hops'
+</code></pre>
+<pre><code class="language-text">3 hops
+</code></pre>
+<p>A label can stand in a program once.
+In a solution with several sections, every loop needs a label that no other section uses, and <code>done</code> is the label at the end of the stub.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/proofreader.html">Proofreader</a></p><h3>Needs</h3><ul><li><a href="character-sets.html">Character Sets</a></li><li><a href="loops.html">Loops</a></li></ul><h3>Opens</h3><ul><li><a href="functions.html">Functions</a></li><li><a href="run-time-compilation.html">Run-Time Compilation</a></li><li><a href="input-output.html">Input and Output</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.9">A SNOBOL4 Tutorial: Pattern Matching with Replacement</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.10">A SNOBOL4 Tutorial: Sample Programs</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

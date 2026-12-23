@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acronym · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Acronym</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">A</span><h1>Acronym</h1>
+<span class="muted">practice exercise · <span class="diff easy">easy</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">acronym.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* STRING data from INPUT.PHRASE
+<span class="ln">2</span>acronym result = 0
+<span class="ln">3</span>* Output to RESULT as STRING
+<span class="ln">4</span> output = result
+<span class="ln">5</span>end
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./acronym.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./acronym.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. basic
+<span class="ln">33</span> description = &#x27;basic&#x27;
+<span class="ln">34</span> expected = &#x27;PNG&#x27;
+<span class="ln">35</span> property = &#x27;abbreviate&#x27;
+<span class="ln">36</span> input.phrase = &#x27;Portable Network Graphics&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. lowercase words
+<span class="ln">42</span> description = &#x27;lowercase words&#x27;
+<span class="ln">43</span> expected = &#x27;ROR&#x27;
+<span class="ln">44</span> property = &#x27;abbreviate&#x27;
+<span class="ln">45</span> input.phrase = &#x27;Ruby on Rails&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. punctuation
+<span class="ln">51</span> description = &#x27;punctuation&#x27;
+<span class="ln">52</span> expected = &#x27;FIFO&#x27;
+<span class="ln">53</span> property = &#x27;abbreviate&#x27;
+<span class="ln">54</span> input.phrase = &#x27;First In, First Out&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. all caps word
+<span class="ln">60</span> description = &#x27;all caps word&#x27;
+<span class="ln">61</span> expected = &#x27;GIMP&#x27;
+<span class="ln">62</span> property = &#x27;abbreviate&#x27;
+<span class="ln">63</span> input.phrase = &#x27;GNU Image Manipulation Program&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. punctuation without whitespace
+<span class="ln">69</span> description = &#x27;punctuation without whitespace&#x27;
+<span class="ln">70</span> expected = &#x27;CMOS&#x27;
+<span class="ln">71</span> property = &#x27;abbreviate&#x27;
+<span class="ln">72</span> input.phrase = &#x27;Complementary metal-oxide semiconductor&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. very long abbreviation
+<span class="ln">78</span> description = &#x27;very long abbreviation&#x27;
+<span class="ln">79</span> expected = &#x27;ROTFLSHTMDCOALM&#x27;
+<span class="ln">80</span> property = &#x27;abbreviate&#x27;
+<span class="ln">81</span> input.phrase = &#x27;Rolling On The Floor Laughing So Hard That My Dogs Came Over And Licked Me&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. consecutive delimiters
+<span class="ln">87</span> description = &#x27;consecutive delimiters&#x27;
+<span class="ln">88</span> expected = &#x27;SIMUFTA&#x27;
+<span class="ln">89</span> property = &#x27;abbreviate&#x27;
+<span class="ln">90</span> input.phrase = &#x27;Something - I made up from thin air&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. apostrophes
+<span class="ln">96</span> description = &#x27;apostrophes&#x27;
+<span class="ln">97</span> expected = &#x27;HC&#x27;
+<span class="ln">98</span> property = &#x27;abbreviate&#x27;
+<span class="ln">99</span> input.phrase = &quot;Halley&#x27;s Comet&quot;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. underscore emphasis
+<span class="ln">105</span> description = &#x27;underscore emphasis&#x27;
+<span class="ln">106</span> expected = &#x27;TRNT&#x27;
+<span class="ln">107</span> property = &#x27;abbreviate&#x27;
+<span class="ln">108</span> input.phrase = &#x27;The Road _Not_ Taken&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>tests.done
+<span class="ln">113</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">114</span> &amp;CODE = fail.count
+<span class="ln">115</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span> input.phrase = replace(input.phrase, &amp;lcase, &amp;ucase)
+<span class="ln">2</span> result = &#x27;&#x27;
+<span class="ln">3</span> in.word = 0
+<span class="ln">4</span>ACRONYM.LOOP
+<span class="ln">5</span> input.phrase len(1) . letter = :f(ACRONYM.DONE)
+<span class="ln">6</span> ident(letter, &#x27; &#x27;) :s(ACRONYM.DELIMITER)
+<span class="ln">7</span> ident(letter, &#x27;-&#x27;) :s(ACRONYM.DELIMITER)
+<span class="ln">8</span> letter any(&amp;ucase) :f(ACRONYM.LOOP)
+<span class="ln">9</span> eq(in.word, 0) :f(ACRONYM.LOOP)
+<span class="ln">10</span> result = result letter
+<span class="ln">11</span>ACRONYM.NEXT
+<span class="ln">12</span> in.word = 1 :(ACRONYM.LOOP)
+<span class="ln">13</span>ACRONYM.DELIMITER
+<span class="ln">14</span> in.word = 0 :(ACRONYM.LOOP)
+<span class="ln">15</span>ACRONYM.DONE
+<span class="ln">16</span>end
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    
+    
+    <article class="content"><h1>Instructions</h1><p>Convert a phrase to its acronym.</p>
+<p>Techies love their TLA (Three Letter Acronyms)!</p>
+<p>Help generate some jargon by writing a program that converts a long name like Portable Network Graphics to its acronym (PNG).</p>
+<p>Punctuation is handled as follows: hyphens are word separators (like whitespace); all other punctuation can be removed from the input.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As Soon As Possible</td>
+<td>ASAP</td>
+</tr>
+<tr>
+<td>Liquid-crystal display</td>
+<td>LCD</td>
+</tr>
+<tr>
+<td>Thank George It's Friday!</td>
+<td>TGIF</td>
+</tr>
+</tbody>
+</table>
+</article>
+    
+    <article class="content"><h2>Source</h2><p>Julien Vanier (<a target="_blank" rel="noopener" href="https://github.com/monkbroc">source</a>)</p></article>
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+*  Nesting Dolls
+*
+*  A doll is written as a pair of square brackets around its name and
+*  what is inside it. input.dolls holds the record of a set.
+*
+*  Complete each section so that it assigns the answer to result.
+
+  :($property)
+
+*  1. The name of the smallest doll when input.dolls is a set in which
+*     each doll has a name of letters and holds one doll or none, and
+*     'none' when it is not.
+smallest
+  result =  :(done)
+
+*  2. 'yes' when input.dolls is one doll with a name and any number of
+*     such dolls inside it, each of which may hold more, and 'no' when it
+*     is not.
+is_family
+  result =  :(done)
+
+*  3. The name of the first two dolls that stand side by side, hold no
+*     other doll and have the same name, or 'none' when there are none.
+twins
+  result =  :(done)
+
+*  4. The name of the doll that holds those twins, or 'none' when there
+*     are none.
+holder
+  result =  :(done)
+
+done
+END

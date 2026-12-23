@@ -1,0 +1,36 @@
+*  Tea Time
+*
+*  Every answer is a word, and it goes in result.  The sections are
+*  empty: write your statements between the label of a section and its
+*  line with the goto.  A section may hold as many statements as it needs.
+*
+*  input.degrees holds the heat of the water in degrees Celsius.
+
+  :($property)
+
+*  1. What is in the kettle: ice, water, or steam.
+state
+  :(done)
+
+*  2. Green tea wants water of 70 to 80 degrees: pour or wait.
+green_tea
+  :(done)
+
+*  3. The kettle is off when the water boils, when it is empty
+*     (input.cups is 0), or when its lid is open (input.lid): off or on.
+switch
+  :(done)
+
+*  4. The dial, input.dial, holds a number of degrees, or a word such as
+*     boil, which asks for 100 degrees: ready when the water is as hot as
+*     the dial asks, heating when not.
+dial
+  :(done)
+
+*  5. The name that comes first in the alphabet: input.guest or
+*     input.other.
+first_cup
+  :(done)
+
+done
+END

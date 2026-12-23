@@ -1,0 +1,6 @@
+{
+  "blurb": "A program reads and writes through variables that are attached to files: each use of such a variable reads a line, and the end of the file is a failure. Learn how to read a file in a loop, how to write one, and how to close what you have opened.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

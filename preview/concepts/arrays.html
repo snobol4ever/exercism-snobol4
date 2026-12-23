@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Arrays</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Ar</span>
+<div><h1>Arrays</h1><p class="lead">An array is a row of numbered boxes. Learn how to make one, how to reach its elements, how to fill it from a text, and how the failure of a missing element ends a loop.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>An array is a row of boxes, each of which holds a value.
+The boxes are numbered, and a program reaches one by its number.</p>
+<h2>Making an array</h2>
+<p>The function <code>ARRAY</code> makes an array with as many elements as its argument says.
+The elements are numbered from 1, and each one starts out holding the null string.
+A hopscotch court has ten squares.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+</code></pre>
+<h2>The elements</h2>
+<p>An element is written as the array followed by the number of the element in square brackets.
+It is used like a variable: it can be assigned to, and it can stand in an expression.
+The number in the brackets can be any expression.</p>
+<p>Each player throws a stone on the court, and the square where it lands holds the name of the player.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  court[3] = 'Ada'
+  court[7] = 'Ben'
+  square = 3
+  OUTPUT = court[square] ' is on square ' square ', and ' court[square + 4] ' is four squares ahead.'
+</code></pre>
+<pre><code class="language-text">Ada is on square 3, and Ben is four squares ahead.
+</code></pre>
+<h2>Beyond the ends</h2>
+<p>Asking for an element that the array does not have is not an error.
+It is a failure, like the failure of a predicate: the statement is given up, and a variable on its left keeps the value that it had.
+An assignment to such an element fails in the same way.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  OUTPUT = court[11]
+  court[11] = 'Cleo'  :S(skip)
+  OUTPUT = 'The stone flew past the last square, and nothing was stored.'
+skip
+</code></pre>
+<pre><code class="language-text">The stone flew past the last square, and nothing was stored.
+</code></pre>
+<p>Neither of the two statements printed a complaint.
+So a wrong number in the brackets does not announce itself: put a goto on the statement when it matters.</p>
+<p>Two other mistakes do stop the program.
+Brackets after a variable that holds no array, most often a name that is spelled wrong, give the error <code>Erroneous array or table reference</code>.
+A word in the brackets, where a number belongs, gives <code>Illegal data type</code>.</p>
+<h2>A loop that ends by itself</h2>
+<p>The failure beyond the end is the natural end of a loop over an array.
+The loop needs no count of the elements: it runs until one is missing.
+This one draws the court.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  court[3] = 'Ada'
+  court[7] = 'Ben'
+  court[8] = 'Cleo'
+  row =
+  square = 0
+next  square = square + 1
+  row = row '[' court[square] ']'  :S(next)
+  OUTPUT = row
+</code></pre>
+<pre><code class="language-text">[][][Ada][][][][Ben][Cleo][][]
+</code></pre>
+<p>When <code>square</code> reaches 11, <code>court[square]</code> fails, nothing is added to the row, and the loop ends.</p>
+<p>The picture shows the same loop at work on a court of four squares.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/arrays-loop" data-frames="17" data-seconds="27.7"><img class="bead" src="../img/flow/arrays-loop-light.svg#s0" alt="The loop adds a pair of brackets to row for every square of the court. When square is 5 the court has no such element: the statement fails, nothing is added, and the loop is over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 17</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/arrays-loop-light.svg#f0">open alone</a></figcaption></figure>
+<p>The goto of such a loop cannot tell why the statement failed.
+So keep everything else that can fail out of the statement that ends the loop: fetch the element in a statement of its own, and test it in the next one.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  court[3] = 'Ada'
+  court[7] = 'Ben'
+  court[8] = 'Cleo'
+  square = 0
+  stones = 0
+next  square = square + 1
+  player = court[square]  :F(counted)
+  stones = DIFFER(player) stones + 1  :(next)
+counted  OUTPUT = stones ' stones lie on the court.'
+</code></pre>
+<pre><code class="language-text">3 stones lie on the court.
+</code></pre>
+<p>With the test and the element in one statement, <code>stones = DIFFER(court[square]) stones + 1  :S(next)</code>, the loop would stop at square 1, which is empty, and count no stone at all.</p>
+<h2>Filling an array from a text</h2>
+<p>The loop that takes a string apart can put each piece into its element.
+Here every throw is the number of a square, a blank, and the name of a player.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  throws = '3 ADA;8 CLEO;7 BEN;'
+next  throws ? POS(0) SPAN(&amp;DIGITS) . square ' ' BREAK(';') . player ';' =  :F(filled)
+  court[square] = player  :(next)
+filled  OUTPUT = 'Square 7: ' court[7] ', square 8: ' court[8]
+</code></pre>
+<pre><code class="language-text">Square 7: BEN, square 8: CLEO
+</code></pre>
+<p><code>square</code> is a string of digits here, because it came out of a match, and the brackets take it as a number all the same.
+A throw with a number beyond the last square would fail at the assignment, and the loop would go on with the next throw.</p>
+<h2>One array, several names</h2>
+<p>An assignment does not copy an array.
+After <code>other = court</code>, both variables name the same array, and a change made through one is seen through the other.
+A function that is given an array works on the caller's array in the same way.</p>
+<pre><code class="language-snobol4">  DEFINE('sweep(squares)n')  :(sweep_end)
+sweep  n = n + 1
+  squares[n] =  :S(sweep)F(RETURN)
+sweep_end
+  court = ARRAY(10)
+  court[3] = 'Ada'
+  sweep(court)
+  OUTPUT = 'Square 3 holds (' court[3] ') now.'
+</code></pre>
+<pre><code class="language-text">Square 3 holds () now.
+</code></pre>
+<p>The function does not know how long the court is.
+It empties square after square, and returns when an assignment fails.
+So one function serves arrays of every length.</p>
+<p>The function <code>COPY</code> makes a second array with the same contents.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  court[3] = 'Ada'
+  twin = COPY(court)
+  twin[3] = 'Ben'
+  OUTPUT = court[3] ' and ' twin[3]
+</code></pre>
+<pre><code class="language-text">Ada and Ben
+</code></pre>
+<p>The copy goes one level deep.
+When an element holds another array, the copy holds that same array, not a copy of it.</p>
+<h2>A first value for every element</h2>
+<p>A second argument of <code>ARRAY</code> gives every element its first value.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10, '.')
+  court[3] = 'A'
+  court[7] = 'B'
+  row =
+  square = 0
+next  square = square + 1
+  row = row court[square]  :S(next)
+  OUTPUT = row
+</code></pre>
+<pre><code class="language-text">..A...B...
+</code></pre>
+<p>Two things about that argument are easy to get wrong.</p>
+<p>It is a value, not a second length.
+<code>ARRAY(3, 3)</code> is neither an error nor a square of nine: it is an array of three elements that each hold the number 3.</p>
+<p>And it is one value, which every element holds.
+When the value is itself an array, as in <code>ARRAY(2, ARRAY(10))</code>, both elements hold the same inner array, and a stone on the first court lies on the second too.
+Fill an array of arrays element by element.</p>
+<pre><code class="language-snobol4">  yard = ARRAY(2)
+  yard[1] = ARRAY(10)
+  yard[2] = ARRAY(10)
+  yard[1][3] = 'Ada'
+  OUTPUT = 'First court (' yard[1][3] '), second court (' yard[2][3] ')'
+</code></pre>
+<pre><code class="language-text">First court (Ada), second court ()
+</code></pre>
+<p>An element can hold any value: a number, a string, a pattern, or another array, and different elements of one array can hold different kinds of values.</p>
+<h2>Other numbers, and more of them</h2>
+<p>The first argument can be a string that names the first and the last number, with a colon between them, when the numbering should not start at 1.</p>
+<pre><code class="language-snobol4">  hour = ARRAY('0:23')
+  hour[0] = 'midnight'
+  hour[12] = 'noon'
+  OUTPUT = hour[0] ' and ' hour[12]
+</code></pre>
+<pre><code class="language-text">midnight and noon
+</code></pre>
+<p>With a comma in the string, the array has two dimensions, or more, and an element is reached with as many numbers.
+This hall has three rows of four seats.</p>
+<pre><code class="language-snobol4">  hall = ARRAY('3,4')
+  hall[2,3] = 'Ada'
+  OUTPUT = hall[2,3] ' sits in row 2 on seat 3.'
+  OUTPUT = PROTOTYPE(hall)
+</code></pre>
+<pre><code class="language-text">Ada sits in row 2 on seat 3.
+3,4
+</code></pre>
+<p><code>PROTOTYPE</code> gives back the string that describes how an array was made.</p>
+<p>The comma inside the string makes dimensions, and the comma between two arguments gives a first value: <code>ARRAY('3,4')</code> and <code>ARRAY(3, 4)</code> are different arrays.</p>
+<p>An element must be given as many numbers as the array has dimensions.
+Two numbers in the brackets of an array with one dimension stop the program with the error <code>Incorrect number of arguments</code>.
+One number in the brackets of <code>hall</code> only fails.</p>
+<h2>Points to watch</h2>
+<ul>
+<li>The size of an array is fixed when it is made, and there is no array without elements: <code>ARRAY(0)</code> is the error <code>Erroneous prototype</code>.
+For a collection that grows, or one whose keys are not numbers, use a table: see the <a href="../concepts/tables.html">Tables</a> concept.</li>
+<li>Older programs write an element with angle brackets, <code>court&lt;3&gt;</code>.
+It means the same.</li>
+<li>An element has a name of its own, which a function can be handed: see &quot;The name operator&quot; in the <a href="../concepts/indirection.html">Indirection</a> concept.</li>
+<li>On this track a solution cannot leave an array in <code>result</code>: the tests compare numbers and strings only.</li>
+</ul>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>An array is a row of boxes, each of which holds a value.
+The boxes are numbered, and a program reaches one by its number.</p>
+<h2>Making an array</h2>
+<p>The function <code>ARRAY</code> makes an array with as many elements as its argument says.
+The elements are numbered from 1, and each one starts out holding the null string.
+A hopscotch court has ten squares.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+</code></pre>
+<h2>The elements</h2>
+<p>An element is written as the array followed by the number of the element in square brackets.
+It is used like a variable: it can be assigned to, and it can stand in an expression.
+The number in the brackets can be any expression.</p>
+<p>Each player throws a stone on the court, and the square where it lands holds the name of the player.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  court[3] = 'Ada'
+  court[7] = 'Ben'
+  square = 3
+  OUTPUT = court[square] ' is on square ' square ', and ' court[square + 4] ' is four squares ahead.'
+</code></pre>
+<pre><code class="language-text">Ada is on square 3, and Ben is four squares ahead.
+</code></pre>
+<h2>Beyond the ends</h2>
+<p>Asking for an element that the array does not have is not an error.
+It is a failure, like the failure of a predicate: the statement is given up, and a variable on its left keeps the value that it had.
+An assignment to such an element fails in the same way.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  OUTPUT = court[11]
+  court[11] = 'Cleo'  :S(skip)
+  OUTPUT = 'The stone flew past the last square, and nothing was stored.'
+skip
+</code></pre>
+<pre><code class="language-text">The stone flew past the last square, and nothing was stored.
+</code></pre>
+<p>Neither of the two statements printed a complaint.
+So a wrong number in the brackets does not announce itself: put a goto on the statement when it matters.</p>
+<h2>A loop that ends by itself</h2>
+<p>That failure is the natural end of a loop over an array.
+The loop needs no count of the elements: it runs until one is missing.
+This one draws the court.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  court[3] = 'Ada'
+  court[7] = 'Ben'
+  court[8] = 'Cleo'
+  row =
+  square = 0
+next  square = square + 1
+  row = row '[' court[square] ']'  :S(next)
+  OUTPUT = row
+</code></pre>
+<pre><code class="language-text">[][][Ada][][][][Ben][Cleo][][]
+</code></pre>
+<p>When <code>square</code> reaches 11, <code>court[square]</code> fails, nothing is added to the row, and the loop ends.</p>
+<p>The picture shows the same loop at work on a court of four squares.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/arrays-loop" data-frames="17" data-seconds="27.7"><img class="bead" src="../img/flow/arrays-loop-light.svg#s0" alt="The loop adds a pair of brackets to row for every square of the court. When square is 5 the court has no such element: the statement fails, nothing is added, and the loop is over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 17</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/arrays-loop-light.svg#f0">open alone</a></figcaption></figure>
+<p>The goto of such a loop cannot tell why the statement failed.
+So keep everything else that can fail out of the statement that ends the loop: fetch the element in a statement of its own, and test it in the next one.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  court[3] = 'Ada'
+  court[7] = 'Ben'
+  court[8] = 'Cleo'
+  square = 0
+  stones = 0
+next  square = square + 1
+  player = court[square]  :F(counted)
+  stones = DIFFER(player) stones + 1  :(next)
+counted  OUTPUT = stones ' stones lie on the court.'
+</code></pre>
+<pre><code class="language-text">3 stones lie on the court.
+</code></pre>
+<p>With the test and the element in one statement, <code>stones = DIFFER(court[square]) stones + 1  :S(next)</code>, the loop would stop at square 1, which is empty, and count no stone at all.</p>
+<h2>Filling an array from a text</h2>
+<p>The loop that takes a string apart can put each piece into its element.
+Here every throw is the number of a square, a blank, and the name of a player.</p>
+<pre><code class="language-snobol4">  court = ARRAY(10)
+  throws = '3 ADA;8 CLEO;7 BEN;'
+next  throws ? POS(0) SPAN(&amp;DIGITS) . square ' ' BREAK(';') . player ';' =  :F(filled)
+  court[square] = player  :(next)
+filled  OUTPUT = 'Square 7: ' court[7] ', square 8: ' court[8]
+</code></pre>
+<pre><code class="language-text">Square 7: BEN, square 8: CLEO
+</code></pre>
+<p><code>square</code> is a string of digits here, because it came out of a match, and the brackets take it as a number all the same.</p>
+<h2>One array, several names</h2>
+<p>An assignment does not copy an array.
+After <code>other = court</code>, both variables name the same array, and a change made through one is seen through the other.
+A function that is given an array works on the caller's array in the same way.</p>
+<pre><code class="language-snobol4">  DEFINE('sweep(squares)n')  :(sweep_end)
+sweep  n = n + 1
+  squares[n] =  :S(sweep)F(RETURN)
+sweep_end
+  court = ARRAY(10)
+  court[3] = 'Ada'
+  sweep(court)
+  OUTPUT = 'Square 3 holds (' court[3] ') now.'
+</code></pre>
+<pre><code class="language-text">Square 3 holds () now.
+</code></pre>
+<p>The function does not know how long the court is.
+It empties square after square, and returns when an assignment fails.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/coat-check.html">Coat Check</a></p><h3>Needs</h3><ul><li><a href="functions.html">Functions</a></li></ul><h3>Opens</h3><ul><li><a href="tables.html">Tables</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.4">A SNOBOL4 Tutorial: Arrays</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4&#x27;s built-in functions (see ARRAY, COPY and PROTOTYPE)</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

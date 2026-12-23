@@ -1,0 +1,313 @@
+{
+  "exercise": "calculator-conundrum",
+  "cases": [
+    {
+      "description": "an addition",
+      "task": 1,
+      "property": "calculate",
+      "input": {
+        "first": 16,
+        "operation": "+",
+        "second": 51
+      },
+      "expected": "16 + 51 = 67"
+    },
+    {
+      "description": "a multiplication",
+      "task": 1,
+      "property": "calculate",
+      "input": {
+        "first": 32,
+        "operation": "*",
+        "second": 6
+      },
+      "expected": "32 * 6 = 192"
+    },
+    {
+      "description": "a division",
+      "task": 1,
+      "property": "calculate",
+      "input": {
+        "first": 512,
+        "operation": "/",
+        "second": 4
+      },
+      "expected": "512 / 4 = 128"
+    },
+    {
+      "description": "a division that leaves a remainder",
+      "task": 1,
+      "property": "calculate",
+      "input": {
+        "first": 7,
+        "operation": "/",
+        "second": 2
+      },
+      "expected": "7 / 2 = 3"
+    },
+    {
+      "description": "a subtraction that goes below zero",
+      "task": 1,
+      "property": "calculate",
+      "input": {
+        "first": 9,
+        "operation": "-",
+        "second": 12
+      },
+      "expected": "9 - 12 = -3"
+    },
+    {
+      "description": "a word as the first number",
+      "task": 2,
+      "property": "calculate",
+      "input": {
+        "first": "twelve",
+        "operation": "+",
+        "second": 3
+      },
+      "expected": "Whole numbers only."
+    },
+    {
+      "description": "a word as the second number",
+      "task": 2,
+      "property": "calculate",
+      "input": {
+        "first": 4,
+        "operation": "*",
+        "second": "three"
+      },
+      "expected": "Whole numbers only."
+    },
+    {
+      "description": "a number with a fraction",
+      "task": 2,
+      "property": "calculate",
+      "input": {
+        "first": "2.5",
+        "operation": "+",
+        "second": 1
+      },
+      "expected": "Whole numbers only."
+    },
+    {
+      "description": "a fraction as the second number",
+      "task": 2,
+      "property": "calculate",
+      "input": {
+        "first": 10,
+        "operation": "-",
+        "second": "0.5"
+      },
+      "expected": "Whole numbers only."
+    },
+    {
+      "description": "a calculation after a refusal is done as usual",
+      "task": 2,
+      "property": "calculate",
+      "input": {
+        "first": 512,
+        "operation": "/",
+        "second": 4
+      },
+      "expected": "512 / 4 = 128"
+    },
+    {
+      "description": "a division by zero",
+      "task": 3,
+      "property": "calculate",
+      "input": {
+        "first": 512,
+        "operation": "/",
+        "second": 0
+      },
+      "expected": "Error 2: Error in arithmetic operation"
+    },
+    {
+      "description": "a multiplication after an error is done as usual",
+      "task": 3,
+      "property": "calculate",
+      "input": {
+        "first": 6,
+        "operation": "*",
+        "second": 7
+      },
+      "expected": "6 * 7 = 42"
+    },
+    {
+      "description": "zero divided by zero",
+      "task": 3,
+      "property": "calculate",
+      "input": {
+        "first": 0,
+        "operation": "/",
+        "second": 0
+      },
+      "expected": "Error 2: Error in arithmetic operation"
+    },
+    {
+      "description": "a word is refused after an error as before",
+      "task": 3,
+      "property": "calculate",
+      "input": {
+        "first": "ten",
+        "operation": "/",
+        "second": 0
+      },
+      "expected": "Whole numbers only."
+    },
+    {
+      "description": "an addition after an error is done as usual",
+      "task": 3,
+      "property": "calculate",
+      "input": {
+        "first": 8,
+        "operation": "+",
+        "second": 1
+      },
+      "expected": "8 + 1 = 9"
+    },
+    {
+      "description": "the limit after a calculation that was done",
+      "task": 3,
+      "property": "limit_after",
+      "input": {
+        "first": 20,
+        "operation": "/",
+        "second": 4
+      },
+      "expected": "20 / 4 = 5 [limit 0]"
+    },
+    {
+      "description": "the limit after a calculation that ended in an error",
+      "task": 3,
+      "property": "limit_after",
+      "input": {
+        "first": 20,
+        "operation": "/",
+        "second": 0
+      },
+      "expected": "Error 2: Error in arithmetic operation [limit 0]"
+    },
+    {
+      "description": "the limit after a refusal",
+      "task": 3,
+      "property": "limit_after",
+      "input": {
+        "first": "one",
+        "operation": "+",
+        "second": 1
+      },
+      "expected": "Whole numbers only. [limit 0]"
+    },
+    {
+      "description": "a remainder",
+      "task": 4,
+      "property": "calculate",
+      "input": {
+        "first": 17,
+        "operation": "%",
+        "second": 5
+      },
+      "expected": "17 % 5 = 2"
+    },
+    {
+      "description": "a power",
+      "task": 4,
+      "property": "calculate",
+      "input": {
+        "first": 2,
+        "operation": "^",
+        "second": 10
+      },
+      "expected": "2 ^ 10 = 1024"
+    },
+    {
+      "description": "a remainder after a division by zero",
+      "task": 4,
+      "property": "calculate",
+      "input": {
+        "first": 17,
+        "operation": "%",
+        "second": 0
+      },
+      "expected": "Error 2: Error in arithmetic operation"
+    },
+    {
+      "description": "a division after an error is done as usual",
+      "task": 4,
+      "property": "calculate",
+      "input": {
+        "first": 9,
+        "operation": "/",
+        "second": 3
+      },
+      "expected": "9 / 3 = 3"
+    },
+    {
+      "description": "zero to a power below zero",
+      "task": 4,
+      "property": "calculate",
+      "input": {
+        "first": 0,
+        "operation": "^",
+        "second": -1
+      },
+      "expected": "Error 2: Error in arithmetic operation"
+    },
+    {
+      "description": "a power that the machine can still hold",
+      "task": 4,
+      "property": "calculate",
+      "input": {
+        "first": 2,
+        "operation": "^",
+        "second": 62
+      },
+      "expected": "2 ^ 62 = 4611686018427387904"
+    },
+    {
+      "description": "a power that is too large",
+      "task": 4,
+      "property": "calculate",
+      "input": {
+        "first": 2,
+        "operation": "^",
+        "second": 63
+      },
+      "expected": "Error 2: Error in arithmetic operation"
+    },
+    {
+      "description": "another power that is too large",
+      "task": 4,
+      "property": "calculate",
+      "input": {
+        "first": 10,
+        "operation": "^",
+        "second": 19
+      },
+      "expected": "Error 2: Error in arithmetic operation"
+    },
+    {
+      "description": "a power after an error is done as usual",
+      "task": 4,
+      "property": "calculate",
+      "input": {
+        "first": 3,
+        "operation": "^",
+        "second": 2
+      },
+      "expected": "3 ^ 2 = 9"
+    },
+    {
+      "description": "the limit after a power that was too large",
+      "task": 4,
+      "property": "limit_after",
+      "input": {
+        "first": 3,
+        "operation": "^",
+        "second": 40
+      },
+      "expected": "Error 2: Error in arithmetic operation [limit 0]"
+    }
+  ]
+}

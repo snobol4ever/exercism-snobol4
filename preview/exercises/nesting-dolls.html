@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nesting Dolls · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Nesting Dolls</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">ND</span><h1>Nesting Dolls</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/deferred-evaluation.html">Deferred Evaluation</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">nesting-dolls.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Nesting Dolls
+<span class="ln">2</span>*
+<span class="ln">3</span>*  A doll is written as a pair of square brackets around its name and
+<span class="ln">4</span>*  what is inside it. input.dolls holds the record of a set.
+<span class="ln">5</span>*
+<span class="ln">6</span>*  Complete each section so that it assigns the answer to result.
+<span class="ln">7</span>
+<span class="ln">8</span>  :($property)
+<span class="ln">9</span>
+<span class="ln">10</span>*  1. The name of the smallest doll when input.dolls is a set in which
+<span class="ln">11</span>*     each doll has a name of letters and holds one doll or none, and
+<span class="ln">12</span>*     &#x27;none&#x27; when it is not.
+<span class="ln">13</span>smallest
+<span class="ln">14</span>  result =  :(done)
+<span class="ln">15</span>
+<span class="ln">16</span>*  2. &#x27;yes&#x27; when input.dolls is one doll with a name and any number of
+<span class="ln">17</span>*     such dolls inside it, each of which may hold more, and &#x27;no&#x27; when it
+<span class="ln">18</span>*     is not.
+<span class="ln">19</span>is_family
+<span class="ln">20</span>  result =  :(done)
+<span class="ln">21</span>
+<span class="ln">22</span>*  3. The name of the first two dolls that stand side by side, hold no
+<span class="ln">23</span>*     other doll and have the same name, or &#x27;none&#x27; when there are none.
+<span class="ln">24</span>twins
+<span class="ln">25</span>  result =  :(done)
+<span class="ln">26</span>
+<span class="ln">27</span>*  4. The name of the doll that holds those twins, or &#x27;none&#x27; when there
+<span class="ln">28</span>*     are none.
+<span class="ln">29</span>holder
+<span class="ln">30</span>  result =  :(done)
+<span class="ln">31</span>
+<span class="ln">32</span>done
+<span class="ln">33</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./nesting-dolls.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./nesting-dolls.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. one doll
+<span class="ln">33</span> description = &#x27;one doll&#x27;
+<span class="ln">34</span> expected = &#x27;Olga&#x27;
+<span class="ln">35</span> property = &#x27;smallest&#x27;
+<span class="ln">36</span> input.dolls = &#x27;[Olga]&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. three dolls
+<span class="ln">42</span> description = &#x27;three dolls&#x27;
+<span class="ln">43</span> expected = &#x27;Mia&#x27;
+<span class="ln">44</span> property = &#x27;smallest&#x27;
+<span class="ln">45</span> input.dolls = &#x27;[Olga[Ana[Mia]]]&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. a set that is not closed
+<span class="ln">51</span> description = &#x27;a set that is not closed&#x27;
+<span class="ln">52</span> expected = &#x27;none&#x27;
+<span class="ln">53</span> property = &#x27;smallest&#x27;
+<span class="ln">54</span> input.dolls = &#x27;[Olga[Ana[Mia]]&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. two dolls
+<span class="ln">60</span> description = &#x27;two dolls&#x27;
+<span class="ln">61</span> expected = &#x27;Lena&#x27;
+<span class="ln">62</span> property = &#x27;smallest&#x27;
+<span class="ln">63</span> input.dolls = &#x27;[Vera[Lena]]&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. an inner doll without a name
+<span class="ln">69</span> description = &#x27;an inner doll without a name&#x27;
+<span class="ln">70</span> expected = &#x27;none&#x27;
+<span class="ln">71</span> property = &#x27;smallest&#x27;
+<span class="ln">72</span> input.dolls = &#x27;[Olga[]]&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. an outer doll without a name
+<span class="ln">78</span> description = &#x27;an outer doll without a name&#x27;
+<span class="ln">79</span> expected = &#x27;none&#x27;
+<span class="ln">80</span> property = &#x27;smallest&#x27;
+<span class="ln">81</span> input.dolls = &#x27;[[Ana]]&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. another single doll
+<span class="ln">87</span> description = &#x27;another single doll&#x27;
+<span class="ln">88</span> expected = &#x27;Mia&#x27;
+<span class="ln">89</span> property = &#x27;smallest&#x27;
+<span class="ln">90</span> input.dolls = &#x27;[Mia]&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. two dolls inside one
+<span class="ln">96</span> description = &#x27;two dolls inside one&#x27;
+<span class="ln">97</span> expected = &#x27;none&#x27;
+<span class="ln">98</span> property = &#x27;smallest&#x27;
+<span class="ln">99</span> input.dolls = &#x27;[Olga[Ana][Mia]]&#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. a digit in a name
+<span class="ln">105</span> description = &#x27;a digit in a name&#x27;
+<span class="ln">106</span> expected = &#x27;none&#x27;
+<span class="ln">107</span> property = &#x27;smallest&#x27;
+<span class="ln">108</span> input.dolls = &#x27;[Olga[Ana2]]&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. one doll
+<span class="ln">114</span> description = &#x27;one doll&#x27;
+<span class="ln">115</span> expected = &#x27;yes&#x27;
+<span class="ln">116</span> property = &#x27;is_family&#x27;
+<span class="ln">117</span> input.dolls = &#x27;[Olga]&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. two dolls inside, one of them holding another
+<span class="ln">123</span> description = &#x27;two dolls inside, one of them holding another&#x27;
+<span class="ln">124</span> expected = &#x27;yes&#x27;
+<span class="ln">125</span> property = &#x27;is_family&#x27;
+<span class="ln">126</span> input.dolls = &#x27;[Olga[Ana][Vera[Mia]]]&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. a doll that is not closed
+<span class="ln">132</span> description = &#x27;a doll that is not closed&#x27;
+<span class="ln">133</span> expected = &#x27;no&#x27;
+<span class="ln">134</span> property = &#x27;is_family&#x27;
+<span class="ln">135</span> input.dolls = &#x27;[Olga[Ana][Vera[Mia]]&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. three dolls inside
+<span class="ln">141</span> description = &#x27;three dolls inside&#x27;
+<span class="ln">142</span> expected = &#x27;yes&#x27;
+<span class="ln">143</span> property = &#x27;is_family&#x27;
+<span class="ln">144</span> input.dolls = &#x27;[Olga[Ana][Mia][Lena]]&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. two dolls with no doll around them
+<span class="ln">150</span> description = &#x27;two dolls with no doll around them&#x27;
+<span class="ln">151</span> expected = &#x27;no&#x27;
+<span class="ln">152</span> property = &#x27;is_family&#x27;
+<span class="ln">153</span> input.dolls = &#x27;[Olga][Ana]&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. a name that stands outside its doll
+<span class="ln">159</span> description = &#x27;a name that stands outside its doll&#x27;
+<span class="ln">160</span> expected = &#x27;no&#x27;
+<span class="ln">161</span> property = &#x27;is_family&#x27;
+<span class="ln">162</span> input.dolls = &#x27;[Olga[Ana]Vera]&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. two small families inside
+<span class="ln">168</span> description = &#x27;two small families inside&#x27;
+<span class="ln">169</span> expected = &#x27;yes&#x27;
+<span class="ln">170</span> property = &#x27;is_family&#x27;
+<span class="ln">171</span> input.dolls = &#x27;[Olga[Vera[Lena[Mia]][Ana]][Bo]]&#x27;
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. a doll without a name
+<span class="ln">177</span> description = &#x27;a doll without a name&#x27;
+<span class="ln">178</span> expected = &#x27;no&#x27;
+<span class="ln">179</span> property = &#x27;is_family&#x27;
+<span class="ln">180</span> input.dolls = &#x27;[Olga[][Ana]]&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>test.18
+<span class="ln">185</span>*#18. twins called Ana
+<span class="ln">186</span> description = &#x27;twins called Ana&#x27;
+<span class="ln">187</span> expected = &#x27;Ana&#x27;
+<span class="ln">188</span> property = &#x27;twins&#x27;
+<span class="ln">189</span> input.dolls = &#x27;[Olga[Ana][Ana]]&#x27;
+<span class="ln">190</span> :&lt;compiled&gt;
+<span class="ln">191</span> :(test.after)
+<span class="ln">192</span>test.18.end
+<span class="ln">193</span>test.19
+<span class="ln">194</span>*#19. Ana and Anna are not twins
+<span class="ln">195</span> description = &#x27;Ana and Anna are not twins&#x27;
+<span class="ln">196</span> expected = &#x27;none&#x27;
+<span class="ln">197</span> property = &#x27;twins&#x27;
+<span class="ln">198</span> input.dolls = &#x27;[Olga[Ana][Anna]]&#x27;
+<span class="ln">199</span> :&lt;compiled&gt;
+<span class="ln">200</span> :(test.after)
+<span class="ln">201</span>test.19.end
+<span class="ln">202</span>test.20
+<span class="ln">203</span>*#20. twins behind a doll with a long name
+<span class="ln">204</span> description = &#x27;twins behind a doll with a long name&#x27;
+<span class="ln">205</span> expected = &#x27;Bo&#x27;
+<span class="ln">206</span> property = &#x27;twins&#x27;
+<span class="ln">207</span> input.dolls = &#x27;[Olga[Anastasia][Bo][Bo]]&#x27;
+<span class="ln">208</span> :&lt;compiled&gt;
+<span class="ln">209</span> :(test.after)
+<span class="ln">210</span>test.20.end
+<span class="ln">211</span>test.21
+<span class="ln">212</span>*#21. the same name, but not side by side
+<span class="ln">213</span> description = &#x27;the same name, but not side by side&#x27;
+<span class="ln">214</span> expected = &#x27;none&#x27;
+<span class="ln">215</span> property = &#x27;twins&#x27;
+<span class="ln">216</span> input.dolls = &#x27;[Olga[Mia][Ana][Mia]]&#x27;
+<span class="ln">217</span> :&lt;compiled&gt;
+<span class="ln">218</span> :(test.after)
+<span class="ln">219</span>test.21.end
+<span class="ln">220</span>test.22
+<span class="ln">221</span>*#22. twins deep inside
+<span class="ln">222</span> description = &#x27;twins deep inside&#x27;
+<span class="ln">223</span> expected = &#x27;Mia&#x27;
+<span class="ln">224</span> property = &#x27;twins&#x27;
+<span class="ln">225</span> input.dolls = &#x27;[Vera[Lena[Mia][Mia]][Lena]]&#x27;
+<span class="ln">226</span> :&lt;compiled&gt;
+<span class="ln">227</span> :(test.after)
+<span class="ln">228</span>test.22.end
+<span class="ln">229</span>test.23
+<span class="ln">230</span>*#23. two dolls with two names
+<span class="ln">231</span> description = &#x27;two dolls with two names&#x27;
+<span class="ln">232</span> expected = &#x27;none&#x27;
+<span class="ln">233</span> property = &#x27;twins&#x27;
+<span class="ln">234</span> input.dolls = &#x27;[Olga[Ana][Mia]]&#x27;
+<span class="ln">235</span> :&lt;compiled&gt;
+<span class="ln">236</span> :(test.after)
+<span class="ln">237</span>test.23.end
+<span class="ln">238</span>test.24
+<span class="ln">239</span>*#24. twins right inside the biggest doll
+<span class="ln">240</span> description = &#x27;twins right inside the biggest doll&#x27;
+<span class="ln">241</span> expected = &#x27;Olga&#x27;
+<span class="ln">242</span> property = &#x27;holder&#x27;
+<span class="ln">243</span> input.dolls = &#x27;[Olga[Ana][Ana]]&#x27;
+<span class="ln">244</span> :&lt;compiled&gt;
+<span class="ln">245</span> :(test.after)
+<span class="ln">246</span>test.24.end
+<span class="ln">247</span>test.25
+<span class="ln">248</span>*#25. twins deep inside
+<span class="ln">249</span> description = &#x27;twins deep inside&#x27;
+<span class="ln">250</span> expected = &#x27;Lena&#x27;
+<span class="ln">251</span> property = &#x27;holder&#x27;
+<span class="ln">252</span> input.dolls = &#x27;[Vera[Lena[Mia][Mia]][Olga]]&#x27;
+<span class="ln">253</span> :&lt;compiled&gt;
+<span class="ln">254</span> :(test.after)
+<span class="ln">255</span>test.25.end
+<span class="ln">256</span>test.26
+<span class="ln">257</span>*#26. no twins
+<span class="ln">258</span> description = &#x27;no twins&#x27;
+<span class="ln">259</span> expected = &#x27;none&#x27;
+<span class="ln">260</span> property = &#x27;holder&#x27;
+<span class="ln">261</span> input.dolls = &#x27;[Olga[Ana][Mia]]&#x27;
+<span class="ln">262</span> :&lt;compiled&gt;
+<span class="ln">263</span> :(test.after)
+<span class="ln">264</span>test.26.end
+<span class="ln">265</span>test.27
+<span class="ln">266</span>*#27. a doll in front of the twins
+<span class="ln">267</span> description = &#x27;a doll in front of the twins&#x27;
+<span class="ln">268</span> expected = &#x27;Olga&#x27;
+<span class="ln">269</span> property = &#x27;holder&#x27;
+<span class="ln">270</span> input.dolls = &#x27;[Olga[Mia][Ana][Ana]]&#x27;
+<span class="ln">271</span> :&lt;compiled&gt;
+<span class="ln">272</span> :(test.after)
+<span class="ln">273</span>test.27.end
+<span class="ln">274</span>test.28
+<span class="ln">275</span>*#28. a doll that holds a doll in front of the twins
+<span class="ln">276</span> description = &#x27;a doll that holds a doll in front of the twins&#x27;
+<span class="ln">277</span> expected = &#x27;Olga&#x27;
+<span class="ln">278</span> property = &#x27;holder&#x27;
+<span class="ln">279</span> input.dolls = &#x27;[Olga[Vera[Mia]][Bo][Bo]]&#x27;
+<span class="ln">280</span> :&lt;compiled&gt;
+<span class="ln">281</span> :(test.after)
+<span class="ln">282</span>test.28.end
+<span class="ln">283</span>test.29
+<span class="ln">284</span>*#29. the same name, but not side by side
+<span class="ln">285</span> description = &#x27;the same name, but not side by side&#x27;
+<span class="ln">286</span> expected = &#x27;none&#x27;
+<span class="ln">287</span> property = &#x27;holder&#x27;
+<span class="ln">288</span> input.dolls = &#x27;[Vera[Mia][Ana][Mia]]&#x27;
+<span class="ln">289</span> :&lt;compiled&gt;
+<span class="ln">290</span> :(test.after)
+<span class="ln">291</span>test.29.end
+<span class="ln">292</span>test.30
+<span class="ln">293</span>*#30. twins in the second doll inside
+<span class="ln">294</span> description = &#x27;twins in the second doll inside&#x27;
+<span class="ln">295</span> expected = &#x27;Lena&#x27;
+<span class="ln">296</span> property = &#x27;holder&#x27;
+<span class="ln">297</span> input.dolls = &#x27;[Vera[Olga[Ana]][Lena[Bo][Bo]]]&#x27;
+<span class="ln">298</span> :&lt;compiled&gt;
+<span class="ln">299</span> :(test.after)
+<span class="ln">300</span>test.30.end
+<span class="ln">301</span>tests.done
+<span class="ln">302</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">303</span> &amp;CODE = fail.count
+<span class="ln">304</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Nesting Dolls
+<span class="ln">2</span>*
+<span class="ln">3</span>*  A doll is written as a pair of square brackets around its name and
+<span class="ln">4</span>*  what is inside it. input.dolls holds the record of a set.
+<span class="ln">5</span>*
+<span class="ln">6</span>*  Complete each section so that it assigns the answer to result.
+<span class="ln">7</span>
+<span class="ln">8</span>  :($property)
+<span class="ln">9</span>
+<span class="ln">10</span>*  1. The name of the smallest doll when input.dolls is a set in which
+<span class="ln">11</span>*     each doll has a name of letters and holds one doll or none, and
+<span class="ln">12</span>*     &#x27;none&#x27; when it is not.
+<span class="ln">13</span>smallest
+<span class="ln">14</span>  result = &#x27;none&#x27;
+<span class="ln">15</span>  doll = &#x27;[&#x27; SPAN(&amp;UCASE &amp;LCASE) . result (*doll | &#x27;&#x27;) &#x27;]&#x27;
+<span class="ln">16</span>  input.dolls ? POS(0) doll RPOS(0)  :(done)
+<span class="ln">17</span>
+<span class="ln">18</span>*  2. &#x27;yes&#x27; when input.dolls is one doll with a name and any number of
+<span class="ln">19</span>*     such dolls inside it, each of which may hold more, and &#x27;no&#x27; when it
+<span class="ln">20</span>*     is not.
+<span class="ln">21</span>is_family
+<span class="ln">22</span>  result = &#x27;no&#x27;
+<span class="ln">23</span>  family = &#x27;[&#x27; SPAN(&amp;UCASE &amp;LCASE) ARBNO(*family) &#x27;]&#x27;
+<span class="ln">24</span>  input.dolls ? POS(0) family RPOS(0)  :F(done)
+<span class="ln">25</span>  result = &#x27;yes&#x27;  :(done)
+<span class="ln">26</span>
+<span class="ln">27</span>*  3. The name of the first two dolls that stand side by side, hold no
+<span class="ln">28</span>*     other doll and have the same name, or &#x27;none&#x27; when there are none.
+<span class="ln">29</span>*     The pattern uses a value that the same match assigns, so it is
+<span class="ln">30</span>*     matched with &amp;FULLSCAN at 1.
+<span class="ln">31</span>twins
+<span class="ln">32</span>  result = &#x27;none&#x27;
+<span class="ln">33</span>  &amp;FULLSCAN = 1
+<span class="ln">34</span>  input.dolls ? &#x27;[&#x27; SPAN(&amp;UCASE &amp;LCASE) $ twin &#x27;][&#x27; *twin &#x27;]&#x27;  :F(done)
+<span class="ln">35</span>  result = twin  :(done)
+<span class="ln">36</span>
+<span class="ln">37</span>*  4. The name of the doll that holds those twins, or &#x27;none&#x27; when there
+<span class="ln">38</span>*     are none.
+<span class="ln">39</span>holder
+<span class="ln">40</span>  result = &#x27;none&#x27;
+<span class="ln">41</span>  &amp;FULLSCAN = 1
+<span class="ln">42</span>  name = SPAN(&amp;UCASE &amp;LCASE)
+<span class="ln">43</span>  family = &#x27;[&#x27; name ARBNO(*family) &#x27;]&#x27;
+<span class="ln">44</span>  input.dolls ? &#x27;[&#x27; name . result ARBNO(*family) &#x27;[&#x27; name $ twin &#x27;][&#x27; *twin &#x27;]&#x27;  :(done)
+<span class="ln">45</span>
+<span class="ln">46</span>done
+<span class="ln">47</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Deferred Evaluation</h2>
+<p>A pattern is a value, and it is built before it is used.
+When a statement builds a pattern, every variable in it is looked up there and then, and the pattern is made from what the variables hold.</p>
+<p>A <code>*</code> in front of a variable puts that off.
+The variable is looked up later, at the moment the scanner reaches that part of the pattern, and again each time it reaches it.
+This is called deferred evaluation.</p>
+<h3>Later, not now</h3>
+<pre><code class="language-snobol4">  move = 'HOP'
+  now = move ' ' move
+  later = *move ' ' *move
+  move = 'SKIP'
+  'HOP HOP SKIP SKIP' ? now . found
+  OUTPUT = found
+  'HOP HOP SKIP SKIP' ? later . found
+  OUTPUT = found
+</code></pre>
+<pre><code class="language-text">HOP HOP
+SKIP SKIP
+</code></pre>
+<p><code>now</code> was built when <code>move</code> was <code>HOP</code>, and it goes on looking for <code>HOP HOP</code>.
+<code>later</code> looks at <code>move</code> when it is matched, and finds <code>SKIP</code>.</p>
+<p>The star has a blank in front of it and none behind it.
+With a blank on each side it is the sign for multiplying.</p>
+<h3>Using what the match has just found</h3>
+<p>A deferred variable can be one that the same match assigns, a little earlier in the pattern.
+The assignment must be an immediate one, with <code>$</code>, so that the value is there in time.
+A pattern can then ask for the same text a second time, which no pattern so far could do.</p>
+<p>This statement finds a letter that is written double.</p>
+<pre><code class="language-snobol4">  'BALLOON' ? ANY(&amp;UCASE) $ letter *letter  :F(skip)
+  OUTPUT = 'Written double: ' letter
+skip
+</code></pre>
+<pre><code class="language-text">Written double: L
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/deferred-evaluation-double" data-frames="10" data-seconds="14.8"><img class="bead" src="../img/beads/deferred-evaluation-double-light.svg#s0" alt="ANY takes a letter and letter is assigned at once; the bead *letter then asks for the same letter again. It fails after B and after A, and matches after the first L."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/deferred-evaluation-double-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>ANY</code> takes a letter, the <code>$</code> puts it into <code>letter</code> at once, and <code>*letter</code> asks for whatever <code>letter</code> holds at that moment.
+After <code>B</code> and after <code>A</code> that is not what comes next, and the scanner starts again one character further on.
+The <code>OO</code> is never looked at, because the <code>LL</code> comes first.</p>
+<p>The same can be done with whole words.
+This pattern finds a word that was written twice by mistake.</p>
+<pre><code class="language-snobol4">  &amp;FULLSCAN = 1
+  twice = ' ' SPAN(&amp;UCASE) $ first ' ' *first ' '
+  ' SAT ON ON THE MAT ' ? twice  :F(skip)
+  OUTPUT = 'Written twice: ' first
+skip
+</code></pre>
+<pre><code class="language-text">Written twice: ON
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/deferred-evaluation-twice" data-frames="17" data-seconds="23.3"><img class="bead" src="../img/beads/deferred-evaluation-twice-light.svg#s0" alt="SPAN takes a word and first is assigned at once; behind the blank, the bead *first looks at first and asks for the same word again. It fails after SAT, and matches after the first ON."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 17</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/deferred-evaluation-twice-light.svg#f0">open alone</a></figcaption></figure>
+<p>The blanks in the pattern make sure that whole words are compared: without them, <code>THE THEATER</code> would count as <code>THE</code> written twice.</p>
+<h3>Quick scan mode and the star</h3>
+<p>The first line of the program with the word that was written twice matters.</p>
+<p>To save work, the scanner is in quick scan mode unless you say otherwise.
+It then reckons how many characters the rest of a pattern needs at the least, and does not try where fewer are left.
+It cannot know what a part with a star will need, and so it guesses, in two ways.</p>
+<ul>
+<li>It guesses that every part with a <code>*</code> in front takes at least one character.
+But such a part may take none: a variable that holds the null string, or a pattern in which one alternative is the null string.</li>
+<li>It guesses that a subject which is too short at one start is too short at every later start.
+But a value that the match has just assigned changes from start to start.
+In <code>' A WONDERFUL HOP HOP '</code> the pattern above finds no word written twice: <code>WONDERFUL</code> is too long for what is left behind it, and the scanner gives up before it comes to <code>HOP</code>.</li>
+</ul>
+<p>Setting the keyword <code>&amp;FULLSCAN</code> to 1 makes the scanner try everything.
+Do that before a match whose pattern has a part with a star that can match without taking a character, or that uses a value which the same match assigns.</p>
+<p>It has a price.
+With <code>&amp;FULLSCAN = 1</code> the scanner no longer protects a pattern from going round in a circle, so two things must be right, and it is as well to get them right always.</p>
+<ul>
+<li>The pattern inside an <code>ARBNO</code> must take at least one character.</li>
+<li>A pattern that contains itself, which the next section shows, must take a character before it comes round to itself.</li>
+</ul>
+<p>A pattern that breaks one of these rules ends the program at once: with the error <code>Overflow during pattern matching</code> or <code>Stack overflow</code>, or with no message at all.</p>
+<p><code>&amp;FULLSCAN</code> is a keyword, and like a variable it keeps its value from one test to the next.
+Set it in each section of a solution that needs it, or once in front of <code>:($property)</code>, where every test comes by.</p>
+<h3>A pattern that contains itself</h3>
+<p>A deferred variable may be the very variable that the pattern is being assigned to.
+That makes a pattern that contains itself, which is how SNOBOL4 matches things that are nested to any depth.</p>
+<p>A present is wrapped in boxes, one inside the other.
+Write <code>[</code> where a box opens and <code>]</code> where it is shut.</p>
+<pre><code class="language-snobol4">  box = '[' (*box | 'RING') ']'
+  '[[[RING]]]' ? POS(0) box RPOS(0)  :F(next)
+  OUTPUT = 'A ring in three boxes.'
+next  '[[RING]' ? POS(0) box RPOS(0)  :S(skip)
+  OUTPUT = 'One box is not shut.'
+skip
+</code></pre>
+<pre><code class="language-text">A ring in three boxes.
+One box is not shut.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/deferred-evaluation-boxes" data-frames="15" data-seconds="21.9"><img class="bead" src="../img/beads/deferred-evaluation-boxes-light.svg#s0" alt="Each time the scanner comes to *box, the pattern box is tried again at that place, and the picture opens a new box inside the last one. The innermost box takes the ring, and then the boxes are shut one after the other, from the inside out."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 15</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/deferred-evaluation-boxes-light.svg#f0">open alone</a></figcaption></figure>
+<p>The picture opens a box each time the scanner comes to <code>*box</code>, so it ends up with the pattern drawn three times over, one inside the other, as the boxes are.</p>
+<p>A box holds another box, or the ring.
+Without the <code>*</code>, the assignment would look up <code>box</code> while the pattern is being built, find the null string in it, and build a pattern for one box and no more.</p>
+<p>Each time round, the pattern takes a <code>[</code> before it comes to <code>*box</code>, so it gets further into the subject every time.</p>
+<p>A capture with <code>.</code> inside such a pattern is made once for each time round, from the outside in, so its variable ends with the innermost piece.</p>
+<h3>Side by side</h3>
+<p>Inside <code>ARBNO</code>, a deferred pattern matches any number of things side by side, each of which may again hold more.</p>
+<p>In this family tree a person is a name, and the children of a person stand in parentheses behind the name, with commas between them.
+Ada's children are Ben and Eve, and Ben's are Cleo and Dan.
+The <code>| ''</code> at the end makes the children a part that may be missing: a person without children is a name and no more.</p>
+<pre><code class="language-snobol4">  name = SPAN(&amp;UCASE)
+  person = name ('(' *person ARBNO(',' *person) ')' | '')
+  'ADA(BEN(CLEO,DAN),EVE)' ? POS(0) person RPOS(0)  :F(skip)
+  OUTPUT = 'A family tree.'
+skip
+</code></pre>
+<pre><code class="language-text">A family tree.
+</code></pre>
+<p>Both starred parts take a name before anything else, so this pattern is safe in either mode.</p>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>A <code>*</code> in front of a variable in a pattern means: look this variable up when the scanner gets here.</li>
+<li>For a task that answers <code>none</code>, give <code>result</code> that word first.</li>
+<li>When a pattern with a star looks right and a test still fails, read &quot;Quick scan mode and the star&quot; in the introduction again. <code>&amp;FULLSCAN = 1</code> can stand in the section that needs it, or in front of <code>:($property)</code>.</li>
+<li>A variable gets its first value in the section that uses it: a pattern that task 2 built is not there for task 4 when a test starts with task 4.</li>
+<li>The tutorial has sections on <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.2">unevaluated expressions</a>, on <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch7.htm#7.2">recursive patterns</a>, and on <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch7.htm#7.3">quick scan mode</a>.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>Last week a set of nesting dolls left the toy maker's shop with one doll missing, and nobody noticed until the customer came back.
+In this exercise you are going to write some code for the toy maker, who carves the dolls and now wants every set checked.</p>
+<p>A nesting doll is hollow and opens in the middle, and inside it sits a smaller doll, which opens in the same way.
+Each doll has its name written inside its lid.
+The toy maker keeps a record of every set, and writes a doll as a pair of square brackets around its name and whatever is inside it.</p>
+<pre><code class="language-text">[Olga[Ana[Mia]]]
+</code></pre>
+<p>This is a set of three dolls: Olga holds Ana, and Ana holds Mia.</p>
+<p>In every section, the variable <code>input.dolls</code> holds a record.</p>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Name the smallest doll</summary><div class="content"><p>In a plain set, each doll holds one smaller doll or none.
+In the section <code>smallest</code>, assign to <code>result</code> the name of the smallest doll, the one that holds no other.
+The record must be a plain set in which every doll has a name of one or more letters right behind its opening bracket: when it is not, assign the word <code>none</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.dolls</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[Olga[Ana[Mia]]]</code></td>
+<td><code>Mia</code></td>
+</tr>
+<tr>
+<td><code>[Vera]</code></td>
+<td><code>Vera</code></td>
+</tr>
+<tr>
+<td><code>[Olga[Ana[Mia]]</code></td>
+<td><code>none</code></td>
+</tr>
+<tr>
+<td><code>[Vera[]]</code></td>
+<td><code>none</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>A doll is an opening bracket, a name, then a doll or no doll, and a closing bracket.</li>
+<li>The pattern can name itself with a <code>*</code>, as <code>box</code> does in the introduction, and <code>| ''</code> makes the doll inside one that may be missing.</li>
+<li><code>SPAN(&amp;UCASE &amp;LCASE)</code> matches a run of letters.</li>
+<li>A capture inside the pattern is made once for each doll, from the outside in, so what the variable holds at the end is the name of the innermost doll.</li>
+<li>Capture with <code>.</code>, not with <code>$</code>: a record that is not a set must leave <code>result</code> as it was.</li>
+<li>Match the pattern against the whole record, with <code>POS(0)</code> and <code>RPOS(0)</code>.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Check a family set</summary><div class="content"><p>The grandest sets are family sets, in which a doll may hold several dolls side by side, and each of those may hold more.</p>
+<pre><code class="language-text">[Olga[Ana][Vera[Mia]]]
+</code></pre>
+<p>Olga holds Ana and Vera, and Vera holds Mia.</p>
+<p>In the section <code>is_family</code>, assign the word <code>yes</code> to <code>result</code> when the record is one doll with any number of dolls inside it, arranged in this way and each with its name, and the word <code>no</code> when it is not.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.dolls</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[Olga[Ana][Mia][Lena]]</code></td>
+<td><code>yes</code></td>
+</tr>
+<tr>
+<td><code>[Olga][Ana]</code></td>
+<td><code>no</code></td>
+</tr>
+<tr>
+<td><code>[Olga[Ana]Vera]</code></td>
+<td><code>no</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Give <code>result</code> the word <code>no</code> first. Leave the section with <code>:F(done)</code> when the match fails, and change the answer after it.</li>
+<li><code>ARBNO(pattern)</code> matches any number of things in a row, and that includes none.</li>
+<li>The pattern inside <code>ARBNO</code> can be the deferred pattern itself.</li>
+<li>A doll always takes a bracket, so this <code>ARBNO</code> never repeats a pattern that took no character.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Find the twins</summary><div class="content"><p>Some family sets have twins: two dolls that stand side by side, hold no other doll, and have the same name.</p>
+<pre><code class="language-text">[Olga[Ana][Ana]]
+</code></pre>
+<p>In the section <code>twins</code>, assign to <code>result</code> the name of the first twins in the record, or the word <code>none</code> when it has no twins.
+The records of this task and the next are proper family sets, and you need not check that.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.dolls</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[Olga[Ana][Ana]]</code></td>
+<td><code>Ana</code></td>
+</tr>
+<tr>
+<td><code>[Olga[Ana][Anna]]</code></td>
+<td><code>none</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Twins look like this in a record: <code>[</code>, a name, <code>][</code>, the same name again, <code>]</code>.</li>
+<li>Assign the first name with <code>$</code>, so that it is there at once, and ask for it again with a <code>*</code>.</li>
+<li>This pattern may match anywhere in the record.</li>
+<li>It uses a value that the same match assigns: that is a case for <code>&amp;FULLSCAN = 1</code>.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Find the doll that holds the twins</summary><div class="content"><p>The toy maker wants to know which doll to open to find the twins.
+Other dolls may stand inside that doll in front of the twins, and each of them may hold more.</p>
+<pre><code class="language-text">[Olga[Vera[Mia]][Bo][Bo]]
+</code></pre>
+<p>Here Olga holds Vera, who holds Mia, and behind Vera the twins called Bo.</p>
+<p>In the section <code>holder</code>, assign to <code>result</code> the name of the doll that holds the first twins in the record, or the word <code>none</code> when it has no twins.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.dolls</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[Olga[Vera[Mia]][Bo][Bo]]</code></td>
+<td><code>Olga</code></td>
+</tr>
+<tr>
+<td><code>[Vera[Lena[Mia][Mia]][Olga]]</code></td>
+<td><code>Lena</code></td>
+</tr>
+<tr>
+<td><code>[Olga[Ana][Mia]]</code></td>
+<td><code>none</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>The doll that holds the twins looks like this: <code>[</code>, its name, any number of whole dolls, and then the twins of task 3.</li>
+<li>A whole doll, with all that is inside it, is what the pattern of task 2 matches. Build that pattern in this section too.</li>
+<li>Capture the name of the holder with <code>.</code>, so that an attempt of the scanner that fails later leaves <code>result</code> alone.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

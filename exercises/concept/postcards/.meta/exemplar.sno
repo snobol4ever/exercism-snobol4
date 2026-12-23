@@ -1,0 +1,58 @@
+*  Postcards
+*
+*  input.card holds the text of a postcard, such as
+*  'Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada'.
+*  Every answer goes in result.  The sections are empty: write your
+*  statements between the label of a section and its line with the goto.
+*  A section may hold as many statements as it needs.
+
+  :($property)
+
+*  1. The first '.', '!' or '?' on the card, or 'none'.
+mood
+  result = 'none'
+  input.card ? ANY('.!?') . result
+  :(done)
+
+*  2. The first character that is not a letter, a digit, a blank,
+*     or one of the marks . , ! ? or 'none'.
+stray
+  result = 'none'
+  input.card ? NOTANY(&UCASE &LCASE &DIGITS ' .,!?') . result
+  :(done)
+
+*  3. 'long' when the first number on the card is 8 or more, 'short' when
+*     it is smaller, and 'not said' when the card has no number.
+stay
+  result = 'not said'
+  input.card ? SPAN(&DIGITS) . number  :F(done)
+  result = 'short'
+  result = GE(number, 8) 'long'
+  :(done)
+
+*  4. The first sentence, without the blanks in front of it and without
+*     the mark at its end, or 'none'.
+headline
+  result = 'none'
+  input.card ? ',' SPAN(' ') BREAK('.!?') . result
+  :(done)
+
+*  5. The sender, ' writes to ', and the reader.  The sender is the name
+*     at the very end of the card, or 'somebody'.
+byline
+  sender = 'somebody'
+  input.card ? POS(0) 'Dear ' BREAK(',') . reader
+  input.card ? ' ' (ANY(&UCASE) SPAN(&LCASE)) . sender RPOS(0)
+  result = sender ' writes to ' reader
+  :(done)
+
+*  6. The second sentence, without the blanks in front of it and without
+*     the mark at its end, or 'none'.
+second
+  result = 'none'
+  marks = '.!?'
+  input.card ? POS(0) BREAK(marks) ANY(marks) SPAN(' ') BREAK(marks) . result
+  :(done)
+
+done
+END

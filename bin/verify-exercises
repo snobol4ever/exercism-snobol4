@@ -18,34 +18,40 @@
 # Example:
 # ./bin/verify-exercises
 
-# Verify the Concept Exercises
-# for concept_exercise_dir in ./exercises/concept/*/; do
-#     if [ -d $concept_exercise_dir ]; then
-#         echo "Checking $(basename "${concept_exercise_dir}") exercise..."
-#         # TODO: run command to verify that the exemplar solution passes the tests
-#     fi
-# done
-
 tmpdir=$(mktemp -d)
 echo "$tmpdir"
 trap "rm -rf ${tmpdir}" EXIT
 shopt -s nullglob
 failed=()
 
-# Verify the Practice Exercises
-for dir in ./exercises/practice/*/; do
-    slug=${dir%/}
+# Run an exercise's tests on its exemplar or example solution, which stands in
+# for the stub while the tests run.
+#   $1: the exercise's directory   $2: the solution file inside it
+verify() {
+    local dir=$1 solution=$2
+    local slug=${dir%/}
     slug=${slug##*/}
-    printf '== Checking practice exercise %s ==\n' "${slug}"
     (
         cd "${dir}" || exit
         mv "${slug}.sno" "${tmpdir}"
         trap "mv ${tmpdir}/${slug}.sno ${slug}.sno" EXIT
-        cp ".meta/example.sno" "${slug}.sno" 
+        cp "${solution}" "${slug}.sno"
         out=$(snobol4 test.sno < /dev/null) || { printf '%s\n' "${out}"; exit 1; }
         printf '%s\n' "${out}"
         [[ $(tail -n 1 <<< "${out}") =~ ^[1-9][0-9]*\ tests\.\ [0-9]+\ passes,\ 0\ failures\.$ ]]
     ) || failed+=("${slug}")
+}
+
+# Verify the Concept Exercises
+for dir in ./exercises/concept/*/; do
+    printf '== Checking concept exercise %s ==\n' "$(basename "${dir}")"
+    verify "${dir}" ".meta/exemplar.sno"
+done
+
+# Verify the Practice Exercises
+for dir in ./exercises/practice/*/; do
+    printf '== Checking practice exercise %s ==\n' "$(basename "${dir}")"
+    verify "${dir}" ".meta/example.sno"
 done
 
 if (( ${#failed[@]} != 0 )); then

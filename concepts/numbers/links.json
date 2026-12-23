@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch1.htm#1.2",
+    "description": "A SNOBOL4 Tutorial: Simple Operators (written for Vanilla SNOBOL4, which has no reals)"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html",
+    "description": "CSNOBOL4's built-in functions (see REMDR, CONVERT, and INTEGER)"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4error.1.html",
+    "description": "CSNOBOL4: the errors, with their numbers and texts"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4key.1.html",
+    "description": "CSNOBOL4: keywords, &ERRLIMIT, &ERRTYPE and &ERRTEXT among them"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html",
+    "description": "CSNOBOL4: built-in functions (see SETEXIT)"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch8.htm#8.1.2",
+    "description": "A SNOBOL4 Tutorial: Execution Errors, and the mistakes to look for first"
+  }
+]

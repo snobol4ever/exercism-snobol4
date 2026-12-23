@@ -1,0 +1,195 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./scavenger-hunt.sno') :s(file.exists)
+ output = 'file ./scavenger-hunt.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. a clue has a place and a hint
+ description = 'a clue has a place and a hint'
+ expected = 'the bird bath / Look where the letters land.'
+ property = 'fields'
+ input.place = 'the bird bath'
+ input.hint = 'Look where the letters land.'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. another clue has its own place and hint
+ description = 'another clue has its own place and hint'
+ expected = 'the shed / The treasure is under the blue bucket.'
+ property = 'fields'
+ input.place = 'the shed'
+ input.hint = 'The treasure is under the blue bucket.'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. describe the first clue
+ description = 'describe the first clue'
+ expected = 'the bird bath: Look where the letters land.'
+ property = 'describe'
+ input.place = 'the bird bath'
+ input.hint = 'Look where the letters land.'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. describe the clue at the oak tree
+ description = 'describe the clue at the oak tree'
+ expected = 'the oak tree: Look where the garden tools sleep.'
+ property = 'describe'
+ input.place = 'the oak tree'
+ input.hint = 'Look where the garden tools sleep.'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. move the first clue out of the rain
+ description = 'move the first clue out of the rain'
+ expected = 'the porch: Look where the letters land.'
+ property = 'move'
+ input.place = 'the bird bath'
+ input.hint = 'Look where the letters land.'
+ input.spot = 'the porch'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. move the clue from the oak tree
+ description = 'move the clue from the oak tree'
+ expected = 'the garage: Look where the garden tools sleep.'
+ property = 'move'
+ input.place = 'the oak tree'
+ input.hint = 'Look where the garden tools sleep.'
+ input.spot = 'the garage'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. a hunt with the treasure and nothing else
+ description = 'a hunt with the treasure and nothing else'
+ expected = 'the shed: The treasure is here.'
+ property = 'lay_trail'
+ input.places = 'the shed'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. the first card of a hunt of two
+ description = 'the first card of a hunt of two'
+ expected = 'the oak tree: Go to the shed.'
+ property = 'lay_trail'
+ input.places = 'the shed;the oak tree'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. the first card of the hunt in the garden
+ description = 'the first card of the hunt in the garden'
+ expected = 'the bird bath: Go to the mailbox.'
+ property = 'lay_trail'
+ input.places = 'the shed;the oak tree;the mailbox;the bird bath'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. the first card of the hunt for a rainy day
+ description = 'the first card of the hunt for a rainy day'
+ expected = 'the porch: Go to the hall.'
+ property = 'lay_trail'
+ input.places = 'the old trunk;the attic;the stairs;the hall;the porch'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. the second card of a hunt of two
+ description = 'the second card of a hunt of two'
+ expected = 'the shed: The treasure is here.'
+ property = 'second'
+ input.places = 'the shed;the oak tree'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. the second card of the hunt in the garden
+ description = 'the second card of the hunt in the garden'
+ expected = 'the mailbox: Go to the oak tree.'
+ property = 'second'
+ input.places = 'the shed;the oak tree;the mailbox;the bird bath'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. the second card of the hunt for a rainy day
+ description = 'the second card of the hunt for a rainy day'
+ expected = 'the hall: Go to the stairs.'
+ property = 'second'
+ input.places = 'the old trunk;the attic;the stairs;the hall;the porch'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. the trail of a hunt with the treasure and nothing else
+ description = 'the trail of a hunt with the treasure and nothing else'
+ expected = 'the shed'
+ property = 'trail'
+ input.places = 'the shed'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. the trail of a hunt of two
+ description = 'the trail of a hunt of two'
+ expected = 'the oak tree > the shed'
+ property = 'trail'
+ input.places = 'the shed;the oak tree'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. the trail of the hunt in the garden
+ description = 'the trail of the hunt in the garden'
+ expected = 'the bird bath > the mailbox > the oak tree > the shed'
+ property = 'trail'
+ input.places = 'the shed;the oak tree;the mailbox;the bird bath'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. the trail of the hunt for a rainy day
+ description = 'the trail of the hunt for a rainy day'
+ expected = 'the porch > the hall > the stairs > the attic > the old trunk'
+ property = 'trail'
+ input.places = 'the old trunk;the attic;the stairs;the hall;the porch'
+ :<compiled>
+ :(test.after)
+test.17.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

@@ -1,0 +1,27 @@
+*  Form Letter
+*
+*  The facts about the family that the letter goes to.  They are set
+*  again at the start of every test.
+  guest = 'Mrs. Ashby'
+  adults = 2
+  children = 3
+  day = 'Sunday'
+
+  :($property)
+
+*  1. The value of the piece input.piece, or 'nothing' when it fails.
+piece
+  result =  :(done)
+
+*  2. input.letter with every piece worked out.  A piece that fails
+*     leaves nothing behind.
+letter
+  result =  :(done)
+
+*  3. Run the statements of input.card, and then fill input.letter as in
+*     task 2.  When the card cannot be compiled, the answer is 'no card'.
+card
+  result =  :(done)
+
+done
+END

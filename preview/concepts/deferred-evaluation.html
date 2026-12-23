@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deferred Evaluation · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Deferred Evaluation</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">De</span>
+<div><h1>Deferred Evaluation</h1><p class="lead">A star in front of part of a pattern puts its evaluation off until the scanner gets there. Learn how that lets a pattern ask for the text it has just found, contain itself to match nested text, and when such a pattern needs the full scan mode.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>A pattern is a value, and it is built before it is used.
+When a statement builds a pattern, every variable in it is looked up and every function in it is called there and then, and the pattern is made from the results.</p>
+<p>A <code>*</code> in front of a variable, a function call, or an expression in parentheses puts that off.
+The value is worked out later, at the moment the scanner reaches that part of the pattern, and again each time it reaches it.
+This is called deferred evaluation.</p>
+<h2>Later, not now</h2>
+<pre><code class="language-snobol4">  move = 'HOP'
+  now = move ' ' move
+  later = *move ' ' *move
+  move = 'SKIP'
+  'HOP HOP SKIP SKIP' ? now . found
+  OUTPUT = found
+  'HOP HOP SKIP SKIP' ? later . found
+  OUTPUT = found
+</code></pre>
+<pre><code class="language-text">HOP HOP
+SKIP SKIP
+</code></pre>
+<p><code>now</code> was built when <code>move</code> was <code>HOP</code>, and it goes on looking for <code>HOP HOP</code>.
+<code>later</code> looks at <code>move</code> when it is matched, and finds <code>SKIP</code>.</p>
+<p>The star has a blank in front of it and none behind it.
+With a blank on each side it is the sign for multiplying.</p>
+<h2>A pattern built once</h2>
+<p>Building a pattern is work, and a pattern that is used in a loop should be built before the loop.
+The star makes that possible when a part of the pattern changes from one turn to the next.</p>
+<p>Here <code>where</code> is built once.
+The loop takes one move after another off a list, as the <a href="../concepts/replacement.html">Replacement</a> concept shows, and each time <code>*move</code> finds the move of that turn.
+The <code>@place</code> in front of it, from the <a href="../concepts/cursor-positions.html">Cursor Positions</a> concept, notes the cursor at which the move was found.</p>
+<pre><code class="language-snobol4">  where = @place *move
+  round = 'GO HOP SKIP HOP JUMP HOME'
+  moves = 'HOP,SKIP,JUMP,TWIRL,'
+next  moves ? POS(0) BREAK(',') . move ',' =  :F(finished)
+  round ? where  :F(next)
+  OUTPUT = move ' first comes at cursor ' place  :(next)
+finished
+</code></pre>
+<pre><code class="language-text">HOP first comes at cursor 3
+SKIP first comes at cursor 7
+JUMP first comes at cursor 16
+</code></pre>
+<h2>Where the star may stand</h2>
+<p>Inside the parentheses of a pattern function, such as <code>LEN</code>, <code>TAB</code>, <code>POS</code>, <code>ANY</code>, <code>SPAN</code>, and <code>BREAK</code>, a star defers the argument.</p>
+<pre><code class="language-snobol4">  upto = POS(0) BREAK(*stop) . piece
+  stop = 'S'
+  'HOPSCOTCH' ? upto
+  OUTPUT = piece
+  stop = 'T'
+  'HOPSCOTCH' ? upto
+  OUTPUT = piece
+</code></pre>
+<pre><code class="language-text">HOP
+HOPSCO
+</code></pre>
+<p>No other function takes a deferred argument.
+For those the star goes in front of the whole call: <code>*EQ(SIZE(try), 5)</code> is a test that the scanner makes when it gets there, and <code>EQ(SIZE(*try), 5)</code> is an error, <code>Illegal data type</code>.</p>
+<h2>Using what the match has just found</h2>
+<p>A deferred variable can be one that the same match assigns, a little earlier in the pattern.
+The assignment must be an immediate one, with <code>$</code>, so that the value is there in time.
+A pattern can then ask for the same text a second time, which no pattern so far could do.</p>
+<p>This statement finds a letter that is written double.</p>
+<pre><code class="language-snobol4">  'BALLOON' ? ANY(&amp;UCASE) $ letter *letter  :F(skip)
+  OUTPUT = 'Written double: ' letter
+skip
+</code></pre>
+<pre><code class="language-text">Written double: L
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/deferred-evaluation-double" data-frames="10" data-seconds="14.8"><img class="bead" src="../img/beads/deferred-evaluation-double-light.svg#s0" alt="ANY takes a letter and letter is assigned at once; the bead *letter then asks for the same letter again. It fails after B and after A, and matches after the first L."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/deferred-evaluation-double-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>ANY</code> takes a letter, the <code>$</code> puts it into <code>letter</code> at once, and <code>*letter</code> asks for whatever <code>letter</code> holds at that moment.
+After <code>B</code> and after <code>A</code> that is not what comes next, and the scanner starts again one character further on.
+The <code>OO</code> is never looked at, because the <code>LL</code> comes first.</p>
+<p>The same can be done with whole words.
+This pattern finds a word that was written twice by mistake.</p>
+<pre><code class="language-snobol4">  &amp;FULLSCAN = 1
+  twice = ' ' SPAN(&amp;UCASE) $ first ' ' *first ' '
+  ' SAT ON ON THE MAT ' ? twice  :F(skip)
+  OUTPUT = 'Written twice: ' first
+skip
+</code></pre>
+<pre><code class="language-text">Written twice: ON
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/deferred-evaluation-twice" data-frames="17" data-seconds="23.3"><img class="bead" src="../img/beads/deferred-evaluation-twice-light.svg#s0" alt="SPAN takes a word and first is assigned at once; behind the blank, the bead *first looks at first and asks for the same word again. It fails after SAT, and matches after the first ON."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 17</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/deferred-evaluation-twice-light.svg#f0">open alone</a></figcaption></figure>
+<p>The blanks in the pattern make sure that whole words are compared: without them, <code>THE THEATER</code> would count as <code>THE</code> written twice.</p>
+<p>With <code>.</code> in place of <code>$</code> this pattern does not work.
+<code>first</code> would not be assigned until the whole match had succeeded, so <code>*first</code> finds what the variable held before the match began.</p>
+<h2>Quick scan mode and the star</h2>
+<p>The first line of the program with the word that was written twice matters.</p>
+<p>To save work, the scanner is in quick scan mode unless you say otherwise.
+It then reckons how many characters the rest of a pattern needs at the least, and does not try where fewer are left.
+It cannot know what a part with a star will need, and so it guesses, in two ways.</p>
+<ul>
+<li>It guesses that every part with a <code>*</code> in front takes at least one character.
+But such a part may take none: a variable that holds the null string, or a pattern in which one alternative is the null string.</li>
+<li>It guesses that a subject which is too short at one start is too short at every later start.
+But a value that the match has just assigned changes from start to start.</li>
+</ul>
+<p>Here the second guess goes wrong.</p>
+<pre><code class="language-snobol4">  twice = ' ' SPAN(&amp;UCASE) $ first ' ' *first ' '
+  ' A WONDERFUL HOP HOP ' ? twice  :S(found)
+  OUTPUT = 'Quick scan mode misses it.'
+found  &amp;FULLSCAN = 1
+  ' A WONDERFUL HOP HOP ' ? twice  :F(skip)
+  OUTPUT = 'Written twice: ' first
+skip
+</code></pre>
+<pre><code class="language-text">Quick scan mode misses it.
+Written twice: HOP
+</code></pre>
+<p>At the start where <code>first</code> becomes <code>WONDERFUL</code>, nine letters, only eight characters are left for <code>*first</code>.
+Quick scan mode concludes that the subject is too short, and gives up, though at a later start <code>first</code> is <code>HOP</code>.</p>
+<p>Setting the keyword <code>&amp;FULLSCAN</code> to 1 makes the scanner try everything.
+Do that before a match whose pattern has a part with a star that can match without taking a character, or that uses a value which the same match assigns.</p>
+<p>It has a price.
+With <code>&amp;FULLSCAN = 1</code> the scanner no longer protects a pattern from going round in a circle, so two things must be right, and it is as well to get them right always.</p>
+<ul>
+<li>The pattern inside an <code>ARBNO</code> must take at least one character.</li>
+<li>A pattern that contains itself, which a later section shows, must take a character before it comes round to itself.</li>
+</ul>
+<p>A pattern that breaks one of these rules ends the program at once: with the error <code>Overflow during pattern matching</code> or <code>Stack overflow</code>, or with no message at all.</p>
+<p>A star inside the parentheses of <code>LEN</code>, <code>TAB</code>, and their kin is not guessed at: <code>LEN(*count)</code> may take no character, in either mode.</p>
+<p><code>&amp;FULLSCAN</code> is a keyword, and like a variable it keeps its value from one test to the next.
+Set it in each section of a solution that needs it, or once in front of <code>:($property)</code>, where every test comes by.</p>
+<h2>A test inside a pattern</h2>
+<p>A deferred call of a predicate is a test that the scanner makes when it gets there.
+When the predicate succeeds, it gives the null string, which matches without taking a character and lets the scanner go on.
+When it fails, that part of the pattern fails, and the scanner goes back to find another way.</p>
+<p>The word pattern is content with <code>HOOP</code> when it meets <code>HOOPS</code>.
+With a test behind it, it can be made to want five letters.</p>
+<pre><code class="language-snobol4">  &amp;FULLSCAN = 1
+  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  five = word $ try *EQ(SIZE(try), 5)
+  'HOOPS' ? word . found
+  OUTPUT = found
+  'HOOPS' ? five . found
+  OUTPUT = found
+</code></pre>
+<pre><code class="language-text">HOOP
+HOOPS
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/deferred-evaluation-test" data-frames="13" data-seconds="18.5"><img class="bead" src="../img/beads/deferred-evaluation-test-light.svg#s0" alt="The beads find HOOP, and try is assigned at once; the test fails, because HOOP has four letters. The scanner backs up, takes 'PS' in place of 'P', and the test succeeds for HOOPS."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 13</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/deferred-evaluation-test-light.svg#f0">open alone</a></figcaption></figure>
+<p>The test turned <code>HOOP</code> down, and the scanner went back and took <code>'PS'</code> in place of <code>'P'</code>.
+That is the point of a test inside a pattern: a test after the match could only say no, and this one sends the scanner on.</p>
+<p>A test takes no character, and here it stands where the subject ends.
+Without <code>&amp;FULLSCAN = 1</code> the scanner would not even make it, and the second match would fail.</p>
+<h2>Functions in patterns</h2>
+<p>Any function can be called from inside a pattern in this way, your own functions included.
+A function that gives a pattern puts that pattern in its place, and a function that gives the null string is there for what it does on the way.</p>
+<p>This function counts; <code>DEFINE</code>, which makes it, is the subject of the <a href="../concepts/functions.html">Functions</a> concept.
+With <code>FAIL</code> at the end, the scanner goes through every way of finding one of the eight words, and <code>tally</code> is called for each.</p>
+<pre><code class="language-snobol4">  DEFINE('tally()')  :(tally_end)
+tally  count = count + 1  :(RETURN)
+tally_end
+  &amp;FULLSCAN = 1
+  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  count = 0
+  'HOP ON THE HOOPS' ? word *tally() FAIL
+  OUTPUT = count ' ways to find one of the eight words'
+</code></pre>
+<pre><code class="language-text">3 ways to find one of the eight words
+</code></pre>
+<p>The three are <code>HOP</code>, <code>HOOP</code>, and <code>HOOPS</code>.
+In quick scan mode the answer would be 2: <code>HOOPS</code> ends the subject, and <code>tally</code> would not be called for it.</p>
+<h2>A pattern that contains itself</h2>
+<p>A deferred variable may be the very variable that the pattern is being assigned to.
+That makes a pattern that contains itself, which is how SNOBOL4 matches things that are nested to any depth.</p>
+<p>A present is wrapped in boxes, one inside the other.
+Write <code>[</code> where a box opens and <code>]</code> where it is shut.</p>
+<pre><code class="language-snobol4">  box = '[' (*box | 'RING') ']'
+  '[[[RING]]]' ? POS(0) box RPOS(0)  :F(next)
+  OUTPUT = 'A ring in three boxes.'
+next  '[[RING]' ? POS(0) box RPOS(0)  :S(skip)
+  OUTPUT = 'One box is not shut.'
+skip
+</code></pre>
+<pre><code class="language-text">A ring in three boxes.
+One box is not shut.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/deferred-evaluation-boxes" data-frames="15" data-seconds="21.9"><img class="bead" src="../img/beads/deferred-evaluation-boxes-light.svg#s0" alt="Each time the scanner comes to *box, the pattern box is tried again at that place, and the picture opens a new box inside the last one. The innermost box takes the ring, and then the boxes are shut one after the other, from the inside out."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 15</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/deferred-evaluation-boxes-light.svg#f0">open alone</a></figcaption></figure>
+<p>The picture opens a box each time the scanner comes to <code>*box</code>, so it ends up with the pattern drawn three times over, one inside the other, as the boxes are.</p>
+<p>A box holds another box, or the ring.
+Without the <code>*</code>, the assignment would look up <code>box</code> while the pattern is being built, find the null string in it, and build a pattern for one box and no more.</p>
+<p>Each time round, the pattern takes a <code>[</code> before it comes to <code>*box</code>, so it gets further into the subject every time.</p>
+<p>A capture with <code>.</code> inside such a pattern is made once for each time round, from the outside in, so its variable ends with the innermost piece.</p>
+<h2>ARB, written out</h2>
+<p><code>ARB</code> of the <a href="../concepts/backtracking.html">Backtracking</a> concept is a pattern of this kind, and it can be written with what this concept has brought: nothing, or any one character and then the same again.
+<code>LEN(1)</code> is the pattern that takes any one character; the <a href="../concepts/cursor-positions.html">Cursor Positions</a> concept has it.</p>
+<pre><code class="language-snobol4">  &amp;FULLSCAN = 1
+  anything = '' | LEN(1) *anything
+  '123' ? POS(0) anything RPOS(0)  :F(next)
+  OUTPUT = 'anything has taken all of 123.'
+next  'HIP HOP' ? 'H' anything . between 'P' RPOS(0)  :F(skip)
+  OUTPUT = '[' between ']'
+skip
+</code></pre>
+<pre><code class="language-text">anything has taken all of 123.
+[IP HO]
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/slides-arb" data-frames="20" data-seconds="27.4"><img class="bead" src="../img/beads/slides-arb-light.svg#s0" alt="The pattern anything is the null string, or one character and then anything again. It matches the null string first, and RPOS(0) fails. Each time, the scanner goes back, LEN(1) takes one character, and the pattern is tried again one box further in, until the null string in the fourth box leaves the cursor at the end of 123."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 20</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/slides-arb-light.svg#f0">open alone</a></figcaption></figure>
+<p>The null string is the first alternative, so <code>anything</code> starts by taking nothing, and takes one character more each time the scanner comes back to it, exactly as <code>ARB</code> does.
+It needs full scan mode, because its starred part can match without taking a character; in quick scan mode the first match of the program fails.</p>
+<h2>Side by side</h2>
+<p>Inside <code>ARBNO</code>, a deferred pattern matches any number of things side by side, each of which may again hold more.</p>
+<p>In this family tree a person is a name, and the children of a person stand in parentheses behind the name, with commas between them.
+Ada's children are Ben and Eve, and Ben's are Cleo and Dan.
+The <code>| ''</code> at the end makes the children a part that may be missing: a person without children is a name and no more.</p>
+<pre><code class="language-snobol4">  name = SPAN(&amp;UCASE)
+  person = name ('(' *person ARBNO(',' *person) ')' | '')
+  'ADA(BEN(CLEO,DAN),EVE)' ? POS(0) person RPOS(0)  :F(skip)
+  OUTPUT = 'A family tree.'
+skip
+</code></pre>
+<pre><code class="language-text">A family tree.
+</code></pre>
+<p>Both starred parts take a name before anything else, so this pattern is safe in either mode.</p>
+<h2>A pattern that starts with itself</h2>
+<p>A pattern must take something from the subject before it comes round to itself.
+One that starts with itself, such as <code>row = *row ' HOP' | 'HOP'</code>, asks the scanner to match <code>row</code> in order to match <code>row</code>.</p>
+<p>What CSNOBOL4 does with it depends on the mode.
+In quick scan mode the guess that a starred part takes a character happens to break the circle, and the pattern works.
+With <code>&amp;FULLSCAN = 1</code> the circle is not broken: the pattern calls itself until the interpreter has no room left, and the program stops, with the message <code>Stack overflow</code> or with none.</p>
+<p>Do not lean on the mode.
+Turn such a pattern round, so that it starts with something else, and it works in both: <code>row = 'HOP' (' ' *row | '')</code>.</p>
+<p>Even a pattern that is written well cannot go down without end.
+<code>box</code> matches a ring in 500 boxes; some dozens more, and the program stops with <code>Overflow during pattern matching</code>.</p>
+<h2>Unevaluated expressions</h2>
+<p>What the star makes is a value like any other, with a data type of its own, <code>EXPRESSION</code>.
+It can be kept in a variable, and the function <code>EVAL</code>, which the <a href="../concepts/run-time-compilation.html">Run-Time Compilation</a> concept describes, works it out on demand.
+In <code>area = *(width * width)</code> the first star defers, and the second, with a blank on each side, multiplies: <code>EVAL(area)</code> gives the square of whatever <code>width</code> holds at that moment.</p>
+<h2>The cost</h2>
+<p>A deferred part is worked out every time the scanner reaches it, also in attempts that fail.
+Inside a pattern that the scanner tries at every start of a long subject, a slow function is called many times.</p>
+<p>When a value never changes after the pattern is built, leave the star off.
+When it changes from one match to the next, the star is what lets you build the pattern once.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>A pattern is a value, and it is built before it is used.
+When a statement builds a pattern, every variable in it is looked up there and then, and the pattern is made from what the variables hold.</p>
+<p>A <code>*</code> in front of a variable puts that off.
+The variable is looked up later, at the moment the scanner reaches that part of the pattern, and again each time it reaches it.
+This is called deferred evaluation.</p>
+<h2>Later, not now</h2>
+<pre><code class="language-snobol4">  move = 'HOP'
+  now = move ' ' move
+  later = *move ' ' *move
+  move = 'SKIP'
+  'HOP HOP SKIP SKIP' ? now . found
+  OUTPUT = found
+  'HOP HOP SKIP SKIP' ? later . found
+  OUTPUT = found
+</code></pre>
+<pre><code class="language-text">HOP HOP
+SKIP SKIP
+</code></pre>
+<p><code>now</code> was built when <code>move</code> was <code>HOP</code>, and it goes on looking for <code>HOP HOP</code>.
+<code>later</code> looks at <code>move</code> when it is matched, and finds <code>SKIP</code>.</p>
+<p>The star has a blank in front of it and none behind it.
+With a blank on each side it is the sign for multiplying.</p>
+<h2>Using what the match has just found</h2>
+<p>A deferred variable can be one that the same match assigns, a little earlier in the pattern.
+The assignment must be an immediate one, with <code>$</code>, so that the value is there in time.
+A pattern can then ask for the same text a second time, which no pattern so far could do.</p>
+<p>This statement finds a letter that is written double.</p>
+<pre><code class="language-snobol4">  'BALLOON' ? ANY(&amp;UCASE) $ letter *letter  :F(skip)
+  OUTPUT = 'Written double: ' letter
+skip
+</code></pre>
+<pre><code class="language-text">Written double: L
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/deferred-evaluation-double" data-frames="10" data-seconds="14.8"><img class="bead" src="../img/beads/deferred-evaluation-double-light.svg#s0" alt="ANY takes a letter and letter is assigned at once; the bead *letter then asks for the same letter again. It fails after B and after A, and matches after the first L."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/deferred-evaluation-double-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>ANY</code> takes a letter, the <code>$</code> puts it into <code>letter</code> at once, and <code>*letter</code> asks for whatever <code>letter</code> holds at that moment.
+After <code>B</code> and after <code>A</code> that is not what comes next, and the scanner starts again one character further on.
+The <code>OO</code> is never looked at, because the <code>LL</code> comes first.</p>
+<p>The same can be done with whole words.
+This pattern finds a word that was written twice by mistake.</p>
+<pre><code class="language-snobol4">  &amp;FULLSCAN = 1
+  twice = ' ' SPAN(&amp;UCASE) $ first ' ' *first ' '
+  ' SAT ON ON THE MAT ' ? twice  :F(skip)
+  OUTPUT = 'Written twice: ' first
+skip
+</code></pre>
+<pre><code class="language-text">Written twice: ON
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/deferred-evaluation-twice" data-frames="17" data-seconds="23.3"><img class="bead" src="../img/beads/deferred-evaluation-twice-light.svg#s0" alt="SPAN takes a word and first is assigned at once; behind the blank, the bead *first looks at first and asks for the same word again. It fails after SAT, and matches after the first ON."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 17</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/deferred-evaluation-twice-light.svg#f0">open alone</a></figcaption></figure>
+<p>The blanks in the pattern make sure that whole words are compared: without them, <code>THE THEATER</code> would count as <code>THE</code> written twice.</p>
+<h2>Quick scan mode and the star</h2>
+<p>The first line of the program with the word that was written twice matters.</p>
+<p>To save work, the scanner is in quick scan mode unless you say otherwise.
+It then reckons how many characters the rest of a pattern needs at the least, and does not try where fewer are left.
+It cannot know what a part with a star will need, and so it guesses, in two ways.</p>
+<ul>
+<li>It guesses that every part with a <code>*</code> in front takes at least one character.
+But such a part may take none: a variable that holds the null string, or a pattern in which one alternative is the null string.</li>
+<li>It guesses that a subject which is too short at one start is too short at every later start.
+But a value that the match has just assigned changes from start to start.
+In <code>' A WONDERFUL HOP HOP '</code> the pattern above finds no word written twice: <code>WONDERFUL</code> is too long for what is left behind it, and the scanner gives up before it comes to <code>HOP</code>.</li>
+</ul>
+<p>Setting the keyword <code>&amp;FULLSCAN</code> to 1 makes the scanner try everything.
+Do that before a match whose pattern has a part with a star that can match without taking a character, or that uses a value which the same match assigns.</p>
+<p>It has a price.
+With <code>&amp;FULLSCAN = 1</code> the scanner no longer protects a pattern from going round in a circle, so two things must be right, and it is as well to get them right always.</p>
+<ul>
+<li>The pattern inside an <code>ARBNO</code> must take at least one character.</li>
+<li>A pattern that contains itself, which the next section shows, must take a character before it comes round to itself.</li>
+</ul>
+<p>A pattern that breaks one of these rules ends the program at once: with the error <code>Overflow during pattern matching</code> or <code>Stack overflow</code>, or with no message at all.</p>
+<p><code>&amp;FULLSCAN</code> is a keyword, and like a variable it keeps its value from one test to the next.
+Set it in each section of a solution that needs it, or once in front of <code>:($property)</code>, where every test comes by.</p>
+<h2>A pattern that contains itself</h2>
+<p>A deferred variable may be the very variable that the pattern is being assigned to.
+That makes a pattern that contains itself, which is how SNOBOL4 matches things that are nested to any depth.</p>
+<p>A present is wrapped in boxes, one inside the other.
+Write <code>[</code> where a box opens and <code>]</code> where it is shut.</p>
+<pre><code class="language-snobol4">  box = '[' (*box | 'RING') ']'
+  '[[[RING]]]' ? POS(0) box RPOS(0)  :F(next)
+  OUTPUT = 'A ring in three boxes.'
+next  '[[RING]' ? POS(0) box RPOS(0)  :S(skip)
+  OUTPUT = 'One box is not shut.'
+skip
+</code></pre>
+<pre><code class="language-text">A ring in three boxes.
+One box is not shut.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/deferred-evaluation-boxes" data-frames="15" data-seconds="21.9"><img class="bead" src="../img/beads/deferred-evaluation-boxes-light.svg#s0" alt="Each time the scanner comes to *box, the pattern box is tried again at that place, and the picture opens a new box inside the last one. The innermost box takes the ring, and then the boxes are shut one after the other, from the inside out."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 15</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/deferred-evaluation-boxes-light.svg#f0">open alone</a></figcaption></figure>
+<p>The picture opens a box each time the scanner comes to <code>*box</code>, so it ends up with the pattern drawn three times over, one inside the other, as the boxes are.</p>
+<p>A box holds another box, or the ring.
+Without the <code>*</code>, the assignment would look up <code>box</code> while the pattern is being built, find the null string in it, and build a pattern for one box and no more.</p>
+<p>Each time round, the pattern takes a <code>[</code> before it comes to <code>*box</code>, so it gets further into the subject every time.</p>
+<p>A capture with <code>.</code> inside such a pattern is made once for each time round, from the outside in, so its variable ends with the innermost piece.</p>
+<h2>Side by side</h2>
+<p>Inside <code>ARBNO</code>, a deferred pattern matches any number of things side by side, each of which may again hold more.</p>
+<p>In this family tree a person is a name, and the children of a person stand in parentheses behind the name, with commas between them.
+Ada's children are Ben and Eve, and Ben's are Cleo and Dan.
+The <code>| ''</code> at the end makes the children a part that may be missing: a person without children is a name and no more.</p>
+<pre><code class="language-snobol4">  name = SPAN(&amp;UCASE)
+  person = name ('(' *person ARBNO(',' *person) ')' | '')
+  'ADA(BEN(CLEO,DAN),EVE)' ? POS(0) person RPOS(0)  :F(skip)
+  OUTPUT = 'A family tree.'
+skip
+</code></pre>
+<pre><code class="language-text">A family tree.
+</code></pre>
+<p>Both starred parts take a name before anything else, so this pattern is safe in either mode.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/nesting-dolls.html">Nesting Dolls</a></p><h3>Needs</h3><ul><li><a href="backtracking.html">Backtracking</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.2">A SNOBOL4 Tutorial: Unevaluated Expressions</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch7.htm#7.2">A SNOBOL4 Tutorial: Recursive Patterns</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch7.htm#7.3">A SNOBOL4 Tutorial: Quickscan and Fullscan</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.3">A SNOBOL4 Tutorial: Immediate Assignment</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

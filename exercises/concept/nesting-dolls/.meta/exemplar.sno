@@ -1,0 +1,47 @@
+*  Nesting Dolls
+*
+*  A doll is written as a pair of square brackets around its name and
+*  what is inside it. input.dolls holds the record of a set.
+*
+*  Complete each section so that it assigns the answer to result.
+
+  :($property)
+
+*  1. The name of the smallest doll when input.dolls is a set in which
+*     each doll has a name of letters and holds one doll or none, and
+*     'none' when it is not.
+smallest
+  result = 'none'
+  doll = '[' SPAN(&UCASE &LCASE) . result (*doll | '') ']'
+  input.dolls ? POS(0) doll RPOS(0)  :(done)
+
+*  2. 'yes' when input.dolls is one doll with a name and any number of
+*     such dolls inside it, each of which may hold more, and 'no' when it
+*     is not.
+is_family
+  result = 'no'
+  family = '[' SPAN(&UCASE &LCASE) ARBNO(*family) ']'
+  input.dolls ? POS(0) family RPOS(0)  :F(done)
+  result = 'yes'  :(done)
+
+*  3. The name of the first two dolls that stand side by side, hold no
+*     other doll and have the same name, or 'none' when there are none.
+*     The pattern uses a value that the same match assigns, so it is
+*     matched with &FULLSCAN at 1.
+twins
+  result = 'none'
+  &FULLSCAN = 1
+  input.dolls ? '[' SPAN(&UCASE &LCASE) $ twin '][' *twin ']'  :F(done)
+  result = twin  :(done)
+
+*  4. The name of the doll that holds those twins, or 'none' when there
+*     are none.
+holder
+  result = 'none'
+  &FULLSCAN = 1
+  name = SPAN(&UCASE &LCASE)
+  family = '[' name ARBNO(*family) ']'
+  input.dolls ? '[' name . result ARBNO(*family) '[' name $ twin '][' *twin ']'  :(done)
+
+done
+END

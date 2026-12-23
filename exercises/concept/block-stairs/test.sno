@@ -1,0 +1,232 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./block-stairs.sno') :s(file.exists)
+ output = 'file ./block-stairs.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. a picture of stairs of 1 step
+ description = 'a picture of stairs of 1 step'
+ expected = '#'
+ property = 'picture'
+ input.steps = 1
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. a picture of stairs of 2 steps
+ description = 'a picture of stairs of 2 steps'
+ expected = '# ##'
+ property = 'picture'
+ input.steps = 2
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. a picture of stairs of 4 steps
+ description = 'a picture of stairs of 4 steps'
+ expected = '# ## ### ####'
+ property = 'picture'
+ input.steps = 4
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. a picture of stairs of 7 steps
+ description = 'a picture of stairs of 7 steps'
+ expected = '# ## ### #### ##### ###### #######'
+ property = 'picture'
+ input.steps = 7
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. a picture of stairs of 3 steps
+ description = 'a picture of stairs of 3 steps'
+ expected = '# ## ###'
+ property = 'picture'
+ input.steps = 3
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. the tallest stairs from 1 block
+ description = 'the tallest stairs from 1 block'
+ expected = 'steps: 1, left over: 0'
+ property = 'tallest_stairs'
+ input.blocks = 1
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. the tallest stairs from 2 blocks
+ description = 'the tallest stairs from 2 blocks'
+ expected = 'steps: 1, left over: 1'
+ property = 'tallest_stairs'
+ input.blocks = 2
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. the tallest stairs from 3 blocks
+ description = 'the tallest stairs from 3 blocks'
+ expected = 'steps: 2, left over: 0'
+ property = 'tallest_stairs'
+ input.blocks = 3
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. the tallest stairs from 5 blocks
+ description = 'the tallest stairs from 5 blocks'
+ expected = 'steps: 2, left over: 2'
+ property = 'tallest_stairs'
+ input.blocks = 5
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. the tallest stairs from 20 blocks
+ description = 'the tallest stairs from 20 blocks'
+ expected = 'steps: 5, left over: 5'
+ property = 'tallest_stairs'
+ input.blocks = 20
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. the tallest stairs from 54 blocks
+ description = 'the tallest stairs from 54 blocks'
+ expected = 'steps: 9, left over: 9'
+ property = 'tallest_stairs'
+ input.blocks = 54
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. the tallest stairs from 55 blocks
+ description = 'the tallest stairs from 55 blocks'
+ expected = 'steps: 10, left over: 0'
+ property = 'tallest_stairs'
+ input.blocks = 55
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. the tallest stairs from an empty pile
+ description = 'the tallest stairs from an empty pile'
+ expected = 'steps: 0, left over: 0'
+ property = 'tallest_stairs'
+ input.blocks = 0
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. the tallest stairs from 5050 blocks
+ description = 'the tallest stairs from 5050 blocks'
+ expected = 'steps: 100, left over: 0'
+ property = 'tallest_stairs'
+ input.blocks = 5050
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. the tallest stairs from 6 blocks
+ description = 'the tallest stairs from 6 blocks'
+ expected = 'steps: 3, left over: 0'
+ property = 'tallest_stairs'
+ input.blocks = 6
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. the tallest stairs from 9 blocks
+ description = 'the tallest stairs from 9 blocks'
+ expected = 'steps: 3, left over: 3'
+ property = 'tallest_stairs'
+ input.blocks = 9
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. the blocks in a picture of 3 steps
+ description = 'the blocks in a picture of 3 steps'
+ expected = 6
+ property = 'count_blocks'
+ input.picture = '# ## ###'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. the blocks in a picture of 7 steps
+ description = 'the blocks in a picture of 7 steps'
+ expected = 28
+ property = 'count_blocks'
+ input.picture = '# ## ### #### ##### ###### #######'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. the blocks in a picture of 1 step
+ description = 'the blocks in a picture of 1 step'
+ expected = 1
+ property = 'count_blocks'
+ input.picture = '#'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. the blocks in three towers of the same height
+ description = 'the blocks in three towers of the same height'
+ expected = 9
+ property = 'count_blocks'
+ input.picture = '### ### ###'
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. the blocks in stairs that go down
+ description = 'the blocks in stairs that go down'
+ expected = 10
+ property = 'count_blocks'
+ input.picture = '#### ### ## #'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. the blocks in a picture of 2 steps
+ description = 'the blocks in a picture of 2 steps'
+ expected = 3
+ property = 'count_blocks'
+ input.picture = '# ##'
+ :<compiled>
+ :(test.after)
+test.22.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

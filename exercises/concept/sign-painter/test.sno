@@ -1,0 +1,334 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./sign-painter.sno') :s(file.exists)
+ output = 'file ./sign-painter.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. the blanks in front of hopscotch on a board of 20 places
+ description = 'the blanks in front of hopscotch on a board of 20 places'
+ expected = 5
+ property = 'front'
+ input.word = 'hopscotch'
+ input.room = 20
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. the blanks in front of hop on a board of 9 places
+ description = 'the blanks in front of hop on a board of 9 places'
+ expected = 3
+ property = 'front'
+ input.word = 'hop'
+ input.room = 9
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. the blanks in front of skip on a board of 9 places
+ description = 'the blanks in front of skip on a board of 9 places'
+ expected = 2
+ property = 'front'
+ input.word = 'skip'
+ input.room = 9
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. the blanks in front of jump on a board of 6 places
+ description = 'the blanks in front of jump on a board of 6 places'
+ expected = 1
+ property = 'front'
+ input.word = 'jump'
+ input.room = 6
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. the blanks in front of hop on a board of 20 places
+ description = 'the blanks in front of hop on a board of 20 places'
+ expected = 8
+ property = 'front'
+ input.word = 'hop'
+ input.room = 20
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. the blanks behind hopscotch on a board of 20 places
+ description = 'the blanks behind hopscotch on a board of 20 places'
+ expected = 6
+ property = 'behind'
+ input.word = 'hopscotch'
+ input.room = 20
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. the blanks behind hop on a board of 9 places
+ description = 'the blanks behind hop on a board of 9 places'
+ expected = 3
+ property = 'behind'
+ input.word = 'hop'
+ input.room = 9
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. the blanks behind skip on a board of 9 places
+ description = 'the blanks behind skip on a board of 9 places'
+ expected = 3
+ property = 'behind'
+ input.word = 'skip'
+ input.room = 9
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. the blanks behind jump on a board of 6 places
+ description = 'the blanks behind jump on a board of 6 places'
+ expected = 1
+ property = 'behind'
+ input.word = 'jump'
+ input.room = 6
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. the blanks behind hop on a board of 20 places
+ description = 'the blanks behind hop on a board of 20 places'
+ expected = 9
+ property = 'behind'
+ input.word = 'hop'
+ input.room = 20
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. the copies of hop in a border of 20 places
+ description = 'the copies of hop in a border of 20 places'
+ expected = 5
+ property = 'copies'
+ input.word = 'hop'
+ input.room = 20
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. the copies of hop in a border of 19 places
+ description = 'the copies of hop in a border of 19 places'
+ expected = 5
+ property = 'copies'
+ input.word = 'hop'
+ input.room = 19
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. the copies of hop in a border of 18 places
+ description = 'the copies of hop in a border of 18 places'
+ expected = 4
+ property = 'copies'
+ input.word = 'hop'
+ input.room = 18
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. the copies of skip in a border of 20 places
+ description = 'the copies of skip in a border of 20 places'
+ expected = 4
+ property = 'copies'
+ input.word = 'skip'
+ input.room = 20
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. the copies of hopscotch in a border of 20 places
+ description = 'the copies of hopscotch in a border of 20 places'
+ expected = 2
+ property = 'copies'
+ input.word = 'hopscotch'
+ input.room = 20
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. the copies of jump in a border of 4 places
+ description = 'the copies of jump in a border of 4 places'
+ expected = 1
+ property = 'copies'
+ input.word = 'jump'
+ input.room = 4
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. the places left over when hop borders a board of 20 places
+ description = 'the places left over when hop borders a board of 20 places'
+ expected = 1
+ property = 'left_over'
+ input.word = 'hop'
+ input.room = 20
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. the places left over when hop borders a board of 18 places
+ description = 'the places left over when hop borders a board of 18 places'
+ expected = 3
+ property = 'left_over'
+ input.word = 'hop'
+ input.room = 18
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. the places left over when skip borders a board of 20 places
+ description = 'the places left over when skip borders a board of 20 places'
+ expected = 1
+ property = 'left_over'
+ input.word = 'skip'
+ input.room = 20
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. the places left over when hop borders a board of 21 places
+ description = 'the places left over when hop borders a board of 21 places'
+ expected = 2
+ property = 'left_over'
+ input.word = 'hop'
+ input.room = 21
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. the places left over when jump borders a board of 7 places
+ description = 'the places left over when jump borders a board of 7 places'
+ expected = 3
+ property = 'left_over'
+ input.word = 'jump'
+ input.room = 7
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. the places left over when hopscotch borders a board of 25 places
+ description = 'the places left over when hopscotch borders a board of 25 places'
+ expected = 6
+ property = 'left_over'
+ input.word = 'hopscotch'
+ input.room = 25
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. letters of 7.5 centimeters on a board of 100
+ description = 'letters of 7.5 centimeters on a board of 100'
+ expected = '13 letters'
+ property = 'measure'
+ input.board = 100
+ input.letter = 7.5
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. letters of 7.5 centimeters on a board of 90
+ description = 'letters of 7.5 centimeters on a board of 90'
+ expected = '12 letters'
+ property = 'measure'
+ input.board = 90
+ input.letter = 7.5
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. letters of 7.5 centimeters on a board of 110
+ description = 'letters of 7.5 centimeters on a board of 110'
+ expected = '14 letters'
+ property = 'measure'
+ input.board = 110
+ input.letter = 7.5
+ :<compiled>
+ :(test.after)
+test.25.end
+test.26
+*#26. one letter of 7.5 centimeters on a board of 10
+ description = 'one letter of 7.5 centimeters on a board of 10'
+ expected = '1 letter'
+ property = 'measure'
+ input.board = 10
+ input.letter = 7.5
+ :<compiled>
+ :(test.after)
+test.26.end
+test.27
+*#27. letters of 6 centimeters on a board of 61
+ description = 'letters of 6 centimeters on a board of 61'
+ expected = '10 letters'
+ property = 'measure'
+ input.board = 61
+ input.letter = 6
+ :<compiled>
+ :(test.after)
+test.27.end
+test.28
+*#28. one letter of 7.5 centimeters on a board of 14
+ description = 'one letter of 7.5 centimeters on a board of 14'
+ expected = '1 letter'
+ property = 'measure'
+ input.board = 14
+ input.letter = 7.5
+ :<compiled>
+ :(test.after)
+test.28.end
+test.29
+*#29. letters of 12.5 centimeters on a board of 50
+ description = 'letters of 12.5 centimeters on a board of 50'
+ expected = '4 letters'
+ property = 'measure'
+ input.board = 50
+ input.letter = 12.5
+ :<compiled>
+ :(test.after)
+test.29.end
+test.30
+*#30. no letter of 7.5 centimeters on a board of 5
+ description = 'no letter of 7.5 centimeters on a board of 5'
+ expected = '0 letters'
+ property = 'measure'
+ input.board = 5
+ input.letter = 7.5
+ :<compiled>
+ :(test.after)
+test.30.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

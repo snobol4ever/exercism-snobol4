@@ -1,0 +1,340 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./weather-desk.sno') :s(file.exists)
+ output = 'file ./weather-desk.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. rain at the start
+ description = 'rain at the start'
+ expected = 'rain'
+ property = 'weather'
+ input.report = 'rain in the north'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. no weather word
+ description = 'no weather word'
+ expected = 'fair'
+ property = 'weather'
+ input.report = 'a fine day'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. fog in the middle
+ description = 'fog in the middle'
+ expected = 'fog'
+ property = 'weather'
+ input.report = 'thick fog in the valleys'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. the first of two
+ description = 'the first of two'
+ expected = 'wind'
+ property = 'weather'
+ input.report = 'wind and rain on the coast'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. dry and bright
+ description = 'dry and bright'
+ expected = 'fair'
+ property = 'weather'
+ input.report = 'dry and bright all day'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. sunshine
+ description = 'sunshine'
+ expected = 'sunshine'
+ property = 'weather'
+ input.report = 'sunshine in the south'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. snow after other words
+ description = 'snow after other words'
+ expected = 'snow'
+ property = 'weather'
+ input.report = 'more snow on the hills'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. the north
+ description = 'the north'
+ expected = 'north'
+ property = 'place'
+ input.report = 'rain in the north'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. no place
+ description = 'no place'
+ expected = 'everywhere'
+ property = 'place'
+ input.report = 'rain all day'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. a place of several words
+ description = 'a place of several words'
+ expected = 'valleys until noon'
+ property = 'place'
+ input.report = 'fog in the valleys until noon'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. one word and no place
+ description = 'one word and no place'
+ expected = 'everywhere'
+ property = 'place'
+ input.report = 'sunshine'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. the hills
+ description = 'the hills'
+ expected = 'hills'
+ property = 'place'
+ input.report = 'heavy snow in the hills'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. in the, without a blank in front of it
+ description = 'in the, without a blank in front of it'
+ expected = 'everywhere'
+ property = 'place'
+ input.report = 'rain within the hour'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. rain in the north
+ description = 'rain in the north'
+ expected = 'north: rain'
+ property = 'headline'
+ input.report = 'rain in the north'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. no weather and no place
+ description = 'no weather and no place'
+ expected = 'no headline'
+ property = 'headline'
+ input.report = 'a fine day'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. snow after another word
+ description = 'snow after another word'
+ expected = 'hills: snow'
+ property = 'headline'
+ input.report = 'heavy snow in the hills'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. a place and no weather word
+ description = 'a place and no weather word'
+ expected = 'no headline'
+ property = 'headline'
+ input.report = 'warm in the south'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. the second of two weather words
+ description = 'the second of two weather words'
+ expected = 'west: rain'
+ property = 'headline'
+ input.report = 'wind and rain in the west'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. a weather word and no place
+ description = 'a weather word and no place'
+ expected = 'no headline'
+ property = 'headline'
+ input.report = 'fog until noon'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. sunshine
+ description = 'sunshine'
+ expected = 'east: sunshine'
+ property = 'headline'
+ input.report = 'sunshine in the east'
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. a snowstorm
+ description = 'a snowstorm'
+ expected = 'snowstorm'
+ property = 'storm'
+ input.report = 'a snowstorm in the east'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. snow
+ description = 'snow'
+ expected = 'snow'
+ property = 'storm'
+ input.report = 'snow in the east'
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. no storm
+ description = 'no storm'
+ expected = 'calm'
+ property = 'storm'
+ input.report = 'a fine day'
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. a thunderstorm
+ description = 'a thunderstorm'
+ expected = 'thunderstorm'
+ property = 'storm'
+ input.report = 'a thunderstorm at noon'
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. thunder
+ description = 'thunder'
+ expected = 'thunder'
+ property = 'storm'
+ input.report = 'thunder in the south'
+ :<compiled>
+ :(test.after)
+test.25.end
+test.26
+*#26. a storm
+ description = 'a storm'
+ expected = 'storm'
+ property = 'storm'
+ input.report = 'a storm at sea'
+ :<compiled>
+ :(test.after)
+test.26.end
+test.27
+*#27. thunder and then a snowstorm
+ description = 'thunder and then a snowstorm'
+ expected = 'thunder'
+ property = 'storm'
+ input.report = 'thunder then a snowstorm'
+ :<compiled>
+ :(test.after)
+test.27.end
+test.28
+*#28. three kinds of weather
+ description = 'three kinds of weather'
+ expected = 'sunshine'
+ property = 'at_last'
+ input.report = 'rain then fog then sunshine'
+ :<compiled>
+ :(test.after)
+test.28.end
+test.29
+*#29. no weather word
+ description = 'no weather word'
+ expected = 'fair'
+ property = 'at_last'
+ input.report = 'a fine day'
+ :<compiled>
+ :(test.after)
+test.29.end
+test.30
+*#30. one kind of weather
+ description = 'one kind of weather'
+ expected = 'rain'
+ property = 'at_last'
+ input.report = 'rain in the north'
+ :<compiled>
+ :(test.after)
+test.30.end
+test.31
+*#31. the last word is not at the end
+ description = 'the last word is not at the end'
+ expected = 'wind'
+ property = 'at_last'
+ input.report = 'snow at dawn then wind all day'
+ :<compiled>
+ :(test.after)
+test.31.end
+test.32
+*#32. dry
+ description = 'dry'
+ expected = 'fair'
+ property = 'at_last'
+ input.report = 'dry and bright'
+ :<compiled>
+ :(test.after)
+test.32.end
+test.33
+*#33. the same weather twice
+ description = 'the same weather twice'
+ expected = 'fog'
+ property = 'at_last'
+ input.report = 'fog then sunshine then fog'
+ :<compiled>
+ :(test.after)
+test.33.end
+test.34
+*#34. the weather is the last word
+ description = 'the weather is the last word'
+ expected = 'rain'
+ property = 'at_last'
+ input.report = 'a morning of sunshine then rain'
+ :<compiled>
+ :(test.after)
+test.34.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

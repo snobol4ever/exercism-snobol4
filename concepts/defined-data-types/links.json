@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch6.htm#6.2",
+    "description": "A SNOBOL4 Tutorial: Program-Defined Data Types"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html",
+    "description": "CSNOBOL4's built-in functions (see DATA, COPY and DATATYPE)"
+  }
+]

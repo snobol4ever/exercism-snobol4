@@ -1,0 +1,6 @@
+{
+  "blurb": "A loop in SNOBOL4 is a goto that leads back up. Learn the guarded step that counts and tests in one statement, the loop of one statement, and how a loop gathers a string or runs until something fails.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

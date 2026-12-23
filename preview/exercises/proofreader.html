@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofreader · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Proofreader</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">P</span><h1>Proofreader</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/replacement.html">Replacement</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">proofreader.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Proofreader
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.line holds a line of a story.  Every answer goes in result.  The
+<span class="ln">4</span>*  sections are empty: write your statements between the label of a section
+<span class="ln">5</span>*  and its line with the goto.  A loop needs a label, and a label can stand
+<span class="ln">6</span>*  in the file once: give every loop a label of its own, and leave done to
+<span class="ln">7</span>*  the last line.
+<span class="ln">8</span>
+<span class="ln">9</span>  :($property)
+<span class="ln">10</span>
+<span class="ln">11</span>*  1. The line with every &amp; replaced by and.
+<span class="ln">12</span>ampersands
+<span class="ln">13</span>  :(done)
+<span class="ln">14</span>
+<span class="ln">15</span>*  2. The line with one blank in every place where it has several.
+<span class="ln">16</span>blanks
+<span class="ln">17</span>  :(done)
+<span class="ln">18</span>
+<span class="ln">19</span>*  3. The line without the blanks in front of a period or a comma.
+<span class="ln">20</span>marks
+<span class="ln">21</span>  :(done)
+<span class="ln">22</span>
+<span class="ln">23</span>*  4. The line with a capital letter at its front and behind every
+<span class="ln">24</span>*     period that is followed by a blank.
+<span class="ln">25</span>capitals
+<span class="ln">26</span>  :(done)
+<span class="ln">27</span>
+<span class="ln">28</span>*  5. The first word that is followed by the same word again, or &#x27;none&#x27;.
+<span class="ln">29</span>doubled
+<span class="ln">30</span>  :(done)
+<span class="ln">31</span>
+<span class="ln">32</span>done
+<span class="ln">33</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./proofreader.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./proofreader.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. two ampersands
+<span class="ln">33</span> description = &#x27;two ampersands&#x27;
+<span class="ln">34</span> expected = &#x27;it purred and slept and dreamed.&#x27;
+<span class="ln">35</span> property = &#x27;ampersands&#x27;
+<span class="ln">36</span> input.line = &#x27;it purred &amp; slept &amp; dreamed.&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. no ampersand
+<span class="ln">42</span> description = &#x27;no ampersand&#x27;
+<span class="ln">43</span> expected = &#x27;salt and pepper&#x27;
+<span class="ln">44</span> property = &#x27;ampersands&#x27;
+<span class="ln">45</span> input.line = &#x27;salt and pepper&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. one ampersand
+<span class="ln">51</span> description = &#x27;one ampersand&#x27;
+<span class="ln">52</span> expected = &#x27;salt and pepper&#x27;
+<span class="ln">53</span> property = &#x27;ampersands&#x27;
+<span class="ln">54</span> input.line = &#x27;salt &amp; pepper&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. an ampersand at the end
+<span class="ln">60</span> description = &#x27;an ampersand at the end&#x27;
+<span class="ln">61</span> expected = &#x27;the cat sat and&#x27;
+<span class="ln">62</span> property = &#x27;ampersands&#x27;
+<span class="ln">63</span> input.line = &#x27;the cat sat &amp;&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. two blanks and three blanks
+<span class="ln">69</span> description = &#x27;two blanks and three blanks&#x27;
+<span class="ln">70</span> expected = &#x27;the cat sat on the mat.&#x27;
+<span class="ln">71</span> property = &#x27;blanks&#x27;
+<span class="ln">72</span> input.line = &#x27;the cat  sat on   the mat.&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. single blanks only
+<span class="ln">78</span> description = &#x27;single blanks only&#x27;
+<span class="ln">79</span> expected = &#x27;it purred and slept.&#x27;
+<span class="ln">80</span> property = &#x27;blanks&#x27;
+<span class="ln">81</span> input.line = &#x27;it purred and slept.&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. five blanks in a row
+<span class="ln">87</span> description = &#x27;five blanks in a row&#x27;
+<span class="ln">88</span> expected = &#x27;the end&#x27;
+<span class="ln">89</span> property = &#x27;blanks&#x27;
+<span class="ln">90</span> input.line = &#x27;the     end&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. several blanks at the ends become one
+<span class="ln">96</span> description = &#x27;several blanks at the ends become one&#x27;
+<span class="ln">97</span> expected = &#x27; the cat sat. &#x27;
+<span class="ln">98</span> property = &#x27;blanks&#x27;
+<span class="ln">99</span> input.line = &#x27;  the cat sat.  &#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. a blank in front of a comma and of a period
+<span class="ln">105</span> description = &#x27;a blank in front of a comma and of a period&#x27;
+<span class="ln">106</span> expected = &#x27;the cat sat, and it purred.&#x27;
+<span class="ln">107</span> property = &#x27;marks&#x27;
+<span class="ln">108</span> input.line = &#x27;the cat sat , and it purred .&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. no blank in front of a mark
+<span class="ln">114</span> description = &#x27;no blank in front of a mark&#x27;
+<span class="ln">115</span> expected = &#x27;the cat sat, and it purred.&#x27;
+<span class="ln">116</span> property = &#x27;marks&#x27;
+<span class="ln">117</span> input.line = &#x27;the cat sat, and it purred.&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. three blanks in front of a period
+<span class="ln">123</span> description = &#x27;three blanks in front of a period&#x27;
+<span class="ln">124</span> expected = &#x27;it slept.&#x27;
+<span class="ln">125</span> property = &#x27;marks&#x27;
+<span class="ln">126</span> input.line = &#x27;it slept   .&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. the blank behind a mark stays
+<span class="ln">132</span> description = &#x27;the blank behind a mark stays&#x27;
+<span class="ln">133</span> expected = &#x27;it purred. it slept.&#x27;
+<span class="ln">134</span> property = &#x27;marks&#x27;
+<span class="ln">135</span> input.line = &#x27;it purred . it slept .&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. the blanks between words stay
+<span class="ln">141</span> description = &#x27;the blanks between words stay&#x27;
+<span class="ln">142</span> expected = &#x27;the  cat sat,  and purred.&#x27;
+<span class="ln">143</span> property = &#x27;marks&#x27;
+<span class="ln">144</span> input.line = &#x27;the  cat sat ,  and purred .&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. two sentences
+<span class="ln">150</span> description = &#x27;two sentences&#x27;
+<span class="ln">151</span> expected = &#x27;The cat sat. It purred.&#x27;
+<span class="ln">152</span> property = &#x27;capitals&#x27;
+<span class="ln">153</span> input.line = &#x27;the cat sat. it purred.&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. capitals already
+<span class="ln">159</span> description = &#x27;capitals already&#x27;
+<span class="ln">160</span> expected = &#x27;The cat sat. It purred.&#x27;
+<span class="ln">161</span> property = &#x27;capitals&#x27;
+<span class="ln">162</span> input.line = &#x27;The cat sat. It purred.&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. three sentences
+<span class="ln">168</span> description = &#x27;three sentences&#x27;
+<span class="ln">169</span> expected = &#x27;It purred. It slept. It dreamed.&#x27;
+<span class="ln">170</span> property = &#x27;capitals&#x27;
+<span class="ln">171</span> input.line = &#x27;it purred. it slept. it dreamed.&#x27;
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. a digit at the front
+<span class="ln">177</span> description = &#x27;a digit at the front&#x27;
+<span class="ln">178</span> expected = &#x27;9 cats sat. They purred.&#x27;
+<span class="ln">179</span> property = &#x27;capitals&#x27;
+<span class="ln">180</span> input.line = &#x27;9 cats sat. they purred.&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>test.18
+<span class="ln">185</span>*#18. one sentence
+<span class="ln">186</span> description = &#x27;one sentence&#x27;
+<span class="ln">187</span> expected = &#x27;The cat sat on the mat.&#x27;
+<span class="ln">188</span> property = &#x27;capitals&#x27;
+<span class="ln">189</span> input.line = &#x27;the cat sat on the mat.&#x27;
+<span class="ln">190</span> :&lt;compiled&gt;
+<span class="ln">191</span> :(test.after)
+<span class="ln">192</span>test.18.end
+<span class="ln">193</span>test.19
+<span class="ln">194</span>*#19. periods without a blank behind them
+<span class="ln">195</span> description = &#x27;periods without a blank behind them&#x27;
+<span class="ln">196</span> expected = &#x27;See p.t.o. It purred.&#x27;
+<span class="ln">197</span> property = &#x27;capitals&#x27;
+<span class="ln">198</span> input.line = &#x27;see p.t.o. it purred.&#x27;
+<span class="ln">199</span> :&lt;compiled&gt;
+<span class="ln">200</span> :(test.after)
+<span class="ln">201</span>test.19.end
+<span class="ln">202</span>test.20
+<span class="ln">203</span>*#20. a period between two digits
+<span class="ln">204</span> description = &#x27;a period between two digits&#x27;
+<span class="ln">205</span> expected = &#x27;At 9.30 the cat sat. It purred.&#x27;
+<span class="ln">206</span> property = &#x27;capitals&#x27;
+<span class="ln">207</span> input.line = &#x27;at 9.30 the cat sat. it purred.&#x27;
+<span class="ln">208</span> :&lt;compiled&gt;
+<span class="ln">209</span> :(test.after)
+<span class="ln">210</span>test.20.end
+<span class="ln">211</span>test.21
+<span class="ln">212</span>*#21. a word twice in the middle
+<span class="ln">213</span> description = &#x27;a word twice in the middle&#x27;
+<span class="ln">214</span> expected = &#x27;on&#x27;
+<span class="ln">215</span> property = &#x27;doubled&#x27;
+<span class="ln">216</span> input.line = &#x27;the cat sat on on the mat&#x27;
+<span class="ln">217</span> :&lt;compiled&gt;
+<span class="ln">218</span> :(test.after)
+<span class="ln">219</span>test.21.end
+<span class="ln">220</span>test.22
+<span class="ln">221</span>*#22. no word twice in a row
+<span class="ln">222</span> description = &#x27;no word twice in a row&#x27;
+<span class="ln">223</span> expected = &#x27;none&#x27;
+<span class="ln">224</span> property = &#x27;doubled&#x27;
+<span class="ln">225</span> input.line = &#x27;the cat sat on the mat&#x27;
+<span class="ln">226</span> :&lt;compiled&gt;
+<span class="ln">227</span> :(test.after)
+<span class="ln">228</span>test.22.end
+<span class="ln">229</span>test.23
+<span class="ln">230</span>*#23. the first word is the last word of the line before
+<span class="ln">231</span> description = &#x27;the first word is the last word of the line before&#x27;
+<span class="ln">232</span> expected = &#x27;none&#x27;
+<span class="ln">233</span> property = &#x27;doubled&#x27;
+<span class="ln">234</span> input.line = &#x27;mat and cat and hat&#x27;
+<span class="ln">235</span> :&lt;compiled&gt;
+<span class="ln">236</span> :(test.after)
+<span class="ln">237</span>test.23.end
+<span class="ln">238</span>test.24
+<span class="ln">239</span>*#24. the first word twice
+<span class="ln">240</span> description = &#x27;the first word twice&#x27;
+<span class="ln">241</span> expected = &#x27;the&#x27;
+<span class="ln">242</span> property = &#x27;doubled&#x27;
+<span class="ln">243</span> input.line = &#x27;the the cat sat&#x27;
+<span class="ln">244</span> :&lt;compiled&gt;
+<span class="ln">245</span> :(test.after)
+<span class="ln">246</span>test.24.end
+<span class="ln">247</span>test.25
+<span class="ln">248</span>*#25. the same word again, but not in a row
+<span class="ln">249</span> description = &#x27;the same word again, but not in a row&#x27;
+<span class="ln">250</span> expected = &#x27;none&#x27;
+<span class="ln">251</span> property = &#x27;doubled&#x27;
+<span class="ln">252</span> input.line = &#x27;on and on and on&#x27;
+<span class="ln">253</span> :&lt;compiled&gt;
+<span class="ln">254</span> :(test.after)
+<span class="ln">255</span>test.25.end
+<span class="ln">256</span>test.26
+<span class="ln">257</span>*#26. the last word twice
+<span class="ln">258</span> description = &#x27;the last word twice&#x27;
+<span class="ln">259</span> expected = &#x27;sat&#x27;
+<span class="ln">260</span> property = &#x27;doubled&#x27;
+<span class="ln">261</span> input.line = &#x27;the cat sat sat&#x27;
+<span class="ln">262</span> :&lt;compiled&gt;
+<span class="ln">263</span> :(test.after)
+<span class="ln">264</span>test.26.end
+<span class="ln">265</span>test.27
+<span class="ln">266</span>*#27. one word
+<span class="ln">267</span> description = &#x27;one word&#x27;
+<span class="ln">268</span> expected = &#x27;none&#x27;
+<span class="ln">269</span> property = &#x27;doubled&#x27;
+<span class="ln">270</span> input.line = &#x27;purr&#x27;
+<span class="ln">271</span> :&lt;compiled&gt;
+<span class="ln">272</span> :(test.after)
+<span class="ln">273</span>test.27.end
+<span class="ln">274</span>test.28
+<span class="ln">275</span>*#28. two words twice: the first one counts
+<span class="ln">276</span> description = &#x27;two words twice: the first one counts&#x27;
+<span class="ln">277</span> expected = &#x27;is&#x27;
+<span class="ln">278</span> property = &#x27;doubled&#x27;
+<span class="ln">279</span> input.line = &#x27;it is is what it it is&#x27;
+<span class="ln">280</span> :&lt;compiled&gt;
+<span class="ln">281</span> :(test.after)
+<span class="ln">282</span>test.28.end
+<span class="ln">283</span>test.29
+<span class="ln">284</span>*#29. a word that begins like the word before
+<span class="ln">285</span> description = &#x27;a word that begins like the word before&#x27;
+<span class="ln">286</span> expected = &#x27;none&#x27;
+<span class="ln">287</span> property = &#x27;doubled&#x27;
+<span class="ln">288</span> input.line = &#x27;the cat sat on one mat&#x27;
+<span class="ln">289</span> :&lt;compiled&gt;
+<span class="ln">290</span> :(test.after)
+<span class="ln">291</span>test.29.end
+<span class="ln">292</span>tests.done
+<span class="ln">293</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">294</span> &amp;CODE = fail.count
+<span class="ln">295</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Proofreader
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.line holds a line of a story.  Every answer goes in result.  The
+<span class="ln">4</span>*  sections are empty: write your statements between the label of a section
+<span class="ln">5</span>*  and its line with the goto.  A loop needs a label, and a label can stand
+<span class="ln">6</span>*  in the file once: give every loop a label of its own, and leave done to
+<span class="ln">7</span>*  the last line.
+<span class="ln">8</span>
+<span class="ln">9</span>  :($property)
+<span class="ln">10</span>
+<span class="ln">11</span>*  1. The line with every &amp; replaced by and.
+<span class="ln">12</span>ampersands
+<span class="ln">13</span>  line = input.line
+<span class="ln">14</span>spell  line ? &#x27;&amp;&#x27; = &#x27;and&#x27;  :S(spell)
+<span class="ln">15</span>  result = line
+<span class="ln">16</span>  :(done)
+<span class="ln">17</span>
+<span class="ln">18</span>*  2. The line with one blank in every place where it has several.
+<span class="ln">19</span>blanks
+<span class="ln">20</span>  line = input.line
+<span class="ln">21</span>squeeze  line ? &#x27; &#x27; SPAN(&#x27; &#x27;) = &#x27; &#x27;  :S(squeeze)
+<span class="ln">22</span>  result = line
+<span class="ln">23</span>  :(done)
+<span class="ln">24</span>
+<span class="ln">25</span>*  3. The line without the blanks in front of a period or a comma.
+<span class="ln">26</span>marks
+<span class="ln">27</span>  line = input.line
+<span class="ln">28</span>close  line ? SPAN(&#x27; &#x27;) ANY(&#x27;.,&#x27;) . mark = mark  :S(close)
+<span class="ln">29</span>  result = line
+<span class="ln">30</span>  :(done)
+<span class="ln">31</span>
+<span class="ln">32</span>*  4. The line with a capital letter at its front and behind every
+<span class="ln">33</span>*     period that is followed by a blank.
+<span class="ln">34</span>capitals
+<span class="ln">35</span>  line = input.line
+<span class="ln">36</span>  line ? POS(0) ANY(&amp;LCASE) . letter = REPLACE(letter, &amp;LCASE, &amp;UCASE)
+<span class="ln">37</span>raise  line ? &#x27;. &#x27; ANY(&amp;LCASE) . letter = &#x27;. &#x27; REPLACE(letter, &amp;LCASE, &amp;UCASE)  :S(raise)
+<span class="ln">38</span>  result = line
+<span class="ln">39</span>  :(done)
+<span class="ln">40</span>
+<span class="ln">41</span>*  5. The first word that is followed by the same word again, or &#x27;none&#x27;.
+<span class="ln">42</span>doubled
+<span class="ln">43</span>  line = input.line &#x27; &#x27;
+<span class="ln">44</span>  last =
+<span class="ln">45</span>  result = &#x27;none&#x27;
+<span class="ln">46</span>next_word  line ? POS(0) BREAK(&#x27; &#x27;) . word &#x27; &#x27; =  :F(done)
+<span class="ln">47</span>  result = IDENT(word, last) word  :S(done)
+<span class="ln">48</span>  last = word  :(next_word)
+<span class="ln">49</span>  :(done)
+<span class="ln">50</span>
+<span class="ln">51</span>done
+<span class="ln">52</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Replacement</h2>
+<p>A pattern match can change its subject.
+Put an <code>=</code> and a value behind the pattern, and the piece of the subject that the pattern matched is replaced by that value.</p>
+<h3>The replacement statement</h3>
+<pre><code class="language-snobol4">  word = 'LOOPHOLE'
+  word ? 'LOOP' = 'PEEP'
+  OUTPUT = word
+</code></pre>
+<pre><code class="language-text">PEEPHOLE
+</code></pre>
+<p>Everything between the <code>?</code> and the <code>=</code> is the pattern, and what stands behind the <code>=</code> is the new piece.
+The subject has to be a variable, because the statement gives it a new value.
+When the pattern is not found, the statement fails and the variable is left as it was.</p>
+<p>Only the first match is replaced: the scanner stops at the first place where the pattern matches.</p>
+<pre><code class="language-snobol4">  chant = 'HOP HOP HOP'
+  chant ? 'HOP' = 'SKIP'
+  OUTPUT = chant
+</code></pre>
+<pre><code class="language-text">SKIP HOP HOP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-first" data-frames="3" data-seconds="6.5"><img class="bead" src="../img/beads/replacement-first-light.svg#s0" alt="The scanner finds the first HOP at cursor 0 and stops there, and the statement replaces that one with SKIP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-first-light.svg#f0">open alone</a></figcaption></figure>
+<h3>Deleting</h3>
+<p>With nothing behind the <code>=</code>, the matched piece is replaced by the null string, which removes it.
+Pinned with <code>POS(0)</code> or <code>RPOS(0)</code>, such a statement trims the front or the back of a string.</p>
+<pre><code class="language-snobol4">  title = '  TEA TIME  '
+  title ? POS(0) SPAN(' ') =
+  title ? SPAN(' ') RPOS(0) =
+  OUTPUT = '[' title ']'
+</code></pre>
+<pre><code class="language-text">[TEA TIME]
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-strip" data-frames="4" data-seconds="7.8"><img class="bead" src="../img/beads/replacement-strip-light.svg#s0" alt="POS(0) and SPAN(' ') match the blanks at the front, and the statement, which has nothing behind its equals sign, removes them."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-strip-light.svg#f0">open alone</a></figcaption></figure>
+<h3>Replacing every match</h3>
+<p>To replace every match, repeat the statement until it fails.
+It is a loop of one statement: a goto on success leads back to the statement itself.</p>
+<pre><code class="language-snobol4">  chant = 'HOP HOP HOP'
+swap  chant ? 'HOP' = 'SKIP'  :S(swap)
+  OUTPUT = chant
+</code></pre>
+<pre><code class="language-text">SKIP SKIP SKIP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/replacement-every" data-frames="8" data-seconds="14.2"><img class="bead" src="../img/flow/replacement-every-light.svg#s0" alt="The replacement at swap changes the first HOP it finds and goes back to itself. After three rounds no HOP is left, the match fails, and the loop is over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/replacement-every-light.svg#f0">open alone</a></figcaption></figure>
+<p>Two loops of this kind never end.
+The first has a new piece that holds the pattern again.
+Three rounds by hand show what the loop would do.</p>
+<pre><code class="language-snobol4">  chant = 'HOP'
+  chant ? 'HOP' = 'HIP HOP'
+  chant ? 'HOP' = 'HIP HOP'
+  chant ? 'HOP' = 'HIP HOP'
+  OUTPUT = chant
+</code></pre>
+<pre><code class="language-text">HIP HIP HIP HOP
+</code></pre>
+<p>Every round brings a new <code>HOP</code> with it, so the statement never fails.</p>
+<p>The second has a pattern that can match without taking a character, here because its last alternative is the null string.
+Such a pattern matches every string, at cursor 0, as often as it is asked.</p>
+<pre><code class="language-snobol4">  name = 'ABC'
+  name ? (SPAN(' ') | '') = '_'
+  name ? (SPAN(' ') | '') = '_'
+  OUTPUT = name
+</code></pre>
+<pre><code class="language-text">__ABC
+</code></pre>
+<p>Before you send a replacement back to itself, make sure that the new piece cannot match the pattern, and that the pattern cannot match without taking a character.
+When a loop of yours does not stop, <code>&amp;STLIMIT</code> finds it, as the <a href="../concepts/loops.html">Loops</a> concept showed.</p>
+<h3>Using what was matched</h3>
+<p>The new piece is worked out after the match has succeeded, so it can use what the pattern captured.
+The matched piece can be a part of the new piece, which is how something is put around it.</p>
+<pre><code class="language-snobol4">  word = ('H' | 'L') ('O' | 'OO') ('P' | 'PS')
+  line = 'JUMP THROUGH THE HOOPS'
+  line ? word . found = '[' found ']'
+  OUTPUT = line
+</code></pre>
+<pre><code class="language-text">JUMP THROUGH THE [HOOP]S
+</code></pre>
+<p>What is replaced is what the scanner found, and the word pattern finds <code>HOOP</code> in <code>HOOPS</code>, as the <a href="../concepts/capturing.html">Capturing</a> concept showed.</p>
+<p>The new piece can also be the captured pieces in another order.
+Ada, Ben, and Cleo take turns, and whoever has had a turn goes to the end of the row.</p>
+<pre><code class="language-snobol4">  row = 'ADA BEN CLEO'
+  row ? POS(0) BREAK(' ') . player ' ' REM . others = others ' ' player
+  OUTPUT = player ' has had a turn. The row is now: ' row
+</code></pre>
+<pre><code class="language-text">ADA has had a turn. The row is now: BEN CLEO ADA
+</code></pre>
+<p>The pattern takes the whole row apart, into the first name and all the others, and the new piece puts the two together the other way round.</p>
+<p>Everything that the pattern matched is replaced, captured or not.
+A pattern often matches a neighbor only to find the right place, and then the new piece has to put the neighbor back.
+This loop gives every word behind a blank a capital letter.</p>
+<pre><code class="language-snobol4">  title = 'tea for two'
+capital  title ? ' ' ANY(&amp;LCASE) . letter = ' ' REPLACE(letter, &amp;LCASE, &amp;UCASE)  :S(capital)
+  OUTPUT = title
+</code></pre>
+<pre><code class="language-text">tea For Two
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-capital" data-frames="7" data-seconds="11.1"><img class="bead" src="../img/beads/replacement-capital-light.svg#s0" alt="The blank matches at cursor 3 and ANY takes the f, which is captured. Both characters are replaced: the blank is put back, and the f comes back as a capital."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-capital-light.svg#f0">open alone</a></figcaption></figure>
+<p>The blank is matched to find the place, and the new piece starts with a blank to put it back.
+The loop ends, because behind every blank there is now a capital, which <code>ANY(&amp;LCASE)</code> does not match.</p>
+<h3>Taking a string apart</h3>
+<p>A replacement that removes the piece it has captured takes that piece off the front of a string.
+Repeated until it fails, it goes through a string piece by piece.
+Most SNOBOL4 programs that work on text have this loop in them.</p>
+<pre><code class="language-snobol4">  line = 'HOP SKIP JUMP'
+  line = line ' '
+take  line ? POS(0) BREAK(' ') . word ' ' =  :F(shown)
+  OUTPUT = word  :(take)
+shown
+</code></pre>
+<pre><code class="language-text">HOP
+SKIP
+JUMP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/replacement-apart" data-frames="5" data-seconds="9.1"><img class="bead" src="../img/beads/replacement-apart-light.svg#s0" alt="BREAK takes the first word, HOP, which is captured, and the blank behind it matches. The word and its blank are replaced by nothing, so the subject now starts with SKIP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/replacement-apart-light.svg#f0">open alone</a></figcaption></figure>
+<figure class="stepper" tabindex="0" data-base="../img/flow/replacement-apart-loop" data-frames="11" data-seconds="18.7"><img class="bead" src="../img/flow/replacement-apart-loop-light.svg#s0" alt="Each time round, the statement at take captures the first word of line and removes it with its blank, so line gets shorter. When line is the null string the match fails, and the loop is over."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 11</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/replacement-apart-loop-light.svg#f0">open alone</a></figcaption></figure>
+<p>The first picture shows one match of the statement at <code>take</code>, and the second shows the whole loop: watch <code>line</code> get shorter.</p>
+<p>Each time round, <code>BREAK(' ')</code> captures the next word, and the word and its blank are replaced by nothing.
+When the string is used up, <code>BREAK</code> finds no blank, the statement fails, and the loop ends.
+<code>POS(0)</code> keeps the match at the front of the string.</p>
+<p>The second statement joins a blank to the end of the line, so that the last word is found like the others.</p>
+<p>The loop uses its string up.
+When the string is still needed afterwards, take a copy apart.</p>
+<p>Between the match and the goto back, the loop can do anything with the piece.
+This one counts the hops of a round.</p>
+<pre><code class="language-snobol4">  round = 'HOP SKIP HOP JUMP HOP' ' '
+  hops = 0
+next_move  round ? POS(0) BREAK(' ') . move ' ' =  :F(counted)
+  hops = IDENT(move, 'HOP') hops + 1  :(next_move)
+counted  OUTPUT = hops ' hops'
+</code></pre>
+<pre><code class="language-text">3 hops
+</code></pre>
+<p>A label can stand in a program once.
+In a solution with several sections, every loop needs a label that no other section uses, and <code>done</code> is the label at the end of the stub.</p>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>A replacement statement gives its subject a new value. Copy <code>input.line</code> into a variable of your own, repair that, and assign it to <code>result</code>.</li>
+<li>To replace every match, send the statement back to itself with a goto on success.</li>
+<li>A label can stand in the file once. Give the loop of every section a label of its own, and do not use <code>done</code>, which ends the stub.</li>
+<li>A statement that fails changes nothing, so a line that needs no repair comes through as it is.</li>
+<li>The tutorial has a section on <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.9">pattern matching with replacement</a>. It writes a match without the <code>?</code>.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>It is ten minutes to midnight, and at twelve the presses start.
+In this exercise you are going to be the proofreader of a small newspaper.</p>
+<p>The stories come in typed in a hurry, and before a line goes to the printer you put it right.</p>
+<p>In every section, the variable <code>input.line</code> holds a line of a story.
+The first four tasks each make one kind of repair, and want the repaired line in <code>result</code>.
+A line that needs no repair is returned as it is.</p>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Spell out the ampersand</summary><div class="content"><p>The newspaper does not print <code>&amp;</code>.
+In the section <code>ampersands</code>, assign to <code>result</code> the line with every <code>&amp;</code> replaced by <code>and</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.line</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>it purred &amp; slept &amp; dreamed.</code></td>
+<td><code>it purred and slept and dreamed.</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>One statement replaces one <code>&amp;</code>.</li>
+<li>The loop ends by itself when no <code>&amp;</code> is left, because the statement then fails.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Make one blank of several</summary><div class="content"><p>In the section <code>blanks</code>, assign to <code>result</code> the line with one blank in every place where it has two or more in a row.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.line</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>the cat</code>, two blanks, <code>sat on</code>, three blanks, <code>the mat.</code></td>
+<td><code>the cat sat on the mat.</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>A loop that replaces <code>SPAN(' ')</code> by one blank never ends: the new blank matches the pattern again.</li>
+<li>Describe only what has to change: a blank with more blanks behind it.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Close up the marks</summary><div class="content"><p>A period or a comma stands directly behind the word in front of it.
+In the section <code>marks</code>, assign to <code>result</code> the line without the blanks that stand in front of a period or a comma.
+Every other blank stays.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.line</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>the cat sat , and it purred .</code></td>
+<td><code>the cat sat, and it purred.</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>The pattern is a run of blanks and then one of the two marks.</li>
+<li>Everything that the pattern matched is replaced, so the mark has to be put back: capture it, and make it the new piece.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Start every sentence with a capital</summary><div class="content"><p>In the section <code>capitals</code>, assign to <code>result</code> the line with a capital letter at the start of every sentence.
+A sentence starts at the front of the line, and behind every period that is followed by a blank.
+A sentence that does not start with a small letter stays as it is.
+The lines of this task have no two blanks in a row.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.line</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>the cat sat. it purred.</code></td>
+<td><code>The cat sat. It purred.</code></td>
+</tr>
+<tr>
+<td><code>9 cats sat. they purred.</code></td>
+<td><code>9 cats sat. They purred.</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>The front of the line needs a statement of its own, pinned with <code>POS(0)</code>.</li>
+<li><code>ANY(&amp;LCASE)</code> matches one small letter. Capture it, and use it in the new piece.</li>
+<li><code>REPLACE</code> with <code>&amp;LCASE</code> and <code>&amp;UCASE</code> turns a small letter into a capital.</li>
+<li>The period and the blank are matched to find the place, so the new piece has to put them back.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 5</span>Find the word that was typed twice</summary><div class="content"><p>A word that stands twice in a row is the commonest slip of all.
+In the section <code>doubled</code>, assign to <code>result</code> the first word of the line that is followed by the same word again, or <code>none</code> when the line has no such word.
+The words of these lines are parted by single blanks, and the lines have no other marks in them.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.line</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>the cat sat on on the mat</code></td>
+<td><code>on</code></td>
+</tr>
+<tr>
+<td><code>the cat sat on the mat</code></td>
+<td><code>none</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Take the words off the front of the line one by one, with the loop that takes a string apart.</li>
+<li>Join a blank to the end of the line first, so that the last word is found like the others.</li>
+<li>Keep the word of the round before in a variable, and compare each new word with it.</li>
+<li>Variables keep their values from one test to the next: give that variable the null string before the loop starts.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

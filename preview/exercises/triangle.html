@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangle · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Triangle</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">T</span><h1>Triangle</h1>
+<span class="muted">practice exercise · <span class="diff easy">easy</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">triangle.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* STRING data from INPUT.SIDES
+<span class="ln">2</span>* Output to RESULT as INTEGER
+<span class="ln">3</span> RESULT = 0
+<span class="ln">4</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./triangle.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./triangle.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. all sides are equal
+<span class="ln">33</span> description = &#x27;all sides are equal&#x27;
+<span class="ln">34</span> expected = 1
+<span class="ln">35</span> property = &#x27;equilateral&#x27;
+<span class="ln">36</span> input.sides = &#x27;2;2;2&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. any side is unequal
+<span class="ln">42</span> description = &#x27;any side is unequal&#x27;
+<span class="ln">43</span> expected = 0
+<span class="ln">44</span> property = &#x27;equilateral&#x27;
+<span class="ln">45</span> input.sides = &#x27;2;3;2&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. no sides are equal
+<span class="ln">51</span> description = &#x27;no sides are equal&#x27;
+<span class="ln">52</span> expected = 0
+<span class="ln">53</span> property = &#x27;equilateral&#x27;
+<span class="ln">54</span> input.sides = &#x27;5;4;6&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. all zero sides is not a triangle
+<span class="ln">60</span> description = &#x27;all zero sides is not a triangle&#x27;
+<span class="ln">61</span> expected = 0
+<span class="ln">62</span> property = &#x27;equilateral&#x27;
+<span class="ln">63</span> input.sides = &#x27;0;0;0&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. sides may be floats
+<span class="ln">69</span> description = &#x27;sides may be floats&#x27;
+<span class="ln">70</span> expected = 1
+<span class="ln">71</span> property = &#x27;equilateral&#x27;
+<span class="ln">72</span> input.sides = &#x27;0.5;0.5;0.5&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. last two sides are equal
+<span class="ln">78</span> description = &#x27;last two sides are equal&#x27;
+<span class="ln">79</span> expected = 1
+<span class="ln">80</span> property = &#x27;isosceles&#x27;
+<span class="ln">81</span> input.sides = &#x27;3;4;4&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. first two sides are equal
+<span class="ln">87</span> description = &#x27;first two sides are equal&#x27;
+<span class="ln">88</span> expected = 1
+<span class="ln">89</span> property = &#x27;isosceles&#x27;
+<span class="ln">90</span> input.sides = &#x27;4;4;3&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. first and last sides are equal
+<span class="ln">96</span> description = &#x27;first and last sides are equal&#x27;
+<span class="ln">97</span> expected = 1
+<span class="ln">98</span> property = &#x27;isosceles&#x27;
+<span class="ln">99</span> input.sides = &#x27;4;3;4&#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. equilateral triangles are also isosceles
+<span class="ln">105</span> description = &#x27;equilateral triangles are also isosceles&#x27;
+<span class="ln">106</span> expected = 1
+<span class="ln">107</span> property = &#x27;isosceles&#x27;
+<span class="ln">108</span> input.sides = &#x27;4;4;4&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. no sides are equal
+<span class="ln">114</span> description = &#x27;no sides are equal&#x27;
+<span class="ln">115</span> expected = 0
+<span class="ln">116</span> property = &#x27;isosceles&#x27;
+<span class="ln">117</span> input.sides = &#x27;2;3;4&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. first triangle inequality violation
+<span class="ln">123</span> description = &#x27;first triangle inequality violation&#x27;
+<span class="ln">124</span> expected = 0
+<span class="ln">125</span> property = &#x27;isosceles&#x27;
+<span class="ln">126</span> input.sides = &#x27;1;1;3&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. second triangle inequality violation
+<span class="ln">132</span> description = &#x27;second triangle inequality violation&#x27;
+<span class="ln">133</span> expected = 0
+<span class="ln">134</span> property = &#x27;isosceles&#x27;
+<span class="ln">135</span> input.sides = &#x27;1;3;1&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. third triangle inequality violation
+<span class="ln">141</span> description = &#x27;third triangle inequality violation&#x27;
+<span class="ln">142</span> expected = 0
+<span class="ln">143</span> property = &#x27;isosceles&#x27;
+<span class="ln">144</span> input.sides = &#x27;3;1;1&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. sides may be floats
+<span class="ln">150</span> description = &#x27;sides may be floats&#x27;
+<span class="ln">151</span> expected = 1
+<span class="ln">152</span> property = &#x27;isosceles&#x27;
+<span class="ln">153</span> input.sides = &#x27;0.5;0.4;0.5&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. no sides are equal
+<span class="ln">159</span> description = &#x27;no sides are equal&#x27;
+<span class="ln">160</span> expected = 1
+<span class="ln">161</span> property = &#x27;scalene&#x27;
+<span class="ln">162</span> input.sides = &#x27;5;4;6&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. all sides are equal
+<span class="ln">168</span> description = &#x27;all sides are equal&#x27;
+<span class="ln">169</span> expected = 0
+<span class="ln">170</span> property = &#x27;scalene&#x27;
+<span class="ln">171</span> input.sides = &#x27;4;4;4&#x27;
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. first and second sides are equal
+<span class="ln">177</span> description = &#x27;first and second sides are equal&#x27;
+<span class="ln">178</span> expected = 0
+<span class="ln">179</span> property = &#x27;scalene&#x27;
+<span class="ln">180</span> input.sides = &#x27;4;4;3&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>test.18
+<span class="ln">185</span>*#18. first and third sides are equal
+<span class="ln">186</span> description = &#x27;first and third sides are equal&#x27;
+<span class="ln">187</span> expected = 0
+<span class="ln">188</span> property = &#x27;scalene&#x27;
+<span class="ln">189</span> input.sides = &#x27;3;4;3&#x27;
+<span class="ln">190</span> :&lt;compiled&gt;
+<span class="ln">191</span> :(test.after)
+<span class="ln">192</span>test.18.end
+<span class="ln">193</span>test.19
+<span class="ln">194</span>*#19. second and third sides are equal
+<span class="ln">195</span> description = &#x27;second and third sides are equal&#x27;
+<span class="ln">196</span> expected = 0
+<span class="ln">197</span> property = &#x27;scalene&#x27;
+<span class="ln">198</span> input.sides = &#x27;4;3;3&#x27;
+<span class="ln">199</span> :&lt;compiled&gt;
+<span class="ln">200</span> :(test.after)
+<span class="ln">201</span>test.19.end
+<span class="ln">202</span>test.20
+<span class="ln">203</span>*#20. may not violate triangle inequality
+<span class="ln">204</span> description = &#x27;may not violate triangle inequality&#x27;
+<span class="ln">205</span> expected = 0
+<span class="ln">206</span> property = &#x27;scalene&#x27;
+<span class="ln">207</span> input.sides = &#x27;7;3;2&#x27;
+<span class="ln">208</span> :&lt;compiled&gt;
+<span class="ln">209</span> :(test.after)
+<span class="ln">210</span>test.20.end
+<span class="ln">211</span>test.21
+<span class="ln">212</span>*#21. sides may be floats
+<span class="ln">213</span> description = &#x27;sides may be floats&#x27;
+<span class="ln">214</span> expected = 1
+<span class="ln">215</span> property = &#x27;scalene&#x27;
+<span class="ln">216</span> input.sides = &#x27;0.5;0.4;0.6&#x27;
+<span class="ln">217</span> :&lt;compiled&gt;
+<span class="ln">218</span> :(test.after)
+<span class="ln">219</span>test.21.end
+<span class="ln">220</span>tests.done
+<span class="ln">221</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">222</span> &amp;CODE = fail.count
+<span class="ln">223</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span> INPUT.SIDES BREAK(&#x27;;&#x27;) . TRIANGLE.A &#x27;;&#x27; BREAK(&#x27;;&#x27;) . TRIANGLE.B &#x27;;&#x27; REM . TRIANGLE.C
+<span class="ln">2</span>
+<span class="ln">3</span> TRIANGLE.VALID = 1
+<span class="ln">4</span> GT(TRIANGLE.A, 0) :F(TRIANGLE.INVALID)
+<span class="ln">5</span> GT(TRIANGLE.B, 0) :F(TRIANGLE.INVALID)
+<span class="ln">6</span> GT(TRIANGLE.C, 0) :F(TRIANGLE.INVALID)
+<span class="ln">7</span> GE(TRIANGLE.A + TRIANGLE.B, TRIANGLE.C) :F(TRIANGLE.INVALID)
+<span class="ln">8</span> GE(TRIANGLE.B + TRIANGLE.C, TRIANGLE.A) :F(TRIANGLE.INVALID)
+<span class="ln">9</span> GE(TRIANGLE.A + TRIANGLE.C, TRIANGLE.B) :F(TRIANGLE.INVALID)
+<span class="ln">10</span> :(TRIANGLE.CHECK)
+<span class="ln">11</span>TRIANGLE.INVALID
+<span class="ln">12</span> TRIANGLE.VALID = 0
+<span class="ln">13</span>TRIANGLE.CHECK
+<span class="ln">14</span> IDENT(PROPERTY, &#x27;equilateral&#x27;) :F(TRIANGLE.ISOSCELES)
+<span class="ln">15</span> EQ(TRIANGLE.VALID, 1) :F(TRIANGLE.FALSE)
+<span class="ln">16</span> EQ(TRIANGLE.A, TRIANGLE.B) :F(TRIANGLE.FALSE)
+<span class="ln">17</span> EQ(TRIANGLE.B, TRIANGLE.C) :F(TRIANGLE.FALSE)
+<span class="ln">18</span> :(TRIANGLE.TRUE)
+<span class="ln">19</span>TRIANGLE.ISOSCELES
+<span class="ln">20</span> IDENT(PROPERTY, &#x27;isosceles&#x27;) :F(TRIANGLE.SCALENE)
+<span class="ln">21</span> EQ(TRIANGLE.VALID, 1) :F(TRIANGLE.FALSE)
+<span class="ln">22</span> EQ(TRIANGLE.A, TRIANGLE.B) :S(TRIANGLE.TRUE)
+<span class="ln">23</span> EQ(TRIANGLE.B, TRIANGLE.C) :S(TRIANGLE.TRUE)
+<span class="ln">24</span> EQ(TRIANGLE.A, TRIANGLE.C) :S(TRIANGLE.TRUE)
+<span class="ln">25</span> :(TRIANGLE.FALSE)
+<span class="ln">26</span>TRIANGLE.SCALENE
+<span class="ln">27</span> EQ(TRIANGLE.VALID, 1) :F(TRIANGLE.FALSE)
+<span class="ln">28</span> NE(TRIANGLE.A, TRIANGLE.B) :F(TRIANGLE.FALSE)
+<span class="ln">29</span> NE(TRIANGLE.B, TRIANGLE.C) :F(TRIANGLE.FALSE)
+<span class="ln">30</span> NE(TRIANGLE.A, TRIANGLE.C) :F(TRIANGLE.FALSE)
+<span class="ln">31</span>TRIANGLE.TRUE
+<span class="ln">32</span> RESULT = 1
+<span class="ln">33</span> :(TRIANGLE.DONE)
+<span class="ln">34</span>TRIANGLE.FALSE
+<span class="ln">35</span> RESULT = 0
+<span class="ln">36</span>TRIANGLE.DONE
+<span class="ln">37</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    
+    
+    <article class="content"><h1>Instructions</h1><p>Determine if a triangle is equilateral, isosceles, or scalene.</p>
+<p>An <em>equilateral</em> triangle has all three sides the same length.</p>
+<p>An <em>isosceles</em> triangle has at least two sides the same length.
+(It is sometimes specified as having exactly two sides the same length, but for the purposes of this exercise we'll say at least two.)</p>
+<p>A <em>scalene</em> triangle has all sides of different lengths.</p>
+<h2>Note</h2>
+<p>For a shape to be a triangle at all, all sides have to be of length &gt; 0, and the sum of the lengths of any two sides must be greater than or equal to the length of the third side.</p>
+<div class="admonition note"><div class="admonition-title">Note</div><p><em>Degenerate triangles</em> are triangles where the sum of the length of two sides is <strong>equal</strong> to the length of the third side, e.g. <code>1, 1, 2</code>.
+We opted to not include tests for degenerate triangles in this exercise.
+You may handle those situations if you wish to do so, or safely ignore them.</p>
+</div>
+<p>In equations:</p>
+<p>Let <code>a</code>, <code>b</code>, and <code>c</code> be sides of the triangle.
+Then all three of the following expressions must be true:</p>
+<pre><code class="language-text">a + b ≥ c
+b + c ≥ a
+a + c ≥ b
+</code></pre>
+</article>
+    
+    <article class="content"><h2>Source</h2><p>The Problem is from the Java, Python, and other tracks. (<a target="_blank" rel="noopener" href="https://github.com/exercism/problem-specifications">source</a>)</p></article>
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+*  Tea Time
+*
+*  Every answer is a word, and it goes in result.  The sections are
+*  empty: write your statements between the label of a section and its
+*  line with the goto.  A section may hold as many statements as it needs.
+*
+*  input.degrees holds the heat of the water in degrees Celsius.
+
+  :($property)
+
+*  1. What is in the kettle: ice, water, or steam.
+state
+  result = 'water'
+  result = LE(input.degrees, 0) 'ice'
+  result = GE(input.degrees, 100) 'steam'
+  :(done)
+
+*  2. Green tea wants water of 70 to 80 degrees: pour or wait.
+green_tea
+  result = 'wait'
+  result = GE(input.degrees, 70) LE(input.degrees, 80) 'pour'
+  :(done)
+
+*  3. The kettle is off when the water boils, when it is empty
+*     (input.cups is 0), or when its lid is open (input.lid): off or on.
+switch
+  result = 'on'
+  result = GE(input.degrees, 100) 'off'
+  result = EQ(input.cups, 0) 'off'
+  result = IDENT(input.lid, 'open') 'off'
+  :(done)
+
+*  4. The dial, input.dial, holds a number of degrees, or a word such as
+*     boil, which asks for 100 degrees: ready when the water is as hot as
+*     the dial asks, heating when not.
+dial
+  heat = 100
+  heat = INTEGER(input.dial) input.dial
+  result = 'heating'
+  result = GE(input.degrees, heat) 'ready'
+  :(done)
+
+*  5. The name that comes first in the alphabet: input.guest or
+*     input.other.
+first_cup
+  result = input.guest
+  result = LGT(input.guest, input.other) input.other
+  :(done)
+
+done
+END

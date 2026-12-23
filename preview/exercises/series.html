@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Series</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">S</span><h1>Series</h1>
+<span class="muted">practice exercise · <span class="diff medium">medium</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">series.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* STRING data from INPUT.SERIES
+<span class="ln">2</span>* INTEGER data from INPUT.SLICELENGTH
+<span class="ln">3</span>* Output to RESULT as STRING
+<span class="ln">4</span> RESULT = &#x27;&#x27;
+<span class="ln">5</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./series.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./series.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. slices of one from one
+<span class="ln">33</span> description = &#x27;slices of one from one&#x27;
+<span class="ln">34</span> expected = &#x27;1&#x27;
+<span class="ln">35</span> property = &#x27;slices&#x27;
+<span class="ln">36</span> input.series = &#x27;1&#x27;
+<span class="ln">37</span> input.sliceLength = 1
+<span class="ln">38</span> :&lt;compiled&gt;
+<span class="ln">39</span> :(test.after)
+<span class="ln">40</span>test.1.end
+<span class="ln">41</span>test.2
+<span class="ln">42</span>*#2. slices of one from two
+<span class="ln">43</span> description = &#x27;slices of one from two&#x27;
+<span class="ln">44</span> expected = &#x27;1;2&#x27;
+<span class="ln">45</span> property = &#x27;slices&#x27;
+<span class="ln">46</span> input.series = &#x27;12&#x27;
+<span class="ln">47</span> input.sliceLength = 1
+<span class="ln">48</span> :&lt;compiled&gt;
+<span class="ln">49</span> :(test.after)
+<span class="ln">50</span>test.2.end
+<span class="ln">51</span>test.3
+<span class="ln">52</span>*#3. slices of two
+<span class="ln">53</span> description = &#x27;slices of two&#x27;
+<span class="ln">54</span> expected = &#x27;35&#x27;
+<span class="ln">55</span> property = &#x27;slices&#x27;
+<span class="ln">56</span> input.series = &#x27;35&#x27;
+<span class="ln">57</span> input.sliceLength = 2
+<span class="ln">58</span> :&lt;compiled&gt;
+<span class="ln">59</span> :(test.after)
+<span class="ln">60</span>test.3.end
+<span class="ln">61</span>test.4
+<span class="ln">62</span>*#4. slices of two overlap
+<span class="ln">63</span> description = &#x27;slices of two overlap&#x27;
+<span class="ln">64</span> expected = &#x27;91;14;42&#x27;
+<span class="ln">65</span> property = &#x27;slices&#x27;
+<span class="ln">66</span> input.series = &#x27;9142&#x27;
+<span class="ln">67</span> input.sliceLength = 2
+<span class="ln">68</span> :&lt;compiled&gt;
+<span class="ln">69</span> :(test.after)
+<span class="ln">70</span>test.4.end
+<span class="ln">71</span>test.5
+<span class="ln">72</span>*#5. slices can include duplicates
+<span class="ln">73</span> description = &#x27;slices can include duplicates&#x27;
+<span class="ln">74</span> expected = &#x27;777;777;777;777&#x27;
+<span class="ln">75</span> property = &#x27;slices&#x27;
+<span class="ln">76</span> input.series = &#x27;777777&#x27;
+<span class="ln">77</span> input.sliceLength = 3
+<span class="ln">78</span> :&lt;compiled&gt;
+<span class="ln">79</span> :(test.after)
+<span class="ln">80</span>test.5.end
+<span class="ln">81</span>test.6
+<span class="ln">82</span>*#6. slices of a long series
+<span class="ln">83</span> description = &#x27;slices of a long series&#x27;
+<span class="ln">84</span> expected = &#x27;91849;18493;84939;49390;93904;39042;90424;04243&#x27;
+<span class="ln">85</span> property = &#x27;slices&#x27;
+<span class="ln">86</span> input.series = &#x27;918493904243&#x27;
+<span class="ln">87</span> input.sliceLength = 5
+<span class="ln">88</span> :&lt;compiled&gt;
+<span class="ln">89</span> :(test.after)
+<span class="ln">90</span>test.6.end
+<span class="ln">91</span>test.7
+<span class="ln">92</span>*#7. slice length is too large
+<span class="ln">93</span> description = &#x27;slice length is too large&#x27;
+<span class="ln">94</span> expected = &#x27;slice length cannot be greater than series length&#x27;
+<span class="ln">95</span> property = &#x27;slices&#x27;
+<span class="ln">96</span> input.series = &#x27;12345&#x27;
+<span class="ln">97</span> input.sliceLength = 6
+<span class="ln">98</span> :&lt;compiled&gt;
+<span class="ln">99</span> :(test.after)
+<span class="ln">100</span>test.7.end
+<span class="ln">101</span>test.8
+<span class="ln">102</span>*#8. slice length is way too large
+<span class="ln">103</span> description = &#x27;slice length is way too large&#x27;
+<span class="ln">104</span> expected = &#x27;slice length cannot be greater than series length&#x27;
+<span class="ln">105</span> property = &#x27;slices&#x27;
+<span class="ln">106</span> input.series = &#x27;12345&#x27;
+<span class="ln">107</span> input.sliceLength = 42
+<span class="ln">108</span> :&lt;compiled&gt;
+<span class="ln">109</span> :(test.after)
+<span class="ln">110</span>test.8.end
+<span class="ln">111</span>test.9
+<span class="ln">112</span>*#9. slice length cannot be zero
+<span class="ln">113</span> description = &#x27;slice length cannot be zero&#x27;
+<span class="ln">114</span> expected = &#x27;slice length cannot be zero&#x27;
+<span class="ln">115</span> property = &#x27;slices&#x27;
+<span class="ln">116</span> input.series = &#x27;12345&#x27;
+<span class="ln">117</span> input.sliceLength = 0
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.9.end
+<span class="ln">121</span>test.10
+<span class="ln">122</span>*#10. slice length cannot be negative
+<span class="ln">123</span> description = &#x27;slice length cannot be negative&#x27;
+<span class="ln">124</span> expected = &#x27;slice length cannot be negative&#x27;
+<span class="ln">125</span> property = &#x27;slices&#x27;
+<span class="ln">126</span> input.series = &#x27;123&#x27;
+<span class="ln">127</span> input.sliceLength = -1
+<span class="ln">128</span> :&lt;compiled&gt;
+<span class="ln">129</span> :(test.after)
+<span class="ln">130</span>test.10.end
+<span class="ln">131</span>test.11
+<span class="ln">132</span>*#11. empty series is invalid
+<span class="ln">133</span> description = &#x27;empty series is invalid&#x27;
+<span class="ln">134</span> expected = &#x27;series cannot be empty&#x27;
+<span class="ln">135</span> property = &#x27;slices&#x27;
+<span class="ln">136</span> input.series = &#x27;&#x27;
+<span class="ln">137</span> input.sliceLength = 1
+<span class="ln">138</span> :&lt;compiled&gt;
+<span class="ln">139</span> :(test.after)
+<span class="ln">140</span>test.11.end
+<span class="ln">141</span>tests.done
+<span class="ln">142</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">143</span> &amp;CODE = fail.count
+<span class="ln">144</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>  DEFINE(&#x27;append_slice(slice)&#x27;)  :(append_slice_end)
+<span class="ln">2</span>append_slice slices = slices &#x27;;&#x27; slice
+<span class="ln">3</span>  append_slice = .dummy  :(NRETURN)
+<span class="ln">4</span>append_slice_end
+<span class="ln">5</span>*-------------------------------------------------------------------------------
+<span class="ln">6</span>  slice_length = INPUT.SLICELENGTH
+<span class="ln">7</span>  RESULT = &#x27;series cannot be empty&#x27;
+<span class="ln">8</span>  IDENT(INPUT.SERIES)  :S(done)
+<span class="ln">9</span>  RESULT = &#x27;slice length cannot be negative&#x27;
+<span class="ln">10</span>  LT(slice_length, 0)  :S(done)
+<span class="ln">11</span>  RESULT = &#x27;slice length cannot be zero&#x27;
+<span class="ln">12</span>  EQ(slice_length, 0)  :S(done)
+<span class="ln">13</span>  RESULT = &#x27;slice length cannot be greater than series length&#x27;
+<span class="ln">14</span>  GT(slice_length, SIZE(INPUT.SERIES))  :S(done)
+<span class="ln">15</span>  slices = &#x27;&#x27;
+<span class="ln">16</span>  INPUT.SERIES   LEN(slice_length) $ slice $ *append_slice(slice) FAIL
+<span class="ln">17</span>  slices         POS(0) &#x27;;&#x27; REM . RESULT
+<span class="ln">18</span>done
+<span class="ln">19</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    
+    
+    <article class="content"><h1>Instructions</h1><p>Given a string of digits, output all the contiguous substrings of length <code>n</code> in that string in the order that they appear.</p>
+<p>For example, the string &quot;49142&quot; has the following 3-digit series:</p>
+<ul>
+<li>&quot;491&quot;</li>
+<li>&quot;914&quot;</li>
+<li>&quot;142&quot;</li>
+</ul>
+<p>And the following 4-digit series:</p>
+<ul>
+<li>&quot;4914&quot;</li>
+<li>&quot;9142&quot;</li>
+</ul>
+<p>And if you ask for a 6-digit series from a 5-digit string, you deserve whatever you get.</p>
+<p>Note that these series are only required to occupy <em>adjacent positions</em> in the input;
+the digits need not be <em>numerically consecutive</em>.</p>
+<h2>SNOBOL4 specifics</h2>
+<p>Your code in <code>series.sno</code> is run once for each test.
+Before each run the test sets these variables:</p>
+<ul>
+<li><code>INPUT.SERIES</code>, the string of digits</li>
+<li><code>INPUT.SLICELENGTH</code>, the length of each slice</li>
+<li><code>PROPERTY</code>, the name of the property being tested</li>
+</ul>
+<p>Put in <code>RESULT</code> the slices in order, joined by <code>;</code>.</p>
+<p>If the input is invalid, put one of these error messages in <code>RESULT</code> instead:</p>
+<ul>
+<li><code>series cannot be empty</code></li>
+<li><code>slice length cannot be negative</code></li>
+<li><code>slice length cannot be zero</code></li>
+<li><code>slice length cannot be greater than series length</code></li>
+</ul>
+</article>
+    
+    <article class="content"><h2>Source</h2><p>A subset of the Problem 8 at Project Euler (<a target="_blank" rel="noopener" href="https://projecteuler.net/problem=8">source</a>)</p></article>
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

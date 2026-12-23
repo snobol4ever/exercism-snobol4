@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcards · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Postcards</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">P</span><h1>Postcards</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/character-sets.html">Character Sets</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">postcards.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Postcards
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.card holds the text of a postcard, such as
+<span class="ln">4</span>*  &#x27;Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada&#x27;.
+<span class="ln">5</span>*  Every answer goes in result.  The sections are empty: write your
+<span class="ln">6</span>*  statements between the label of a section and its line with the goto.
+<span class="ln">7</span>*  A section may hold as many statements as it needs.
+<span class="ln">8</span>
+<span class="ln">9</span>  :($property)
+<span class="ln">10</span>
+<span class="ln">11</span>*  1. The first &#x27;.&#x27;, &#x27;!&#x27; or &#x27;?&#x27; on the card, or &#x27;none&#x27;.
+<span class="ln">12</span>mood
+<span class="ln">13</span>  :(done)
+<span class="ln">14</span>
+<span class="ln">15</span>*  2. The first character that is not a letter, a digit, a blank,
+<span class="ln">16</span>*     or one of the marks . , ! ? or &#x27;none&#x27;.
+<span class="ln">17</span>stray
+<span class="ln">18</span>  :(done)
+<span class="ln">19</span>
+<span class="ln">20</span>*  3. &#x27;long&#x27; when the first number on the card is 8 or more, &#x27;short&#x27; when
+<span class="ln">21</span>*     it is smaller, and &#x27;not said&#x27; when the card has no number.
+<span class="ln">22</span>stay
+<span class="ln">23</span>  :(done)
+<span class="ln">24</span>
+<span class="ln">25</span>*  4. The first sentence, without the blanks in front of it and without
+<span class="ln">26</span>*     the mark at its end, or &#x27;none&#x27;.
+<span class="ln">27</span>headline
+<span class="ln">28</span>  :(done)
+<span class="ln">29</span>
+<span class="ln">30</span>*  5. The sender, &#x27; writes to &#x27;, and the reader.  The sender is the name
+<span class="ln">31</span>*     at the very end of the card, or &#x27;somebody&#x27;.
+<span class="ln">32</span>byline
+<span class="ln">33</span>  :(done)
+<span class="ln">34</span>
+<span class="ln">35</span>*  6. The second sentence, without the blanks in front of it and without
+<span class="ln">36</span>*     the mark at its end, or &#x27;none&#x27;.
+<span class="ln">37</span>second
+<span class="ln">38</span>  :(done)
+<span class="ln">39</span>
+<span class="ln">40</span>done
+<span class="ln">41</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./postcards.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./postcards.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. an exclamation mark first
+<span class="ln">33</span> description = &#x27;an exclamation mark first&#x27;
+<span class="ln">34</span> expected = &#x27;!&#x27;
+<span class="ln">35</span> property = &#x27;mood&#x27;
+<span class="ln">36</span> input.card = &#x27;Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. a card without a mark
+<span class="ln">42</span> description = &#x27;a card without a mark&#x27;
+<span class="ln">43</span> expected = &#x27;none&#x27;
+<span class="ln">44</span> property = &#x27;mood&#x27;
+<span class="ln">45</span> input.card = &#x27;Dear Ben, back soon&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. a period first
+<span class="ln">51</span> description = &#x27;a period first&#x27;
+<span class="ln">52</span> expected = &#x27;.&#x27;
+<span class="ln">53</span> property = &#x27;mood&#x27;
+<span class="ln">54</span> input.card = &#x27;Dear Aunt Cleo,   we arrived on Monday. It rains &amp; rains! Ben&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. a question mark first
+<span class="ln">60</span> description = &#x27;a question mark first&#x27;
+<span class="ln">61</span> expected = &#x27;?&#x27;
+<span class="ln">62</span> property = &#x27;mood&#x27;
+<span class="ln">63</span> input.card = &#x27;Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. one sentence
+<span class="ln">69</span> description = &#x27;one sentence&#x27;
+<span class="ln">70</span> expected = &#x27;.&#x27;
+<span class="ln">71</span> property = &#x27;mood&#x27;
+<span class="ln">72</span> input.card = &#x27;Dear Cleo, wish you were here.&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. an ampersand
+<span class="ln">78</span> description = &#x27;an ampersand&#x27;
+<span class="ln">79</span> expected = &#x27;&amp;&#x27;
+<span class="ln">80</span> property = &#x27;stray&#x27;
+<span class="ln">81</span> input.card = &#x27;Dear Aunt Cleo,   we arrived on Monday. It rains &amp; rains! Ben&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. nothing that the press does not have
+<span class="ln">87</span> description = &#x27;nothing that the press does not have&#x27;
+<span class="ln">88</span> expected = &#x27;none&#x27;
+<span class="ln">89</span> property = &#x27;stray&#x27;
+<span class="ln">90</span> input.card = &#x27;Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. a colon
+<span class="ln">96</span> description = &#x27;a colon&#x27;
+<span class="ln">97</span> expected = &#x27;:&#x27;
+<span class="ln">98</span> property = &#x27;stray&#x27;
+<span class="ln">99</span> input.card = &#x27;Dear Ben, the plan: swim, eat, sleep. Ada&#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. commas and a question mark are on the press
+<span class="ln">105</span> description = &#x27;commas and a question mark are on the press&#x27;
+<span class="ln">106</span> expected = &#x27;none&#x27;
+<span class="ln">107</span> property = &#x27;stray&#x27;
+<span class="ln">108</span> input.card = &#x27;Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. a plus sign
+<span class="ln">114</span> description = &#x27;a plus sign&#x27;
+<span class="ln">115</span> expected = &#x27;+&#x27;
+<span class="ln">116</span> property = &#x27;stray&#x27;
+<span class="ln">117</span> input.card = &#x27;Dear Ada, 2 + 2 days to go! Ben&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. a number of two digits
+<span class="ln">123</span> description = &#x27;a number of two digits&#x27;
+<span class="ln">124</span> expected = &#x27;long&#x27;
+<span class="ln">125</span> property = &#x27;stay&#x27;
+<span class="ln">126</span> input.card = &#x27;Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. no number
+<span class="ln">132</span> description = &#x27;no number&#x27;
+<span class="ln">133</span> expected = &#x27;not said&#x27;
+<span class="ln">134</span> property = &#x27;stay&#x27;
+<span class="ln">135</span> input.card = &#x27;Dear Aunt Cleo,   we arrived on Monday. It rains &amp; rains! Ben&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. a small number
+<span class="ln">141</span> description = &#x27;a small number&#x27;
+<span class="ln">142</span> expected = &#x27;short&#x27;
+<span class="ln">143</span> property = &#x27;stay&#x27;
+<span class="ln">144</span> input.card = &#x27;Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. the first of two numbers counts
+<span class="ln">150</span> description = &#x27;the first of two numbers counts&#x27;
+<span class="ln">151</span> expected = &#x27;long&#x27;
+<span class="ln">152</span> property = &#x27;stay&#x27;
+<span class="ln">153</span> input.card = &#x27;Dear Ben, the tent is up, and the fire is lit. We sleep at 9 and wake at 5! Cleo&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. a number of three digits
+<span class="ln">159</span> description = &#x27;a number of three digits&#x27;
+<span class="ln">160</span> expected = &#x27;long&#x27;
+<span class="ln">161</span> property = &#x27;stay&#x27;
+<span class="ln">162</span> input.card = &#x27;Dear Ada, we walked for 120 days. Ben&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. seven days
+<span class="ln">168</span> description = &#x27;seven days&#x27;
+<span class="ln">169</span> expected = &#x27;short&#x27;
+<span class="ln">170</span> property = &#x27;stay&#x27;
+<span class="ln">171</span> input.card = &#x27;Dear Ben, 7 days to go! Cleo&#x27;
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. eight days
+<span class="ln">177</span> description = &#x27;eight days&#x27;
+<span class="ln">178</span> expected = &#x27;long&#x27;
+<span class="ln">179</span> property = &#x27;stay&#x27;
+<span class="ln">180</span> input.card = &#x27;Dear Ben, 8 days to go! Cleo&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>test.18
+<span class="ln">185</span>*#18. one blank behind the comma
+<span class="ln">186</span> description = &#x27;one blank behind the comma&#x27;
+<span class="ln">187</span> expected = &#x27;the sea is cold&#x27;
+<span class="ln">188</span> property = &#x27;headline&#x27;
+<span class="ln">189</span> input.card = &#x27;Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada&#x27;
+<span class="ln">190</span> :&lt;compiled&gt;
+<span class="ln">191</span> :(test.after)
+<span class="ln">192</span>test.18.end
+<span class="ln">193</span>test.19
+<span class="ln">194</span>*#19. a card without a greeting
+<span class="ln">195</span> description = &#x27;a card without a greeting&#x27;
+<span class="ln">196</span> expected = &#x27;none&#x27;
+<span class="ln">197</span> property = &#x27;headline&#x27;
+<span class="ln">198</span> input.card = &#x27;Greetings from the coast! Ada&#x27;
+<span class="ln">199</span> :&lt;compiled&gt;
+<span class="ln">200</span> :(test.after)
+<span class="ln">201</span>test.19.end
+<span class="ln">202</span>test.20
+<span class="ln">203</span>*#20. three blanks behind the comma
+<span class="ln">204</span> description = &#x27;three blanks behind the comma&#x27;
+<span class="ln">205</span> expected = &#x27;we arrived on Monday&#x27;
+<span class="ln">206</span> property = &#x27;headline&#x27;
+<span class="ln">207</span> input.card = &#x27;Dear Aunt Cleo,   we arrived on Monday. It rains &amp; rains! Ben&#x27;
+<span class="ln">208</span> :&lt;compiled&gt;
+<span class="ln">209</span> :(test.after)
+<span class="ln">210</span>test.20.end
+<span class="ln">211</span>test.21
+<span class="ln">212</span>*#21. a question
+<span class="ln">213</span> description = &#x27;a question&#x27;
+<span class="ln">214</span> expected = &#x27;is it warm at home&#x27;
+<span class="ln">215</span> property = &#x27;headline&#x27;
+<span class="ln">216</span> input.card = &#x27;Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo&#x27;
+<span class="ln">217</span> :&lt;compiled&gt;
+<span class="ln">218</span> :(test.after)
+<span class="ln">219</span>test.21.end
+<span class="ln">220</span>test.22
+<span class="ln">221</span>*#22. a comma inside the sentence
+<span class="ln">222</span> description = &#x27;a comma inside the sentence&#x27;
+<span class="ln">223</span> expected = &#x27;the tent is up, and the fire is lit&#x27;
+<span class="ln">224</span> property = &#x27;headline&#x27;
+<span class="ln">225</span> input.card = &#x27;Dear Ben, the tent is up, and the fire is lit. We sleep at 9 and wake at 5! Cleo&#x27;
+<span class="ln">226</span> :&lt;compiled&gt;
+<span class="ln">227</span> :(test.after)
+<span class="ln">228</span>test.22.end
+<span class="ln">229</span>test.23
+<span class="ln">230</span>*#23. one sentence
+<span class="ln">231</span> description = &#x27;one sentence&#x27;
+<span class="ln">232</span> expected = &#x27;wish you were here&#x27;
+<span class="ln">233</span> property = &#x27;headline&#x27;
+<span class="ln">234</span> input.card = &#x27;Dear Cleo, wish you were here.&#x27;
+<span class="ln">235</span> :&lt;compiled&gt;
+<span class="ln">236</span> :(test.after)
+<span class="ln">237</span>test.23.end
+<span class="ln">238</span>test.24
+<span class="ln">239</span>*#24. a signed card
+<span class="ln">240</span> description = &#x27;a signed card&#x27;
+<span class="ln">241</span> expected = &#x27;Ada writes to Ben&#x27;
+<span class="ln">242</span> property = &#x27;byline&#x27;
+<span class="ln">243</span> input.card = &#x27;Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada&#x27;
+<span class="ln">244</span> :&lt;compiled&gt;
+<span class="ln">245</span> :(test.after)
+<span class="ln">246</span>test.24.end
+<span class="ln">247</span>test.25
+<span class="ln">248</span>*#25. a period at the end
+<span class="ln">249</span> description = &#x27;a period at the end&#x27;
+<span class="ln">250</span> expected = &#x27;somebody writes to Cleo&#x27;
+<span class="ln">251</span> property = &#x27;byline&#x27;
+<span class="ln">252</span> input.card = &#x27;Dear Cleo, wish you were here.&#x27;
+<span class="ln">253</span> :&lt;compiled&gt;
+<span class="ln">254</span> :(test.after)
+<span class="ln">255</span>test.25.end
+<span class="ln">256</span>test.26
+<span class="ln">257</span>*#26. a reader of two words
+<span class="ln">258</span> description = &#x27;a reader of two words&#x27;
+<span class="ln">259</span> expected = &#x27;Ben writes to Aunt Cleo&#x27;
+<span class="ln">260</span> property = &#x27;byline&#x27;
+<span class="ln">261</span> input.card = &#x27;Dear Aunt Cleo,   we arrived on Monday. It rains &amp; rains! Ben&#x27;
+<span class="ln">262</span> :&lt;compiled&gt;
+<span class="ln">263</span> :(test.after)
+<span class="ln">264</span>test.26.end
+<span class="ln">265</span>test.27
+<span class="ln">266</span>*#27. a small letter at the end
+<span class="ln">267</span> description = &#x27;a small letter at the end&#x27;
+<span class="ln">268</span> expected = &#x27;somebody writes to Ben&#x27;
+<span class="ln">269</span> property = &#x27;byline&#x27;
+<span class="ln">270</span> input.card = &#x27;Dear Ben, back on monday&#x27;
+<span class="ln">271</span> :&lt;compiled&gt;
+<span class="ln">272</span> :(test.after)
+<span class="ln">273</span>test.27.end
+<span class="ln">274</span>test.28
+<span class="ln">275</span>*#28. the last of two names
+<span class="ln">276</span> description = &#x27;the last of two names&#x27;
+<span class="ln">277</span> expected = &#x27;Cleo writes to Ada&#x27;
+<span class="ln">278</span> property = &#x27;byline&#x27;
+<span class="ln">279</span> input.card = &#x27;Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo&#x27;
+<span class="ln">280</span> :&lt;compiled&gt;
+<span class="ln">281</span> :(test.after)
+<span class="ln">282</span>test.28.end
+<span class="ln">283</span>test.29
+<span class="ln">284</span>*#29. a last word with a capital in the middle
+<span class="ln">285</span> description = &#x27;a last word with a capital in the middle&#x27;
+<span class="ln">286</span> expected = &#x27;somebody writes to Ada&#x27;
+<span class="ln">287</span> property = &#x27;byline&#x27;
+<span class="ln">288</span> input.card = &#x27;Dear Ada, we watched it all on YouTube&#x27;
+<span class="ln">289</span> :&lt;compiled&gt;
+<span class="ln">290</span> :(test.after)
+<span class="ln">291</span>test.29.end
+<span class="ln">292</span>test.30
+<span class="ln">293</span>*#30. a name behind a comma
+<span class="ln">294</span> description = &#x27;a name behind a comma&#x27;
+<span class="ln">295</span> expected = &#x27;Ada writes to Cleo&#x27;
+<span class="ln">296</span> property = &#x27;byline&#x27;
+<span class="ln">297</span> input.card = &#x27;Dear Cleo, home soon. Love, Ada&#x27;
+<span class="ln">298</span> :&lt;compiled&gt;
+<span class="ln">299</span> :(test.after)
+<span class="ln">300</span>test.30.end
+<span class="ln">301</span>test.31
+<span class="ln">302</span>*#31. a sentence with a period
+<span class="ln">303</span> description = &#x27;a sentence with a period&#x27;
+<span class="ln">304</span> expected = &#x27;We swim every day&#x27;
+<span class="ln">305</span> property = &#x27;second&#x27;
+<span class="ln">306</span> input.card = &#x27;Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada&#x27;
+<span class="ln">307</span> :&lt;compiled&gt;
+<span class="ln">308</span> :(test.after)
+<span class="ln">309</span>test.31.end
+<span class="ln">310</span>test.32
+<span class="ln">311</span>*#32. one sentence
+<span class="ln">312</span> description = &#x27;one sentence&#x27;
+<span class="ln">313</span> expected = &#x27;none&#x27;
+<span class="ln">314</span> property = &#x27;second&#x27;
+<span class="ln">315</span> input.card = &#x27;Dear Cleo, wish you were here.&#x27;
+<span class="ln">316</span> :&lt;compiled&gt;
+<span class="ln">317</span> :(test.after)
+<span class="ln">318</span>test.32.end
+<span class="ln">319</span>test.33
+<span class="ln">320</span>*#33. a sentence with an exclamation mark
+<span class="ln">321</span> description = &#x27;a sentence with an exclamation mark&#x27;
+<span class="ln">322</span> expected = &#x27;It rains &amp; rains&#x27;
+<span class="ln">323</span> property = &#x27;second&#x27;
+<span class="ln">324</span> input.card = &#x27;Dear Aunt Cleo,   we arrived on Monday. It rains &amp; rains! Ben&#x27;
+<span class="ln">325</span> :&lt;compiled&gt;
+<span class="ln">326</span> :(test.after)
+<span class="ln">327</span>test.33.end
+<span class="ln">328</span>test.34
+<span class="ln">329</span>*#34. a sentence with a number
+<span class="ln">330</span> description = &#x27;a sentence with a number&#x27;
+<span class="ln">331</span> expected = &#x27;Here it snowed for 3 days&#x27;
+<span class="ln">332</span> property = &#x27;second&#x27;
+<span class="ln">333</span> input.card = &#x27;Dear Ada, is it warm at home? Here it snowed for 3 days. Love, Ben and Cleo&#x27;
+<span class="ln">334</span> :&lt;compiled&gt;
+<span class="ln">335</span> :(test.after)
+<span class="ln">336</span>test.34.end
+<span class="ln">337</span>test.35
+<span class="ln">338</span>*#35. one sentence and a name
+<span class="ln">339</span> description = &#x27;one sentence and a name&#x27;
+<span class="ln">340</span> expected = &#x27;none&#x27;
+<span class="ln">341</span> property = &#x27;second&#x27;
+<span class="ln">342</span> input.card = &#x27;Greetings from the coast! Ada&#x27;
+<span class="ln">343</span> :&lt;compiled&gt;
+<span class="ln">344</span> :(test.after)
+<span class="ln">345</span>test.35.end
+<span class="ln">346</span>test.36
+<span class="ln">347</span>*#36. three blanks behind the first mark
+<span class="ln">348</span> description = &#x27;three blanks behind the first mark&#x27;
+<span class="ln">349</span> expected = &#x27;We missed the boat&#x27;
+<span class="ln">350</span> property = &#x27;second&#x27;
+<span class="ln">351</span> input.card = &#x27;Dear Ben, the bus was late.   We missed the boat! Ada&#x27;
+<span class="ln">352</span> :&lt;compiled&gt;
+<span class="ln">353</span> :(test.after)
+<span class="ln">354</span>test.36.end
+<span class="ln">355</span>test.37
+<span class="ln">356</span>*#37. a long sentence
+<span class="ln">357</span> description = &#x27;a long sentence&#x27;
+<span class="ln">358</span> expected = &#x27;We sleep at 9 and wake at 5&#x27;
+<span class="ln">359</span> property = &#x27;second&#x27;
+<span class="ln">360</span> input.card = &#x27;Dear Ben, the tent is up, and the fire is lit. We sleep at 9 and wake at 5! Cleo&#x27;
+<span class="ln">361</span> :&lt;compiled&gt;
+<span class="ln">362</span> :(test.after)
+<span class="ln">363</span>test.37.end
+<span class="ln">364</span>tests.done
+<span class="ln">365</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">366</span> &amp;CODE = fail.count
+<span class="ln">367</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Postcards
+<span class="ln">2</span>*
+<span class="ln">3</span>*  input.card holds the text of a postcard, such as
+<span class="ln">4</span>*  &#x27;Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada&#x27;.
+<span class="ln">5</span>*  Every answer goes in result.  The sections are empty: write your
+<span class="ln">6</span>*  statements between the label of a section and its line with the goto.
+<span class="ln">7</span>*  A section may hold as many statements as it needs.
+<span class="ln">8</span>
+<span class="ln">9</span>  :($property)
+<span class="ln">10</span>
+<span class="ln">11</span>*  1. The first &#x27;.&#x27;, &#x27;!&#x27; or &#x27;?&#x27; on the card, or &#x27;none&#x27;.
+<span class="ln">12</span>mood
+<span class="ln">13</span>  result = &#x27;none&#x27;
+<span class="ln">14</span>  input.card ? ANY(&#x27;.!?&#x27;) . result
+<span class="ln">15</span>  :(done)
+<span class="ln">16</span>
+<span class="ln">17</span>*  2. The first character that is not a letter, a digit, a blank,
+<span class="ln">18</span>*     or one of the marks . , ! ? or &#x27;none&#x27;.
+<span class="ln">19</span>stray
+<span class="ln">20</span>  result = &#x27;none&#x27;
+<span class="ln">21</span>  input.card ? NOTANY(&amp;UCASE &amp;LCASE &amp;DIGITS &#x27; .,!?&#x27;) . result
+<span class="ln">22</span>  :(done)
+<span class="ln">23</span>
+<span class="ln">24</span>*  3. &#x27;long&#x27; when the first number on the card is 8 or more, &#x27;short&#x27; when
+<span class="ln">25</span>*     it is smaller, and &#x27;not said&#x27; when the card has no number.
+<span class="ln">26</span>stay
+<span class="ln">27</span>  result = &#x27;not said&#x27;
+<span class="ln">28</span>  input.card ? SPAN(&amp;DIGITS) . number  :F(done)
+<span class="ln">29</span>  result = &#x27;short&#x27;
+<span class="ln">30</span>  result = GE(number, 8) &#x27;long&#x27;
+<span class="ln">31</span>  :(done)
+<span class="ln">32</span>
+<span class="ln">33</span>*  4. The first sentence, without the blanks in front of it and without
+<span class="ln">34</span>*     the mark at its end, or &#x27;none&#x27;.
+<span class="ln">35</span>headline
+<span class="ln">36</span>  result = &#x27;none&#x27;
+<span class="ln">37</span>  input.card ? &#x27;,&#x27; SPAN(&#x27; &#x27;) BREAK(&#x27;.!?&#x27;) . result
+<span class="ln">38</span>  :(done)
+<span class="ln">39</span>
+<span class="ln">40</span>*  5. The sender, &#x27; writes to &#x27;, and the reader.  The sender is the name
+<span class="ln">41</span>*     at the very end of the card, or &#x27;somebody&#x27;.
+<span class="ln">42</span>byline
+<span class="ln">43</span>  sender = &#x27;somebody&#x27;
+<span class="ln">44</span>  input.card ? POS(0) &#x27;Dear &#x27; BREAK(&#x27;,&#x27;) . reader
+<span class="ln">45</span>  input.card ? &#x27; &#x27; (ANY(&amp;UCASE) SPAN(&amp;LCASE)) . sender RPOS(0)
+<span class="ln">46</span>  result = sender &#x27; writes to &#x27; reader
+<span class="ln">47</span>  :(done)
+<span class="ln">48</span>
+<span class="ln">49</span>*  6. The second sentence, without the blanks in front of it and without
+<span class="ln">50</span>*     the mark at its end, or &#x27;none&#x27;.
+<span class="ln">51</span>second
+<span class="ln">52</span>  result = &#x27;none&#x27;
+<span class="ln">53</span>  marks = &#x27;.!?&#x27;
+<span class="ln">54</span>  input.card ? POS(0) BREAK(marks) ANY(marks) SPAN(&#x27; &#x27;) BREAK(marks) . result
+<span class="ln">55</span>  :(done)
+<span class="ln">56</span>
+<span class="ln">57</span>done
+<span class="ln">58</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Character Sets</h2>
+<p>A string as a pattern matches one fixed piece of text.
+Four pattern functions match by the kind of character instead.
+Each takes a string as its argument and treats it as a set of characters: what counts is which characters are in it, not their order.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>One character</th>
+<th>A run of characters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In the set</td>
+<td><code>ANY(set)</code></td>
+<td><code>SPAN(set)</code>: one or more, as many as there are</td>
+</tr>
+<tr>
+<td>Not in the set</td>
+<td><code>NOTANY(set)</code></td>
+<td><code>BREAK(set)</code>: none or more, up to a character of the set</td>
+</tr>
+</tbody>
+</table>
+<p>The examples show what each pattern took.</p>
+<h3>One character</h3>
+<p><code>ANY</code> matches a single character out of its set.
+With the set <code>'AEIOU'</code> it matches a vowel.</p>
+<pre><code class="language-snobol4">  'HULA' ? ANY('AEIOU') . vowel
+  OUTPUT = vowel
+  'HULA' ? ANY('AEIOU') . vowel RPOS(0)
+  OUTPUT = vowel
+</code></pre>
+<pre><code class="language-text">U
+A
+</code></pre>
+<p>The first statement finds the first vowel.
+In the second, <code>RPOS(0)</code> makes the scanner give up the <code>U</code> and go on to a vowel at the end.</p>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-any" data-frames="9" data-seconds="13.5"><img class="bead" src="../img/beads/character-sets-any-light.svg#s0" alt="ANY('AEIOU') fails at H and takes the U at cursor 1, but RPOS(0) fails there, and the scanner gives the U up. At cursor 3 ANY takes the A, and RPOS(0) holds: vowel gets A."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 9</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-any-light.svg#f0">open alone</a></figcaption></figure>
+<p>A choice between single characters is what <code>ANY</code> is for.
+The first part of the word pattern, <code>('H' | 'L')</code>, can be written <code>ANY('HL')</code>.</p>
+<p><code>NOTANY</code> matches a single character that is not in its set.</p>
+<pre><code class="language-snobol4">  'AUDIO' ? NOTANY('AEIOU') . OUTPUT
+</code></pre>
+<pre><code class="language-text">D
+</code></pre>
+<p><code>NOTANY</code> still has to take a character.
+It does not mean &quot;nothing from the set here&quot;, and at the end of the subject it fails.</p>
+<pre><code class="language-snobol4">  'HOPPER' ? 'P' NOTANY('S') . after  :F(next)
+  OUTPUT = 'In HOPPER, a P is followed by ' after '.'
+next  'HOP' ? 'P' NOTANY('S') . after  :S(none)
+  OUTPUT = 'In HOP, nothing follows the P, and NOTANY has no character to take.'
+none
+</code></pre>
+<pre><code class="language-text">In HOPPER, a P is followed by P.
+In HOP, nothing follows the P, and NOTANY has no character to take.
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-notany" data-frames="8" data-seconds="12"><img class="bead" src="../img/beads/character-sets-notany-light.svg#s0" alt="The bead 'P' matches at cursor 2, and then NOTANY('S') fails: the subject has ended, and NOTANY has no character to take."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-notany-light.svg#f0">open alone</a></figcaption></figure>
+<h3>A run of characters</h3>
+<p><code>SPAN</code> matches as many characters from its set as there are in a row, and at least one.</p>
+<pre><code class="language-snobol4">  'QUEUEING' ? SPAN('AEIOU') . run
+  OUTPUT = run
+</code></pre>
+<pre><code class="language-text">UEUEI
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-span" data-frames="4" data-seconds="7.6"><img class="bead" src="../img/beads/character-sets-span-light.svg#s0" alt="SPAN('AEIOU') fails at Q. At cursor 1 it takes all five vowels in a row and stops at N: run gets UEUEI."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 4</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-span-light.svg#f0">open alone</a></figcaption></figure>
+<p>The run in <code>QUEUEING</code> is five vowels long, and <code>SPAN</code> takes all five at once.</p>
+<p>A set is not a word.
+<code>SPAN('HOP')</code> does not look for <code>HOP</code>: it takes any run of the letters <code>H</code>, <code>O</code> and <code>P</code>.</p>
+<pre><code class="language-snobol4">  'POOH' ? SPAN('HOP') . OUTPUT
+</code></pre>
+<pre><code class="language-text">POOH
+</code></pre>
+<h3>Ready-made sets</h3>
+<p>The keywords <code>&amp;DIGITS</code>, <code>&amp;UCASE</code> and <code>&amp;LCASE</code> hold the digits, the capital letters and the small letters.
+A set is a string, so sets are joined like strings: <code>SPAN(&amp;UCASE &amp;LCASE)</code> matches a run of letters of either case.</p>
+<p>A pattern that is not pinned with <code>POS(0)</code> is found wherever it first fits, and its captures come from there.</p>
+<pre><code class="language-snobol4">  'OPEN 9:30' ? SPAN(&amp;DIGITS) . hour ':' SPAN(&amp;DIGITS) . minute  :F(skip)
+  OUTPUT = hour ' hours and ' minute ' minutes'
+skip
+</code></pre>
+<pre><code class="language-text">9 hours and 30 minutes
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-time" data-frames="8" data-seconds="12.6"><img class="bead" src="../img/beads/character-sets-time-light.svg#s0" alt="The scanner finds the first digits at cursor 5; the two SPAN beads take 9 and 30, which go to hour and minute."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 8</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-time-light.svg#f0">open alone</a></figcaption></figure>
+<h3>Up to a character</h3>
+<p><code>BREAK</code> matches everything from the cursor up to the next character of its set, and stops in front of that character.
+When the cursor already stands in front of such a character, <code>BREAK</code> matches without taking a character.
+When no such character lies ahead, it fails.</p>
+<pre><code class="language-snobol4">  'HULA HOOPS' ? POS(0) BREAK(' ') . first ' ' REM . second  :F(skip)
+  OUTPUT = second ', ' first
+skip
+</code></pre>
+<pre><code class="language-text">HOOPS, HULA
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-break" data-frames="6" data-seconds="10.4"><img class="bead" src="../img/beads/character-sets-break-light.svg#s0" alt="BREAK(' ') runs up to the blank and stops in front of it, the blank is matched by the string after it, and REM takes the rest: first gets HULA and second gets HOOPS."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-break-light.svg#f0">open alone</a></figcaption></figure>
+<p><code>BREAK</code> does not take the character it stops at.
+The pattern behind it has to match that character, as the <code>' '</code> does here.</p>
+<p>Two of them, with a <code>SPAN</code> between, take a short sentence apart into what it is about and what is said of it.</p>
+<pre><code class="language-snobol4">  'IT RUNS.' ? BREAK(' ') . subject SPAN(' ') BREAK('.') . predicate '.'  :F(skip)
+  OUTPUT = subject ' | ' predicate
+skip
+</code></pre>
+<pre><code class="language-text">IT | RUNS
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/slides-it-runs" data-frames="6" data-seconds="10.4"><img class="bead" src="../img/beads/slides-it-runs-light.svg#s0" alt="BREAK(' ') takes IT and stops before the blank, SPAN(' ') takes the blank, BREAK('.') takes RUNS, and the period matches. When the match has succeeded, subject gets IT and predicate gets RUNS."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/slides-it-runs-light.svg#f0">open alone</a></figcaption></figure>
+<p>The first <code>BREAK</code> runs up to the blank, <code>SPAN</code> takes the blank, and would take several, and the second <code>BREAK</code> runs up to the period.</p>
+<h3>The fields of a line</h3>
+<p><code>BREAK</code> and <code>SPAN</code> are how a program takes a line of text apart.
+The pattern says what the line looks like, and the captures name its pieces.</p>
+<p>A capture takes exactly what its pattern matched, blanks and all.
+To leave out the blanks in front of a piece, match them with a <code>SPAN</code> of their own, and use <code>TRIM</code> for the blanks at its end.</p>
+<pre><code class="language-snobol4">  entry = 'FLOUR:   2 CUPS  '
+  entry ? POS(0) BREAK(':') . food ':' SPAN(' ') REM . amount  :F(skip)
+  OUTPUT = '[' food ']'
+  OUTPUT = '[' TRIM(amount) ']'
+skip
+</code></pre>
+<pre><code class="language-text">[FLOUR]
+[2 CUPS]
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-fields" data-frames="7" data-seconds="11.7"><img class="bead" src="../img/beads/character-sets-fields-light.svg#s0" alt="BREAK(':') takes FLOUR, the colon matches, SPAN(' ') takes the three blanks, and REM takes the rest: 2 CUPS, with the two blanks behind it, which are still to be trimmed."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-fields-light.svg#f0">open alone</a></figcaption></figure>
+<p>A <code>BREAK</code> and a <code>SPAN</code> with the same set go from word to word: <code>SPAN</code> takes a word, and <code>BREAK</code> takes what lies between two words.</p>
+<pre><code class="language-snobol4">  letters = &amp;UCASE
+  'HOP, SKIP AND JUMP!' ? SPAN(letters) . first BREAK(letters) . gap SPAN(letters) . second
+  OUTPUT = first
+  OUTPUT = '[' gap ']'
+  OUTPUT = second
+</code></pre>
+<pre><code class="language-text">HOP
+[, ]
+SKIP
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/beads/character-sets-words" data-frames="5" data-seconds="9.1"><img class="bead" src="../img/beads/character-sets-words-light.svg#s0" alt="SPAN takes the word HOP, BREAK takes the comma and the blank that lie in front of the next letter, and the second SPAN takes SKIP."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/beads/character-sets-words-light.svg#f0">open alone</a></figcaption></figure>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li>Each of the four functions takes a set of characters, written as a string.</li>
+<li>A capture can assign straight to <code>result</code>. A match that fails assigns nothing, so the answer for &quot;not found&quot; can be assigned first.</li>
+<li><code>result</code> keeps its value from one test to the next, and so does every variable of yours. Give each a value in the section that uses it, whatever the card is.</li>
+<li>A section may hold several statements, and its last line, the one with the goto, stays where it is.</li>
+<li>The tutorial has a section on the <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.8.4">character pattern functions</a>. It writes a match without the <code>?</code>.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>It is August, half the village is at the seaside, and the postcards are coming in.
+In this exercise you are going to help the editor of the village newsletter.</p>
+<p>Every summer the newsletter prints the postcards that people on holiday send home.
+A card starts with <code>Dear</code>, a name, and a comma, goes on with a few sentences, and may end with the name of the sender.</p>
+<pre><code class="language-text">Dear Ben, the sea is cold! We swim every day. Home in 12 days. Ada
+</code></pre>
+<p>The editor wants a few things from each card before it is printed.</p>
+<p>In every section, the variable <code>input.card</code> holds the text of a card.</p>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Find the mood of the card</summary><div class="content"><p>The editor judges the mood of a card by the mark at the end of its first sentence.
+In the section <code>mood</code>, assign to <code>result</code> the first <code>.</code>, <code>!</code>, or <code>?</code> on the card, or <code>none</code> when the card has none of them.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.card</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dear Ben, the sea is cold! We swim every day. Ada</code></td>
+<td><code>!</code></td>
+</tr>
+<tr>
+<td><code>Dear Ada, is it warm at home? Ben</code></td>
+<td><code>?</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>ANY</code> matches one character out of a set.</li>
+<li>The scanner finds the leftmost match, so a pattern that is not pinned finds the first mark on the card.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Find what the press cannot print</summary><div class="content"><p>The printing press has the letters, the digits, the blank, and the marks <code>.</code>, <code>,</code>, <code>!</code>, and <code>?</code>.
+In the section <code>stray</code>, assign to <code>result</code> the first character on the card that the press does not have, or <code>none</code> when it has them all.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.card</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dear Cleo, it rains &amp; rains. Ben</code></td>
+<td><code>&amp;</code></td>
+</tr>
+<tr>
+<td><code>Dear Ben, the sea is cold! Ada</code></td>
+<td><code>none</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>NOTANY</code> matches one character that is not in a set.</li>
+<li>Sets are joined like strings, and the keywords <code>&amp;UCASE</code>, <code>&amp;LCASE</code> and <code>&amp;DIGITS</code> hold three of the sets you need.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Tell a long holiday from a short one</summary><div class="content"><p>The page with the cards has a column for the length of the holiday, and the editor goes by the first number on the card.
+In the section <code>stay</code>, assign to <code>result</code> the word <code>long</code> when that number is 8 or more, <code>short</code> when it is smaller, and <code>not said</code> when the card has no number.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.card</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dear Ben, we swim every day. Home in 12 days. Ada</code></td>
+<td><code>long</code></td>
+</tr>
+<tr>
+<td><code>Dear Ada, here it snowed for 3 days. Ben</code></td>
+<td><code>short</code></td>
+</tr>
+<tr>
+<td><code>Dear Ben, the sea is cold! Ada</code></td>
+<td><code>not said</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li><code>SPAN</code> matches a run of characters from a set, as long as it can be.</li>
+<li>Capture the number in a variable of your own, and compare it in a second statement.</li>
+<li>A captured number is a string of digits, and <code>GE</code> takes it as a number.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Find the headline</summary><div class="content"><p>The headline over a card is its first sentence.
+It starts behind the comma of the greeting, where some people type one blank and some several, and it ends in front of the first <code>.</code>, <code>!</code>, or <code>?</code>.
+In the section <code>headline</code>, assign to <code>result</code> the first sentence, without the blanks in front of it and without the mark at its end.
+A card without a greeting has no headline: its answer is <code>none</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.card</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dear Ben, the sea is cold! We swim every day. Ada</code></td>
+<td><code>the sea is cold</code></td>
+</tr>
+<tr>
+<td><code>Dear Cleo,    it rains, and it rains. Ben</code></td>
+<td><code>it rains, and it rains</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>The scanner finds the first comma on the card, which is the comma of the greeting.</li>
+<li><code>SPAN(' ')</code> matches the blanks in front of the sentence, so that they are not captured.</li>
+<li><code>BREAK</code> matches everything up to the next character of a set, and stops in front of it. Its set can hold several characters.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 5</span>Write the byline</summary><div class="content"><p>Under the headline the newsletter says who wrote to whom, as in <code>Ada writes to Ben</code>.
+The name of the reader stands between <code>Dear</code>, with its blank, and the comma.
+A card is signed when its last word is a name: a blank, one capital letter, and then small letters, with nothing behind them.
+A card that is not signed was written by <code>somebody</code>.
+In the section <code>byline</code>, assign to <code>result</code> the sender, <code>writes to</code>, and the reader.
+Every card of this task starts with a greeting.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.card</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dear Ben, the sea is cold! Ada</code></td>
+<td><code>Ada writes to Ben</code></td>
+</tr>
+<tr>
+<td><code>Dear Aunt Cleo, wish you were here.</code></td>
+<td><code>somebody writes to Aunt Cleo</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Two matches do it, one pinned to the front of the card and one to its end.</li>
+<li>A name of the reader may be two words, so it is the comma that ends it, not a blank.</li>
+<li>The sender's name is one <code>ANY</code> and one <code>SPAN</code>, side by side. To capture what the two matched together, put them in parentheses.</li>
+<li>Give the sender the value <code>somebody</code> before the match that looks for a name.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 6</span>Find the second sentence</summary><div class="content"><p>Under the byline the newsletter prints the sentence that follows the headline.
+In the section <code>second</code>, assign to <code>result</code> the second sentence of the card, without the blanks in front of it and without the mark at its end, or <code>none</code> when the card has only one sentence.
+A sentence ends with <code>.</code>, <code>!</code>, or <code>?</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>input.card</code></th>
+<th><code>result</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dear Ben, the sea is cold! We swim every day. Ada</code></td>
+<td><code>We swim every day</code></td>
+</tr>
+<tr>
+<td><code>Dear Ada, wish you were here. Ben</code></td>
+<td><code>none</code></td>
+</tr>
+</tbody>
+</table>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Describe the card from the left: the first sentence, its mark, the blanks, the second sentence.</li>
+<li><code>BREAK</code> does not take the character it stops at: <code>ANY</code> with the same set takes it.</li>
+<li>The second sentence ends in front of a mark too, so it is one more <code>BREAK</code>.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

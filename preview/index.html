@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNOBOL4 · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="index.html">Track</a><a href="syllabus.html">Syllabus</a><a href="exercises.html">Exercises</a><a href="docs/installation.html">Docs</a><a href="beads.html">Diagrams</a><a href="about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><span>SNOBOL4</span></div>
+<main class="wide">
+<div class="hero"><div class="hero-icon">S4</div>
+<div><h1>SNOBOL4</h1><p class="lead">SNOBOL4 is two languages in one: an unsurpassed pattern language, and a scripting language with an unique control structure.</p>
+<p class="tags"><span class="tag">interpreted</span><span class="tag">declarative</span><span class="tag">imperative</span><span class="tag">linux</span><span class="tag">mac</span><span class="tag">windows</span><span class="tag">language specific</span><span class="tag">dynamic</span><span class="tag">weak</span><span class="tag">scripts</span></p>
+<p><a class="button" href="syllabus.html">Syllabus: 22 concepts</a> <a class="button ghost" href="exercises.html">46 exercises</a>
+<a class="button ghost" href="docs/installation.html">Install and run</a></p></div></div>
+<h2>Key features of SNOBOL4</h2>
+<div class="features"><div class="feature"><b>Ahead of its time</b><p>Bell Labs, 1967: strings of any length, tables, and garbage collection, years before most languages.</p></div><div class="feature"><b>Patterns are values</b><p>Build patterns from smaller ones, store them in variables, and pass them to functions.</p></div><div class="feature"><b>Parses nested text</b><p>Patterns backtrack, recurse, and run code as they match, going past regular expressions.</p></div><div class="feature"><b>Dynamic to the core</b><p>Variables, functions, data types, and labels are created and named while the program runs.</p></div><div class="feature"><b>Code at run time</b><p>The CODE and EVAL functions compile and run new SNOBOL4 while the program runs.</p></div><div class="feature"><b>Success and failure</b><p>Every statement succeeds or fails, and its goto can depend on which one happened.</p></div></div>
+<div class="with-side"><article class="content"><h1>About</h1>
+<p>SNOBOL4 is a language for working with text, and when it appeared nothing else came close.
+It was designed at Bell Telephone Laboratories by Ralph Griswold, Ivan Polonsky, and David Farber, and released in 1967.</p>
+<p>Pattern matching is the heart of SNOBOL4.
+A pattern is a value: you build it from smaller patterns, store it in a variable, and pass it to a function.
+Patterns backtrack, and they can call themselves, so they match nested text that no regular expression can, such as balanced parentheses:</p>
+<pre><code class="language-snobol4"> balanced  =  ('(' ARBNO(NOTANY('()') | *balanced) ')') . OUTPUT
+ '(a(b)(b)a)'  ?  POS(0) balanced RPOS(0)
+</code></pre>
+<p><code>. OUTPUT</code> prints each balanced group in the order its closing parenthesis is found, once the whole match succeeds:</p>
+<pre><code class="language-text">(b)
+(b)
+(a(b)(b)a)
+</code></pre>
+<p>The same idea splits a string into words, one per line, in a single statement:</p>
+<pre><code class="language-snobol4"> subject = &quot;Don't stop -- well-known words, here!&quot;
+ subject ? POS(0) ARBNO(SPAN(&amp;LCASE &amp;UCASE &quot;-'&quot;) . OUTPUT | NOTANY(&amp;LCASE &amp;UCASE &quot;-'&quot;)) RPOS(0)
+</code></pre>
+<p>It prints:</p>
+<pre><code class="language-text">Don't
+stop
+--
+well-known
+words
+here
+</code></pre>
+<p>In the 1960s most programs were written in FORTRAN, COBOL, or assembly language, with strings of a fixed size and every variable declared in advance.
+SNOBOL4 swept that away.
+Its strings have any length, a garbage collector reclaims their memory, nothing is declared, and values convert by themselves, so <code>'3' + 4</code> is <code>7</code>.</p>
+<p>Every statement succeeds or fails, and its goto can depend on which one happened, so SNOBOL4 needs no <code>if</code> or <code>while</code>.</p>
+<p>Almost nothing is fixed in advance.
+While the program runs, it can name variables and labels with strings it computes, define functions and data types, bind operators to its own functions, and compile new SNOBOL4 code with <code>CODE</code> and <code>EVAL</code>.</p>
+<p>SPITBOL, by Robert Dewar and Kenneth Belcher, was the first true compiler for SNOBOL4 and ran programs up to ten times faster.
+Its successor, Macro SPITBOL, still runs today as SPITBOL x64.
+Ralph Griswold went on to design Icon, a successor to SNOBOL4.</p>
+</article>
+<aside class="side"><h3>On the website</h3><p class="small">This text is <code>docs/ABOUT.md</code>, which the website shows on the track's page to someone who has not joined the track yet.
+The key features come from <code>config.json</code>.</p>
+<h3>Learning Mode</h3><p class="small">Switched off: <code>status.concept_exercises</code> is <code>false</code>.</p></aside></div>
+</main>
+<script src="preview.js"></script>
+</body>
+</html>

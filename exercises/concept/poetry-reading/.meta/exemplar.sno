@@ -1,0 +1,84 @@
+*  Poetry Reading
+*
+*  input.file holds the name of a file with a poem in it.  Two poems are in
+*  this folder, garden.txt and kite.txt.
+*
+*  The six statements below belong to the tests: leave them as they are.
+*  The first stops a loop that does not end, with the error 'Limit on
+*  statement execution exceeded'.  The others look whether the run before
+*  this one closed unit 20 and detached the variable line.
+  &STLIMIT = &STCOUNT + 5000
+  line = 'free'
+  put_away = 'no'
+  put_away = IDENT(line, 'free') 'yes'
+  put_away = INPUT(.probe, 20) 'no'
+  DETACH(.probe)
+
+*  1. Open the poem here, in front of the goto that leads to the tasks: the
+*     tests run this file from the top for every test.  Open it on unit 20,
+*     with the variable line to read it.
+*  6. When the poem cannot be opened, the answer of every task is
+*     'no such poem'.
+
+  &TRIM = 1
+  letters = &UCASE &LCASE
+  INPUT(.line, 20, , input.file)  :F(no_poem)
+  :($property)
+
+*  1. The number of lines of the poem, not counting the empty ones.
+lines
+  count = 0
+lines_next  text = line  :F(lines_done)
+  count = DIFFER(text) count + 1  :(lines_next)
+lines_done  result = count  :(done)
+
+*  2. The line with the number input.number, not counting the empty ones,
+*     or 'no such line'.
+line_number
+  count = 0
+  result = 'no such line'
+number_next  text = line  :F(done)
+  IDENT(text)  :S(number_next)
+  count = count + 1
+  EQ(count, input.number)  :F(number_next)
+  result = text  :(done)
+
+*  3. The first letters of the lines, as one word.
+hidden_word
+  word =
+hidden_next  text = line  :F(hidden_done)
+  text ? POS(0) ANY(letters) . letter  :F(hidden_next)
+  word = word letter  :(hidden_next)
+hidden_done  result = word  :(done)
+
+*  4. The number of times the word input.word stands in the poem, in
+*     capitals or in small letters.
+count_word
+  count = 0
+  wanted = REPLACE(input.word, &UCASE, &LCASE)
+count_line  text = REPLACE(line, &UCASE, &LCASE) ' '  :F(count_done)
+count_next  text ? POS(0) BREAK(' ') . word ' ' =  :F(count_line)
+  count = IDENT(word, wanted) count + 1  :(count_next)
+count_done  result = count  :(done)
+
+*  5. The last words of the lines, with one blank between them.
+rhymes
+  list =
+rhymes_next  text = line  :F(rhymes_done)
+  text ? SPAN(letters) . last RPOS(0)  :F(rhymes_next)
+  list = DIFFER(list) list ' '
+  list = list last  :(rhymes_next)
+rhymes_done  result = list  :(done)
+
+*  The tests ask here whether the poem of the test before was put away.
+*  Leave this section as it is.
+tidy
+  result = 'the poem is not open'
+  result = IDENT(line, input.opening) put_away  :(done)
+
+no_poem  result = 'no such poem'
+
+*  Every task ends here.  Close the file and detach the variable.
+done  ENDFILE(20)
+  DETACH(.line)
+END

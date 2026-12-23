@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm",
+    "description": "A SNOBOL4 Tutorial: Pattern Matching (it writes a match without the question mark)"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/tutorial/ch4.htm#4.11",
+    "description": "A SNOBOL4 Tutorial: Anchored and Unanchored Matching"
+  },
+  {
+    "url": "https://www.regressive.org/snobol4/docs/burks/manual/ch7.htm",
+    "description": "The Vanilla SNOBOL4 Reference Manual: Patterns and Pattern Functions"
+  }
+]

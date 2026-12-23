@@ -1,0 +1,218 @@
+{
+  "exercise": "form-letter",
+  "cases": [
+    {
+      "description": "a sum of two facts",
+      "task": 1,
+      "property": "piece",
+      "input": {
+        "piece": "adults + children"
+      },
+      "expected": 5
+    },
+    {
+      "description": "a fact by itself",
+      "task": 1,
+      "property": "piece",
+      "input": {
+        "piece": "guest"
+      },
+      "expected": "Mrs. Ashby"
+    },
+    {
+      "description": "two balloons for each child",
+      "task": 1,
+      "property": "piece",
+      "input": {
+        "piece": "2 * children"
+      },
+      "expected": 6
+    },
+    {
+      "description": "a sum without blanks",
+      "task": 1,
+      "property": "piece",
+      "input": {
+        "piece": "2*children"
+      },
+      "expected": "nothing"
+    },
+    {
+      "description": "a sum that stops in the middle",
+      "task": 1,
+      "property": "piece",
+      "input": {
+        "piece": "adults +"
+      },
+      "expected": "nothing"
+    },
+    {
+      "description": "a fact with words joined to it",
+      "task": 1,
+      "property": "piece",
+      "input": {
+        "piece": "day ' at noon'"
+      },
+      "expected": "Sunday at noon"
+    },
+    {
+      "description": "words behind a test that holds",
+      "task": 1,
+      "property": "piece",
+      "input": {
+        "piece": "GT(children, 2) 'Bring a ball.'"
+      },
+      "expected": "Bring a ball."
+    },
+    {
+      "description": "words behind a test that does not hold",
+      "task": 1,
+      "property": "piece",
+      "input": {
+        "piece": "GT(children, 5) 'Bring a second car.'"
+      },
+      "expected": "nothing"
+    },
+    {
+      "description": "a name that is spelled wrong counts as nothing",
+      "task": 1,
+      "property": "piece",
+      "input": {
+        "piece": "adults + chilren"
+      },
+      "expected": 2
+    },
+    {
+      "description": "a division behind a test of its own",
+      "task": 1,
+      "property": "piece",
+      "input": {
+        "piece": "GT(children, 0) 12 / children"
+      },
+      "expected": 4
+    },
+    {
+      "description": "a letter with one piece",
+      "task": 2,
+      "property": "letter",
+      "input": {
+        "letter": "Please bring {2 * children} balloons."
+      },
+      "expected": "Please bring 6 balloons."
+    },
+    {
+      "description": "a letter with three pieces",
+      "task": 2,
+      "property": "letter",
+      "input": {
+        "letter": "Dear {guest}, we meet on {day}. Please bring {adults + children} chairs."
+      },
+      "expected": "Dear Mrs. Ashby, we meet on Sunday. Please bring 5 chairs."
+    },
+    {
+      "description": "a piece that fails does not stop the pieces behind it",
+      "task": 2,
+      "property": "letter",
+      "input": {
+        "letter": "Bring {2*children} balloons and {adults} chairs on {day}."
+      },
+      "expected": "Bring  balloons and 2 chairs on Sunday."
+    },
+    {
+      "description": "a last line that the family gets",
+      "task": 2,
+      "property": "letter",
+      "input": {
+        "letter": "See you on {day}.{GT(children, 2) ' Bring a ball.'}"
+      },
+      "expected": "See you on Sunday. Bring a ball."
+    },
+    {
+      "description": "a last line that the family does not get",
+      "task": 2,
+      "property": "letter",
+      "input": {
+        "letter": "See you on {day}.{GT(children, 5) ' Bring a second car.'}"
+      },
+      "expected": "See you on Sunday."
+    },
+    {
+      "description": "a name that is spelled wrong leaves a gap",
+      "task": 2,
+      "property": "letter",
+      "input": {
+        "letter": "Dear {gest}, we meet on {day}."
+      },
+      "expected": "Dear , we meet on Sunday."
+    },
+    {
+      "description": "a letter without pieces",
+      "task": 2,
+      "property": "letter",
+      "input": {
+        "letter": "The picnic is off."
+      },
+      "expected": "The picnic is off."
+    },
+    {
+      "description": "the card of a family without children",
+      "task": 3,
+      "property": "card",
+      "input": {
+        "card": "guest = 'Mr. Brook'; adults = 1; children = 0",
+        "letter": "Dear {guest}, we count {adults + children} of you.{GT(children, 0) ' Bring a ball.'}"
+      },
+      "expected": "Dear Mr. Brook, we count 1 of you."
+    },
+    {
+      "description": "a card that works something out",
+      "task": 3,
+      "property": "card",
+      "input": {
+        "card": "guest = 'Ms. Cole'; children = 5; chairs = adults + children",
+        "letter": "Dear {guest}, please bring {chairs} chairs."
+      },
+      "expected": "Dear Ms. Cole, please bring 7 chairs."
+    },
+    {
+      "description": "a card with one statement",
+      "task": 3,
+      "property": "card",
+      "input": {
+        "card": "day = 'Saturday'",
+        "letter": "Dear {guest}, we meet on {day}."
+      },
+      "expected": "Dear Mrs. Ashby, we meet on Saturday."
+    },
+    {
+      "description": "a card that cannot be compiled",
+      "task": 3,
+      "property": "card",
+      "input": {
+        "card": "guest = 'Mr. Dale; adults = 1",
+        "letter": "Dear {guest}, we meet on {day}."
+      },
+      "expected": "no card"
+    },
+    {
+      "description": "a piece that guards its own division",
+      "task": 3,
+      "property": "card",
+      "input": {
+        "card": "children = 0",
+        "letter": "We have 12 sweets.{GT(children, 0) ' That makes ' 12 / children ' for each child.'}"
+      },
+      "expected": "We have 12 sweets."
+    },
+    {
+      "description": "the same piece for a family with children",
+      "task": 3,
+      "property": "card",
+      "input": {
+        "card": "children = 4",
+        "letter": "We have 12 sweets.{GT(children, 0) ' That makes ' 12 / children ' for each child.'}"
+      },
+      "expected": "We have 12 sweets. That makes 3 for each child."
+    }
+  ]
+}

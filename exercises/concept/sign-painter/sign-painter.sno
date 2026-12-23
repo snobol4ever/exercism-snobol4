@@ -1,0 +1,37 @@
+*  Sign Painter
+*
+*  The painter works with a stencil, so every letter and every blank takes
+*  one place on the board.  input.word holds the word to paint, and
+*  input.room the number of places on the board.
+*
+*  Complete each section so that it assigns the answer to result.  A
+*  section may hold more than one statement: add lines above the one with
+*  the goto.
+
+  :($property)
+
+*  1. The number of blanks in front of the word when it is centered.
+front
+  result =  :(done)
+
+*  2. The number of blanks behind the centered word.
+behind
+  result =  :(done)
+
+*  3. How many times the word fits on the board as a border, with one
+*     blank between two copies.
+copies
+  result =  :(done)
+
+*  4. The number of places that the border leaves empty at its end.
+left_over
+  result =  :(done)
+
+*  5. A board input.board centimeters wide, and letters input.letter
+*     centimeters wide: the number of letters that fit, as '13 letters',
+*     or '1 letter' when it is one.
+measure
+  result =  :(done)
+
+done
+END

@@ -1,0 +1,6 @@
+{
+  "blurb": "The scanner keeps its place with a cursor. Learn to watch it with @, and the patterns that work with the cursor itself: LEN, TAB, RTAB, REM, POS, and RPOS, which count characters and take fields out of fixed columns.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

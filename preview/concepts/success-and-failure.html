@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Success and Failure · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Success and Failure</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Su</span>
+<div><h1>Success and Failure</h1><p class="lead">SNOBOL4 has no true and false. Every statement succeeds or fails, and a failure stops the statement before it assigns anything. Learn to test with predicates and to guard a value with them.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>SNOBOL4 has no values for true and false, and no <code>if</code>.
+Instead, every statement either succeeds or fails.
+A program asks its questions by trying something and seeing whether it worked.</p>
+<h2>Predicates</h2>
+<p>A predicate is a function that tests something.
+When the test holds, the predicate succeeds and returns the null string.
+When it does not hold, the predicate fails, and returns nothing at all.</p>
+<p>In the examples of this lesson a stone has been thrown onto a hopscotch court of ten squares, and <code>square</code> is the number of the square it lies on.</p>
+<pre><code class="language-snobol4">  square = 7
+  OUTPUT = '[' LE(square, 10) ']'
+  OUTPUT = '[' GT(square, 10) ']'
+</code></pre>
+<pre><code class="language-text">[]
+</code></pre>
+<p>The first <code>OUTPUT</code> statement printed two brackets with the null string between them.
+The second <code>OUTPUT</code> statement printed nothing, not even the brackets.</p>
+<table>
+<thead>
+<tr>
+<th>Predicate</th>
+<th>Succeeds when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EQ(a, b)</code></td>
+<td>the numbers <code>a</code> and <code>b</code> are equal</td>
+</tr>
+<tr>
+<td><code>NE(a, b)</code></td>
+<td>the numbers <code>a</code> and <code>b</code> are not equal</td>
+</tr>
+<tr>
+<td><code>LT(a, b)</code></td>
+<td><code>a</code> is less than <code>b</code></td>
+</tr>
+<tr>
+<td><code>LE(a, b)</code></td>
+<td><code>a</code> is less than or equal to <code>b</code></td>
+</tr>
+<tr>
+<td><code>GT(a, b)</code></td>
+<td><code>a</code> is greater than <code>b</code></td>
+</tr>
+<tr>
+<td><code>GE(a, b)</code></td>
+<td><code>a</code> is greater than or equal to <code>b</code></td>
+</tr>
+<tr>
+<td><code>IDENT(a, b)</code></td>
+<td><code>a</code> and <code>b</code> are the same value, for example the same string</td>
+</tr>
+<tr>
+<td><code>DIFFER(a, b)</code></td>
+<td><code>a</code> and <code>b</code> are not the same value</td>
+</tr>
+<tr>
+<td><code>LGT(a, b)</code></td>
+<td>the string <code>a</code> comes after the string <code>b</code></td>
+</tr>
+<tr>
+<td><code>INTEGER(a)</code></td>
+<td><code>a</code> is an integer, or a string that reads as one, such as <code>'12'</code></td>
+</tr>
+</tbody>
+</table>
+<h2>A failure stops the statement</h2>
+<p>When any part of a statement fails, the whole statement is given up at once.
+Nothing is assigned, and the program goes on with the next statement.</p>
+<pre><code class="language-snobol4">  square = 7
+  OUTPUT = LE(square, 10) 'The stone is in.'
+  OUTPUT = GT(square, 10) 'The stone is out.'
+</code></pre>
+<pre><code class="language-text">The stone is in.
+</code></pre>
+<p>In the first <code>OUTPUT</code> statement the predicate succeeds and returns the null string.
+The null string joined to the sentence is the sentence, and that is printed.
+In the second <code>OUTPUT</code> statement the predicate fails, so nothing is printed, not even an empty line.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/success-and-failure-guard" data-frames="5" data-seconds="9.7"><img class="bead" src="../img/flow/success-and-failure-guard-light.svg#s0" alt="The second statement succeeds and prints its sentence. In the third the predicate fails, so the whole statement fails: it prints nothing, and the program goes on."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/success-and-failure-guard-light.svg#f0">open alone</a></figcaption></figure>
+<p>In a flow diagram, a statement that has succeeded turns green, and one that has failed turns red.</p>
+<p>A predicate written in front of a value is called a guard: the value gets through only if the guard succeeds.
+Among strings that are joined, a guard can stand at any place, because the null string adds nothing wherever it stands.</p>
+<pre><code class="language-snobol4">  square = 7
+  OUTPUT = 'Square ' square LE(square, 10) ' is on the court.'
+  OUTPUT = 'Square ' square GT(square, 10) ' is not on the court.'
+</code></pre>
+<pre><code class="language-text">Square 7 is on the court.
+</code></pre>
+<p>A failure is not an error.
+No message is printed, and the program goes on.</p>
+<h2>Where a guard goes</h2>
+<p>A guard goes after the <code>=</code>, and the name of a predicate stands directly against its <code>(</code>.
+Two guards that are written wrong show why.
+Neither of them gets a message.</p>
+<pre><code class="language-snobol4">  square = 7
+  OUTPUT = GT (square, 10) 'out'
+  call = 'in'
+  call LE(square, 10) = 'out'
+  OUTPUT = call
+</code></pre>
+<pre><code class="language-text">7out
+outin
+</code></pre>
+<p>With a blank behind it, <code>GT</code> is a variable.
+It holds the null string, and what follows it in parentheses is joined to it.</p>
+<p>In front of the <code>=</code>, a predicate is no guard: what stands there, behind the variable, is taken for a pattern, and the statement becomes a replacement.
+The <a href="../concepts/replacement.html">Replacement</a> concept tells what that is.</p>
+<p>In a sum, write the guard first.
+Arithmetic is done before concatenation, so a guard in the middle of a sum takes part in the sum as the null string, which counts as 0, and what is behind it is then joined to the result.
+Here a throw that is in should earn 2 points.</p>
+<pre><code class="language-snobol4">  square = 7
+  points = 15
+  points = points + LE(square, 10) 2
+  OUTPUT = points
+  points = 15
+  points = LE(square, 10) points + 2
+  OUTPUT = points
+</code></pre>
+<pre><code class="language-text">152
+17
+</code></pre>
+<h2>Success is not a value</h2>
+<p>Success cannot be kept in a variable.
+<code>call = LE(square, 10)</code> stores the null string when the test holds, and leaves <code>call</code> as it was when it does not.</p>
+<p>A program that has to remember an answer stores a value of its own choosing.
+Because a failed assignment leaves its variable alone, that takes two statements: the first one assigns the usual value, and the second one replaces it when its guard succeeds.</p>
+<pre><code class="language-snobol4">  square = 12
+  call = 'in'
+  call = GT(square, 10) 'out'
+  OUTPUT = 'The stone is ' call '.'
+</code></pre>
+<pre><code class="language-text">The stone is out.
+</code></pre>
+<h2>All of several tests</h2>
+<p>A stone can also fall short of the court, and then it lies at 0.
+So the stone is in only when two tests hold.
+Guards written side by side must all succeed, which gives you &quot;and&quot;.</p>
+<pre><code class="language-snobol4">  square = 0
+  call = 'out'
+  call = GE(square, 1) LE(square, 10) 'in'
+  OUTPUT = 'The stone is ' call '.'
+</code></pre>
+<pre><code class="language-text">The stone is out.
+</code></pre>
+<p>The guards are tried from left to right, and the first one that fails ends the statement.
+So a guard can keep the guards behind it out of trouble.</p>
+<pre><code class="language-snobol4">  square = 'seven'
+  OUTPUT = INTEGER(square) LE(square, 10) 'in'
+  OUTPUT = 'INTEGER failed first, so LE never saw the word.'
+  OUTPUT = LE(square, 10) INTEGER(square) 'in'
+</code></pre>
+<pre><code class="language-text">INTEGER failed first, so LE never saw the word.
+prog.sno:4: Error 1 in statement 4 at level 0
+Illegal data type
+</code></pre>
+<p>The last statement asks <code>LE</code> first, and a word in the place of a number is an error that stops the program.</p>
+<h2>Any of several tests</h2>
+<p>The same question can be asked the other way round: the stone is out when either of two tests holds.
+For &quot;or&quot;, give each test a statement of its own.</p>
+<pre><code class="language-snobol4">  square = 12
+  call = 'in'
+  call = LT(square, 1) 'out'
+  call = GT(square, 10) 'out'
+  OUTPUT = 'The stone is ' call '.'
+</code></pre>
+<pre><code class="language-text">The stone is out.
+</code></pre>
+<h2>The opposite of a test</h2>
+<p>Most predicates have an opposite of their own: <code>LT</code> for <code>GE</code>, <code>NE</code> for <code>EQ</code>, <code>DIFFER</code> for <code>IDENT</code>.
+For the others there is <code>~</code>.
+Written against a predicate, it turns the test around: it succeeds when the predicate fails, and fails when the predicate succeeds.
+Like a predicate, it returns the null string when it succeeds.</p>
+<pre><code class="language-snobol4">  square = 'seven'
+  OUTPUT = ~INTEGER(square) 'Please give the square as a number.'
+</code></pre>
+<pre><code class="language-text">Please give the square as a number.
+</code></pre>
+<p><code>~</code> can also stand against a group of guards in parentheses, and then it says &quot;not all of these&quot;.
+It must touch what it turns around: with a blank behind it, the program does not start.</p>
+<h2>One value or the other</h2>
+<p>A pair of parentheses with a comma in it holds two expressions, or more, and its value is that of the first one that succeeds.
+When all the expressions fail, the whole group fails.</p>
+<pre><code class="language-snobol4">  square = 12
+  OUTPUT = 'The stone is ' (GT(square, 10) 'out', 'in') '.'
+  OUTPUT = 'The throw was ' (LT(square, 1) 'too short', GT(square, 10) 'too long', 'good') '.'
+</code></pre>
+<pre><code class="language-text">The stone is out.
+The throw was too long.
+</code></pre>
+<p>CSNOBOL4 took this form from SPITBOL, another SNOBOL4 system.
+The first SNOBOL4 did not have it.</p>
+<h2>&quot;Or&quot; in one statement</h2>
+<p>Both <code>~</code> and the group with commas give a way to say &quot;or&quot; in one statement.
+The stone is out unless it passes both tests for being in, and a group of predicates succeeds as soon as one of them does.</p>
+<pre><code class="language-snobol4">  square = 12
+  OUTPUT = ~(GE(square, 1) LE(square, 10)) 'out'
+  OUTPUT = (LT(square, 1), GT(square, 10)) 'out, said the other way'
+</code></pre>
+<pre><code class="language-text">out
+out, said the other way
+</code></pre>
+<h2>Numbers and strings</h2>
+<p><code>EQ</code> and its five relatives compare numbers, and they first turn their arguments into numbers.
+<code>IDENT</code> and <code>DIFFER</code> compare values as they are, and to them a number and a string are never the same value.</p>
+<pre><code class="language-snobol4">  OUTPUT = EQ('07', 7) 'EQ says: equal'
+  OUTPUT = DIFFER('07', 7) 'DIFFER says: not the same'
+  OUTPUT = DIFFER('7', 7) 'DIFFER says: these are not the same either'
+  OUTPUT = IDENT('hop', 'hop') 'IDENT says: the same word'
+</code></pre>
+<pre><code class="language-text">EQ says: equal
+DIFFER says: not the same
+DIFFER says: these are not the same either
+IDENT says: the same word
+</code></pre>
+<p>So use <code>EQ</code> for numbers and <code>IDENT</code> for strings.
+Giving <code>EQ</code> a string that is not a number is an error, and stops the program.</p>
+<p><code>LGT</code> compares strings letter by letter.
+That is the order of the alphabet as long as both strings are written in the same case: every capital letter comes before every small one.
+<code>LGT</code> takes numbers for strings too.</p>
+<pre><code class="language-snobol4">  OUTPUT = LGT('Ben', 'Ada') 'Ben comes after Ada.'
+  OUTPUT = LGT('ada', 'Cleo') 'But ada comes after Cleo.'
+  OUTPUT = GT(10, 9) '10 is the greater number.'
+  OUTPUT = LGT(10, 9) '10 comes after 9 as a string.'
+  OUTPUT = LGT(9, 10) '9 comes after 10 as a string.'
+</code></pre>
+<pre><code class="language-text">Ben comes after Ada.
+But ada comes after Cleo.
+10 is the greater number.
+9 comes after 10 as a string.
+</code></pre>
+<p>The <a href="../concepts/strings.html">Strings</a> concept says more about the order that <code>LGT</code> goes by.</p>
+<h2>What else can fail</h2>
+<p>Predicates are made to fail, but they are not the only things that do.
+A function that cannot do what it is asked fails, a pattern match fails when the pattern is not found, and reading <code>INPUT</code> fails at the end of the data.
+Each of those failures stops its statement in the same way.</p>
+<p>A statement can also end with a goto that depends on whether it succeeded.
+That is how SNOBOL4 makes its decisions and its loops, and it is the subject of the <a href="../concepts/gotos.html">Gotos</a> concept.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>SNOBOL4 has no values for true and false.
+Instead, every statement either succeeds or fails, and that is how a program asks a question.</p>
+<h2>Predicates</h2>
+<p>A predicate is a function that tests something.
+When the test holds, the predicate succeeds and returns the null string.
+When it does not hold, the predicate fails, and returns nothing at all.</p>
+<p>In the examples of this lesson a stone has been thrown onto a hopscotch court of ten squares, and <code>square</code> is the number of the square it lies on.</p>
+<pre><code class="language-snobol4">  square = 7
+  OUTPUT = '[' LE(square, 10) ']'
+  OUTPUT = '[' GT(square, 10) ']'
+</code></pre>
+<pre><code class="language-text">[]
+</code></pre>
+<p><code>LE(square, 10)</code> asks whether <code>square</code> is less than or equal to 10.
+It is, so the first <code>OUTPUT</code> statement printed two brackets with the null string between them.
+<code>GT(square, 10)</code> asks whether <code>square</code> is greater than 10.
+It is not, and the second <code>OUTPUT</code> statement printed nothing, not even the brackets.</p>
+<table>
+<thead>
+<tr>
+<th>Predicate</th>
+<th>Succeeds when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EQ(a, b)</code></td>
+<td>the numbers <code>a</code> and <code>b</code> are equal</td>
+</tr>
+<tr>
+<td><code>NE(a, b)</code></td>
+<td>the numbers <code>a</code> and <code>b</code> are not equal</td>
+</tr>
+<tr>
+<td><code>LT(a, b)</code></td>
+<td><code>a</code> is less than <code>b</code></td>
+</tr>
+<tr>
+<td><code>LE(a, b)</code></td>
+<td><code>a</code> is less than or equal to <code>b</code></td>
+</tr>
+<tr>
+<td><code>GT(a, b)</code></td>
+<td><code>a</code> is greater than <code>b</code></td>
+</tr>
+<tr>
+<td><code>GE(a, b)</code></td>
+<td><code>a</code> is greater than or equal to <code>b</code></td>
+</tr>
+<tr>
+<td><code>IDENT(a, b)</code></td>
+<td><code>a</code> and <code>b</code> are the same value, for example the same string</td>
+</tr>
+<tr>
+<td><code>DIFFER(a, b)</code></td>
+<td><code>a</code> and <code>b</code> are not the same value</td>
+</tr>
+<tr>
+<td><code>LGT(a, b)</code></td>
+<td>the string <code>a</code> comes after the string <code>b</code></td>
+</tr>
+<tr>
+<td><code>INTEGER(a)</code></td>
+<td><code>a</code> is an integer, or a string that reads as one, such as <code>'12'</code></td>
+</tr>
+</tbody>
+</table>
+<p>Most of them have their opposite in the table: <code>LT</code> for <code>GE</code>, <code>NE</code> for <code>EQ</code>, <code>DIFFER</code> for <code>IDENT</code>.</p>
+<p>Write the name of a function directly against its <code>(</code>.
+With a blank between them, SNOBOL4 takes <code>LE</code> for a variable, and gives no error.</p>
+<h2>A failure stops the statement</h2>
+<p>When any part of a statement fails, the whole statement is given up at once.
+Nothing is assigned, and the program goes on with the next statement.</p>
+<pre><code class="language-snobol4">  square = 7
+  OUTPUT = LE(square, 10) 'The stone is in.'
+  OUTPUT = GT(square, 10) 'The stone is out.'
+</code></pre>
+<pre><code class="language-text">The stone is in.
+</code></pre>
+<p>In the first <code>OUTPUT</code> statement the predicate succeeds and returns the null string.
+The null string joined to the sentence is the sentence, and that is printed.
+In the second <code>OUTPUT</code> statement the predicate fails, so nothing is printed at all.
+A failure is not an error: there is no message, and the program goes on.</p>
+<figure class="stepper" tabindex="0" data-base="../img/flow/success-and-failure-guard" data-frames="5" data-seconds="9.7"><img class="bead" src="../img/flow/success-and-failure-guard-light.svg#s0" alt="The second statement succeeds and prints its sentence. In the third the predicate fails, so the whole statement fails: it prints nothing, and the program goes on."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/success-and-failure-guard-light.svg#f0">open alone</a></figcaption></figure>
+<p>In a flow diagram, a statement that has succeeded turns green, and one that has failed turns red.</p>
+<p>A predicate written in front of a value is called a guard: the value gets through only if the guard succeeds.
+The guard goes after the <code>=</code>, in front of the value.</p>
+<h2>Success is not a value</h2>
+<p>Success cannot be kept in a variable.
+<code>call = LE(square, 10)</code> stores the null string when the test holds, and leaves <code>call</code> as it was when it does not.</p>
+<p>A program that has to remember an answer stores a value of its own choosing.
+Because a failed assignment leaves its variable alone, that takes two statements: the first one assigns the usual value, and the second one replaces it when its guard succeeds.</p>
+<pre><code class="language-snobol4">  square = 12
+  call = 'in'
+  call = GT(square, 10) 'out'
+  OUTPUT = 'The stone is ' call '.'
+</code></pre>
+<pre><code class="language-text">The stone is out.
+</code></pre>
+<h2>All of several tests</h2>
+<p>A stone can also fall short of the court, and then it lies at 0.
+So the stone is in only when two tests hold.
+Guards written side by side must all succeed.</p>
+<pre><code class="language-snobol4">  square = 0
+  call = 'out'
+  call = GE(square, 1) LE(square, 10) 'in'
+  OUTPUT = 'The stone is ' call '.'
+</code></pre>
+<pre><code class="language-text">The stone is out.
+</code></pre>
+<p>The guards are tried from left to right, and the first one that fails ends the statement.</p>
+<h2>Any of several tests</h2>
+<p>The same question can be asked the other way round: the stone is out when either of two tests holds.
+For a value that is wanted when any one of several tests holds, give each test a statement of its own.</p>
+<pre><code class="language-snobol4">  square = 12
+  call = 'in'
+  call = LT(square, 1) 'out'
+  call = GT(square, 10) 'out'
+  OUTPUT = 'The stone is ' call '.'
+</code></pre>
+<pre><code class="language-text">The stone is out.
+</code></pre>
+<h2>Numbers and strings</h2>
+<p><code>EQ</code> and its five relatives compare numbers, and they first turn their arguments into numbers.
+<code>IDENT</code> and <code>DIFFER</code> compare values as they are, and to them a number and a string are never the same value.</p>
+<pre><code class="language-snobol4">  OUTPUT = EQ(5, '5') 'EQ says: equal'
+  OUTPUT = IDENT(5, '5') 'IDENT says: the same'
+  OUTPUT = IDENT('hop', 'hop') 'IDENT says: the same word'
+</code></pre>
+<pre><code class="language-text">EQ says: equal
+IDENT says: the same word
+</code></pre>
+<p>So use <code>EQ</code> for numbers and <code>IDENT</code> for strings.
+Giving <code>EQ</code> a string that is not a number is an error, and stops the program.</p>
+<p><code>LGT</code> compares strings letter by letter.
+That is the order of the alphabet as long as both strings are written in the same case: every capital letter comes before every small one.</p>
+<pre><code class="language-snobol4">  OUTPUT = LGT('Ben', 'Ada') 'Ben comes after Ada.'
+  OUTPUT = LGT('Ada', 'Cleo') 'Ada comes after Cleo.'
+  OUTPUT = LGT('ada', 'Cleo') 'But ada comes after Cleo.'
+</code></pre>
+<pre><code class="language-text">Ben comes after Ada.
+But ada comes after Cleo.
+</code></pre>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/tea-time.html">Tea Time</a></p><h3>Needs</h3><ul><li><a href="basics.html">Basics</a></li></ul><h3>Opens</h3><ul><li><a href="gotos.html">Gotos</a></li><li><a href="strings.html">Strings</a></li><li><a href="numbers.html">Numbers</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch2.htm#2.1">A SNOBOL4 Tutorial: Success and Failure</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4&#x27;s built-in functions, the predicates among them</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

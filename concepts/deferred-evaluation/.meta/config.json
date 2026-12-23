@@ -1,0 +1,6 @@
+{
+  "blurb": "A star in front of part of a pattern puts its evaluation off until the scanner gets there. Learn how that lets a pattern ask for the text it has just found, contain itself to match nested text, and when such a pattern needs the full scan mode.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

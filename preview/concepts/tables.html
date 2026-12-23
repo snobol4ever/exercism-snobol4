@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../syllabus.html">Syllabus</a><span class="sep">/</span><span>Tables</span></div>
+<main class="narrow">
+<div class="concept-head"><span class="concept-icon">Ta</span>
+<div><h1>Tables</h1><p class="lead">A table keeps values under keys of any kind, and grows as it is used. Learn how to make one, how to count the words of a text with it, and how to go through its entries in order.</p></div></div>
+<div class="tabs" data-tabs>
+  <button type="button" class="tab on" data-tab="about">About<small>the concept's page, once it is learned</small></button>
+  <button type="button" class="tab" data-tab="intro">Introduction<small>the concept's page before that</small></button>
+</div>
+<div class="with-side">
+  <div>
+    <article class="content pane on" data-pane="about"><h1>About</h1>
+<p>A table holds values, like an array, but its elements are not numbered.
+Each value is kept under a key, and the key can be any value, most often a string.
+A table has no fixed size: it grows as keys are added.</p>
+<h2>Making and using a table</h2>
+<p>The function <code>TABLE</code> makes an empty table.
+An element is written as the table followed by the key in square brackets, and it is used like a variable.
+In a game of hopscotch a hop is worth 1 point, a skip 2, and a jump 3.</p>
+<pre><code class="language-snobol4">  worth = TABLE()
+  worth['HOP'] = 1
+  worth['SKIP'] = 2
+  worth['JUMP'] = 3
+  move = 'SKIP'
+  OUTPUT = 'A ' move ' is worth ' worth[move] '.'
+</code></pre>
+<pre><code class="language-text">A SKIP is worth 2.
+</code></pre>
+<p>The key in the brackets can be any expression.
+Most often it is a variable, and most often that variable holds a word that a pattern took out of a text.</p>
+<h2>A table, or a variable for each word</h2>
+<p>The <a href="../concepts/indirection.html">Indirection</a> concept keeps the worth of a move in a variable that has the name of the move, and reaches it with <code>$move</code>.
+That works until a word of the data is the name of one of the program's own variables: the word <code>score</code> in a round then reaches the variable <code>score</code>.</p>
+<p>A table has no such trap.
+Its keys are its own, apart from the names of the program, so any word can be a key, also <code>score</code>, <code>round</code>, or <code>OUTPUT</code>.
+And a table knows its keys, which a program that keeps its data in variables does not: it can list them, as &quot;Going through a table&quot; shows.
+So data that comes from outside belongs in a table.</p>
+<h2>Keys that are not there</h2>
+<p>Looking up a key that was never used does not fail.
+It gives the null string, which counts as 0 in arithmetic.
+The round below holds a word that is not a move, and it adds nothing to the score.</p>
+<pre><code class="language-snobol4">  worth = TABLE()
+  worth['HOP'] = 1
+  worth['SKIP'] = 2
+  worth['JUMP'] = 3
+  round = 'HOP TWIRL JUMP '
+  score = 0
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(show)
+  score = score + worth[move]  :(next)
+show  OUTPUT = score
+  OUTPUT = 'A TWIRL is worth (' worth['TWIRL'] ') or (' worth['TWIRL'] + 0 ').'
+  OUTPUT = IDENT(worth['TWIRL']) 'A TWIRL is not on the list.'
+</code></pre>
+<pre><code class="language-text">4
+A TWIRL is worth () or (0).
+A TWIRL is not on the list.
+</code></pre>
+<p>Joined to a string, the value of a missing key shows as nothing: add 0 to it where a <code>0</code> should be seen.
+<code>IDENT</code> with one argument asks whether a key has a value, and <code>DIFFER</code> asks the opposite.</p>
+<h2>Counting</h2>
+<p>Because a missing key counts as 0, a table can count things without first asking whether it has seen them before.
+The first time a word comes by, 1 is added to the null string; after that, to the count so far.</p>
+<pre><code class="language-snobol4">  round = 'SKIP HOP JUMP HOP SKIP HOP '
+  tally = TABLE()
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(show)
+  tally[move] = tally[move] + 1  :(next)
+show  OUTPUT = tally['HOP'] ' hops, ' tally['SKIP'] ' skips, ' tally['JUMP'] ' jump'
+</code></pre>
+<pre><code class="language-text">3 hops, 2 skips, 1 jump
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/tables-counting" data-frames="18" data-seconds="29.2"><img class="bead" src="../img/flow/tables-counting-light.svg#s0" alt="Each time round, the loop takes a move off the front of round and adds 1 to the entry of the table that has the move as its key. An entry that was never set counts as 0."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 18</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/tables-counting-light.svg#f0">open alone</a></figcaption></figure>
+<p>The program never names the moves while it counts: the keys come out of the data.
+A value can come out of the data too: a string of digits counts as a number in a sum, so a number that a pattern took out of a text can be added and multiplied as it is.</p>
+<h2>Going through a table</h2>
+<p>The last statement above had to know which keys to ask for.
+The keys of a table have no numbers, so a counter cannot walk through it.
+Three functions turn a table into an array with a row for each key.
+The array has two columns, the key in column 1 and the value in column 2, and an element of it is written with two numbers: the row, a comma, and the column.</p>
+<ul>
+<li><code>CONVERT(tally, 'ARRAY')</code> gives the rows in the order in which the keys were first used.</li>
+<li><code>SORT(tally)</code> gives them in the order of the keys.</li>
+<li><code>RSORT(tally)</code> gives them in the opposite order.
+A second argument of <code>2</code> makes <code>SORT</code> and <code>RSORT</code> go by the values instead of the keys, so the first row of <code>RSORT(tally, 2)</code> has the largest value.</li>
+</ul>
+<p>The function <code>list</code> below walks through such an array, and ends when it asks for a row that the array does not have.</p>
+<pre><code class="language-snobol4">  DEFINE('list(rows)row')  :(list_end)
+list  row = row + 1
+  list = list rows[row,1] ' ' rows[row,2] ', '  :S(list)
+  list ? ', ' RPOS(0) =  :(RETURN)
+list_end
+  round = 'SKIP HOP JUMP HOP SKIP HOP '
+  tally = TABLE()
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(show)
+  tally[move] = tally[move] + 1  :(next)
+show  OUTPUT = 'As they came: ' list(CONVERT(tally, 'ARRAY'))
+  OUTPUT = 'By key: ' list(SORT(tally))
+  OUTPUT = 'Most first: ' list(RSORT(tally, 2))
+  OUTPUT = 'Rows and columns: ' PROTOTYPE(SORT(tally))
+</code></pre>
+<pre><code class="language-text">As they came: SKIP 2, HOP 3, JUMP 1
+By key: HOP 3, JUMP 1, SKIP 2
+Most first: HOP 3, SKIP 2, JUMP 1
+Rows and columns: 3,2
+</code></pre>
+<p><code>PROTOTYPE</code> gives the size of the array as a string, and the number in front of its comma is the number of keys.
+When two keys have the same value, a sort by value leaves them in the order in which they were first used.</p>
+<p>All three functions fail when the table has no key with a value, because there is no array without rows.
+The variable on the left then keeps what it held before, which on this track is the array of the test before, so give the statement a goto when the table may be empty.</p>
+<pre><code class="language-snobol4">  empty = TABLE()
+  rows = SORT(empty)  :S(skip)
+  OUTPUT = 'An empty table has no rows.'
+skip
+</code></pre>
+<pre><code class="language-text">An empty table has no rows.
+</code></pre>
+<p><code>SORT</code> and <code>RSORT</code> are additions of CSNOBOL4 and SPITBOL; <code>CONVERT</code> is the original way.</p>
+<h2>Taking an entry out</h2>
+<p>Assigning the null string to an element takes it out of the table.
+<code>SORT</code>, <code>RSORT</code> and <code>CONVERT</code> list only the keys that have a value.</p>
+<pre><code class="language-snobol4">  tally = TABLE()
+  tally['HOP'] = 3
+  tally['SKIP'] = 2
+  tally['JUMP'] = 1
+  tally['JUMP'] =
+  twirls = tally['TWIRL']
+  OUTPUT = PROTOTYPE(SORT(tally))
+</code></pre>
+<pre><code class="language-text">2,2
+</code></pre>
+<p>Two rows are left.
+The key <code>JUMP</code> is gone, and the key <code>TWIRL</code>, which was only looked up, never got a row.
+A count of <code>0</code> does have a row, because <code>0</code> is not the null string.</p>
+<h2>Keys</h2>
+<p>A key can be any value, and values of different kinds are different keys.
+The integer <code>1</code> and the string <code>'1'</code> are two keys, so take care with a key that comes out of a pattern match: it is a string, even when it is made of digits.</p>
+<pre><code class="language-snobol4">  seat = TABLE()
+  seat[1] = 'Ada'
+  seat['1'] = 'Ben'
+  OUTPUT = seat[1] ' and ' seat['1']
+  seat[1 + 0] = 'Cleo'
+  OUTPUT = seat[1]
+</code></pre>
+<pre><code class="language-text">Ada and Ben
+Cleo
+</code></pre>
+<p>To use numbers from a match as keys, add 0 to them first, which turns them into integers.
+The order of <code>SORT</code> shows why it matters: keys that are strings are sorted as text, so the string <code>10</code> comes before the string <code>9</code>, and keys that are integers are sorted as numbers.</p>
+<p>Capital and small letters are different in a key, as in any string.</p>
+<h2>One table, several names</h2>
+<p>Like an array, a table is not copied by an assignment or when it is passed to a function.
+Both names then stand for the same table.</p>
+<p><code>COPY</code>, which makes a second array, does not take a table: it stops the program with the error <code>Illegal data type</code>.
+Two conversions make a second table with the same entries.</p>
+<pre><code class="language-snobol4">  worth = TABLE()
+  worth['HOP'] = 1
+  worth['JUMP'] = 3
+  rainy = CONVERT(CONVERT(worth, 'ARRAY'), 'TABLE')
+  rainy['JUMP'] = 6
+  OUTPUT = worth['JUMP'] ' and ' rainy['JUMP']
+</code></pre>
+<pre><code class="language-text">3 and 6
+</code></pre>
+<h2>Tables and arrays</h2>
+<p>Use an array when the elements are numbered and their number is known, and a table when the keys are words, or when you cannot tell in advance how many there will be.</p>
+<p>A table whose keys are the integers 1, 2, 3 and so on does the work of an array that grows.
+A missing key does not fail, though, so the loop of the <a href="../concepts/arrays.html">Arrays</a> concept never ends on such a table: the program has to keep the count itself.</p>
+<p>A value in a table can be anything, also an array, another table, or a record of the <a href="../concepts/defined-data-types.html">Defined Data Types</a> concept, which is how SNOBOL4 programs build up larger structures.
+On this track a solution cannot leave a table in <code>result</code>: the tests compare numbers and strings only.</p>
+</article>
+    <article class="content pane" data-pane="intro"><h1>Introduction</h1>
+<p>A table holds values, like an array, but its elements are not numbered.
+Each value is kept under a key, and the key can be any value, most often a string.
+A table has no fixed size: it grows as keys are added.</p>
+<h2>Making and using a table</h2>
+<p>The function <code>TABLE</code> makes an empty table.
+An element is written as the table followed by the key in square brackets, and it is used like a variable.
+In a game of hopscotch a hop is worth 1 point, a skip 2, and a jump 3.</p>
+<pre><code class="language-snobol4">  worth = TABLE()
+  worth['HOP'] = 1
+  worth['SKIP'] = 2
+  worth['JUMP'] = 3
+  move = 'SKIP'
+  OUTPUT = 'A ' move ' is worth ' worth[move] '.'
+</code></pre>
+<pre><code class="language-text">A SKIP is worth 2.
+</code></pre>
+<p>The key in the brackets can be any expression.
+Most often it is a variable, and most often that variable holds a word that a pattern took out of a text.</p>
+<p>A key keeps its kind: the number <code>3</code> and the string <code>'3'</code> are two keys.
+Digits that a pattern took out of a text are a string, so a table that was filled from a text does not answer to a number that is written in the program, as an array does.</p>
+<h2>Keys that are not there</h2>
+<p>Looking up a key that was never used does not fail.
+It gives the null string, which counts as 0 in arithmetic.
+The round below holds a word that is not a move, and it adds nothing to the score.</p>
+<pre><code class="language-snobol4">  worth = TABLE()
+  worth['HOP'] = 1
+  worth['SKIP'] = 2
+  worth['JUMP'] = 3
+  round = 'HOP TWIRL JUMP '
+  score = 0
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(show)
+  score = score + worth[move]  :(next)
+show  OUTPUT = score
+  OUTPUT = 'A TWIRL is worth (' worth['TWIRL'] ') or (' worth['TWIRL'] + 0 ').'
+  OUTPUT = IDENT(worth['TWIRL']) 'A TWIRL is not on the list.'
+</code></pre>
+<pre><code class="language-text">4
+A TWIRL is worth () or (0).
+A TWIRL is not on the list.
+</code></pre>
+<p>Joined to a string, the value of a missing key shows as nothing: add 0 to it where a <code>0</code> should be seen.
+<code>IDENT</code> with one argument asks whether a key has a value, and <code>DIFFER</code> asks the opposite.</p>
+<h2>Counting</h2>
+<p>Because a missing key counts as 0, a table can count things without first asking whether it has seen them before.
+The first time a word comes by, 1 is added to the null string; after that, to the count so far.</p>
+<pre><code class="language-snobol4">  round = 'SKIP HOP JUMP HOP SKIP HOP '
+  tally = TABLE()
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(show)
+  tally[move] = tally[move] + 1  :(next)
+show  OUTPUT = tally['HOP'] ' hops, ' tally['SKIP'] ' skips, ' tally['JUMP'] ' jump'
+</code></pre>
+<pre><code class="language-text">3 hops, 2 skips, 1 jump
+</code></pre>
+<figure class="stepper" tabindex="0" data-base="../img/flow/tables-counting" data-frames="18" data-seconds="29.2"><img class="bead" src="../img/flow/tables-counting-light.svg#s0" alt="Each time round, the loop takes a move off the front of round and adds 1 to the entry of the table that has the move as its key. An entry that was never set counts as 0."><figcaption class="stepper-bar"><button type="button" class="prev" aria-label="One step back">&#9664;</button><span class="count">1 / 18</span><button type="button" class="next" aria-label="One step on">&#9654;</button><button type="button" class="play">Play</button><span class="keys">or the &larr; and &rarr; keys, with the pointer on the picture</span><a class="alone" target="_blank" href="../img/flow/tables-counting-light.svg#f0">open alone</a></figcaption></figure>
+<p>The program never names the moves while it counts: the keys come out of the data.
+A value can come out of the data too: a string of digits counts as a number in a sum, so a number that a pattern took out of a text can be added and multiplied as it is.</p>
+<h2>Going through a table</h2>
+<p>The last statement above had to know which keys to ask for.
+The keys of a table have no numbers, so a counter cannot walk through it.
+The function <code>SORT</code> turns a table into an array with a row for each key, in the order of the keys.
+The array has two columns, the key in column 1 and the value in column 2, and an element of it is written with two numbers: the row, a comma, and the column.</p>
+<pre><code class="language-snobol4">  round = 'SKIP HOP JUMP HOP SKIP HOP '
+  tally = TABLE()
+next  round ? POS(0) BREAK(' ') . move ' ' =  :F(walk)
+  tally[move] = tally[move] + 1  :(next)
+walk  rows = SORT(tally)
+  row = 0
+print  row = row + 1
+  OUTPUT = rows[row,1] ': ' rows[row,2]  :S(print)
+</code></pre>
+<pre><code class="language-text">HOP: 3
+JUMP: 1
+SKIP: 2
+</code></pre>
+<p>The loop ends when <code>rows[row,1]</code> asks for a row that the array does not have.</p>
+<p><code>RSORT</code> sorts the other way round, and a second argument of <code>2</code> makes either function sort by the values instead of the keys.</p>
+<p><code>SORT</code> and <code>RSORT</code> fail when the table has no key with a value, because there is no array without rows.
+The variable on the left then keeps what it held before, which on this track is the array of the test before, so give the statement a goto when the table may be empty.</p>
+</article>
+  </div>
+  <aside class="side"><h3>Learn it in</h3><p><a class="button" href="../exercises/bake-sale.html">Bake Sale</a></p><h3>Needs</h3><ul><li><a href="arrays.html">Arrays</a></li></ul><h3>Learn more</h3><ul class="links"><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch5.htm#5.5">A SNOBOL4 Tutorial: Tables</a></li><li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/curr/doc/snobol4func.1.html">CSNOBOL4&#x27;s built-in functions (see TABLE, SORT, RSORT and CONVERT)</a></li></ul></aside>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

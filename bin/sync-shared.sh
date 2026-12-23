@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # Synopsis:
-# Copy the master files in shared/ into every practice exercise, so that each
-# exercise carries identical copies (for example lib/inhale.sno).
+# Copy the master files in shared/ into every concept and practice exercise, so
+# that each exercise carries identical copies (for example lib/inhale.sno).
 # Edit a file in shared/, run this script, then commit shared/ and the copies together.
 
 # Example:
@@ -14,7 +14,9 @@ check=false
 [[ $1 == --check ]] && check=true
 status=0
 
-for dir in exercises/practice/*/; do
+shopt -s nullglob
+
+for dir in exercises/concept/*/ exercises/practice/*/; do
     while IFS= read -r -d '' src; do
         rel=${src#shared/}
         dest="${dir}${rel}"

@@ -1,0 +1,31 @@
+*  Poetry Club Door Policy
+*
+*  Complete each section so that it assigns the answer to result.  A
+*  section may hold more than one statement: add lines above the one with
+*  the goto.
+
+  :($property)
+
+*  1. The first letter of input.line.
+front_door_response
+  result = SUBSTR(input.line, 1, 1)  :(done)
+
+*  2. input.word with its first letter as a capital and the rest in small
+*     letters.
+front_door_password
+  first = REPLACE(SUBSTR(input.word, 1, 1), &LCASE, &UCASE)
+  rest = REPLACE(SUBSTR(input.word, 2), &UCASE, &LCASE)
+  result = first rest  :(done)
+
+*  3. The last letter of input.line, which may end in blanks.
+back_door_response
+  line = TRIM(input.line)
+  result = SUBSTR(line, SIZE(line), 1)  :(done)
+
+*  4. The word knock, once for every letter of input.word, with one blank
+*     between two knocks.
+knocks
+  result = TRIM(DUPL('knock ', SIZE(input.word)))  :(done)
+
+done
+END

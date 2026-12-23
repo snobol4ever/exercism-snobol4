@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scavenger Hunt · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Scavenger Hunt</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">SH</span><h1>Scavenger Hunt</h1>
+<span class="muted">concept exercise · teaches <a href="../concepts/defined-data-types.html">Defined Data Types</a> · status <span class="status wip">wip</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">scavenger-hunt.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">exemplar.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>*  Scavenger Hunt
+<span class="ln">2</span>*
+<span class="ln">3</span>*  Define the data type and the four functions here, in the upper part of
+<span class="ln">4</span>*  the file.  The first function is laid out for you: complete its body,
+<span class="ln">5</span>*  and write the other three in the same way.
+<span class="ln">6</span>
+<span class="ln">7</span>*  1. The data type clue, with the fields place, hint and next.
+<span class="ln">8</span>
+<span class="ln">9</span>*  2. describe(card)
+<span class="ln">10</span>  DEFINE(&#x27;describe(card)&#x27;)  :(describe_end)
+<span class="ln">11</span>describe
+<span class="ln">12</span>  describe =  :(RETURN)
+<span class="ln">13</span>describe_end
+<span class="ln">14</span>
+<span class="ln">15</span>*  3. move(card,spot)
+<span class="ln">16</span>
+<span class="ln">17</span>*  4. lay_trail(places)
+<span class="ln">18</span>
+<span class="ln">19</span>*  5. trail(card)
+<span class="ln">20</span>
+<span class="ln">21</span>*-----------------------------------------------------------------------
+<span class="ln">22</span>*  The tests call your functions from here.  Leave these lines as they are.
+<span class="ln">23</span>*  The first two go to the section of the test when the type clue exists,
+<span class="ln">24</span>*  and print a line when it does not.
+<span class="ln">25</span>
+<span class="ln">26</span>  FUNCTION(&#x27;clue&#x27;)  :S($(&#x27;call_&#x27; property))
+<span class="ln">27</span>  OUTPUT = &#x27;The data type clue is not defined yet.&#x27;  :(done)
+<span class="ln">28</span>
+<span class="ln">29</span>call_fields
+<span class="ln">30</span>  card = clue(input.place, input.hint)
+<span class="ln">31</span>  result = place(card) &#x27; / &#x27; hint(card)  :(done)
+<span class="ln">32</span>
+<span class="ln">33</span>call_describe
+<span class="ln">34</span>  result = describe(clue(input.place, input.hint))  :(done)
+<span class="ln">35</span>
+<span class="ln">36</span>call_move
+<span class="ln">37</span>  card = clue(input.place, input.hint)
+<span class="ln">38</span>  move(card, input.spot)
+<span class="ln">39</span>  result = describe(card)  :(done)
+<span class="ln">40</span>
+<span class="ln">41</span>call_lay_trail
+<span class="ln">42</span>  result = describe(lay_trail(input.places))  :(done)
+<span class="ln">43</span>
+<span class="ln">44</span>call_second
+<span class="ln">45</span>  card = next(lay_trail(input.places))
+<span class="ln">46</span>  result = &#x27;The first card leads nowhere.&#x27;
+<span class="ln">47</span>  result = DIFFER(card) describe(card)  :(done)
+<span class="ln">48</span>
+<span class="ln">49</span>call_trail
+<span class="ln">50</span>  result = trail(lay_trail(input.places))  :(done)
+<span class="ln">51</span>
+<span class="ln">52</span>done
+<span class="ln">53</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./scavenger-hunt.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./scavenger-hunt.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. a clue has a place and a hint
+<span class="ln">33</span> description = &#x27;a clue has a place and a hint&#x27;
+<span class="ln">34</span> expected = &#x27;the bird bath / Look where the letters land.&#x27;
+<span class="ln">35</span> property = &#x27;fields&#x27;
+<span class="ln">36</span> input.place = &#x27;the bird bath&#x27;
+<span class="ln">37</span> input.hint = &#x27;Look where the letters land.&#x27;
+<span class="ln">38</span> :&lt;compiled&gt;
+<span class="ln">39</span> :(test.after)
+<span class="ln">40</span>test.1.end
+<span class="ln">41</span>test.2
+<span class="ln">42</span>*#2. another clue has its own place and hint
+<span class="ln">43</span> description = &#x27;another clue has its own place and hint&#x27;
+<span class="ln">44</span> expected = &#x27;the shed / The treasure is under the blue bucket.&#x27;
+<span class="ln">45</span> property = &#x27;fields&#x27;
+<span class="ln">46</span> input.place = &#x27;the shed&#x27;
+<span class="ln">47</span> input.hint = &#x27;The treasure is under the blue bucket.&#x27;
+<span class="ln">48</span> :&lt;compiled&gt;
+<span class="ln">49</span> :(test.after)
+<span class="ln">50</span>test.2.end
+<span class="ln">51</span>test.3
+<span class="ln">52</span>*#3. describe the first clue
+<span class="ln">53</span> description = &#x27;describe the first clue&#x27;
+<span class="ln">54</span> expected = &#x27;the bird bath: Look where the letters land.&#x27;
+<span class="ln">55</span> property = &#x27;describe&#x27;
+<span class="ln">56</span> input.place = &#x27;the bird bath&#x27;
+<span class="ln">57</span> input.hint = &#x27;Look where the letters land.&#x27;
+<span class="ln">58</span> :&lt;compiled&gt;
+<span class="ln">59</span> :(test.after)
+<span class="ln">60</span>test.3.end
+<span class="ln">61</span>test.4
+<span class="ln">62</span>*#4. describe the clue at the oak tree
+<span class="ln">63</span> description = &#x27;describe the clue at the oak tree&#x27;
+<span class="ln">64</span> expected = &#x27;the oak tree: Look where the garden tools sleep.&#x27;
+<span class="ln">65</span> property = &#x27;describe&#x27;
+<span class="ln">66</span> input.place = &#x27;the oak tree&#x27;
+<span class="ln">67</span> input.hint = &#x27;Look where the garden tools sleep.&#x27;
+<span class="ln">68</span> :&lt;compiled&gt;
+<span class="ln">69</span> :(test.after)
+<span class="ln">70</span>test.4.end
+<span class="ln">71</span>test.5
+<span class="ln">72</span>*#5. move the first clue out of the rain
+<span class="ln">73</span> description = &#x27;move the first clue out of the rain&#x27;
+<span class="ln">74</span> expected = &#x27;the porch: Look where the letters land.&#x27;
+<span class="ln">75</span> property = &#x27;move&#x27;
+<span class="ln">76</span> input.place = &#x27;the bird bath&#x27;
+<span class="ln">77</span> input.hint = &#x27;Look where the letters land.&#x27;
+<span class="ln">78</span> input.spot = &#x27;the porch&#x27;
+<span class="ln">79</span> :&lt;compiled&gt;
+<span class="ln">80</span> :(test.after)
+<span class="ln">81</span>test.5.end
+<span class="ln">82</span>test.6
+<span class="ln">83</span>*#6. move the clue from the oak tree
+<span class="ln">84</span> description = &#x27;move the clue from the oak tree&#x27;
+<span class="ln">85</span> expected = &#x27;the garage: Look where the garden tools sleep.&#x27;
+<span class="ln">86</span> property = &#x27;move&#x27;
+<span class="ln">87</span> input.place = &#x27;the oak tree&#x27;
+<span class="ln">88</span> input.hint = &#x27;Look where the garden tools sleep.&#x27;
+<span class="ln">89</span> input.spot = &#x27;the garage&#x27;
+<span class="ln">90</span> :&lt;compiled&gt;
+<span class="ln">91</span> :(test.after)
+<span class="ln">92</span>test.6.end
+<span class="ln">93</span>test.7
+<span class="ln">94</span>*#7. a hunt with the treasure and nothing else
+<span class="ln">95</span> description = &#x27;a hunt with the treasure and nothing else&#x27;
+<span class="ln">96</span> expected = &#x27;the shed: The treasure is here.&#x27;
+<span class="ln">97</span> property = &#x27;lay_trail&#x27;
+<span class="ln">98</span> input.places = &#x27;the shed&#x27;
+<span class="ln">99</span> :&lt;compiled&gt;
+<span class="ln">100</span> :(test.after)
+<span class="ln">101</span>test.7.end
+<span class="ln">102</span>test.8
+<span class="ln">103</span>*#8. the first card of a hunt of two
+<span class="ln">104</span> description = &#x27;the first card of a hunt of two&#x27;
+<span class="ln">105</span> expected = &#x27;the oak tree: Go to the shed.&#x27;
+<span class="ln">106</span> property = &#x27;lay_trail&#x27;
+<span class="ln">107</span> input.places = &#x27;the shed;the oak tree&#x27;
+<span class="ln">108</span> :&lt;compiled&gt;
+<span class="ln">109</span> :(test.after)
+<span class="ln">110</span>test.8.end
+<span class="ln">111</span>test.9
+<span class="ln">112</span>*#9. the first card of the hunt in the garden
+<span class="ln">113</span> description = &#x27;the first card of the hunt in the garden&#x27;
+<span class="ln">114</span> expected = &#x27;the bird bath: Go to the mailbox.&#x27;
+<span class="ln">115</span> property = &#x27;lay_trail&#x27;
+<span class="ln">116</span> input.places = &#x27;the shed;the oak tree;the mailbox;the bird bath&#x27;
+<span class="ln">117</span> :&lt;compiled&gt;
+<span class="ln">118</span> :(test.after)
+<span class="ln">119</span>test.9.end
+<span class="ln">120</span>test.10
+<span class="ln">121</span>*#10. the first card of the hunt for a rainy day
+<span class="ln">122</span> description = &#x27;the first card of the hunt for a rainy day&#x27;
+<span class="ln">123</span> expected = &#x27;the porch: Go to the hall.&#x27;
+<span class="ln">124</span> property = &#x27;lay_trail&#x27;
+<span class="ln">125</span> input.places = &#x27;the old trunk;the attic;the stairs;the hall;the porch&#x27;
+<span class="ln">126</span> :&lt;compiled&gt;
+<span class="ln">127</span> :(test.after)
+<span class="ln">128</span>test.10.end
+<span class="ln">129</span>test.11
+<span class="ln">130</span>*#11. the second card of a hunt of two
+<span class="ln">131</span> description = &#x27;the second card of a hunt of two&#x27;
+<span class="ln">132</span> expected = &#x27;the shed: The treasure is here.&#x27;
+<span class="ln">133</span> property = &#x27;second&#x27;
+<span class="ln">134</span> input.places = &#x27;the shed;the oak tree&#x27;
+<span class="ln">135</span> :&lt;compiled&gt;
+<span class="ln">136</span> :(test.after)
+<span class="ln">137</span>test.11.end
+<span class="ln">138</span>test.12
+<span class="ln">139</span>*#12. the second card of the hunt in the garden
+<span class="ln">140</span> description = &#x27;the second card of the hunt in the garden&#x27;
+<span class="ln">141</span> expected = &#x27;the mailbox: Go to the oak tree.&#x27;
+<span class="ln">142</span> property = &#x27;second&#x27;
+<span class="ln">143</span> input.places = &#x27;the shed;the oak tree;the mailbox;the bird bath&#x27;
+<span class="ln">144</span> :&lt;compiled&gt;
+<span class="ln">145</span> :(test.after)
+<span class="ln">146</span>test.12.end
+<span class="ln">147</span>test.13
+<span class="ln">148</span>*#13. the second card of the hunt for a rainy day
+<span class="ln">149</span> description = &#x27;the second card of the hunt for a rainy day&#x27;
+<span class="ln">150</span> expected = &#x27;the hall: Go to the stairs.&#x27;
+<span class="ln">151</span> property = &#x27;second&#x27;
+<span class="ln">152</span> input.places = &#x27;the old trunk;the attic;the stairs;the hall;the porch&#x27;
+<span class="ln">153</span> :&lt;compiled&gt;
+<span class="ln">154</span> :(test.after)
+<span class="ln">155</span>test.13.end
+<span class="ln">156</span>test.14
+<span class="ln">157</span>*#14. the trail of a hunt with the treasure and nothing else
+<span class="ln">158</span> description = &#x27;the trail of a hunt with the treasure and nothing else&#x27;
+<span class="ln">159</span> expected = &#x27;the shed&#x27;
+<span class="ln">160</span> property = &#x27;trail&#x27;
+<span class="ln">161</span> input.places = &#x27;the shed&#x27;
+<span class="ln">162</span> :&lt;compiled&gt;
+<span class="ln">163</span> :(test.after)
+<span class="ln">164</span>test.14.end
+<span class="ln">165</span>test.15
+<span class="ln">166</span>*#15. the trail of a hunt of two
+<span class="ln">167</span> description = &#x27;the trail of a hunt of two&#x27;
+<span class="ln">168</span> expected = &#x27;the oak tree &gt; the shed&#x27;
+<span class="ln">169</span> property = &#x27;trail&#x27;
+<span class="ln">170</span> input.places = &#x27;the shed;the oak tree&#x27;
+<span class="ln">171</span> :&lt;compiled&gt;
+<span class="ln">172</span> :(test.after)
+<span class="ln">173</span>test.15.end
+<span class="ln">174</span>test.16
+<span class="ln">175</span>*#16. the trail of the hunt in the garden
+<span class="ln">176</span> description = &#x27;the trail of the hunt in the garden&#x27;
+<span class="ln">177</span> expected = &#x27;the bird bath &gt; the mailbox &gt; the oak tree &gt; the shed&#x27;
+<span class="ln">178</span> property = &#x27;trail&#x27;
+<span class="ln">179</span> input.places = &#x27;the shed;the oak tree;the mailbox;the bird bath&#x27;
+<span class="ln">180</span> :&lt;compiled&gt;
+<span class="ln">181</span> :(test.after)
+<span class="ln">182</span>test.16.end
+<span class="ln">183</span>test.17
+<span class="ln">184</span>*#17. the trail of the hunt for a rainy day
+<span class="ln">185</span> description = &#x27;the trail of the hunt for a rainy day&#x27;
+<span class="ln">186</span> expected = &#x27;the porch &gt; the hall &gt; the stairs &gt; the attic &gt; the old trunk&#x27;
+<span class="ln">187</span> property = &#x27;trail&#x27;
+<span class="ln">188</span> input.places = &#x27;the old trunk;the attic;the stairs;the hall;the porch&#x27;
+<span class="ln">189</span> :&lt;compiled&gt;
+<span class="ln">190</span> :(test.after)
+<span class="ln">191</span>test.17.end
+<span class="ln">192</span>tests.done
+<span class="ln">193</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">194</span> &amp;CODE = fail.count
+<span class="ln">195</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>*  Scavenger Hunt
+<span class="ln">2</span>
+<span class="ln">3</span>*  1. The data type clue, with the fields place, hint and next.
+<span class="ln">4</span>  DATA(&#x27;clue(place,hint,next)&#x27;)
+<span class="ln">5</span>
+<span class="ln">6</span>*  2. describe(card)
+<span class="ln">7</span>  DEFINE(&#x27;describe(card)&#x27;)  :(describe_end)
+<span class="ln">8</span>describe
+<span class="ln">9</span>  describe = place(card) &#x27;: &#x27; hint(card)  :(RETURN)
+<span class="ln">10</span>describe_end
+<span class="ln">11</span>
+<span class="ln">12</span>*  3. move(card,spot)
+<span class="ln">13</span>  DEFINE(&#x27;move(card,spot)&#x27;)  :(move_end)
+<span class="ln">14</span>move
+<span class="ln">15</span>  place(card) = spot  :(RETURN)
+<span class="ln">16</span>move_end
+<span class="ln">17</span>
+<span class="ln">18</span>*  4. lay_trail(places): each place makes a card that is put in front of
+<span class="ln">19</span>*     the cards made so far.  The function&#x27;s own name holds the trail, and
+<span class="ln">20</span>*     it holds the null string when the function starts.
+<span class="ln">21</span>  DEFINE(&#x27;lay_trail(places)spot,words&#x27;)  :(lay_trail_end)
+<span class="ln">22</span>lay_trail
+<span class="ln">23</span>  places = places &#x27;;&#x27;
+<span class="ln">24</span>lay_trail_next  places ? POS(0) BREAK(&#x27;;&#x27;) . spot &#x27;;&#x27; =  :F(RETURN)
+<span class="ln">25</span>  words = &#x27;The treasure is here.&#x27;
+<span class="ln">26</span>  words = DIFFER(lay_trail) &#x27;Go to &#x27; place(lay_trail) &#x27;.&#x27;
+<span class="ln">27</span>  lay_trail = clue(spot, words, lay_trail)  :(lay_trail_next)
+<span class="ln">28</span>lay_trail_end
+<span class="ln">29</span>
+<span class="ln">30</span>*  5. trail(card)
+<span class="ln">31</span>  DEFINE(&#x27;trail(card)&#x27;)  :(trail_end)
+<span class="ln">32</span>trail
+<span class="ln">33</span>  trail = DIFFER(card) trail place(card) &#x27; &gt; &#x27;  :F(trail_made)
+<span class="ln">34</span>  card = next(card)  :(trail)
+<span class="ln">35</span>trail_made  trail ? &#x27; &gt; &#x27; RPOS(0) =  :(RETURN)
+<span class="ln">36</span>trail_end
+<span class="ln">37</span>
+<span class="ln">38</span>*-----------------------------------------------------------------------
+<span class="ln">39</span>*  The tests call your functions from here.  Leave these lines as they are.
+<span class="ln">40</span>*  The first two go to the section of the test when the type clue exists,
+<span class="ln">41</span>*  and print a line when it does not.
+<span class="ln">42</span>
+<span class="ln">43</span>  FUNCTION(&#x27;clue&#x27;)  :S($(&#x27;call_&#x27; property))
+<span class="ln">44</span>  OUTPUT = &#x27;The data type clue is not defined yet.&#x27;  :(done)
+<span class="ln">45</span>
+<span class="ln">46</span>call_fields
+<span class="ln">47</span>  card = clue(input.place, input.hint)
+<span class="ln">48</span>  result = place(card) &#x27; / &#x27; hint(card)  :(done)
+<span class="ln">49</span>
+<span class="ln">50</span>call_describe
+<span class="ln">51</span>  result = describe(clue(input.place, input.hint))  :(done)
+<span class="ln">52</span>
+<span class="ln">53</span>call_move
+<span class="ln">54</span>  card = clue(input.place, input.hint)
+<span class="ln">55</span>  move(card, input.spot)
+<span class="ln">56</span>  result = describe(card)  :(done)
+<span class="ln">57</span>
+<span class="ln">58</span>call_lay_trail
+<span class="ln">59</span>  result = describe(lay_trail(input.places))  :(done)
+<span class="ln">60</span>
+<span class="ln">61</span>call_second
+<span class="ln">62</span>  card = next(lay_trail(input.places))
+<span class="ln">63</span>  result = &#x27;The first card leads nowhere.&#x27;
+<span class="ln">64</span>  result = DIFFER(card) describe(card)  :(done)
+<span class="ln">65</span>
+<span class="ln">66</span>call_trail
+<span class="ln">67</span>  result = trail(lay_trail(input.places))  :(done)
+<span class="ln">68</span>
+<span class="ln">69</span>done
+<span class="ln">70</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    <article class="content"><h1>Introduction</h1>
+<h2>Defined Data Types</h2>
+<p>A SNOBOL4 program can define data types of its own.
+A value of such a type is a record: a few fields, each with a name, that travel together as one value.</p>
+<h3>Defining a type</h3>
+<p>The function <code>DATA</code> defines a type from a prototype string.
+The prototype gives the name of the type and, in parentheses, the names of its fields.
+Write it without blanks, like the prototype of <code>DEFINE</code>.</p>
+<p>The call <code>DATA('planet(called,moons)')</code> makes three functions.
+<code>planet</code> makes a new record, and its arguments become the fields, in the order of the prototype.
+<code>called</code> and <code>moons</code> each take a record and give the value of that field.
+A field and a variable may have the same name: they do not get in each other's way.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  mars = planet('Mars', 2)
+  OUTPUT = called(mars) ' has ' moons(mars) ' moons'
+</code></pre>
+<pre><code class="language-text">Mars has 2 moons
+</code></pre>
+<p>A field that gets no argument holds the null string.</p>
+<p>Printing a record does not show its fields: <code>OUTPUT = mars</code> prints only the name of the type, in capitals, <code>PLANET</code>.
+A record cannot be joined to a string either: <code>'[' mars ']'</code> stops the program with the error <code>Illegal data type</code>.
+A program that wants to see a record has a function that makes a string from the fields.</p>
+<h3>Changing a field</h3>
+<p>A field function can also stand on the left of an assignment, and then it changes the field.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  neptune = planet('Neptune', 14)
+  moons(neptune) = moons(neptune) + 2
+  OUTPUT = called(neptune) ' has ' moons(neptune) ' moons'
+</code></pre>
+<pre><code class="language-text">Neptune has 16 moons
+</code></pre>
+<h3>Records and functions</h3>
+<p>A record is not copied when it is assigned to another variable or passed to a function.
+The function works on the very record that it was given, so a change that it makes is still there after it returns.</p>
+<pre><code class="language-snobol4">  DATA('planet(called,moons)')
+  DEFINE('discover(world)')  :(discover_end)
+discover  moons(world) = moons(world) + 1  :(RETURN)
+discover_end
+  neptune = planet('Neptune', 14)
+  discover(neptune)
+  discover(neptune)
+  OUTPUT = moons(neptune)
+</code></pre>
+<pre><code class="language-text">16
+</code></pre>
+<h3>Records that lead to records</h3>
+<p>A field can hold any value, and that includes another record.
+A type with a field for the record that comes next makes a chain, which can be as long as you like.</p>
+<p>A chain is built from its far end, and each new record is put in front of the chain that is there already.
+The new record gets the chain so far as its last field.
+Then the variable is given the new record, and so it holds the longer chain.
+The null string is the chain without records, so one statement in a loop does all the building.</p>
+<pre><code class="language-snobol4">  DATA('port(town,onward)')
+  towns = 'SOUTHEND MIDWAY NORTHPORT '
+  route =
+more  towns ? POS(0) BREAK(' ') . stop ' ' =  :F(sail)
+  route = port(stop, route)  :(more)
+sail  here = route
+step  OUTPUT = DIFFER(here) town(here)  :F(ashore)
+  here = onward(here)  :(step)
+ashore
+</code></pre>
+<pre><code class="language-text">NORTHPORT
+MIDWAY
+SOUTHEND
+</code></pre>
+<p>The town that was put in front last comes out first.</p>
+<p>The second loop follows the chain.
+<code>here</code> steps from record to record through the field <code>onward</code>, and the null string in that field of the last record ends the loop.
+The test stands in front of the field function, because a field function that is given the null string stops the program with the error <code>Null string in illegal context</code>.</p>
+</article>
+    <details class="hints"><summary>Stuck? Reveal the general hints</summary><ul>
+<li><code>DATA</code> and <code>DEFINE</code> both take a prototype string, and neither prototype may have a blank in it.</li>
+<li>Every label in the file must be different, so start the labels inside a function with the function's name.</li>
+<li>A function that does not return a value still has to leave with <code>:(RETURN)</code>.</li>
+<li>Until the type exists, the tests print <code>The data type clue is not defined yet.</code></li>
+<li>The tutorial has a section on <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/ch6.htm#6.2">program-defined data types</a>.</li>
+</ul>
+</details>
+    <article class="content"><h1>Instructions</h1><p>Cleo is nine today, and the garden is full of hidden cards.
+In this exercise you are going to write some code for the scavenger hunt at her birthday party.</p>
+<p>The hunt is a trail of clues.
+Each clue is a card that is hidden at some place in the garden, and the hint that is written on it tells the children where to look for the next card.
+You keep track of the cards with a data type of your own.</p>
+<p>Define the type and the four functions in the upper part of the stub.
+The lower part of the stub calls them for the tests: leave it as it is.</p>
+</article>
+    <details class="task" open><summary><span class="task-n">Task 1</span>Define the clue</summary><div class="content"><p>Define a data type <code>clue</code> with three fields, in this order: <code>place</code>, <code>hint</code>, and <code>next</code>.
+The place is where the card is hidden, the hint is what is written on it, and <code>next</code> is the card that the hint leads to.</p>
+<pre><code class="language-snobol4">  card = clue('the bird bath', 'Look where the letters land.')
+  OUTPUT = place(card)
+</code></pre>
+<pre><code class="language-text">the bird bath
+</code></pre>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>The prototype has the name of the type, and then the names of the fields in parentheses with commas between them.</li>
+<li>One call of <code>DATA</code> is all that this task needs.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 2</span>Describe a clue</summary><div class="content"><p>For your own list you want every card on one line.
+Define a function <code>describe</code> that takes a card and returns its place, a colon, a blank, and its hint.</p>
+<pre><code class="language-snobol4">  card = clue('the bird bath', 'Look where the letters land.')
+  OUTPUT = describe(card)
+</code></pre>
+<pre><code class="language-text">the bird bath: Look where the letters land.
+</code></pre>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Each field name is a function that takes a card and gives the value of that field.</li>
+<li>Join the three parts by writing them side by side.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 3</span>Hide a clue somewhere else</summary><div class="content"><p>It looks like rain, and some of the cards have to move to a dry place.
+Define a function <code>move</code> that takes a card and a place, and changes the place of that card.
+It does not have to return a value.</p>
+<pre><code class="language-snobol4">  card = clue('the bird bath', 'Look where the letters land.')
+  move(card, 'the porch')
+  OUTPUT = describe(card)
+</code></pre>
+<pre><code class="language-text">the porch: Look where the letters land.
+</code></pre>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>A field function can stand on the left of an assignment.</li>
+<li>The function gets the card itself, not a copy, so the change is still there after it returns.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 4</span>Lay the trail</summary><div class="content"><p>A trail is laid from its far end.
+You hide the treasure first, then the card that leads to the treasure, then the card that leads to that card, and the card that you hide last is the one that the children get first.</p>
+<p>Define a function <code>lay_trail</code> that takes the places in the order in which you hide the cards, as one string with semicolons between them, and returns the card that the children get first.</p>
+<pre><code class="language-text">the shed;the oak tree;the mailbox;the bird bath
+</code></pre>
+<p>The function writes the hints itself.
+The card at the first place of the string is the one at the treasure, and its hint is <code>The treasure is here.</code>
+The hint of every other card is <code>Go to</code>, a blank, the place of the card that it leads to, and a period.</p>
+<pre><code class="language-snobol4">  card = lay_trail('the shed;the oak tree;the mailbox;the bird bath')
+  OUTPUT = describe(card)
+  OUTPUT = describe(next(card))
+</code></pre>
+<pre><code class="language-text">the bird bath: Go to the mailbox.
+the mailbox: Go to the oak tree.
+</code></pre>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>Join a semicolon to the end of the string, and take one place off its front at a time, as the Replacement concept shows.</li>
+<li>A new card is put in front of the trail that is there already: the trail so far is the third argument of <code>clue</code>, and the new card is the trail from then on.</li>
+<li>A trail without cards is the null string, and <code>DIFFER</code> with one argument tells you whether there is a card to lead to.</li>
+<li>A variable may have the name of a field, such as <code>place</code> or <code>hint</code>.</li>
+<li>The place for the hint is a field of the card that the new card leads to.</li>
+<li>Inside a function, its own name is a variable that holds the null string at the start: it can hold the trail while it grows.</li>
+</ul>
+</details></details><details class="task" open><summary><span class="task-n">Task 5</span>Walk the trail</summary><div class="content"><p>Before the party starts you walk the whole trail once, to see that no card is missing.
+Define a function <code>trail</code> that takes the first card and returns the places of all the cards from there to the end of the trail, in order, with <code>&gt;</code> between them.
+The last card of a trail is the one that has no next card.</p>
+<pre><code class="language-snobol4">  card = lay_trail('the shed;the oak tree;the mailbox;the bird bath')
+  OUTPUT = trail(card)
+</code></pre>
+<pre><code class="language-text">the bird bath &gt; the mailbox &gt; the oak tree &gt; the shed
+</code></pre>
+</div><details class="hints"><summary>Stuck? Reveal hints</summary><ul>
+<li>The parameter of a function is a variable of its own, so the loop can use it to step along the trail.</li>
+<li><code>DIFFER(card)</code> fails when <code>card</code> is the null string, which is what the field <code>next</code> of the last card holds.</li>
+<li>Test the card before you ask for one of its fields: a field function that is given the null string stops the program.</li>
+<li>Put <code>&gt;</code> behind every place, and take the last one off at the end.</li>
+</ul>
+</details></details>
+    
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

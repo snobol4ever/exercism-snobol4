@@ -1,0 +1,187 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./poetry-club-door-policy.sno') :s(file.exists)
+ output = 'file ./poetry-club-door-policy.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. the first letter of line 1 of the front door poem
+ description = 'the first letter of line 1 of the front door poem'
+ expected = 'S'
+ property = 'front_door_response'
+ input.line = 'Soft on the roof'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. the first letter of line 2 of the front door poem
+ description = 'the first letter of line 2 of the front door poem'
+ expected = 'N'
+ property = 'front_door_response'
+ input.line = 'Nothing to hear'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. the first letter of line 3 of the front door poem
+ description = 'the first letter of line 3 of the front door poem'
+ expected = 'O'
+ property = 'front_door_response'
+ input.line = 'Over the hedge'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. the first letter of line 4 of the front door poem
+ description = 'the first letter of line 4 of the front door poem'
+ expected = 'W'
+ property = 'front_door_response'
+ input.line = 'White by the door'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. the front door password from SNOW
+ description = 'the front door password from SNOW'
+ expected = 'Snow'
+ property = 'front_door_password'
+ input.word = 'SNOW'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. the front door password from snow
+ description = 'the front door password from snow'
+ expected = 'Snow'
+ property = 'front_door_password'
+ input.word = 'snow'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. the front door password from sNoW
+ description = 'the front door password from sNoW'
+ expected = 'Snow'
+ property = 'front_door_password'
+ input.word = 'sNoW'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. the front door password from WINTER
+ description = 'the front door password from WINTER'
+ expected = 'Winter'
+ property = 'front_door_password'
+ input.word = 'WINTER'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. the front door password from a word of one letter
+ description = 'the front door password from a word of one letter'
+ expected = 'O'
+ property = 'front_door_password'
+ input.word = 'o'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. the last letter of line 1 of the back door poem
+ description = 'the last letter of line 1 of the back door poem'
+ expected = 'm'
+ property = 'back_door_response'
+ input.line = 'Quiet in the room'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. the last letter of line 2 of the back door poem (with blanks after it)
+ description = 'the last letter of line 2 of the back door poem (with blanks after it)'
+ expected = 'o'
+ property = 'back_door_response'
+ input.line = 'Nobody says hello   '
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. the last letter of line 3 of the back door poem (with blanks after it)
+ description = 'the last letter of line 3 of the back door poem (with blanks after it)'
+ expected = 'o'
+ property = 'back_door_response'
+ input.line = 'The kettle sings too '
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. the last letter of line 4 of the back door poem
+ description = 'the last letter of line 4 of the back door poem'
+ expected = 'n'
+ property = 'back_door_response'
+ input.line = 'And then the rain'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. four knocks for Snow
+ description = 'four knocks for Snow'
+ expected = 'knock knock knock knock'
+ property = 'knocks'
+ input.word = 'Snow'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. six knocks for Winter
+ description = 'six knocks for Winter'
+ expected = 'knock knock knock knock knock knock'
+ property = 'knocks'
+ input.word = 'Winter'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. three knocks for Sun
+ description = 'three knocks for Sun'
+ expected = 'knock knock knock'
+ property = 'knocks'
+ input.word = 'Sun'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. one knock for a password of one letter
+ description = 'one knock for a password of one letter'
+ expected = 'knock'
+ property = 'knocks'
+ input.word = 'O'
+ :<compiled>
+ :(test.after)
+test.17.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

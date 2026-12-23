@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordy · SNOBOL4 track preview</title>
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html"><span class="mark">S4</span>SNOBOL4 track</a>
+  <span class="local">preview · not Exercism's own pages</span>
+  <nav><a href="../index.html">Track</a><a href="../syllabus.html">Syllabus</a><a href="../exercises.html">Exercises</a><a href="../docs/installation.html">Docs</a><a href="../beads.html">Diagrams</a><a href="../about.html">About this preview</a>
+  <button id="theme" type="button" title="Switch between the light and the dark theme">Dark theme</button></nav>
+</header>
+<div class="crumbs"><a href="../index.html">Track</a><span class="sep">/</span><a href="../exercises.html">Exercises</a><span class="sep">/</span><span>Wordy</span></div>
+<main class="wide">
+<div class="exercise-head"><span class="ex-icon">W</span><h1>Wordy</h1>
+<span class="muted">practice exercise · <span class="diff hard">hard</span></span></div>
+<div class="split">
+  <section class="files">
+    <div class="tabs" data-tabs><button type="button" class="tab on" data-tab="f0">wordy.sno<small>your file</small></button><button type="button" class="tab" data-tab="f1">test.sno<small>the tests</small></button><button type="button" class="tab" data-tab="f2">example.sno<small>the model solution: students never see it</small></button></div>
+    <div class="pane on" data-pane="f0"><pre class="editor"><code><span class="ln">1</span>* STRING data from INPUT.QUESTION
+<span class="ln">2</span>* Output to RESULT as INTEGER or STRING
+<span class="ln">3</span> RESULT = 0
+<span class="ln">4</span>END
+</code></pre></div><div class="pane" data-pane="f1"><pre class="editor"><code><span class="ln">1</span>-include &#x27;bq.sno&#x27;
+<span class="ln">2</span>-include &#x27;lib/inhale.sno&#x27;
+<span class="ln">3</span>-include &#x27;lib/whereami.sno&#x27;
+<span class="ln">4</span>-include &#x27;lib/cmprep.sno&#x27;
+<span class="ln">5</span>-include &#x27;lib/nextword.sno&#x27;
+<span class="ln">6</span>-include &#x27;lib/listtests.sno&#x27;
+<span class="ln">7</span> pass.count = 0
+<span class="ln">8</span> fail.count = 0
+<span class="ln">9</span> test.count = 0
+<span class="ln">10</span> corecode = inhale(&#x27;./wordy.sno&#x27;) :s(file.exists)
+<span class="ln">11</span> output = &#x27;file ./wordy.sno not found&#x27; :(end)
+<span class="ln">12</span>file.exists
+<span class="ln">13</span> codeblock = corecode &#x27;; :(test.after)&#x27;
+<span class="ln">14</span> compiled = code(codeblock)
+<span class="ln">15</span> testlist = host(0)
+<span class="ln">16</span> testlist pos(0) &quot;-list&quot; rpos(0) :f(test.numbers)
+<span class="ln">17</span> listtests()
+<span class="ln">18</span> :(end)
+<span class="ln">19</span>test.numbers
+<span class="ln">20</span> ident(testlist) :f(test.loop)
+<span class="ln">21</span> testlist = &#x27;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27&#x27;
+<span class="ln">22</span>test.loop
+<span class="ln">23</span> testitem = nextword(testlist)
+<span class="ln">24</span> testno = testitem&lt;1&gt;
+<span class="ln">25</span> :($(&#x27;test.&#x27; testno))
+<span class="ln">26</span>test.after
+<span class="ln">27</span> output = cmprep(description, result, expected)
+<span class="ln">28</span> ident(testitem&lt;2&gt;) :s(tests.done)
+<span class="ln">29</span> testlist = testitem&lt;2&gt;
+<span class="ln">30</span> :(test.loop)
+<span class="ln">31</span>test.1
+<span class="ln">32</span>*#1. just a number
+<span class="ln">33</span> description = &#x27;just a number&#x27;
+<span class="ln">34</span> expected = 5
+<span class="ln">35</span> property = &#x27;answer&#x27;
+<span class="ln">36</span> input.question = &#x27;What is 5?&#x27;
+<span class="ln">37</span> :&lt;compiled&gt;
+<span class="ln">38</span> :(test.after)
+<span class="ln">39</span>test.1.end
+<span class="ln">40</span>test.2
+<span class="ln">41</span>*#2. just a zero
+<span class="ln">42</span> description = &#x27;just a zero&#x27;
+<span class="ln">43</span> expected = 0
+<span class="ln">44</span> property = &#x27;answer&#x27;
+<span class="ln">45</span> input.question = &#x27;What is 0?&#x27;
+<span class="ln">46</span> :&lt;compiled&gt;
+<span class="ln">47</span> :(test.after)
+<span class="ln">48</span>test.2.end
+<span class="ln">49</span>test.3
+<span class="ln">50</span>*#3. just a negative number
+<span class="ln">51</span> description = &#x27;just a negative number&#x27;
+<span class="ln">52</span> expected = -123
+<span class="ln">53</span> property = &#x27;answer&#x27;
+<span class="ln">54</span> input.question = &#x27;What is -123?&#x27;
+<span class="ln">55</span> :&lt;compiled&gt;
+<span class="ln">56</span> :(test.after)
+<span class="ln">57</span>test.3.end
+<span class="ln">58</span>test.4
+<span class="ln">59</span>*#4. addition
+<span class="ln">60</span> description = &#x27;addition&#x27;
+<span class="ln">61</span> expected = 2
+<span class="ln">62</span> property = &#x27;answer&#x27;
+<span class="ln">63</span> input.question = &#x27;What is 1 plus 1?&#x27;
+<span class="ln">64</span> :&lt;compiled&gt;
+<span class="ln">65</span> :(test.after)
+<span class="ln">66</span>test.4.end
+<span class="ln">67</span>test.5
+<span class="ln">68</span>*#5. addition with a left hand zero
+<span class="ln">69</span> description = &#x27;addition with a left hand zero&#x27;
+<span class="ln">70</span> expected = 2
+<span class="ln">71</span> property = &#x27;answer&#x27;
+<span class="ln">72</span> input.question = &#x27;What is 0 plus 2?&#x27;
+<span class="ln">73</span> :&lt;compiled&gt;
+<span class="ln">74</span> :(test.after)
+<span class="ln">75</span>test.5.end
+<span class="ln">76</span>test.6
+<span class="ln">77</span>*#6. addition with a right hand zero
+<span class="ln">78</span> description = &#x27;addition with a right hand zero&#x27;
+<span class="ln">79</span> expected = 3
+<span class="ln">80</span> property = &#x27;answer&#x27;
+<span class="ln">81</span> input.question = &#x27;What is 3 plus 0?&#x27;
+<span class="ln">82</span> :&lt;compiled&gt;
+<span class="ln">83</span> :(test.after)
+<span class="ln">84</span>test.6.end
+<span class="ln">85</span>test.7
+<span class="ln">86</span>*#7. more addition
+<span class="ln">87</span> description = &#x27;more addition&#x27;
+<span class="ln">88</span> expected = 55
+<span class="ln">89</span> property = &#x27;answer&#x27;
+<span class="ln">90</span> input.question = &#x27;What is 53 plus 2?&#x27;
+<span class="ln">91</span> :&lt;compiled&gt;
+<span class="ln">92</span> :(test.after)
+<span class="ln">93</span>test.7.end
+<span class="ln">94</span>test.8
+<span class="ln">95</span>*#8. addition with negative numbers
+<span class="ln">96</span> description = &#x27;addition with negative numbers&#x27;
+<span class="ln">97</span> expected = -11
+<span class="ln">98</span> property = &#x27;answer&#x27;
+<span class="ln">99</span> input.question = &#x27;What is -1 plus -10?&#x27;
+<span class="ln">100</span> :&lt;compiled&gt;
+<span class="ln">101</span> :(test.after)
+<span class="ln">102</span>test.8.end
+<span class="ln">103</span>test.9
+<span class="ln">104</span>*#9. large addition
+<span class="ln">105</span> description = &#x27;large addition&#x27;
+<span class="ln">106</span> expected = 45801
+<span class="ln">107</span> property = &#x27;answer&#x27;
+<span class="ln">108</span> input.question = &#x27;What is 123 plus 45678?&#x27;
+<span class="ln">109</span> :&lt;compiled&gt;
+<span class="ln">110</span> :(test.after)
+<span class="ln">111</span>test.9.end
+<span class="ln">112</span>test.10
+<span class="ln">113</span>*#10. subtraction
+<span class="ln">114</span> description = &#x27;subtraction&#x27;
+<span class="ln">115</span> expected = 16
+<span class="ln">116</span> property = &#x27;answer&#x27;
+<span class="ln">117</span> input.question = &#x27;What is 4 minus -12?&#x27;
+<span class="ln">118</span> :&lt;compiled&gt;
+<span class="ln">119</span> :(test.after)
+<span class="ln">120</span>test.10.end
+<span class="ln">121</span>test.11
+<span class="ln">122</span>*#11. multiplication
+<span class="ln">123</span> description = &#x27;multiplication&#x27;
+<span class="ln">124</span> expected = -75
+<span class="ln">125</span> property = &#x27;answer&#x27;
+<span class="ln">126</span> input.question = &#x27;What is -3 multiplied by 25?&#x27;
+<span class="ln">127</span> :&lt;compiled&gt;
+<span class="ln">128</span> :(test.after)
+<span class="ln">129</span>test.11.end
+<span class="ln">130</span>test.12
+<span class="ln">131</span>*#12. division
+<span class="ln">132</span> description = &#x27;division&#x27;
+<span class="ln">133</span> expected = -11
+<span class="ln">134</span> property = &#x27;answer&#x27;
+<span class="ln">135</span> input.question = &#x27;What is 33 divided by -3?&#x27;
+<span class="ln">136</span> :&lt;compiled&gt;
+<span class="ln">137</span> :(test.after)
+<span class="ln">138</span>test.12.end
+<span class="ln">139</span>test.13
+<span class="ln">140</span>*#13. multiple additions
+<span class="ln">141</span> description = &#x27;multiple additions&#x27;
+<span class="ln">142</span> expected = 3
+<span class="ln">143</span> property = &#x27;answer&#x27;
+<span class="ln">144</span> input.question = &#x27;What is 1 plus 1 plus 1?&#x27;
+<span class="ln">145</span> :&lt;compiled&gt;
+<span class="ln">146</span> :(test.after)
+<span class="ln">147</span>test.13.end
+<span class="ln">148</span>test.14
+<span class="ln">149</span>*#14. addition and subtraction
+<span class="ln">150</span> description = &#x27;addition and subtraction&#x27;
+<span class="ln">151</span> expected = 8
+<span class="ln">152</span> property = &#x27;answer&#x27;
+<span class="ln">153</span> input.question = &#x27;What is 1 plus 5 minus -2?&#x27;
+<span class="ln">154</span> :&lt;compiled&gt;
+<span class="ln">155</span> :(test.after)
+<span class="ln">156</span>test.14.end
+<span class="ln">157</span>test.15
+<span class="ln">158</span>*#15. multiple subtraction
+<span class="ln">159</span> description = &#x27;multiple subtraction&#x27;
+<span class="ln">160</span> expected = 3
+<span class="ln">161</span> property = &#x27;answer&#x27;
+<span class="ln">162</span> input.question = &#x27;What is 20 minus 4 minus 13?&#x27;
+<span class="ln">163</span> :&lt;compiled&gt;
+<span class="ln">164</span> :(test.after)
+<span class="ln">165</span>test.15.end
+<span class="ln">166</span>test.16
+<span class="ln">167</span>*#16. subtraction then addition
+<span class="ln">168</span> description = &#x27;subtraction then addition&#x27;
+<span class="ln">169</span> expected = 14
+<span class="ln">170</span> property = &#x27;answer&#x27;
+<span class="ln">171</span> input.question = &#x27;What is 17 minus 6 plus 3?&#x27;
+<span class="ln">172</span> :&lt;compiled&gt;
+<span class="ln">173</span> :(test.after)
+<span class="ln">174</span>test.16.end
+<span class="ln">175</span>test.17
+<span class="ln">176</span>*#17. multiple multiplication
+<span class="ln">177</span> description = &#x27;multiple multiplication&#x27;
+<span class="ln">178</span> expected = -12
+<span class="ln">179</span> property = &#x27;answer&#x27;
+<span class="ln">180</span> input.question = &#x27;What is 2 multiplied by -2 multiplied by 3?&#x27;
+<span class="ln">181</span> :&lt;compiled&gt;
+<span class="ln">182</span> :(test.after)
+<span class="ln">183</span>test.17.end
+<span class="ln">184</span>test.18
+<span class="ln">185</span>*#18. addition and multiplication
+<span class="ln">186</span> description = &#x27;addition and multiplication&#x27;
+<span class="ln">187</span> expected = -8
+<span class="ln">188</span> property = &#x27;answer&#x27;
+<span class="ln">189</span> input.question = &#x27;What is -3 plus 7 multiplied by -2?&#x27;
+<span class="ln">190</span> :&lt;compiled&gt;
+<span class="ln">191</span> :(test.after)
+<span class="ln">192</span>test.18.end
+<span class="ln">193</span>test.19
+<span class="ln">194</span>*#19. multiple division
+<span class="ln">195</span> description = &#x27;multiple division&#x27;
+<span class="ln">196</span> expected = 2
+<span class="ln">197</span> property = &#x27;answer&#x27;
+<span class="ln">198</span> input.question = &#x27;What is -12 divided by 2 divided by -3?&#x27;
+<span class="ln">199</span> :&lt;compiled&gt;
+<span class="ln">200</span> :(test.after)
+<span class="ln">201</span>test.19.end
+<span class="ln">202</span>test.20
+<span class="ln">203</span>*#20. unknown operation
+<span class="ln">204</span> description = &#x27;unknown operation&#x27;
+<span class="ln">205</span> expected = &#x27;unknown operation&#x27;
+<span class="ln">206</span> property = &#x27;answer&#x27;
+<span class="ln">207</span> input.question = &#x27;What is 52 cubed?&#x27;
+<span class="ln">208</span> :&lt;compiled&gt;
+<span class="ln">209</span> :(test.after)
+<span class="ln">210</span>test.20.end
+<span class="ln">211</span>test.21
+<span class="ln">212</span>*#21. Non math question
+<span class="ln">213</span> description = &#x27;Non math question&#x27;
+<span class="ln">214</span> expected = &#x27;unknown operation&#x27;
+<span class="ln">215</span> property = &#x27;answer&#x27;
+<span class="ln">216</span> input.question = &#x27;Who is the President of the United States?&#x27;
+<span class="ln">217</span> :&lt;compiled&gt;
+<span class="ln">218</span> :(test.after)
+<span class="ln">219</span>test.21.end
+<span class="ln">220</span>test.22
+<span class="ln">221</span>*#22. reject problem missing an operand
+<span class="ln">222</span> description = &#x27;reject problem missing an operand&#x27;
+<span class="ln">223</span> expected = &#x27;syntax error&#x27;
+<span class="ln">224</span> property = &#x27;answer&#x27;
+<span class="ln">225</span> input.question = &#x27;What is 1 plus?&#x27;
+<span class="ln">226</span> :&lt;compiled&gt;
+<span class="ln">227</span> :(test.after)
+<span class="ln">228</span>test.22.end
+<span class="ln">229</span>test.23
+<span class="ln">230</span>*#23. reject problem with no operands or operators
+<span class="ln">231</span> description = &#x27;reject problem with no operands or operators&#x27;
+<span class="ln">232</span> expected = &#x27;syntax error&#x27;
+<span class="ln">233</span> property = &#x27;answer&#x27;
+<span class="ln">234</span> input.question = &#x27;What is?&#x27;
+<span class="ln">235</span> :&lt;compiled&gt;
+<span class="ln">236</span> :(test.after)
+<span class="ln">237</span>test.23.end
+<span class="ln">238</span>test.24
+<span class="ln">239</span>*#24. reject two operations in a row
+<span class="ln">240</span> description = &#x27;reject two operations in a row&#x27;
+<span class="ln">241</span> expected = &#x27;syntax error&#x27;
+<span class="ln">242</span> property = &#x27;answer&#x27;
+<span class="ln">243</span> input.question = &#x27;What is 1 plus plus 2?&#x27;
+<span class="ln">244</span> :&lt;compiled&gt;
+<span class="ln">245</span> :(test.after)
+<span class="ln">246</span>test.24.end
+<span class="ln">247</span>test.25
+<span class="ln">248</span>*#25. reject two numbers in a row
+<span class="ln">249</span> description = &#x27;reject two numbers in a row&#x27;
+<span class="ln">250</span> expected = &#x27;syntax error&#x27;
+<span class="ln">251</span> property = &#x27;answer&#x27;
+<span class="ln">252</span> input.question = &#x27;What is 1 plus 2 1?&#x27;
+<span class="ln">253</span> :&lt;compiled&gt;
+<span class="ln">254</span> :(test.after)
+<span class="ln">255</span>test.25.end
+<span class="ln">256</span>test.26
+<span class="ln">257</span>*#26. reject postfix notation
+<span class="ln">258</span> description = &#x27;reject postfix notation&#x27;
+<span class="ln">259</span> expected = &#x27;syntax error&#x27;
+<span class="ln">260</span> property = &#x27;answer&#x27;
+<span class="ln">261</span> input.question = &#x27;What is 1 2 plus?&#x27;
+<span class="ln">262</span> :&lt;compiled&gt;
+<span class="ln">263</span> :(test.after)
+<span class="ln">264</span>test.26.end
+<span class="ln">265</span>test.27
+<span class="ln">266</span>*#27. reject prefix notation
+<span class="ln">267</span> description = &#x27;reject prefix notation&#x27;
+<span class="ln">268</span> expected = &#x27;syntax error&#x27;
+<span class="ln">269</span> property = &#x27;answer&#x27;
+<span class="ln">270</span> input.question = &#x27;What is plus 1 2?&#x27;
+<span class="ln">271</span> :&lt;compiled&gt;
+<span class="ln">272</span> :(test.after)
+<span class="ln">273</span>test.27.end
+<span class="ln">274</span>tests.done
+<span class="ln">275</span> output = test.count &quot; tests. &quot; pass.count &quot; passes, &quot; fail.count &quot; failures.&quot;
+<span class="ln">276</span> &amp;CODE = fail.count
+<span class="ln">277</span>END
+</code></pre></div><div class="pane" data-pane="f2"><pre class="editor"><code><span class="ln">1</span>  DEFINE(&#x27;start_with(operand)&#x27;)
+<span class="ln">2</span>  DEFINE(&#x27;add_operand(operand)&#x27;)
+<span class="ln">3</span>  DEFINE(&#x27;subtract_operand(operand)&#x27;)
+<span class="ln">4</span>  DEFINE(&#x27;multiply_operand(operand)&#x27;)
+<span class="ln">5</span>  DEFINE(&#x27;divide_operand(operand)&#x27;)  :(around)
+<span class="ln">6</span>start_with       RESULT = +operand          ; start_with       = .dummy  :(NRETURN)
+<span class="ln">7</span>add_operand      RESULT = RESULT + operand  ; add_operand      = .dummy  :(NRETURN)
+<span class="ln">8</span>subtract_operand RESULT = RESULT - operand  ; subtract_operand = .dummy  :(NRETURN)
+<span class="ln">9</span>multiply_operand RESULT = RESULT * operand  ; multiply_operand = .dummy  :(NRETURN)
+<span class="ln">10</span>divide_operand   RESULT = RESULT / operand  ; divide_operand   = .dummy  :(NRETURN)
+<span class="ln">11</span>around
+<span class="ln">12</span>*-------------------------------------------------------------------------------
+<span class="ln">13</span>  number            =   (&#x27;-&#x27; | &#x27;&#x27;) SPAN(&#x27;0123456789&#x27;)
+<span class="ln">14</span>  op_and_number     =   &#x27; plus &#x27;          number . operand . *add_operand(operand)
+<span class="ln">15</span>+                   |   &#x27; minus &#x27;         number . operand . *subtract_operand(operand)
+<span class="ln">16</span>+                   |   &#x27; multiplied by &#x27; number . operand . *multiply_operand(operand)
+<span class="ln">17</span>+                   |   &#x27; divided by &#x27;    number . operand . *divide_operand(operand)
+<span class="ln">18</span>  INPUT.QUESTION    POS(0) &#x27;What is &#x27; number . operand . *start_with(operand)
+<span class="ln">19</span>+                   ARBNO(op_and_number)
+<span class="ln">20</span>+                   &#x27;?&#x27;
+<span class="ln">21</span>+                   RPOS(0)  :S(done)
+<span class="ln">22</span>  known_word        = &#x27;plus&#x27; | &#x27;minus&#x27; | &#x27;multiplied by&#x27; | &#x27;divided by&#x27; | number
+<span class="ln">23</span>  RESULT            = &#x27;syntax error&#x27;
+<span class="ln">24</span>  INPUT.QUESTION    POS(0) &#x27;What is&#x27; ARBNO(&#x27; &#x27; known_word) &#x27;?&#x27; RPOS(0)  :S(done)
+<span class="ln">25</span>  RESULT            = &#x27;unknown operation&#x27;
+<span class="ln">26</span>done
+<span class="ln">27</span>END
+</code></pre></div>
+  </section>
+  <section class="instructions">
+    <div class="panel-title">Instructions</div>
+    
+    
+    <article class="content"><h1>Instructions</h1><p>Parse and evaluate simple math word problems returning the answer as an integer.</p>
+<h2>Iteration 0 — Numbers</h2>
+<p>Problems with no operations simply evaluate to the number given.</p>
+<blockquote>
+<p>What is 5?</p>
+</blockquote>
+<p>Evaluates to 5.</p>
+<h2>Iteration 1 — Addition</h2>
+<p>Add two numbers together.</p>
+<blockquote>
+<p>What is 5 plus 13?</p>
+</blockquote>
+<p>Evaluates to 18.</p>
+<p>Handle large numbers and negative numbers.</p>
+<h2>Iteration 2 — Subtraction, Multiplication and Division</h2>
+<p>Now, perform the other three operations.</p>
+<blockquote>
+<p>What is 7 minus 5?</p>
+</blockquote>
+<p>2</p>
+<blockquote>
+<p>What is 6 multiplied by 4?</p>
+</blockquote>
+<p>24</p>
+<blockquote>
+<p>What is 25 divided by 5?</p>
+</blockquote>
+<p>5</p>
+<h2>Iteration 3 — Multiple Operations</h2>
+<p>Handle a set of operations, in sequence.</p>
+<p>Since these are verbal word problems, evaluate the expression from left-to-right, <em>ignoring the typical order of operations.</em></p>
+<blockquote>
+<p>What is 5 plus 13 plus 6?</p>
+</blockquote>
+<p>24</p>
+<blockquote>
+<p>What is 3 plus 2 multiplied by 3?</p>
+</blockquote>
+<p>15 (i.e. not 9)</p>
+<h2>Iteration 4 — Errors</h2>
+<p>The parser should reject:</p>
+<ul>
+<li>Unsupported operations (&quot;What is 52 cubed?&quot;)</li>
+<li>Non-math questions (&quot;Who is the President of the United States&quot;)</li>
+<li>Word problems with invalid syntax (&quot;What is 1 plus plus 2?&quot;)</li>
+</ul>
+<h2>SNOBOL4 specifics</h2>
+<p>Your code in <code>wordy.sno</code> is run once for each test.
+Before each run the test sets these variables:</p>
+<ul>
+<li><code>INPUT.QUESTION</code></li>
+<li><code>PROPERTY</code>, the name of the property being tested</li>
+</ul>
+<p>Put in <code>RESULT</code> the answer, or the message <code>unknown operation</code> or <code>syntax error</code>.</p>
+</article>
+    
+    <article class="content"><h2>Source</h2><p>Inspired by one of the generated questions in the Extreme Startup game. (<a target="_blank" rel="noopener" href="https://github.com/rchatley/extreme_startup">source</a>)</p></article>
+    <details class="hints helpbox"><summary>Get help: run the tests and ask</summary><div class="content"><h1>Tests</h1>
+<p>To run the tests, run <code>snobol4 test.sno</code> from within the exercise's folder.
+Each test prints a line ending in <code>... OK</code> or <code>... FAIL</code>, followed by a summary line.
+To run only some tests, give their numbers, for example <code>snobol4 test.sno 1 2</code>, and <code>snobol4 test.sno -list</code> lists them.</p>
+<h1>Help</h1>
+<p>To get help if you're having trouble, you can use one of the following resources:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/tutorial/contents.htm">A SNOBOL4 Tutorial</a> and <a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/docs/burks/manual/contents.htm">the Vanilla SNOBOL4 Reference Manual</a>, free online.</li>
+<li><a target="_blank" rel="noopener" href="https://www.regressive.org/snobol4/csnobol4/">The CSNOBOL4 documentation</a>, for the implementation this track runs on.</li>
+<li><a target="_blank" rel="noopener" href="https://groups.io/g/snobol">The SNOBOL group on groups.io</a>, where SNOBOL4 users talk.</li>
+</ul>
+</div></details>
+  </section>
+</div>
+</main>
+<script src="../preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./tea-time.sno') :s(file.exists)
+ output = 'file ./tea-time.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. water at 20 degrees
+ description = 'water at 20 degrees'
+ expected = 'water'
+ property = 'state'
+ input.degrees = 20
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. steam at 100 degrees
+ description = 'steam at 100 degrees'
+ expected = 'steam'
+ property = 'state'
+ input.degrees = 100
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. water at 99 degrees
+ description = 'water at 99 degrees'
+ expected = 'water'
+ property = 'state'
+ input.degrees = 99
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. ice at 0 degrees
+ description = 'ice at 0 degrees'
+ expected = 'ice'
+ property = 'state'
+ input.degrees = 0
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. water at 1 degree
+ description = 'water at 1 degree'
+ expected = 'water'
+ property = 'state'
+ input.degrees = 1
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. ice at 5 degrees below zero
+ description = 'ice at 5 degrees below zero'
+ expected = 'ice'
+ property = 'state'
+ input.degrees = -5
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. steam at 150 degrees
+ description = 'steam at 150 degrees'
+ expected = 'steam'
+ property = 'state'
+ input.degrees = 150
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. green tea at 75 degrees
+ description = 'green tea at 75 degrees'
+ expected = 'pour'
+ property = 'green_tea'
+ input.degrees = 75
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. green tea at 69 degrees
+ description = 'green tea at 69 degrees'
+ expected = 'wait'
+ property = 'green_tea'
+ input.degrees = 69
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. green tea at 70 degrees
+ description = 'green tea at 70 degrees'
+ expected = 'pour'
+ property = 'green_tea'
+ input.degrees = 70
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. green tea at 80 degrees
+ description = 'green tea at 80 degrees'
+ expected = 'pour'
+ property = 'green_tea'
+ input.degrees = 80
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. green tea at 81 degrees
+ description = 'green tea at 81 degrees'
+ expected = 'wait'
+ property = 'green_tea'
+ input.degrees = 81
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. green tea in boiling water
+ description = 'green tea in boiling water'
+ expected = 'wait'
+ property = 'green_tea'
+ input.degrees = 100
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. green tea in cold water
+ description = 'green tea in cold water'
+ expected = 'wait'
+ property = 'green_tea'
+ input.degrees = 20
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. the kettle is on while it heats three cups
+ description = 'the kettle is on while it heats three cups'
+ expected = 'on'
+ property = 'switch'
+ input.degrees = 60
+ input.cups = 3
+ input.lid = 'shut'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. the kettle is off when the water boils
+ description = 'the kettle is off when the water boils'
+ expected = 'off'
+ property = 'switch'
+ input.degrees = 100
+ input.cups = 3
+ input.lid = 'shut'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. the kettle is on one degree below the boil
+ description = 'the kettle is on one degree below the boil'
+ expected = 'on'
+ property = 'switch'
+ input.degrees = 99
+ input.cups = 1
+ input.lid = 'shut'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. the kettle is off when it is empty
+ description = 'the kettle is off when it is empty'
+ expected = 'off'
+ property = 'switch'
+ input.degrees = 60
+ input.cups = 0
+ input.lid = 'shut'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. the kettle is off when the lid is open
+ description = 'the kettle is off when the lid is open'
+ expected = 'off'
+ property = 'switch'
+ input.degrees = 60
+ input.cups = 2
+ input.lid = 'open'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. the kettle is off when everything is wrong at once
+ description = 'the kettle is off when everything is wrong at once'
+ expected = 'off'
+ property = 'switch'
+ input.degrees = 100
+ input.cups = 0
+ input.lid = 'open'
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. the kettle is on with cold water
+ description = 'the kettle is on with cold water'
+ expected = 'on'
+ property = 'switch'
+ input.degrees = 20
+ input.cups = 5
+ input.lid = 'shut'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. the water has reached the 80 degrees of the dial
+ description = 'the water has reached the 80 degrees of the dial'
+ expected = 'ready'
+ property = 'dial'
+ input.degrees = 80
+ input.dial = '80'
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. the water is one degree short of the dial
+ description = 'the water is one degree short of the dial'
+ expected = 'heating'
+ property = 'dial'
+ input.degrees = 79
+ input.dial = '80'
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. 95 degrees when the dial says boil
+ description = '95 degrees when the dial says boil'
+ expected = 'heating'
+ property = 'dial'
+ input.degrees = 95
+ input.dial = 'boil'
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. 100 degrees when the dial says boil
+ description = '100 degrees when the dial says boil'
+ expected = 'ready'
+ property = 'dial'
+ input.degrees = 100
+ input.dial = 'boil'
+ :<compiled>
+ :(test.after)
+test.25.end
+test.26
+*#26. 60 degrees when the dial says 95
+ description = '60 degrees when the dial says 95'
+ expected = 'heating'
+ property = 'dial'
+ input.degrees = 60
+ input.dial = '95'
+ :<compiled>
+ :(test.after)
+test.26.end
+test.27
+*#27. 97 degrees when the dial says 95
+ description = '97 degrees when the dial says 95'
+ expected = 'ready'
+ property = 'dial'
+ input.degrees = 97
+ input.dial = '95'
+ :<compiled>
+ :(test.after)
+test.27.end
+test.28
+*#28. 105 degrees when the dial says boil
+ description = '105 degrees when the dial says boil'
+ expected = 'ready'
+ property = 'dial'
+ input.degrees = 105
+ input.dial = 'boil'
+ :<compiled>
+ :(test.after)
+test.28.end
+test.29
+*#29. 98 degrees when the dial says max
+ description = '98 degrees when the dial says max'
+ expected = 'heating'
+ property = 'dial'
+ input.degrees = 98
+ input.dial = 'max'
+ :<compiled>
+ :(test.after)
+test.29.end
+test.30
+*#30. 100 degrees when the dial says max
+ description = '100 degrees when the dial says max'
+ expected = 'ready'
+ property = 'dial'
+ input.degrees = 100
+ input.dial = 'max'
+ :<compiled>
+ :(test.after)
+test.30.end
+test.31
+*#31. 70 degrees when the dial says 70 again
+ description = '70 degrees when the dial says 70 again'
+ expected = 'ready'
+ property = 'dial'
+ input.degrees = 70
+ input.dial = '70'
+ :<compiled>
+ :(test.after)
+test.31.end
+test.32
+*#32. Ada is served before Ben
+ description = 'Ada is served before Ben'
+ expected = 'Ada'
+ property = 'first_cup'
+ input.guest = 'Ben'
+ input.other = 'Ada'
+ :<compiled>
+ :(test.after)
+test.32.end
+test.33
+*#33. Ben is served before Cleo
+ description = 'Ben is served before Cleo'
+ expected = 'Ben'
+ property = 'first_cup'
+ input.guest = 'Ben'
+ input.other = 'Cleo'
+ :<compiled>
+ :(test.after)
+test.33.end
+test.34
+*#34. Ben is served first whoever is named first
+ description = 'Ben is served first whoever is named first'
+ expected = 'Ben'
+ property = 'first_cup'
+ input.guest = 'Cleo'
+ input.other = 'Ben'
+ :<compiled>
+ :(test.after)
+test.34.end
+test.35
+*#35. Ada is served first whoever is named first
+ description = 'Ada is served first whoever is named first'
+ expected = 'Ada'
+ property = 'first_cup'
+ input.guest = 'Ada'
+ input.other = 'Ben'
+ :<compiled>
+ :(test.after)
+test.35.end
+test.36
+*#36. Cleo is served before Cleopatra
+ description = 'Cleo is served before Cleopatra'
+ expected = 'Cleo'
+ property = 'first_cup'
+ input.guest = 'Cleo'
+ input.other = 'Cleopatra'
+ :<compiled>
+ :(test.after)
+test.36.end
+test.37
+*#37. Cleo is served before Cleopatra, whoever is named first
+ description = 'Cleo is served before Cleopatra, whoever is named first'
+ expected = 'Cleo'
+ property = 'first_cup'
+ input.guest = 'Cleopatra'
+ input.other = 'Cleo'
+ :<compiled>
+ :(test.after)
+test.37.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

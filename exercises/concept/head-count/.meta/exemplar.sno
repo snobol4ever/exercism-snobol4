@@ -1,0 +1,73 @@
+*  Head Count
+*
+*  Define the four functions here, in the upper part of the file.  The
+*  first definition is laid out for you: complete its body, and write
+*  the other three in the same way.
+
+*  The plurals that follow no rule.  Your functions may use this variable.
+  odd_plurals = 'goose geese, dormouse dormice, mouse mice, sheep sheep, ox oxen, calf calves,'
+
+*  1 and 3. plural(word)
+  DEFINE('plural(word)letter,ending')  :(plural_end)
+plural
+  plural = odd_plural(word)  :S(RETURN)
+  word ? NOTANY('aeiou') . letter 'y' RPOS(0) = letter 'ie'
+  word ? ('s' | 'x' | 'ch' | 'sh') . ending RPOS(0) = ending 'e'
+  plural = word 's'  :(RETURN)
+plural_end
+
+*  2. odd_plural(word)
+  DEFINE('odd_plural(word)list')  :(odd_plural_end)
+odd_plural
+  list = ' ' odd_plurals
+  list ? ' ' word ' ' BREAK(',') . odd_plural  :S(RETURN)F(FRETURN)
+odd_plural_end
+
+*  4. counted(number,word)
+  DEFINE('counted(number,word)')  :(counted_end)
+counted
+  counted = EQ(number, 1) '1 ' word  :S(RETURN)
+  counted = 'no ' plural(word)
+  counted = GT(number, 1) number ' ' plural(word)  :(RETURN)
+counted_end
+
+*  5. tally(animals), with the local variables kind and number
+  DEFINE('tally(animals)kind,number')  :(tally_end)
+tally
+  animals = ' ' animals ' '
+tally_next
+  animals ? POS(0) ' ' BREAK(' ') . kind ' ' = ' '  :F(RETURN)
+  number = 1
+tally_more
+  animals ? ' ' kind ' ' = ' '  :F(tally_add)
+  number = number + 1  :(tally_more)
+tally_add
+  tally = DIFFER(tally) tally ', '
+  tally = tally counted(number, kind)  :(tally_next)
+tally_end
+
+*-----------------------------------------------------------------------
+*  The tests call your functions from here.  Leave these lines as they are.
+
+  :($('call_' property))
+
+call_plural
+  result = plural(input.word)  :(done)
+
+call_odd_plural
+  result = 'not in the list'
+  result = odd_plural(input.word)  :(done)
+
+call_counted
+  result = counted(input.number, input.word)  :(done)
+
+*  The program has variables called kind and number too, and looks at
+*  them after the call.
+call_tally
+  kind = 'kept'
+  number = 'kept'
+  result = tally(input.animals)
+  result = DIFFER(kind number, 'keptkept') 'tally has changed a variable of the program'  :(done)
+
+done
+END

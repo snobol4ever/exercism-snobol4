@@ -1,0 +1,368 @@
+{
+  "exercise": "tea-time",
+  "cases": [
+    {
+      "description": "water at 20 degrees",
+      "task": 1,
+      "property": "state",
+      "input": {
+        "degrees": 20
+      },
+      "expected": "water"
+    },
+    {
+      "description": "steam at 100 degrees",
+      "task": 1,
+      "property": "state",
+      "input": {
+        "degrees": 100
+      },
+      "expected": "steam"
+    },
+    {
+      "description": "water at 99 degrees",
+      "task": 1,
+      "property": "state",
+      "input": {
+        "degrees": 99
+      },
+      "expected": "water"
+    },
+    {
+      "description": "ice at 0 degrees",
+      "task": 1,
+      "property": "state",
+      "input": {
+        "degrees": 0
+      },
+      "expected": "ice"
+    },
+    {
+      "description": "water at 1 degree",
+      "task": 1,
+      "property": "state",
+      "input": {
+        "degrees": 1
+      },
+      "expected": "water"
+    },
+    {
+      "description": "ice at 5 degrees below zero",
+      "task": 1,
+      "property": "state",
+      "input": {
+        "degrees": -5
+      },
+      "expected": "ice"
+    },
+    {
+      "description": "steam at 150 degrees",
+      "task": 1,
+      "property": "state",
+      "input": {
+        "degrees": 150
+      },
+      "expected": "steam"
+    },
+    {
+      "description": "green tea at 75 degrees",
+      "task": 2,
+      "property": "green_tea",
+      "input": {
+        "degrees": 75
+      },
+      "expected": "pour"
+    },
+    {
+      "description": "green tea at 69 degrees",
+      "task": 2,
+      "property": "green_tea",
+      "input": {
+        "degrees": 69
+      },
+      "expected": "wait"
+    },
+    {
+      "description": "green tea at 70 degrees",
+      "task": 2,
+      "property": "green_tea",
+      "input": {
+        "degrees": 70
+      },
+      "expected": "pour"
+    },
+    {
+      "description": "green tea at 80 degrees",
+      "task": 2,
+      "property": "green_tea",
+      "input": {
+        "degrees": 80
+      },
+      "expected": "pour"
+    },
+    {
+      "description": "green tea at 81 degrees",
+      "task": 2,
+      "property": "green_tea",
+      "input": {
+        "degrees": 81
+      },
+      "expected": "wait"
+    },
+    {
+      "description": "green tea in boiling water",
+      "task": 2,
+      "property": "green_tea",
+      "input": {
+        "degrees": 100
+      },
+      "expected": "wait"
+    },
+    {
+      "description": "green tea in cold water",
+      "task": 2,
+      "property": "green_tea",
+      "input": {
+        "degrees": 20
+      },
+      "expected": "wait"
+    },
+    {
+      "description": "the kettle is on while it heats three cups",
+      "task": 3,
+      "property": "switch",
+      "input": {
+        "degrees": 60,
+        "cups": 3,
+        "lid": "shut"
+      },
+      "expected": "on"
+    },
+    {
+      "description": "the kettle is off when the water boils",
+      "task": 3,
+      "property": "switch",
+      "input": {
+        "degrees": 100,
+        "cups": 3,
+        "lid": "shut"
+      },
+      "expected": "off"
+    },
+    {
+      "description": "the kettle is on one degree below the boil",
+      "task": 3,
+      "property": "switch",
+      "input": {
+        "degrees": 99,
+        "cups": 1,
+        "lid": "shut"
+      },
+      "expected": "on"
+    },
+    {
+      "description": "the kettle is off when it is empty",
+      "task": 3,
+      "property": "switch",
+      "input": {
+        "degrees": 60,
+        "cups": 0,
+        "lid": "shut"
+      },
+      "expected": "off"
+    },
+    {
+      "description": "the kettle is off when the lid is open",
+      "task": 3,
+      "property": "switch",
+      "input": {
+        "degrees": 60,
+        "cups": 2,
+        "lid": "open"
+      },
+      "expected": "off"
+    },
+    {
+      "description": "the kettle is off when everything is wrong at once",
+      "task": 3,
+      "property": "switch",
+      "input": {
+        "degrees": 100,
+        "cups": 0,
+        "lid": "open"
+      },
+      "expected": "off"
+    },
+    {
+      "description": "the kettle is on with cold water",
+      "task": 3,
+      "property": "switch",
+      "input": {
+        "degrees": 20,
+        "cups": 5,
+        "lid": "shut"
+      },
+      "expected": "on"
+    },
+    {
+      "description": "the water has reached the 80 degrees of the dial",
+      "task": 4,
+      "property": "dial",
+      "input": {
+        "degrees": 80,
+        "dial": "80"
+      },
+      "expected": "ready"
+    },
+    {
+      "description": "the water is one degree short of the dial",
+      "task": 4,
+      "property": "dial",
+      "input": {
+        "degrees": 79,
+        "dial": "80"
+      },
+      "expected": "heating"
+    },
+    {
+      "description": "95 degrees when the dial says boil",
+      "task": 4,
+      "property": "dial",
+      "input": {
+        "degrees": 95,
+        "dial": "boil"
+      },
+      "expected": "heating"
+    },
+    {
+      "description": "100 degrees when the dial says boil",
+      "task": 4,
+      "property": "dial",
+      "input": {
+        "degrees": 100,
+        "dial": "boil"
+      },
+      "expected": "ready"
+    },
+    {
+      "description": "60 degrees when the dial says 95",
+      "task": 4,
+      "property": "dial",
+      "input": {
+        "degrees": 60,
+        "dial": "95"
+      },
+      "expected": "heating"
+    },
+    {
+      "description": "97 degrees when the dial says 95",
+      "task": 4,
+      "property": "dial",
+      "input": {
+        "degrees": 97,
+        "dial": "95"
+      },
+      "expected": "ready"
+    },
+    {
+      "description": "105 degrees when the dial says boil",
+      "task": 4,
+      "property": "dial",
+      "input": {
+        "degrees": 105,
+        "dial": "boil"
+      },
+      "expected": "ready"
+    },
+    {
+      "description": "98 degrees when the dial says max",
+      "task": 4,
+      "property": "dial",
+      "input": {
+        "degrees": 98,
+        "dial": "max"
+      },
+      "expected": "heating"
+    },
+    {
+      "description": "100 degrees when the dial says max",
+      "task": 4,
+      "property": "dial",
+      "input": {
+        "degrees": 100,
+        "dial": "max"
+      },
+      "expected": "ready"
+    },
+    {
+      "description": "70 degrees when the dial says 70 again",
+      "task": 4,
+      "property": "dial",
+      "input": {
+        "degrees": 70,
+        "dial": "70"
+      },
+      "expected": "ready"
+    },
+    {
+      "description": "Ada is served before Ben",
+      "task": 5,
+      "property": "first_cup",
+      "input": {
+        "guest": "Ben",
+        "other": "Ada"
+      },
+      "expected": "Ada"
+    },
+    {
+      "description": "Ben is served before Cleo",
+      "task": 5,
+      "property": "first_cup",
+      "input": {
+        "guest": "Ben",
+        "other": "Cleo"
+      },
+      "expected": "Ben"
+    },
+    {
+      "description": "Ben is served first whoever is named first",
+      "task": 5,
+      "property": "first_cup",
+      "input": {
+        "guest": "Cleo",
+        "other": "Ben"
+      },
+      "expected": "Ben"
+    },
+    {
+      "description": "Ada is served first whoever is named first",
+      "task": 5,
+      "property": "first_cup",
+      "input": {
+        "guest": "Ada",
+        "other": "Ben"
+      },
+      "expected": "Ada"
+    },
+    {
+      "description": "Cleo is served before Cleopatra",
+      "task": 5,
+      "property": "first_cup",
+      "input": {
+        "guest": "Cleo",
+        "other": "Cleopatra"
+      },
+      "expected": "Cleo"
+    },
+    {
+      "description": "Cleo is served before Cleopatra, whoever is named first",
+      "task": 5,
+      "property": "first_cup",
+      "input": {
+        "guest": "Cleopatra",
+        "other": "Cleo"
+      },
+      "expected": "Cleo"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+*  Weather Desk
+*
+*  input.report holds a weather report, such as 'rain in the north'.
+*  Every answer goes in result.  The sections are empty: write your
+*  statements between the label of a section and its line with the goto.
+*  A section may hold as many statements as it needs.
+
+  :($property)
+
+*  1. The first of rain, snow, fog, wind and sunshine in the report,
+*     or 'fair'.
+weather
+  result = 'fair'
+  input.report ? ('rain' | 'snow' | 'fog' | 'wind' | 'sunshine') . result
+  :(done)
+
+*  2. Everything that follows ' in the ', or 'everywhere'.
+place
+  result = 'everywhere'
+  input.report ? ' in the ' REM . result
+  :(done)
+
+*  3. The place, a colon, a blank, and the weather word that stands
+*     directly in front of ' in the ', or 'no headline'.
+headline
+  result = 'no headline'
+  kind = 'rain' | 'snow' | 'fog' | 'wind' | 'sunshine'
+  input.report ? kind . what ' in the ' REM . where  :F(done)
+  result = where ': ' what
+  :(done)
+
+*  4. The first of snow, snowstorm, thunder, thunderstorm and storm in the
+*     report, or 'calm'.
+storm
+  result = 'calm'
+  input.report ? ('snowstorm' | 'snow' | 'thunderstorm' | 'thunder' | 'storm') . result
+  :(done)
+
+*  5. The last of rain, snow, fog, wind and sunshine in the report,
+*     or 'fair'.
+at_last
+  result = 'fair'
+  input.report ? ('rain' | 'snow' | 'fog' | 'wind' | 'sunshine') $ result RPOS(0)
+  :(done)
+
+done
+END

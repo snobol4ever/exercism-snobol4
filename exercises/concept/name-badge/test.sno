@@ -1,0 +1,177 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./name-badge.sno') :s(file.exists)
+ output = 'file ./name-badge.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. a badge with all three pieces
+ description = 'a badge with all three pieces'
+ expected = '[67] - Katherine Williams - STRATEGIC COMMUNICATION'
+ property = 'badge'
+ input.id = 67
+ input.name = 'Katherine Williams'
+ input.department = 'Strategic Communication'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. a badge with a short department
+ description = 'a badge with a short department'
+ expected = '[734] - Ernest Johnny Payne - FIRE'
+ property = 'badge'
+ input.id = 734
+ input.name = 'Ernest Johnny Payne'
+ input.department = 'Fire'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. a department that is in capitals already
+ description = 'a department that is in capitals already'
+ expected = '[12] - Mia Lopez - IT'
+ property = 'badge'
+ input.id = 12
+ input.name = 'Mia Lopez'
+ input.department = 'IT'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. somebody new has no number
+ description = 'somebody new has no number'
+ expected = 'Robert Johnson - PROCUREMENT'
+ property = 'badge'
+ input.id = ''
+ input.name = 'Robert Johnson'
+ input.department = 'Procurement'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. another new face
+ description = 'another new face'
+ expected = 'Ada Kim - NIGHT SHIFT'
+ property = 'badge'
+ input.id = ''
+ input.name = 'Ada Kim'
+ input.department = 'Night Shift'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. the number 0 is a number
+ description = 'the number 0 is a number'
+ expected = '[0] - Olive Stone - BOARD'
+ property = 'badge'
+ input.id = 0
+ input.name = 'Olive Stone'
+ input.department = 'Board'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. a number after a badge without one
+ description = 'a number after a badge without one'
+ expected = '[59] - Julie Sokato - MARKETING'
+ property = 'badge'
+ input.id = 59
+ input.name = 'Julie Sokato'
+ input.department = 'Marketing'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. the owner has no department
+ description = 'the owner has no department'
+ expected = '[204] - Rachel Miller - OWNER'
+ property = 'badge'
+ input.id = 204
+ input.name = 'Rachel Miller'
+ input.department = ''
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. a new owner has neither
+ description = 'a new owner has neither'
+ expected = 'Rachel Miller - OWNER'
+ property = 'badge'
+ input.id = ''
+ input.name = 'Rachel Miller'
+ input.department = ''
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. a department after an owner
+ description = 'a department after an owner'
+ expected = '[17] - Tom Baker - BAKERY'
+ property = 'badge'
+ input.id = 17
+ input.name = 'Tom Baker'
+ input.department = 'Bakery'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. a department of three blanks is no department
+ description = 'a department of three blanks is no department'
+ expected = '[31] - Nora Quinn - OWNER'
+ property = 'badge'
+ input.id = 31
+ input.name = 'Nora Quinn'
+ input.department = '   '
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. blanks after a department do not belong to it
+ description = 'blanks after a department do not belong to it'
+ expected = '[8] - Lee Wong - PAINT'
+ property = 'badge'
+ input.id = 8
+ input.name = 'Lee Wong'
+ input.department = 'Paint  '
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. a new owner on a careless form
+ description = 'a new owner on a careless form'
+ expected = 'Sam Field - OWNER'
+ property = 'badge'
+ input.id = ''
+ input.name = 'Sam Field'
+ input.department = ' '
+ :<compiled>
+ :(test.after)
+test.13.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

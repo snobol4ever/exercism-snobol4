@@ -1,0 +1,33 @@
+*  Proofreader
+*
+*  input.line holds a line of a story.  Every answer goes in result.  The
+*  sections are empty: write your statements between the label of a section
+*  and its line with the goto.  A loop needs a label, and a label can stand
+*  in the file once: give every loop a label of its own, and leave done to
+*  the last line.
+
+  :($property)
+
+*  1. The line with every & replaced by and.
+ampersands
+  :(done)
+
+*  2. The line with one blank in every place where it has several.
+blanks
+  :(done)
+
+*  3. The line without the blanks in front of a period or a comma.
+marks
+  :(done)
+
+*  4. The line with a capital letter at its front and behind every
+*     period that is followed by a blank.
+capitals
+  :(done)
+
+*  5. The first word that is followed by the same word again, or 'none'.
+doubled
+  :(done)
+
+done
+END

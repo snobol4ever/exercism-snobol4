@@ -1,0 +1,6 @@
+{
+  "blurb": "Match text by the kind of character it is made of. Learn ANY and NOTANY for one character, SPAN for a run of characters, BREAK for everything up to a character, and how to take a line apart with them.",
+  "authors": [
+    "LCherryholmes"
+  ]
+}

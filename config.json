@@ -28,6 +28,9 @@
     "example": [
       ".meta/example.sno"
     ],
+    "exemplar": [
+      ".meta/exemplar.sno"
+    ],
     "invalidator": [
       "lib/cmprep.sno",
       "lib/inhale.sno",
@@ -37,6 +40,274 @@
     ]
   },
   "exercises": {
+    "concept": [
+      {
+        "slug": "lasagna",
+        "name": "Lucian's Luscious Lasagna",
+        "uuid": "6404b368-9388-4513-9f54-d9b75083ed76",
+        "concepts": [
+          "basics"
+        ],
+        "prerequisites": [],
+        "status": "wip"
+      },
+      {
+        "slug": "tea-time",
+        "name": "Tea Time",
+        "uuid": "72d743a2-fc2a-49dd-964f-28460ed231f1",
+        "concepts": [
+          "success-and-failure"
+        ],
+        "prerequisites": [
+          "basics"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "way-home",
+        "name": "The Way Home",
+        "uuid": "2fb86c22-c9a2-4603-b091-3f3cc9235044",
+        "concepts": [
+          "gotos"
+        ],
+        "prerequisites": [
+          "success-and-failure"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "poetry-club-door-policy",
+        "name": "Poetry Club Door Policy",
+        "uuid": "ae6b9770-a0cc-4e16-bc93-20bf81ff1396",
+        "concepts": [
+          "strings"
+        ],
+        "prerequisites": [
+          "success-and-failure"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "telegram-office",
+        "name": "Telegram Office",
+        "uuid": "07040efb-2ae3-40b2-8ad2-edc5d2a990be",
+        "concepts": [
+          "pattern-matching"
+        ],
+        "prerequisites": [
+          "gotos"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "weather-desk",
+        "name": "Weather Desk",
+        "uuid": "b99a0687-dd9d-4af0-81f8-761b9c34788e",
+        "concepts": [
+          "capturing"
+        ],
+        "prerequisites": [
+          "pattern-matching"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "postcards",
+        "name": "Postcards",
+        "uuid": "ad511a13-dc09-4b3e-9081-ad54fc082936",
+        "concepts": [
+          "character-sets"
+        ],
+        "prerequisites": [
+          "capturing",
+          "strings"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "name-badge",
+        "name": "Name Badge",
+        "uuid": "8706a24c-a536-485e-bb8b-50cb6c19de89",
+        "concepts": [
+          "null-string"
+        ],
+        "prerequisites": [
+          "strings",
+          "gotos"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "block-stairs",
+        "name": "Block Stairs",
+        "uuid": "7e08f838-ea71-44c7-9d82-42a32ba3130a",
+        "concepts": [
+          "loops"
+        ],
+        "prerequisites": [
+          "null-string"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "proofreader",
+        "name": "Proofreader",
+        "uuid": "860dc789-67ca-4ea1-9594-4668babafa6a",
+        "concepts": [
+          "replacement"
+        ],
+        "prerequisites": [
+          "character-sets",
+          "loops"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "head-count",
+        "name": "Head Count",
+        "uuid": "425a9e7a-4c8f-4ed0-b576-077c71b0b3e6",
+        "concepts": [
+          "functions"
+        ],
+        "prerequisites": [
+          "replacement"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "sign-painter",
+        "name": "Sign Painter",
+        "uuid": "c680d803-1cc8-4d9d-9655-c151ae654374",
+        "concepts": [
+          "numbers"
+        ],
+        "prerequisites": [
+          "success-and-failure"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "hidden-words",
+        "name": "Hidden Words",
+        "uuid": "824a4d26-377e-4034-977a-10b66a6e07f9",
+        "concepts": [
+          "cursor-positions"
+        ],
+        "prerequisites": [
+          "character-sets"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "hopscotch",
+        "name": "Hopscotch",
+        "uuid": "f84e0ceb-6c0e-4f9f-94a0-481a3e2b8a9d",
+        "concepts": [
+          "backtracking"
+        ],
+        "prerequisites": [
+          "character-sets"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "nesting-dolls",
+        "name": "Nesting Dolls",
+        "uuid": "1cb8012d-22fd-4204-8bf8-54bea8526b30",
+        "concepts": [
+          "deferred-evaluation"
+        ],
+        "prerequisites": [
+          "backtracking"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "switchboard",
+        "name": "Switchboard",
+        "uuid": "e0fa4147-4bc9-43bd-8f42-e0b4ba682d3d",
+        "concepts": [
+          "indirection"
+        ],
+        "prerequisites": [
+          "functions"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "coat-check",
+        "name": "Coat Check",
+        "uuid": "2bc86479-074d-494b-b56a-df04cc6f321b",
+        "concepts": [
+          "arrays"
+        ],
+        "prerequisites": [
+          "functions"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "bake-sale",
+        "name": "Bake Sale",
+        "uuid": "b18ba366-7904-429d-aed8-7b2b33705e16",
+        "concepts": [
+          "tables"
+        ],
+        "prerequisites": [
+          "arrays"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "scavenger-hunt",
+        "name": "Scavenger Hunt",
+        "uuid": "503f9daa-fbcf-4059-9e9c-55f78b03766a",
+        "concepts": [
+          "defined-data-types"
+        ],
+        "prerequisites": [
+          "functions"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "form-letter",
+        "name": "Form Letter",
+        "uuid": "62d070a7-a399-47d7-b5dd-1d19c7870af4",
+        "concepts": [
+          "run-time-compilation"
+        ],
+        "prerequisites": [
+          "replacement"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "calculator-conundrum",
+        "name": "Calculator Conundrum",
+        "uuid": "bf341991-8912-4c42-bf37-96f5fadf8b1e",
+        "concepts": [
+          "errors"
+        ],
+        "prerequisites": [
+          "gotos",
+          "numbers"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "poetry-reading",
+        "name": "Poetry Reading",
+        "uuid": "4a1b6504-9c39-4d76-aabf-09e4640ff9e0",
+        "concepts": [
+          "input-output"
+        ],
+        "prerequisites": [
+          "replacement"
+        ],
+        "status": "wip"
+      }
+    ],
     "practice": [
       {
         "slug": "armstrong-numbers",
@@ -231,6 +502,118 @@
       }
     ]
   },
+  "concepts": [
+    {
+      "uuid": "ac6014aa-ced1-4656-9429-b4e1a4936a90",
+      "slug": "basics",
+      "name": "Basics"
+    },
+    {
+      "uuid": "ce525d36-4f4d-44ab-aa5b-0a8c7bc21bbd",
+      "slug": "success-and-failure",
+      "name": "Success and Failure"
+    },
+    {
+      "uuid": "37b6e2d5-64f2-4fb4-836f-5100d7471b56",
+      "slug": "gotos",
+      "name": "Gotos"
+    },
+    {
+      "uuid": "49963dd6-20c1-4596-88bf-d031acc8f581",
+      "slug": "strings",
+      "name": "Strings"
+    },
+    {
+      "uuid": "888c0ac9-be71-4e78-850e-acfa9f2a1a6f",
+      "slug": "pattern-matching",
+      "name": "Pattern Matching"
+    },
+    {
+      "uuid": "4bfa7be2-6720-4fff-aab9-48ca26823f06",
+      "slug": "capturing",
+      "name": "Capturing"
+    },
+    {
+      "uuid": "7815b580-f938-493a-8fd7-801a69d09edb",
+      "slug": "character-sets",
+      "name": "Character Sets"
+    },
+    {
+      "uuid": "4b243a85-b21c-4076-83f3-4d50b035372b",
+      "slug": "null-string",
+      "name": "Null String"
+    },
+    {
+      "uuid": "6e02dac6-94db-4723-9489-25c6abaadf41",
+      "slug": "loops",
+      "name": "Loops"
+    },
+    {
+      "uuid": "d3e5206c-0f21-48a2-a910-c23a91a8cde7",
+      "slug": "replacement",
+      "name": "Replacement"
+    },
+    {
+      "uuid": "172d5657-1757-4f4f-81b1-f74a30cb49a4",
+      "slug": "functions",
+      "name": "Functions"
+    },
+    {
+      "uuid": "ade40869-bf65-4543-bb7a-f608b27b8aab",
+      "slug": "numbers",
+      "name": "Numbers"
+    },
+    {
+      "uuid": "50cf8bb1-3e33-40b5-817c-d2595ffc3cf9",
+      "slug": "cursor-positions",
+      "name": "Cursor Positions"
+    },
+    {
+      "uuid": "1a83ee6b-2976-4674-a85b-9080da708c70",
+      "slug": "backtracking",
+      "name": "Backtracking"
+    },
+    {
+      "uuid": "93d1fdb2-c037-46a7-a1e3-d9ddf5351de1",
+      "slug": "deferred-evaluation",
+      "name": "Deferred Evaluation"
+    },
+    {
+      "uuid": "d968a021-c50d-472c-b1be-2975c9ae8e0e",
+      "slug": "indirection",
+      "name": "Indirection"
+    },
+    {
+      "uuid": "6ba6b026-faa9-460e-b37e-c4e9a7b3f46a",
+      "slug": "arrays",
+      "name": "Arrays"
+    },
+    {
+      "uuid": "1f5e83db-7cac-4305-b285-adca07e56aec",
+      "slug": "tables",
+      "name": "Tables"
+    },
+    {
+      "uuid": "62cc0b57-32cf-42af-a301-6e08231f4955",
+      "slug": "defined-data-types",
+      "name": "Defined Data Types"
+    },
+    {
+      "uuid": "a17d91f7-b8c9-4600-90c4-11e225648679",
+      "slug": "run-time-compilation",
+      "name": "Run-Time Compilation"
+    },
+    {
+      "uuid": "34e9ed3e-796d-4104-836f-37d5e23f50c7",
+      "slug": "errors",
+      "name": "Errors"
+    },
+    {
+      "uuid": "d72f0979-b41f-48d4-bff3-984b8d69d290",
+      "slug": "input-output",
+      "name": "Input and Output"
+    }
+  ],
   "key_features": [
     {
       "title": "Ahead of its time",

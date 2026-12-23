@@ -1,0 +1,394 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./telegram-office.sno') :s(file.exists)
+ output = 'file ./telegram-office.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. a birthday
+ description = 'a birthday'
+ expected = 'yes'
+ property = 'is_celebration'
+ input.telegram = 'HAPPY BIRTHDAY GRANDMA STOP'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. no celebration
+ description = 'no celebration'
+ expected = 'no'
+ property = 'is_celebration'
+ input.telegram = 'CONGRATULATIONS ON THE NEW JOB STOP'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. a wedding
+ description = 'a wedding'
+ expected = 'yes'
+ property = 'is_celebration'
+ input.telegram = 'WEDDING ON JUNE FIRST STOP'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. a birthday in small letters does not count
+ description = 'a birthday in small letters does not count'
+ expected = 'no'
+ property = 'is_celebration'
+ input.telegram = 'happy birthday grandma stop'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. an anniversary
+ description = 'an anniversary'
+ expected = 'yes'
+ property = 'is_celebration'
+ input.telegram = 'BEST WISHES ON YOUR ANNIVERSARY STOP'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. arriving on Saturday
+ description = 'arriving on Saturday'
+ expected = 'yes'
+ property = 'is_weekend_visit'
+ input.telegram = 'ARRIVING SATURDAY STOP'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. arriving on Monday
+ description = 'arriving on Monday'
+ expected = 'no'
+ property = 'is_weekend_visit'
+ input.telegram = 'ARRIVING MONDAY STOP'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. arriving on Sunday
+ description = 'arriving on Sunday'
+ expected = 'yes'
+ property = 'is_weekend_visit'
+ input.telegram = 'GRANDPA ARRIVING SUNDAY NOON STOP'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. leaving on Saturday and arriving on Monday
+ description = 'leaving on Saturday and arriving on Monday'
+ expected = 'no'
+ property = 'is_weekend_visit'
+ input.telegram = 'LEAVING SATURDAY ARRIVING MONDAY STOP'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. Sunday in front of ARRIVING
+ description = 'Sunday in front of ARRIVING'
+ expected = 'no'
+ property = 'is_weekend_visit'
+ input.telegram = 'SUNDAY ARRIVING STOP'
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. Tuesday to Friday
+ description = 'Tuesday to Friday'
+ expected = 'yes'
+ property = 'books_a_stay'
+ input.telegram = 'ROOM WANTED TUESDAY TO FRIDAY STOP'
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. one day only
+ description = 'one day only'
+ expected = 'no'
+ property = 'books_a_stay'
+ input.telegram = 'COMING TO TOWN FRIDAY STOP'
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. a booking and nothing else
+ description = 'a booking and nothing else'
+ expected = 'yes'
+ property = 'books_a_stay'
+ input.telegram = 'MONDAY TO WEDNESDAY'
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. a holiday is not a day of the week
+ description = 'a holiday is not a day of the week'
+ expected = 'no'
+ property = 'books_a_stay'
+ input.telegram = 'HOLIDAY TO SUNDAY STOP'
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. over the weekend
+ description = 'over the weekend'
+ expected = 'yes'
+ property = 'books_a_stay'
+ input.telegram = 'STAYING SATURDAY TO THURSDAY STOP'
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. a birthday is not a day of the week
+ description = 'a birthday is not a day of the week'
+ expected = 'no'
+ property = 'books_a_stay'
+ input.telegram = 'TUESDAY TO BIRTHDAY STOP'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. TOO is not TO
+ description = 'TOO is not TO'
+ expected = 'no'
+ property = 'books_a_stay'
+ input.telegram = 'SUNDAY TOO LATE FOR MONDAY STOP'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. urgent and complete
+ description = 'urgent and complete'
+ expected = 'rush'
+ property = 'tray'
+ input.telegram = 'URGENT CALL HOME STOP'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. complete
+ description = 'complete'
+ expected = 'post'
+ property = 'tray'
+ input.telegram = 'ALL IS WELL STOP'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. cut off
+ description = 'cut off'
+ expected = 'back'
+ property = 'tray'
+ input.telegram = 'ALL IS WELL STOP MORE FOLLOWS'
+ :<compiled>
+ :(test.after)
+test.20.end
+test.21
+*#21. urgent and cut off
+ description = 'urgent and cut off'
+ expected = 'rush'
+ property = 'tray'
+ input.telegram = 'URGENT SEND DOC'
+ :<compiled>
+ :(test.after)
+test.21.end
+test.22
+*#22. URGENT as the second word
+ description = 'URGENT as the second word'
+ expected = 'post'
+ property = 'tray'
+ input.telegram = 'NOT URGENT STOP'
+ :<compiled>
+ :(test.after)
+test.22.end
+test.23
+*#23. URGENT at the end
+ description = 'URGENT at the end'
+ expected = 'back'
+ property = 'tray'
+ input.telegram = 'CALL HOME URGENT'
+ :<compiled>
+ :(test.after)
+test.23.end
+test.24
+*#24. a telegram of one word, STOP
+ description = 'a telegram of one word, STOP'
+ expected = 'post'
+ property = 'tray'
+ input.telegram = 'STOP'
+ :<compiled>
+ :(test.after)
+test.24.end
+test.25
+*#25. STOP at the start only
+ description = 'STOP at the start only'
+ expected = 'back'
+ property = 'tray'
+ input.telegram = 'STOP PRESS'
+ :<compiled>
+ :(test.after)
+test.25.end
+test.26
+*#26. SOS alone
+ description = 'SOS alone'
+ expected = 'yes'
+ property = 'is_distress_call'
+ input.telegram = 'SOS'
+ :<compiled>
+ :(test.after)
+test.26.end
+test.27
+*#27. SOS with a STOP
+ description = 'SOS with a STOP'
+ expected = 'no'
+ property = 'is_distress_call'
+ input.telegram = 'SOS STOP'
+ :<compiled>
+ :(test.after)
+test.27.end
+test.28
+*#28. MAYDAY alone
+ description = 'MAYDAY alone'
+ expected = 'yes'
+ property = 'is_distress_call'
+ input.telegram = 'MAYDAY'
+ :<compiled>
+ :(test.after)
+test.28.end
+test.29
+*#29. MAYDAY twice
+ description = 'MAYDAY twice'
+ expected = 'no'
+ property = 'is_distress_call'
+ input.telegram = 'MAYDAY MAYDAY'
+ :<compiled>
+ :(test.after)
+test.29.end
+test.30
+*#30. HELP alone
+ description = 'HELP alone'
+ expected = 'yes'
+ property = 'is_distress_call'
+ input.telegram = 'HELP'
+ :<compiled>
+ :(test.after)
+test.30.end
+test.31
+*#31. HELP at the end
+ description = 'HELP at the end'
+ expected = 'no'
+ property = 'is_distress_call'
+ input.telegram = 'SEND HELP'
+ :<compiled>
+ :(test.after)
+test.31.end
+test.32
+*#32. HELP at the start
+ description = 'HELP at the start'
+ expected = 'no'
+ property = 'is_distress_call'
+ input.telegram = 'HELP ME'
+ :<compiled>
+ :(test.after)
+test.32.end
+test.33
+*#33. ILL in the middle
+ description = 'ILL in the middle'
+ expected = 'yes'
+ property = 'is_sick_call'
+ input.telegram = 'MOTHER ILL COME HOME STOP'
+ :<compiled>
+ :(test.after)
+test.33.end
+test.34
+*#34. WILL is not ILL
+ description = 'WILL is not ILL'
+ expected = 'no'
+ property = 'is_sick_call'
+ input.telegram = 'WILL ARRIVE TUESDAY STOP'
+ :<compiled>
+ :(test.after)
+test.34.end
+test.35
+*#35. ILL at the start
+ description = 'ILL at the start'
+ expected = 'yes'
+ property = 'is_sick_call'
+ input.telegram = 'ILL IN BED STOP'
+ :<compiled>
+ :(test.after)
+test.35.end
+test.36
+*#36. STILL and VILLAGE are not ILL
+ description = 'STILL and VILLAGE are not ILL'
+ expected = 'no'
+ property = 'is_sick_call'
+ input.telegram = 'STILL IN THE VILLAGE STOP'
+ :<compiled>
+ :(test.after)
+test.36.end
+test.37
+*#37. ILL at the end
+ description = 'ILL at the end'
+ expected = 'yes'
+ property = 'is_sick_call'
+ input.telegram = 'FATHER VERY ILL'
+ :<compiled>
+ :(test.after)
+test.37.end
+test.38
+*#38. ILLNESS is not ILL
+ description = 'ILLNESS is not ILL'
+ expected = 'no'
+ property = 'is_sick_call'
+ input.telegram = 'ILLNESS OVER STOP'
+ :<compiled>
+ :(test.after)
+test.38.end
+test.39
+*#39. ILL after a word that holds the letters
+ description = 'ILL after a word that holds the letters'
+ expected = 'yes'
+ property = 'is_sick_call'
+ input.telegram = 'BILL ILL STOP'
+ :<compiled>
+ :(test.after)
+test.39.end
+test.40
+*#40. a telegram of one word, ILL
+ description = 'a telegram of one word, ILL'
+ expected = 'yes'
+ property = 'is_sick_call'
+ input.telegram = 'ILL'
+ :<compiled>
+ :(test.after)
+test.40.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END

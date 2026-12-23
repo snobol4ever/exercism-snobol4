@@ -1,0 +1,245 @@
+-include 'bq.sno'
+-include 'lib/inhale.sno'
+-include 'lib/whereami.sno'
+-include 'lib/cmprep.sno'
+-include 'lib/nextword.sno'
+-include 'lib/listtests.sno'
+ pass.count = 0
+ fail.count = 0
+ test.count = 0
+ corecode = inhale('./way-home.sno') :s(file.exists)
+ output = 'file ./way-home.sno not found' :(end)
+file.exists
+ codeblock = corecode '; :(test.after)'
+ compiled = code(codeblock)
+ testlist = host(0)
+ testlist pos(0) "-list" rpos(0) :f(test.numbers)
+ listtests()
+ :(end)
+test.numbers
+ ident(testlist) :f(test.loop)
+ testlist = '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20'
+test.loop
+ testitem = nextword(testlist)
+ testno = testitem<1>
+ :($('test.' testno))
+test.after
+ output = cmprep(description, result, expected)
+ ident(testitem<2>) :s(tests.done)
+ testlist = testitem<2>
+ :(test.loop)
+test.1
+*#1. the river is low
+ description = 'the river is low'
+ expected = 'school, stones, church: 9 minutes'
+ property = 'cross_river'
+ input.minutes = 0
+ input.river = 'low'
+ :<compiled>
+ :(test.after)
+test.1.end
+test.2
+*#2. the river is high
+ description = 'the river is high'
+ expected = 'school, mill, bridge, church: 17 minutes'
+ property = 'cross_river'
+ input.minutes = 0
+ input.river = 'high'
+ :<compiled>
+ :(test.after)
+test.2.end
+test.3
+*#3. the river is falling, and you left 6 minutes late
+ description = 'the river is falling, and you left 6 minutes late'
+ expected = 'school, stones, church: 15 minutes'
+ property = 'cross_river'
+ input.minutes = 6
+ input.river = 'falling'
+ :<compiled>
+ :(test.after)
+test.3.end
+test.4
+*#4. the river is high again, and you left 2 minutes late
+ description = 'the river is high again, and you left 2 minutes late'
+ expected = 'school, mill, bridge, church: 19 minutes'
+ property = 'cross_river'
+ input.minutes = 2
+ input.river = 'high'
+ :<compiled>
+ :(test.after)
+test.4.end
+test.5
+*#5. a day of sun
+ description = 'a day of sun'
+ expected = 'church, meadow, wood, gate: 24 minutes'
+ property = 'by_weather'
+ input.minutes = 9
+ input.weather = 'sun'
+ :<compiled>
+ :(test.after)
+test.5.end
+test.6
+*#6. a day of snow
+ description = 'a day of snow'
+ expected = 'church, hill, gate: 22 minutes'
+ property = 'by_weather'
+ input.minutes = 9
+ input.weather = 'snow'
+ :<compiled>
+ :(test.after)
+test.6.end
+test.7
+*#7. a day of rain
+ description = 'a day of rain'
+ expected = 'church, road, shop, gate: 27 minutes'
+ property = 'by_weather'
+ input.minutes = 17
+ input.weather = 'rain'
+ :<compiled>
+ :(test.after)
+test.7.end
+test.8
+*#8. a day of fog
+ description = 'a day of fog'
+ expected = 'church, road, shop, gate: 25 minutes'
+ property = 'by_weather'
+ input.minutes = 15
+ input.weather = 'fog'
+ :<compiled>
+ :(test.after)
+test.8.end
+test.9
+*#9. the sun is out again
+ description = 'the sun is out again'
+ expected = 'church, meadow, wood, gate: 34 minutes'
+ property = 'by_weather'
+ input.minutes = 19
+ input.weather = 'sun'
+ :<compiled>
+ :(test.after)
+test.9.end
+test.10
+*#10. five coins on a fine day
+ description = 'five coins on a fine day'
+ expected = 'gate, ferry, jetty: 30 minutes, coins left: 3'
+ property = 'take_ferry'
+ input.minutes = 24
+ input.weather = 'sun'
+ input.coins = 5
+ :<compiled>
+ :(test.after)
+test.10.end
+test.11
+*#11. two coins are enough, and none is left
+ description = 'two coins are enough, and none is left'
+ expected = 'gate, ferry, jetty: 33 minutes, coins left: 0'
+ property = 'take_ferry'
+ input.minutes = 27
+ input.weather = 'rain'
+ input.coins = 2
+ :<compiled>
+ :(test.after)
+test.11.end
+test.12
+*#12. one coin is not enough
+ description = 'one coin is not enough'
+ expected = 'gate, reeds, boathouse, jetty: 44 minutes, coins left: 1'
+ property = 'take_ferry'
+ input.minutes = 24
+ input.weather = 'sun'
+ input.coins = 1
+ :<compiled>
+ :(test.after)
+test.12.end
+test.13
+*#13. no coins at all
+ description = 'no coins at all'
+ expected = 'gate, reeds, boathouse, jetty: 45 minutes, coins left: 0'
+ property = 'take_ferry'
+ input.minutes = 25
+ input.weather = 'fog'
+ input.coins = 0
+ :<compiled>
+ :(test.after)
+test.13.end
+test.14
+*#14. five coins in a storm
+ description = 'five coins in a storm'
+ expected = 'gate, reeds, boathouse, jetty: 47 minutes, coins left: 5'
+ property = 'take_ferry'
+ input.minutes = 27
+ input.weather = 'storm'
+ input.coins = 5
+ :<compiled>
+ :(test.after)
+test.14.end
+test.15
+*#15. four coins after the storm
+ description = 'four coins after the storm'
+ expected = 'gate, ferry, jetty: 28 minutes, coins left: 2'
+ property = 'take_ferry'
+ input.minutes = 22
+ input.weather = 'sun'
+ input.coins = 4
+ :<compiled>
+ :(test.after)
+test.15.end
+test.16
+*#16. by day, and the bull is away
+ description = 'by day, and the bull is away'
+ expected = 'jetty, stile, field, farm, home: 44 minutes'
+ property = 'last_stretch'
+ input.minutes = 30
+ input.light = 'day'
+ input.bull = 'no'
+ :<compiled>
+ :(test.after)
+test.16.end
+test.17
+*#17. by day, and the bull is in the field
+ description = 'by day, and the bull is in the field'
+ expected = 'jetty, lane, farm, home: 45 minutes'
+ property = 'last_stretch'
+ input.minutes = 30
+ input.light = 'day'
+ input.bull = 'yes'
+ :<compiled>
+ :(test.after)
+test.17.end
+test.18
+*#18. by night, and the bull is away
+ description = 'by night, and the bull is away'
+ expected = 'jetty, lane, farm, home: 62 minutes'
+ property = 'last_stretch'
+ input.minutes = 47
+ input.light = 'night'
+ input.bull = 'no'
+ :<compiled>
+ :(test.after)
+test.18.end
+test.19
+*#19. by night, and the bull is in the field
+ description = 'by night, and the bull is in the field'
+ expected = 'jetty, lane, farm, home: 59 minutes'
+ property = 'last_stretch'
+ input.minutes = 44
+ input.light = 'night'
+ input.bull = 'yes'
+ :<compiled>
+ :(test.after)
+test.19.end
+test.20
+*#20. by day again, and the bull is away
+ description = 'by day again, and the bull is away'
+ expected = 'jetty, stile, field, farm, home: 47 minutes'
+ property = 'last_stretch'
+ input.minutes = 33
+ input.light = 'day'
+ input.bull = 'no'
+ :<compiled>
+ :(test.after)
+test.20.end
+tests.done
+ output = test.count " tests. " pass.count " passes, " fail.count " failures."
+ &CODE = fail.count
+END
